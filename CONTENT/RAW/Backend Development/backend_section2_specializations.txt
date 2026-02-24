@@ -1,0 +1,23 @@
+## Specializations Within Backend Development
+
+Backend roles are split by language ecosystem. Six lanes, but one towers over the rest:
+
+**Java / Spring — 59.6%**
+The undisputed king of backend development in India. Nearly 6 in 10 backend postings are Java/Spring roles. Spring Boot, Hibernate, Maven, Kafka, JUnit — this is the stack that powers most enterprise backend systems in the country. And it only gets more dominant as you go up: 57.6% at entry, 65.7% at senior, 68.6% at staff. The Indian backend market *is* a Java market. Banks, large product companies, IT services — everyone uses it.
+
+**C# / .NET — 12.8%**
+The second lane, and it's not close to first. .NET roles are concentrated in enterprise environments, especially companies with Microsoft-heavy infrastructure. ASP.NET Core, Entity Framework, Azure ecosystem. Like Java, the share grows with seniority — from 3.5% at entry to 15.7% at staff — suggesting these are stable, long-tenure environments. Interestingly, .NET barely shows up in entry-level postings, which means fewer doors for freshers.
+
+**Language-Agnostic — 10.1%**
+Roles that emphasize architecture, system design, and infrastructure over any specific language. These postings care about your ability to design scalable systems, not which language you write them in. Peaks at entry level (20.0%) — good news for freshers who haven't committed to a stack yet — and drops to 4.9% at staff. The market starts flexible and narrows.
+
+**Go Backend — 6.4%**
+The cloud-native, high-performance lane. Go is the language of choice for infrastructure tooling, microservices that need raw speed, and companies building at serious scale. Small but well-defined niche. Peaks at junior level (11.1%) and drops at staff (2.4%) — suggesting Go roles tend to be in younger, growth-stage companies rather than legacy enterprises.
+
+**Node.js Backend — 5.8%**
+Server-side JavaScript. Express, NestJS, TypeScript on the backend. These roles often sit close to the frontend boundary — startups and smaller companies where one team owns both. Relatively flat across seniority (5-9%), meaning it's a consistent but small slice regardless of experience level.
+
+**Python Backend — 5.3%**
+Django, Flask, FastAPI. Python's backend share is surprisingly small given the language's overall popularity. That's because Python's strength in the hiring market is in data/ML, not web backends. The roles that do exist here are often at startups or in AI-adjacent companies where the backend is Python because the ML stack is Python. Slightly higher at entry level (8.2%), lower at staff (3.3%).
+
+**The takeaway:** If you want maximum job optionality in backend development, learn Java/Spring. It's not the trendiest answer, but it's the one the data supports overwhelmingly. Go and Node.js are interesting niches with real demand, but they're bets on specific company types. .NET is a solid lane but with a narrow entry point for freshers.

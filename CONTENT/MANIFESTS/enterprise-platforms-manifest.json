@@ -1,0 +1,18 @@
+{
+  "page_id": "enterprise",
+  "title": "Enterprise Platforms — Career Intelligence | Ingrid",
+  "breadcrumb": "",
+  "footer_stats": "",
+
+  "components_used": [
+    "prose-block",
+    "sticky-intro-stack",
+    "expandable-bar-list"
+  ],
+
+  "fragments": [
+    "../FRAGMENTS/04-enterprise-platforms-prose.html",
+    "../FRAGMENTS/05-enterprise-platforms-specializations-fragment.html",
+    "../FRAGMENTS/18-enterprise-platforms-auxiliary.html"
+  ]
+}

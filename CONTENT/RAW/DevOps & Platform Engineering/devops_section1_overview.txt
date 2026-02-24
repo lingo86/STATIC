@@ -1,0 +1,9 @@
+## What is DevOps & Platform Engineering?
+
+DevOps & Platform Engineering is the work of building and maintaining the infrastructure that software runs on. You don't write the application — you make sure it builds, deploys, scales, stays up, and recovers when things break.
+
+Your daily world is cloud platforms, containers, CI/CD pipelines, monitoring dashboards, and infrastructure-as-code. When a backend team merges code, your pipeline tests and deploys it. When traffic spikes, your autoscaling config handles it. When a service goes down at 3 AM, your alerting wakes someone up (often you).
+
+The role has evolved significantly. "DevOps" originally meant bridging development and operations. Today it encompasses platform engineering (building internal developer platforms), site reliability engineering (keeping systems healthy at scale), and cloud infrastructure management. The common thread: you own the machinery that other engineers build on top of.
+
+**What this profile is *not*:** Backend Development (which writes application logic), Security Engineering (which focuses on threat detection and prevention), or Systems & Embedded Engineering (which works at the hardware/OS level). There's heavy overlap with all three — especially backend and security — but the core of this role is: infrastructure, automation, and reliability.

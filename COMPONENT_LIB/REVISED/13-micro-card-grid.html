@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>13 · Micro Card Grid</title>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="design-tokens.css">
+  <link rel="stylesheet" href="atoms.css">
+  <style>
+    /* ============================================
+       13 · MICRO CARD GRID
+       Dense 6-col grid of minimal cards.
+       Each card: name + thin bar + percentage.
+       For high-volume skill/item listings.
+       ============================================ */
+
+    .micro-grid {
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .micro-grid__cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: var(--space-sm);
+    }
+
+    /* --- Micro card --- */
+    .micro-card {
+      background: var(--white);
+      border: var(--border-thin);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2xs);
+      transition: border-color var(--ease-default), box-shadow var(--ease-default);
+    }
+
+    .micro-card:hover { border-color: var(--signal); box-shadow: var(--shadow-sm); }
+
+    .micro-card__top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+
+    .micro-card__name {
+      font-family: var(--font-prose);
+      font-weight: 400;
+      font-size: var(--text-caption);
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .micro-card__pct {
+      font-family: var(--font-system);
+      font-weight: 600;
+      font-size: var(--text-tag);
+      color: var(--signal);
+      flex-shrink: 0;
+      letter-spacing: 0.5px;
+    }
+
+    /* --- Thin bar --- */
+    .micro-card__bar {
+      width: 100%;
+      height: 3px;
+      background: var(--parchment);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+    }
+
+    .micro-card__bar-fill {
+      height: 100%;
+      background: var(--signal);
+      border-radius: var(--radius-full);
+    }
+
+
+    /* --- Responsive --- */
+    @media (max-width: 899px) {
+      .micro-grid__cards { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+    }
+    @media (max-width: 599px) {
+      .micro-grid__cards { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--space-xs); }
+    }
+
+
+    /* --- Preview scaffold --- */
+    .preview-wrap {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: var(--space-3xl) var(--content-padding);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="preview-wrap">
+
+    <div class="subsection-heading reveal">
+      <div class="subsection-heading__top-row">
+        <span class="subsection-heading__numeral">VIII.1</span>
+      </div>
+      <h3 class="subsection-heading__title">Inventarium Completum</h3>
+      <p class="subsection-heading__desc">Omnes competentiae detectae cum percentuali praevalentiae.</p>
+    </div>
+
+    <!-- ============================================================
+         MICRO CARD GRID — begin copy
+         ============================================================ -->
+    <div class="micro-grid">
+      <div class="micro-grid__cards" id="microGridCards"></div>
+    </div>
+    <!-- ============================================================
+         MICRO CARD GRID — end copy
+         ============================================================ -->
+
+  </div>
+
+  <script>
+    /* --- DATA --- */
+    var MICRO_DATA = [
+      { name: 'Lorem Alpha',        pct: 92 },
+      { name: 'Ipsum Beta',         pct: 85 },
+      { name: 'Dolor Gamma',        pct: 78 },
+      { name: 'Amet Delta',         pct: 71 },
+      { name: 'Consectetur Eps',    pct: 68 },
+      { name: 'Adipiscing Zeta',    pct: 62 },
+      { name: 'Elit Eta',           pct: 58 },
+      { name: 'Fusce Theta',        pct: 54 },
+      { name: 'Bibendum Iota',      pct: 49 },
+      { name: 'Tincidunt Kappa',    pct: 43 },
+      { name: 'Porttitor Lambda',   pct: 38 },
+      { name: 'Dignissim Mu',       pct: 35 },
+      { name: 'Lacinia Nu',         pct: 29 },
+      { name: 'Euismod Xi',         pct: 24 },
+      { name: 'Convallis Omicron',  pct: 21 },
+      { name: 'Vestibulum Pi',      pct: 18 },
+      { name: 'Curabitur Rho',      pct: 14 },
+      { name: 'Malesuada Sigma',    pct: 11 },
+    ];
+
+    /* --- RENDER --- */
+    (function () {
+      var container = document.getElementById('microGridCards');
+      MICRO_DATA.forEach(function (d) {
+        var card = document.createElement('div');
+        card.className = 'micro-card reveal';
+        card.innerHTML =
+          '<div class="micro-card__top">' +
+            '<span class="micro-card__name">' + d.name + '</span>' +
+            '<span class="micro-card__pct">' + d.pct + '%</span>' +
+          '</div>' +
+          '<div class="micro-card__bar"><div class="micro-card__bar-fill" style="width:' + d.pct + '%"></div></div>';
+        container.appendChild(card);
+      });
+    }());
+
+    /* --- SCROLL REVEAL --- */
+    (function () {
+      var obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+      }, { threshold: 0.1, rootMargin: '0px 0px -32px 0px' });
+      document.querySelectorAll('.reveal').forEach(function (el) { obs.observe(el); });
+    }());
+  </script>
+
+</body>
+</html>

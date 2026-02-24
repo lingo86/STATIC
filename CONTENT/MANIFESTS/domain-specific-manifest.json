@@ -1,0 +1,18 @@
+{
+  "page_id": "domain-specific",
+  "title": "Domain-Specific Development — Career Intelligence | Ingrid",
+  "breadcrumb": "",
+  "footer_stats": "",
+
+  "components_used": [
+    "prose-block",
+    "sticky-intro-stack",
+    "annotated-bar-rows"
+  ],
+
+  "fragments": [
+    "../FRAGMENTS/04-domain-specific-development-prose.html",
+    "../FRAGMENTS/05-domain-specific-specializations-fragment.html",
+    "../FRAGMENTS/15-domain-specific-auxiliary.html"
+  ]
+}

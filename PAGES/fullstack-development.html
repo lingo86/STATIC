@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fullstack Development � Career Intelligence | Ingrid</title>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="design-tokens.css">
+  <link rel="stylesheet" href="atoms.css">
+  <style>
+    /* === SHELL STYLES === */
+    .site-header {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.1rem var(--content-padding);
+      background: var(--white); border-bottom: 1px solid var(--ink);
+      box-shadow: var(--shadow-header);
+      transition: padding var(--ease-slow);
+    }
+    .site-header.scrolled { padding: 0.6rem var(--content-padding); }
+    .site-title { font-family: var(--font-prose); font-weight: 700; font-size: 1.5rem; color: var(--ink); }
+    .site-title .dot { color: var(--signal); }
+    .breadcrumb { font-family: var(--font-system); font-size: 0.7rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ink-light); }
+    .page-wrap { max-width: var(--max-width); margin: 0 auto; padding: 0 var(--content-padding) var(--space-3xl); }
+    .fragment { margin-bottom: var(--space-3xl); }
+    .fragment:last-child { margin-bottom: 0; }
+    .site-footer { max-width: var(--max-width); margin: 0 auto; padding: 0 var(--content-padding) var(--space-2xl); font-family: var(--font-system); font-size: 0.7rem; color: var(--ink-light); letter-spacing: 0.5px; text-align: center; }
+    .site-footer .deco-line { width: 100px; height: 2px; background: linear-gradient(to right, transparent, var(--signal), transparent); margin: 0 auto var(--space-xl); }
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity var(--ease-reveal), transform var(--ease-reveal); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      * { transition-duration: 0s !important; animation-duration: 0s !important; }
+    }
+    @media (max-width: 899px) {
+      .site-header { padding: 0.8rem var(--space-xl); }
+      .page-wrap { padding: 0 var(--space-xl) var(--space-2xl); }
+    }
+    @media (max-width: 599px) {
+      .site-header { padding: 0.6rem var(--space-md); }
+      .site-title { font-size: 1.3rem; }
+      .page-wrap { padding: 0 var(--space-md) var(--space-xl); }
+    }
+
+    /* === COMPONENT STYLES (auto-collected) === */
+    /* --- prose-block --- */
+    /* ============================================
+       04 � PROSE BLOCK
+       Long-form text with optional blockquotes.
+       No structural layout � just flowing prose.
+       Has optional section/subsection header.
+       ============================================ */
+
+    .prose-block {
+      max-width: var(--narrow-max);
+      margin: 0 auto;
+    }
+
+    .prose-block__body {
+      font-family: var(--font-prose);
+      font-weight: 300;
+      font-size: var(--text-body);
+      line-height: var(--leading-body);
+      color: var(--ink);
+    }
+
+    .prose-block__body p {
+      margin-bottom: var(--space-lg);
+    }
+
+    .prose-block__body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose-block__body strong {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .prose-block__body em {
+      font-style: italic;
+      color: var(--ink-light);
+    }
+
+    /* --- Blockquote --- */
+    .prose-block__pullquote {
+      margin: var(--space-2xl) 0;
+      padding: var(--space-lg) 0 var(--space-lg) var(--space-xl);
+      border-left: 3px solid var(--signal);
+    }
+
+    .prose-block__pullquote-text {
+      font-family: var(--font-prose);
+      font-weight: 400;
+      font-size: 1.35rem;
+      line-height: var(--leading-snug);
+      color: var(--ink);
+      font-style: italic;
+    }
+
+    .prose-block__pullquote-cite {
+      display: block;
+      margin-top: var(--space-sm);
+      font-family: var(--font-system);
+      font-weight: 400;
+      font-size: var(--text-tag);
+      letter-spacing: 1px;
+      color: var(--ink-light);
+      font-style: normal;
+    }
+
+    /* --- Responsive --- */
+    @media (max-width: 599px) {
+      .prose-block__pullquote { padding-left: var(--space-lg); margin: var(--space-xl) 0; }
+      .prose-block__pullquote-text { font-size: 1.15rem; }
+    }
+
+    /* --- sticky-intro-stack --- */
+    /* ============================================
+       05 � STICKY INTRO STACK
+       Two-column: sticky left prose column +
+       scrolling right card stack.
+       Cards use the "anatomy card" style � rounded
+       rect with overline label sitting on the border.
+       ============================================ */
+
+    .sticky-intro {
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .sticky-intro__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-3xl);
+      align-items: start;
+    }
+
+    /* --- Left column: sticky prose --- */
+    .sticky-intro__left {
+      position: sticky;
+      top: 120px;
+    }
+
+    .sticky-intro__tagline {
+      font-family: var(--font-prose);
+      font-weight: 300;
+      font-size: var(--text-body);
+      line-height: var(--leading-body);
+      color: var(--ink-light);
+      margin-bottom: var(--space-xl);
+    }
+
+    .sticky-intro__tagline strong {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .sticky-intro__note {
+      font-family: var(--font-system);
+      font-weight: 300;
+      font-size: var(--text-tag);
+      line-height: 1.7;
+      color: var(--ink-light);
+      border-left: 2px solid var(--sepia);
+      padding-left: var(--space-md);
+    }
+
+    /* --- Right column: scrolling card stack --- */
+    .sticky-intro__cards {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+    }
+
+    /* ============================================
+       ANATOMY CARD
+       Rounded rect with overline label sitting
+       on the top border. Matches original exactly.
+       ============================================ */
+
+    .anatomy-card {
+      position: relative;
+      background: var(--white);
+      border: 1.6px solid var(--sepia);
+      border-radius: var(--radius-xl);          /* 16px */
+      padding: var(--space-xl);                 /* 32px */
+    }
+
+    /* ---- Overline: sits ON the top border ---- */
+    .anatomy-card__overline {
+      position: absolute;
+      top: -9.6px;
+      left: 24px;
+      background: var(--parchment);             /* cuts through the border */
+      padding: 0 10px;
+      font-family: var(--font-system);
+      font-weight: 600;
+      font-size: var(--text-overline);          /* ~0.6rem / 9.6px */
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      line-height: 1.8;
+      white-space: nowrap;
+    }
+
+    /* Overline color variants */
+    .anatomy-card__overline--signal { color: var(--signal); }
+    .anatomy-card__overline--moss   { color: var(--moss); }
+    .anatomy-card__overline--sage   { color: var(--sage); }
+    .anatomy-card__overline--rust   { color: var(--rust); }
+    .anatomy-card__overline--gold   { color: var(--gold); }
+
+    /* ---- Card heading ---- */
+    .anatomy-card__heading {
+      font-family: var(--font-prose);
+      font-weight: 700;
+      font-size: var(--text-h3);
+      line-height: 1.3;
+      color: var(--ink);
+      margin-bottom: var(--space-sm);
+      padding-top: 6px;                         /* clear of overline */
+    }
+
+    /* ---- Card description ---- */
+    .anatomy-card__desc {
+      font-family: var(--font-prose);
+      font-weight: 300;
+      font-size: var(--text-body-sm);
+      line-height: var(--leading-body);
+      color: var(--ink-light);
+      margin-bottom: var(--space-lg);
+    }
+
+    /* ---- Tags inside card ---- */
+    .anatomy-card__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    /* --- Responsive --- */
+    @media (max-width: 899px) {
+      .sticky-intro__grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-xl);
+      }
+      .sticky-intro__left {
+        position: static;
+      }
+      .anatomy-card {
+        border-radius: 12px;
+      }
+      .anatomy-card__overline {
+        top: -8px;
+        left: 20px;
+        font-size: 0.55rem;
+      }
+    }
+
+    @media (max-width: 599px) {
+      .anatomy-card {
+        padding: var(--space-lg);
+        border-radius: 10px;
+      }
+      .anatomy-card__overline {
+        top: -7px;
+        left: 16px;
+      }
+    }
+
+    /* --- expandable-bar-list --- */
+    .expand-bars { max-width: var(--mid-max); margin: 0 auto; }
+    .expand-bars__list { display: flex; flex-direction: column; gap: 0; }
+
+    .expand-bar { border-bottom: var(--border-thin); }
+    .expand-bar:last-child { border-bottom: none; }
+
+    .expand-bar__header { display: grid; grid-template-columns: 180px 1fr 48px 24px; align-items: center; gap: var(--space-md); padding: var(--space-md) 0; cursor: pointer; transition: background var(--ease-default); }
+    .expand-bar__header:hover { background: var(--signal-light); }
+
+    .expand-bar__label { font-family: var(--font-prose); font-weight: 400; font-size: var(--text-body-sm); color: var(--ink); }
+    .expand-bar__track { width: 100%; height: 8px; background: var(--parchment); border-radius: var(--radius-full); overflow: hidden; border: 1px solid var(--sepia); }
+    .expand-bar__fill { height: 100%; background: var(--signal); border-radius: var(--radius-full); transition: width 0.4s ease; }
+    .expand-bar__value { font-family: var(--font-system); font-weight: 600; font-size: var(--text-tag); color: var(--signal); text-align: right; letter-spacing: 0.5px; }
+    .expand-bar__chevron { font-family: var(--font-system); font-size: var(--text-caption); color: var(--ink-light); transition: transform var(--ease-default); user-select: none; text-align: center; }
+    .expand-bar--open .expand-bar__chevron { transform: rotate(180deg); }
+
+    .expand-bar__body { max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.35s ease; padding: 0 0 0 180px; }
+    .expand-bar--open .expand-bar__body { max-height: 300px; padding-top: var(--space-xs); padding-bottom: var(--space-md); }
+
+    .expand-bar__tags { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-left: var(--space-md); }
+    .expand-bar__desc { font-family: var(--font-prose); font-weight: 300; font-size: var(--text-caption); line-height: var(--leading-body); color: var(--ink-light); margin-left: var(--space-md); margin-bottom: var(--space-sm); }
+
+    @media (max-width: 899px) {
+      .expand-bar__header { grid-template-columns: 140px 1fr 40px 20px; }
+      .expand-bar__body { padding-left: 0; }
+      .expand-bar__desc, .expand-bar__tags { margin-left: 0; }
+    }
+    @media (max-width: 599px) {
+      .expand-bar__header { grid-template-columns: 100px 1fr 36px 18px; gap: var(--space-sm); }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <span class="site-title">ingrid<span class="dot">.</span>fyi</span>
+  <span class="breadcrumb"></span>
+</header>
+
+<div class="page-wrap">
+<div class="fragment" data-component="prose-block" id="fullstack-development-intro">
+
+  <div class="section-heading reveal">
+    <div class="section-heading__top-row">
+      <span class="section-heading__label">What is</span>
+    </div>
+    <h2 class="section-heading__title">Fullstack Development</h2>
+  </div>
+
+  <div class="prose-block reveal">
+    <div class="prose-block__body">
+      <p>
+        Fullstack Development means you own both sides — the frontend that users see and the backend that powers it. You build the API, write the business logic, design the database schema, <em>and</em> build the UI that consumes it all.
+      </p>
+      <p>
+        In practice, "fullstack" rarely means 50/50. Most fullstack roles lean backend-heavy — you're a backend engineer who can build a competent frontend, not a frontend specialist who dabbles in servers. The market reflects this: fullstack specializations are defined by <em>backend ecosystem</em> (Java/Spring, .NET, Node.js, Python), with frontend frameworks treated as auxiliary skills layered on top.
+      </p>
+      <p>
+        The appeal of fullstack is ownership. You can ship a complete feature end-to-end without waiting for another team. Startups and mid-size companies love this. Large enterprises tend to split the roles. The tradeoff: you're a generalist by definition, which means you'll rarely be the deepest expert on either side.
+      </p>
+
+      <blockquote class="prose-block__pullquote">
+        <p class="prose-block__pullquote-text">
+          Fullstack gives you breadth and optionality early, but the market at senior levels increasingly rewards depth. Many senior "fullstack" engineers eventually lean decisively toward backend architecture or frontend platform work.
+        </p>
+      </blockquote>
+
+      <p>
+        <strong>What this profile is <em>not</em>:</strong> Frontend Development (which specializes in browser-side work), Backend Development (which specializes in server-side), or Mobile Development (which targets native/cross-platform apps). Fullstack explicitly spans frontend and backend within web stacks — MERN, MEAN, Java+React, .NET+Angular, Django+Vue, and similar combinations.
+      </p>
+    </div>
+  </div>
+
+</div>
+
+<div class="fragment" data-component="sticky-intro-stack" id="fullstack-development-specializations">
+
+  <div class="section-heading reveal">
+    <div class="section-heading__top-row">
+      <span class="section-heading__label">Specializations</span>
+    </div>
+    <h2 class="section-heading__title">Specializations Within Fullstack Development</h2>
+    <p class="section-heading__desc">
+      Five lanes, defined by backend ecosystem. The frontend is treated as an auxiliary — what changes is what's on the server side.
+    </p>
+  </div>
+
+  <div class="sticky-intro">
+    <div class="sticky-intro__grid">
+
+      <div class="sticky-intro__left reveal">
+        <p class="sticky-intro__tagline">
+          <strong>The takeaway:</strong> Java fullstack is the volume play, just like Java backend. .NET fullstack has a narrow entry but strong senior demand. Node.js fullstack is smaller than its online hype suggests. Backend-agnostic is fine for your first couple of years but the market forces specialization.
+        </p>
+        <p class="sticky-intro__note">
+          If you're a fresher choosing a fullstack stack, Java+React gives you the widest aperture in the Indian market.
+        </p>
+      </div>
+
+      <div class="sticky-intro__cards">
+
+        <article class="anatomy-card reveal" role="listitem">
+          <span class="anatomy-card__overline anatomy-card__overline--signal">41.8% · Dominant Lane</span>
+          <h3 class="anatomy-card__heading">Java / Spring Fullstack</h3>
+          <p class="anatomy-card__desc">
+            Spring Boot, Hibernate, Maven on the backend, typically paired with React or Angular on the frontend. Strongest at entry (53.1%) and senior (49.8%) levels. The entry-level strength means freshers learning Java+React or Java+Angular are targeting the largest slice. The senior strength confirms this isn't a lane you outgrow — Java fullstack is a viable long-term career.
+          </p>
+          <div class="anatomy-card__tags">
+            <span class="tag tag--signal-fill">Spring Boot</span>
+            <span class="tag tag--outline">Hibernate</span>
+            <span class="tag tag--outline">React / Angular</span>
+            <span class="tag tag--outline">Maven</span>
+          </div>
+        </article>
+
+        <article class="anatomy-card reveal" role="listitem">
+          <span class="anatomy-card__overline anatomy-card__overline--moss">25.1% · Enterprise-Heavy</span>
+          <h3 class="anatomy-card__heading">C# / .NET Fullstack</h3>
+          <p class="anatomy-card__desc">
+            ASP.NET Core, Entity Framework, Azure, paired with Angular or React. Low at entry (9.4%) but grows to 35.6% at staff — the steepest seniority climb across all fullstack lanes. .NET fullstack roles live in mature enterprise environments that hire experienced developers. The career trajectory is long and well-compensated, but the entry door is narrow.
+          </p>
+          <div class="anatomy-card__tags">
+            <span class="tag tag--moss-fill">ASP.NET Core</span>
+            <span class="tag tag--outline">Entity Framework</span>
+            <span class="tag tag--outline">Azure</span>
+          </div>
+        </article>
+
+        <article class="anatomy-card reveal" role="listitem">
+          <span class="anatomy-card__overline anatomy-card__overline--sage">18.3% · Holding Pattern</span>
+          <h3 class="anatomy-card__heading">Backend-Agnostic Fullstack</h3>
+          <p class="anatomy-card__desc">
+            No single backend ecosystem dominates — emphasis on databases, cloud, and general architecture alongside frontend work. Peaks at junior (25.3%) and mid (22.9%), drops at senior (11.1%) and staff (9.6%). The market tolerates generalism early but insists you pick a backend stack eventually. This lane is a holding pattern, not a destination.
+          </p>
+          <div class="anatomy-card__tags">
+            <span class="tag tag--sage-fill">Databases</span>
+            <span class="tag tag--outline">Cloud</span>
+            <span class="tag tag--outline">Architecture</span>
+          </div>
+        </article>
+
+        <article class="anatomy-card reveal" role="listitem">
+          <span class="anatomy-card__overline anatomy-card__overline--rust">9.3% · Single-Language Stack</span>
+          <h3 class="anatomy-card__heading">JavaScript / Node.js Fullstack</h3>
+          <p class="anatomy-card__desc">
+            MERN or MEAN — JavaScript everywhere. Relatively flat across seniority (7–14%), with a slight entry-level peak (14.1%). Popular in startups and bootcamp curricula, but a much smaller slice of the Indian fullstack market than the discourse suggests. Node.js fullstack is real, but it's not the default.
+          </p>
+          <div class="anatomy-card__tags">
+            <span class="tag tag--rust-fill">MERN / MEAN</span>
+            <span class="tag tag--outline">Express</span>
+            <span class="tag tag--outline">MongoDB</span>
+          </div>
+        </article>
+
+        <article class="anatomy-card reveal" role="listitem">
+          <span class="anatomy-card__overline anatomy-card__overline--gold">5.5% · Narrow Lane</span>
+          <h3 class="anatomy-card__heading">Python Fullstack</h3>
+          <p class="anatomy-card__desc">
+            Django, Flask, FastAPI paired with a frontend framework. Peaks at junior (10.5%), drops to 2.5% at staff. Like Python backend, the market for Python-based web applications in India is modest — Python's strength lies in data/ML, not web stacks. Viable but narrow.
+          </p>
+          <div class="anatomy-card__tags">
+            <span class="tag tag--gold-fill">Django</span>
+            <span class="tag tag--outline">Flask</span>
+            <span class="tag tag--outline">FastAPI</span>
+          </div>
+        </article>
+
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<div class="fragment" data-component="expandable-bar-list" id="fullstack-auxiliary">
+
+  <div class="section-heading reveal">
+    <div class="section-heading__top-row">
+      <span class="section-heading__numeral">III</span>
+      <span class="section-heading__label">Auxiliary Skills</span>
+    </div>
+    <h2 class="section-heading__title">What Else They Want From You</h2>
+    <p class="section-heading__desc">
+      The heaviest auxiliary load of any profile — ten distinct tags, four above 50%. If the role is already "do both sides," the market extends that to "do everything around it too."
+    </p>
+  </div>
+
+  <div class="expand-bars">
+    <div class="expand-bars__list">
+
+      <div class="expand-bar reveal">
+        <div class="expand-bar__header">
+          <span class="expand-bar__label">DevOps / CI/CD</span>
+          <div class="expand-bar__track"><div class="expand-bar__fill" style="width:71.7%"></div></div>
+          <span class="expand-bar__value">71.7%</span>
+          <span class="expand-bar__chevron">&#9662;</span>
+        </div>
+        <div class="expand-bar__body">
+          <p class="expand-bar__desc">The highest DevOps auxiliary rate across any primary profile. Jumps from 35.9% at entry to 79.1% at staff. You own the pipeline.</p>
+          <div class="expand-bar__tags">
+            <span class="tag tag--outline">Git</span>
+            <span class="tag tag--outline">CI/CD</span>
+            <span class="tag tag--outline">Monitoring</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="expand-bar reveal">
+        <div class="expand-bar__header">
+          <span class="expand-bar__label">Cloud &amp; Containers</span>
+          <div class="expand-bar__track"><div class="expand-bar__fill" style="width:64%"></div></div>
+          <span class="expand-bar__value">64.0%</span>
+          <span class="expand-bar__chevron">&#9662;</span>
+        </div>
+        <div class="expand-bar__body">
+          <p class="expand-bar__desc">Starts at 40.6% at entry — higher than most profiles — and hits 80.8% at staff. Deploy into cloud environments you understand.</p>
+          <div class="expand-bar__tags">
+            <span class="tag tag--outline">AWS</span>
+            <span class="tag tag--outline">Docker</span>
+            <span class="tag tag--outline">Kubernetes</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="expand-bar reveal">
+        <div class="expand-bar__header">
+          <span class="expand-bar__label">Frontend General</span>
+          <div class="expand-bar__track"><div class="expand-bar__fill" style="width:62.7%"></div></div>
+          <span class="expand-bar__value">62.7%</span>
+          <span class="expand-bar__chevron">&#9662;</span>
+        </div>
+        <div class="expand-bar__body">
+          <p class="expand-bar__desc">Explicit frontend expectations beyond the specific framework. Highest at entry (84.4%) and descends with seniority — at the top, your frontend skills are assumed.</p>
+          <div class="expand-bar__tags">
+            <span class="tag tag--outline">HTML/CSS</span>
+            <span class="tag tag--outline">JavaScript</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="expand-bar reveal">
+        <div class="expand-bar__header">
+          <span class="expand-bar__label">React Frontend</span>
+          <div class="expand-bar__track"><div class="expand-bar__fill" style="width:58.4%"></div></div>
+          <span class="expand-bar__value">58.4%</span>
+          <span class="expand-bar__chevron">&#9662;</span>
+        </div>
+        <div class="expand-bar__body">
+          <p class="expand-bar__desc">The frontend framework of choice for fullstack. Peaks at entry (78.1%). Stays strong at senior (65.2%) and staff (64.9%). React's dominance mirrors pure frontend.</p>
+          <div class="expand-bar__tags">
+            <span class="tag tag--outline">React</span>
+            <span class="tag tag--outline">Next.js</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="expand-bar reveal">
+        <div class="expand-bar__header">
+          <span class="expand-bar__label">Testing &amp; QA</span>
+          <div class="expand-bar__track"><div class="expand-bar__fill" style="width:45.5%"></div></div>
+          <span class="expand-bar__value">45.5%</span>
+          <span class="expand-bar__chevron">&#9662;</span>
+        </div>
+        <div class="expand-bar__body">
+          <p class="expand-bar__desc">Climbs sharply from 9.4% at entry to 55.2% at staff. You test your own work across the full stack — frontend, backend, and integration.</p>
+          <div class="expand-bar__tags">
+            <span class="tag tag--outline">Testing Frameworks</span>
+            <span class="tag tag--outline">Integration Tests</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="expand-bar reveal">
+        <div class="expand-bar__header">
+          <span class="expand-bar__label">Angular Frontend</span>
+          <div class="expand-bar__track"><div class="expand-bar__fill" style="width:39%"></div></div>
+          <span class="expand-bar__value">39.0%</span>
+          <span class="expand-bar__chevron">&#9662;</span>
+        </div>
+        <div class="expand-bar__body">
+          <p class="expand-bar__desc">More consistent across seniority than React. Shows up most in Java/.NET fullstack environments — enterprise stacks pair with Angular more often.</p>
+          <div class="expand-bar__tags">
+            <span class="tag tag--outline">Angular</span>
+            <span class="tag tag--outline">Enterprise</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="expand-bar reveal">
+        <div class="expand-bar__header">
+          <span class="expand-bar__label">Messaging &amp; Events</span>
+          <div class="expand-bar__track"><div class="expand-bar__fill" style="width:18.7%"></div></div>
+          <span class="expand-bar__value">18.7%</span>
+          <span class="expand-bar__chevron">&#9662;</span>
+        </div>
+        <div class="expand-bar__body">
+          <p class="expand-bar__desc">Grows from near-zero at entry to 32.2% at staff. When fullstack roles touch asynchronous architectures, they expect you to understand the messaging layer.</p>
+          <div class="expand-bar__tags">
+            <span class="tag tag--outline">Kafka</span>
+            <span class="tag tag--outline">RabbitMQ</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="expand-bar reveal">
+        <div class="expand-bar__header">
+          <span class="expand-bar__label">AI / LLM Integration</span>
+          <div class="expand-bar__track"><div class="expand-bar__fill" style="width:16%"></div></div>
+          <span class="expand-bar__value">16.0%</span>
+          <span class="expand-bar__chevron">&#9662;</span>
+        </div>
+        <div class="expand-bar__body">
+          <p class="expand-bar__desc">Notably high for a "general" engineering profile. Consistent across seniority (14-24%), with a slight staff peak. The market is already integrating AI into fullstack roles.</p>
+          <div class="expand-bar__tags">
+            <span class="tag tag--outline">LLM</span>
+            <span class="tag tag--outline">AI Features</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="expand-bar reveal">
+        <div class="expand-bar__header">
+          <span class="expand-bar__label">Mobile / Cross-Platform</span>
+          <div class="expand-bar__track"><div class="expand-bar__fill" style="width:7.2%"></div></div>
+          <span class="expand-bar__value">7.2%</span>
+          <span class="expand-bar__chevron">&#9662;</span>
+        </div>
+        <div class="expand-bar__body">
+          <p class="expand-bar__desc">The "fullstack+" roles where you also ship mobile. Peaks at junior (14.4%). A nice-to-have, not a market expectation.</p>
+          <div class="expand-bar__tags">
+            <span class="tag tag--outline">React Native</span>
+            <span class="tag tag--outline">Flutter</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="expand-bar reveal">
+        <div class="expand-bar__header">
+          <span class="expand-bar__label">Vue Frontend</span>
+          <div class="expand-bar__track"><div class="expand-bar__fill" style="width:7%"></div></div>
+          <span class="expand-bar__value">7.0%</span>
+          <span class="expand-bar__chevron">&#9662;</span>
+        </div>
+        <div class="expand-bar__body">
+          <p class="expand-bar__desc">Consistent at 5-8% across all levels. Vue's fullstack market in India is tiny.</p>
+          <div class="expand-bar__tags">
+            <span class="tag tag--outline">Vue</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+</div>
+
+<footer class="site-footer">
+  <div class="deco-line"></div>
+  <p></p>
+  <p style="margin-top:0.5rem">ingrid.fyi</p>
+</footer>
+
+<script>
+  /* === SHELL JS === */
+  /* Scroll reveal */
+  (function(){
+    var obs=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});
+    },{threshold:0.1,rootMargin:'0px 0px -32px 0px'});
+    document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el);});
+  }());
+  /* Header shrink */
+  window.addEventListener('scroll',function(){
+    document.getElementById('siteHeader').classList.toggle('scrolled',window.scrollY>50);
+  });
+
+  /* === COMPONENT JS (auto-collected) === */
+  /* --- expandable-bar-list --- */
+  document.querySelectorAll('.expand-bars__list').forEach(function (list) {
+  list.addEventListener('click', function (e) {
+    var h = e.target.closest('.expand-bar__header');
+    if (!h || h.classList.contains('expand-bar__header--flat')) return;
+    h.parentElement.classList.toggle('expand-bar--open');
+  });
+});
+</script>
+
+</body>
+</html>

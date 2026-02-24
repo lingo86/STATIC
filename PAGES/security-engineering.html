@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Security Engineering � Career Intelligence | Ingrid</title>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="design-tokens.css">
+  <link rel="stylesheet" href="atoms.css">
+  <style>
+    /* === SHELL STYLES === */
+    .site-header {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.1rem var(--content-padding);
+      background: var(--white); border-bottom: 1px solid var(--ink);
+      box-shadow: var(--shadow-header);
+      transition: padding var(--ease-slow);
+    }
+    .site-header.scrolled { padding: 0.6rem var(--content-padding); }
+    .site-title { font-family: var(--font-prose); font-weight: 700; font-size: 1.5rem; color: var(--ink); }
+    .site-title .dot { color: var(--signal); }
+    .breadcrumb { font-family: var(--font-system); font-size: 0.7rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ink-light); }
+    .page-wrap { max-width: var(--max-width); margin: 0 auto; padding: 0 var(--content-padding) var(--space-3xl); }
+    .fragment { margin-bottom: var(--space-3xl); }
+    .fragment:last-child { margin-bottom: 0; }
+    .site-footer { max-width: var(--max-width); margin: 0 auto; padding: 0 var(--content-padding) var(--space-2xl); font-family: var(--font-system); font-size: 0.7rem; color: var(--ink-light); letter-spacing: 0.5px; text-align: center; }
+    .site-footer .deco-line { width: 100px; height: 2px; background: linear-gradient(to right, transparent, var(--signal), transparent); margin: 0 auto var(--space-xl); }
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity var(--ease-reveal), transform var(--ease-reveal); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      * { transition-duration: 0s !important; animation-duration: 0s !important; }
+    }
+    @media (max-width: 899px) {
+      .site-header { padding: 0.8rem var(--space-xl); }
+      .page-wrap { padding: 0 var(--space-xl) var(--space-2xl); }
+    }
+    @media (max-width: 599px) {
+      .site-header { padding: 0.6rem var(--space-md); }
+      .site-title { font-size: 1.3rem; }
+      .page-wrap { padding: 0 var(--space-md) var(--space-xl); }
+    }
+
+    /* === COMPONENT STYLES (auto-collected) === */
+    /* --- prose-block --- */
+    /* ============================================
+       04 � PROSE BLOCK
+       Long-form text with optional blockquotes.
+       No structural layout � just flowing prose.
+       Has optional section/subsection header.
+       ============================================ */
+
+    .prose-block {
+      max-width: var(--narrow-max);
+      margin: 0 auto;
+    }
+
+    .prose-block__body {
+      font-family: var(--font-prose);
+      font-weight: 300;
+      font-size: var(--text-body);
+      line-height: var(--leading-body);
+      color: var(--ink);
+    }
+
+    .prose-block__body p {
+      margin-bottom: var(--space-lg);
+    }
+
+    .prose-block__body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose-block__body strong {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .prose-block__body em {
+      font-style: italic;
+      color: var(--ink-light);
+    }
+
+    /* --- Blockquote --- */
+    .prose-block__pullquote {
+      margin: var(--space-2xl) 0;
+      padding: var(--space-lg) 0 var(--space-lg) var(--space-xl);
+      border-left: 3px solid var(--signal);
+    }
+
+    .prose-block__pullquote-text {
+      font-family: var(--font-prose);
+      font-weight: 400;
+      font-size: 1.35rem;
+      line-height: var(--leading-snug);
+      color: var(--ink);
+      font-style: italic;
+    }
+
+    .prose-block__pullquote-cite {
+      display: block;
+      margin-top: var(--space-sm);
+      font-family: var(--font-system);
+      font-weight: 400;
+      font-size: var(--text-tag);
+      letter-spacing: 1px;
+      color: var(--ink-light);
+      font-style: normal;
+    }
+
+    /* --- Responsive --- */
+    @media (max-width: 599px) {
+      .prose-block__pullquote { padding-left: var(--space-lg); margin: var(--space-xl) 0; }
+      .prose-block__pullquote-text { font-size: 1.15rem; }
+    }
+
+    /* --- sticky-intro-stack --- */
+    /* ============================================
+       05 � STICKY INTRO STACK
+       Two-column: sticky left prose column +
+       scrolling right card stack.
+       Cards use the "anatomy card" style � rounded
+       rect with overline label sitting on the border.
+       ============================================ */
+
+    .sticky-intro {
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .sticky-intro__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-3xl);
+      align-items: start;
+    }
+
+    /* --- Left column: sticky prose --- */
+    .sticky-intro__left {
+      position: sticky;
+      top: 120px;
+    }
+
+    .sticky-intro__tagline {
+      font-family: var(--font-prose);
+      font-weight: 300;
+      font-size: var(--text-body);
+      line-height: var(--leading-body);
+      color: var(--ink-light);
+      margin-bottom: var(--space-xl);
+    }
+
+    .sticky-intro__tagline strong {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .sticky-intro__note {
+      font-family: var(--font-system);
+      font-weight: 300;
+      font-size: var(--text-tag);
+      line-height: 1.7;
+      color: var(--ink-light);
+      border-left: 2px solid var(--sepia);
+      padding-left: var(--space-md);
+    }
+
+    /* --- Right column: scrolling card stack --- */
+    .sticky-intro__cards {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+    }
+
+    /* ============================================
+       ANATOMY CARD
+       Rounded rect with overline label sitting
+       on the top border. Matches original exactly.
+       ============================================ */
+
+    .anatomy-card {
+      position: relative;
+      background: var(--white);
+      border: 1.6px solid var(--sepia);
+      border-radius: var(--radius-xl);          /* 16px */
+      padding: var(--space-xl);                 /* 32px */
+    }
+
+    /* ---- Overline: sits ON the top border ---- */
+    .anatomy-card__overline {
+      position: absolute;
+      top: -9.6px;
+      left: 24px;
+      background: var(--parchment);             /* cuts through the border */
+      padding: 0 10px;
+      font-family: var(--font-system);
+      font-weight: 600;
+      font-size: var(--text-overline);          /* ~0.6rem / 9.6px */
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      line-height: 1.8;
+      white-space: nowrap;
+    }
+
+    /* Overline color variants */
+    .anatomy-card__overline--signal { color: var(--signal); }
+    .anatomy-card__overline--moss   { color: var(--moss); }
+    .anatomy-card__overline--sage   { color: var(--sage); }
+    .anatomy-card__overline--rust   { color: var(--rust); }
+    .anatomy-card__overline--gold   { color: var(--gold); }
+
+    /* ---- Card heading ---- */
+    .anatomy-card__heading {
+      font-family: var(--font-prose);
+      font-weight: 700;
+      font-size: var(--text-h3);
+      line-height: 1.3;
+      color: var(--ink);
+      margin-bottom: var(--space-sm);
+      padding-top: 6px;                         /* clear of overline */
+    }
+
+    /* ---- Card description ---- */
+    .anatomy-card__desc {
+      font-family: var(--font-prose);
+      font-weight: 300;
+      font-size: var(--text-body-sm);
+      line-height: var(--leading-body);
+      color: var(--ink-light);
+      margin-bottom: var(--space-lg);
+    }
+
+    /* ---- Tags inside card ---- */
+    .anatomy-card__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    /* --- Responsive --- */
+    @media (max-width: 899px) {
+      .sticky-intro__grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-xl);
+      }
+      .sticky-intro__left {
+        position: static;
+      }
+      .anatomy-card {
+        border-radius: 12px;
+      }
+      .anatomy-card__overline {
+        top: -8px;
+        left: 20px;
+        font-size: 0.55rem;
+      }
+    }
+
+    @media (max-width: 599px) {
+      .anatomy-card {
+        padding: var(--space-lg);
+        border-radius: 10px;
+      }
+      .anatomy-card__overline {
+        top: -7px;
+        left: 16px;
+      }
+    }
+
+    /* --- annotated-bar-rows --- */
+    /* ============================================
+       15 � ANNOTATED BAR ROWS
+       Rows with label | gradient bar | description.
+       Optional breakdown tags per row.
+       (Merged from BarChart2 + BarChart3)
+       ============================================ */
+
+    .anno-bars {
+      max-width: var(--mid-max);
+      margin: 0 auto;
+    }
+
+    .anno-bars__list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    /* --- Row --- */
+    .anno-bars__row {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: var(--space-xl);
+      padding: var(--space-lg) 0;
+      border-bottom: var(--border-thin);
+      align-items: start;
+    }
+
+    .anno-bars__row:last-child { border-bottom: none; }
+
+    /* Left column: label + pct */
+    .anno-bars__left {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2xs);
+    }
+
+    .anno-bars__name {
+      font-family: var(--font-prose);
+      font-weight: 700;
+      font-size: var(--text-body);
+      color: var(--ink);
+      line-height: var(--leading-snug);
+    }
+
+    .anno-bars__pct {
+      font-family: var(--font-system);
+      font-weight: 600;
+      font-size: var(--text-tag);
+      color: var(--signal);
+      letter-spacing: 0.5px;
+    }
+
+    /* Right column: bar + description + tags */
+    .anno-bars__right {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .anno-bars__bar {
+      width: 100%;
+      height: 8px;
+      background: var(--parchment);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+      border: 1px solid var(--sepia);
+    }
+
+    .anno-bars__bar-fill {
+      height: 100%;
+      background: linear-gradient(to right, var(--signal), var(--moss));
+      border-radius: var(--radius-full);
+    }
+
+    .anno-bars__desc {
+      font-family: var(--font-prose);
+      font-weight: 300;
+      font-size: var(--text-body-sm);
+      line-height: var(--leading-body);
+      color: var(--ink-light);
+    }
+
+    /* Optional breakdown tags */
+    .anno-bars__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2xs);
+    }
+
+    /* --- Responsive --- */
+    @media (max-width: 899px) {
+      .anno-bars__row { grid-template-columns: 140px 1fr; gap: var(--space-md); }
+    }
+    @media (max-width: 599px) {
+      .anno-bars__row { grid-template-columns: 1fr; gap: var(--space-sm); }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <span class="site-title">ingrid<span class="dot">.</span>fyi</span>
+  <span class="breadcrumb"></span>
+</header>
+
+<div class="page-wrap">
+<div class="fragment" data-component="prose-block" id="security-engineering-intro">
+
+  <div class="section-heading reveal">
+    <div class="section-heading__top-row">
+      <span class="section-heading__label">What is</span>
+    </div>
+    <h2 class="section-heading__title">Security Engineering</h2>
+  </div>
+
+  <div class="prose-block reveal">
+    <div class="prose-block__body">
+      <p>
+        Security Engineering is the work of protecting software systems from being compromised. You build the defenses — authentication systems, encryption layers, access controls, security scanning pipelines — and you find the weaknesses before attackers do.
+      </p>
+      <p>
+        The role sits across the entire software stack. You might be designing an identity system that controls who can access what. Or embedding security checks into CI/CD pipelines so vulnerabilities get caught before deployment. Or analyzing network traffic for intrusion attempts. Or reviewing application code for injection flaws and broken auth.
+      </p>
+      <p>
+        The defining axis of this profile is <strong>security domain</strong> — identity, cloud/infrastructure, application, or network. Each domain requires a different knowledge base and different tooling, though the security mindset (think like an attacker, design like a defender) runs through all of them.
+      </p>
+
+      <blockquote class="prose-block__pullquote">
+        <p class="prose-block__pullquote-text">
+          Security skews experienced. It requires understanding the systems you're protecting, which means most roles expect you to already know how software is built before you can learn how to secure it.
+        </p>
+      </blockquote>
+
+      <p>
+        <strong>What this profile is <em>not</em>:</strong> DevOps (which manages infrastructure and deployment — though DevSecOps blurs this line significantly), Backend Development (which builds application logic), or Systems Engineering (which works at the OS/kernel level). Security engineers work <em>across</em> these layers rather than owning any one of them. You're the person who makes sure what everyone else builds is hardened against attack.
+      </p>
+    </div>
+  </div>
+
+</div>
+
+<div class="fragment" data-component="sticky-intro-stack" id="security-engineering-specializations">
+
+  <div class="section-heading reveal">
+    <div class="section-heading__top-row">
+      <span class="section-heading__label">Specializations</span>
+    </div>
+    <h2 class="section-heading__title">Specializations Within Security Engineering</h2>
+    <p class="section-heading__desc">
+      Four lanes, more evenly distributed than most profiles. No single lane dominates — and the entry-level picture looks completely different from the aggregate.
+    </p>
+  </div>
+
+  <div class="sticky-intro">
+    <div class="sticky-intro__grid">
+
+      <div class="sticky-intro__left reveal">
+        <p class="sticky-intro__tagline">
+          <strong>The takeaway:</strong> The entry-level story is clear: application security is your way in (50% of entry roles). It's the lane where software engineering skills translate most directly into security work. From there, the market pulls you toward IAM (if you lean toward identity and enterprise systems) or cloud/DevSecOps (if you lean toward infrastructure). Point yourself toward cloud security — it's the largest lane at both senior and staff levels.
+        </p>
+        <p class="sticky-intro__note">
+          Network/infrastructure security is a viable junior-level entry but is the smallest lane at senior levels. If you want to end up in the highest-demand senior security roles, cloud security is the direction.
+        </p>
+      </div>
+
+      <div class="sticky-intro__cards">
+
+        <article class="anatomy-card reveal" role="listitem">
+          <span class="anatomy-card__overline anatomy-card__overline--signal">31.4% · Largest Lane</span>
+          <h3 class="anatomy-card__heading">IAM / Identity Engineer</h3>
+          <p class="anatomy-card__desc">
+            You build and manage the systems that answer "who is this user, and what are they allowed to do?" Nearly invisible at entry (10.0%) and junior (10.0%), then jumps to 39.4% at mid level. A lane you grow into — companies don't hire freshers for IAM. The mid-level spike makes sense: IAM complexity explodes when companies hit enterprise scale.
+          </p>
+          <div class="anatomy-card__tags">
+            <span class="tag tag--signal-fill">OAuth 2.0 / SAML</span>
+            <span class="tag tag--outline">Active Directory / LDAP</span>
+            <span class="tag tag--outline">Zero Trust</span>
+            <span class="tag tag--outline">CyberArk</span>
+          </div>
+        </article>
+
+        <article class="anatomy-card reveal" role="listitem">
+          <span class="anatomy-card__overline anatomy-card__overline--moss">27.8% · Modern Lane</span>
+          <h3 class="anatomy-card__heading">Cloud Security / DevSecOps</h3>
+          <p class="anatomy-card__desc">
+            Securing cloud-native infrastructure — cloud security posture, container security, IaC security, secret management. Absent at entry level, appears at junior (30.0%), and grows to dominate at senior (34.4%) and staff (37.2%). Where security engineering is heading. Requires you to be a competent DevOps/cloud engineer first, then layer security expertise on top.
+          </p>
+          <div class="anatomy-card__tags">
+            <span class="tag tag--moss-fill">Container Security</span>
+            <span class="tag tag--outline">Terraform</span>
+            <span class="tag tag--outline">Kubernetes</span>
+            <span class="tag tag--outline">Secret Management</span>
+          </div>
+        </article>
+
+        <article class="anatomy-card reveal" role="listitem">
+          <span class="anatomy-card__overline anatomy-card__overline--sage">24.0% · Entry Gateway</span>
+          <h3 class="anatomy-card__heading">Application Security</h3>
+          <p class="anatomy-card__desc">
+            You find and prevent vulnerabilities in application code. The entry-level gateway: 50% of entry-level security roles are AppSec. Builds directly on software engineering skills — if you can write code and understand web applications, you can learn to audit them. Drops to 11.6% at staff, as senior security engineers tend to move into broader architectural roles.
+          </p>
+          <div class="anatomy-card__tags">
+            <span class="tag tag--sage-fill">OWASP</span>
+            <span class="tag tag--outline">SAST / DAST</span>
+            <span class="tag tag--outline">Threat Modeling</span>
+            <span class="tag tag--outline">Secure API Design</span>
+          </div>
+        </article>
+
+        <article class="anatomy-card reveal" role="listitem">
+          <span class="anatomy-card__overline anatomy-card__overline--rust">16.3% · Traditional Lane</span>
+          <h3 class="anatomy-card__heading">Infrastructure / Network Security</h3>
+          <p class="anatomy-card__desc">
+            Protecting networks and infrastructure from intrusion. Second-largest at entry (20.0%) and junior (27.5%), settles around 13–15% at mid and senior, then rises again at staff (20.9%) where architects design security perimeters for large organizations. The most overlap with traditional "cybersecurity" as popularly understood.
+          </p>
+          <div class="anatomy-card__tags">
+            <span class="tag tag--rust-fill">Firewalls / IDS</span>
+            <span class="tag tag--outline">SIEM</span>
+            <span class="tag tag--outline">Penetration Testing</span>
+            <span class="tag tag--outline">PKI</span>
+          </div>
+        </article>
+
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<div class="fragment" data-component="annotated-bar-rows" id="security-auxiliary">
+
+  <div class="section-heading reveal">
+    <div class="section-heading__top-row">
+      <span class="section-heading__numeral">III</span>
+      <span class="section-heading__label">Auxiliary Skills</span>
+    </div>
+    <h2 class="section-heading__title">What Else They Want From You</h2>
+    <p class="section-heading__desc">
+      The dominant auxiliary isn't a security skill — it's software development. You need to understand the systems you're securing.
+    </p>
+  </div>
+
+  <div class="anno-bars">
+    <div class="anno-bars__list">
+
+      <div class="anno-bars__row reveal">
+        <div class="anno-bars__left">
+          <span class="anno-bars__name">Application Development</span>
+          <span class="anno-bars__pct">61.2%</span>
+        </div>
+        <div class="anno-bars__right">
+          <div class="anno-bars__bar"><div class="anno-bars__bar-fill" style="width:61.2%"></div></div>
+          <p class="anno-bars__desc">
+            You can't do effective code review, threat modeling, or secure API design if you can't read production code. Jumps to 47.5% at junior and 64.7% at mid. Security engineering is a layer on top of software engineering.
+          </p>
+          <div class="anno-bars__tags">
+            <span class="tag tag--outline">Java</span>
+            <span class="tag tag--outline">React</span>
+            <span class="tag tag--outline">Node.js</span>
+            <span class="tag tag--outline">.NET</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="anno-bars__row reveal">
+        <div class="anno-bars__left">
+          <span class="anno-bars__name">Security Monitoring</span>
+          <span class="anno-bars__pct">33.6%</span>
+        </div>
+        <div class="anno-bars__right">
+          <div class="anno-bars__bar"><div class="anno-bars__bar-fill" style="width:33.6%"></div></div>
+          <p class="anno-bars__desc">
+            Analyzing logs, correlating events, detecting anomalies. Peaks at senior (38.3%), dips at staff (27.9%) as focus shifts from monitoring to architecture.
+          </p>
+          <div class="anno-bars__tags">
+            <span class="tag tag--outline">SIEM</span>
+            <span class="tag tag--outline">Log Analysis</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="anno-bars__row reveal">
+        <div class="anno-bars__left">
+          <span class="anno-bars__name">Database Security</span>
+          <span class="anno-bars__pct">30.7%</span>
+        </div>
+        <div class="anno-bars__right">
+          <div class="anno-bars__bar"><div class="anno-bars__bar-fill" style="width:30.7%"></div></div>
+          <p class="anno-bars__desc">
+            Databases hold the sensitive data that attackers target. Low at junior (15.0%), then 30-35% from mid onward. Becomes your concern when you're trusted with production data infrastructure.
+          </p>
+          <div class="anno-bars__tags">
+            <span class="tag tag--outline">Access Control</span>
+            <span class="tag tag--outline">Encryption at Rest</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="anno-bars__row reveal">
+        <div class="anno-bars__left">
+          <span class="anno-bars__name">Cryptography &amp; Encryption</span>
+          <span class="anno-bars__pct">22.1%</span>
+        </div>
+        <div class="anno-bars__right">
+          <div class="anno-bars__bar"><div class="anno-bars__bar-fill" style="width:22.1%"></div></div>
+          <p class="anno-bars__desc">
+            Understanding how encryption actually works, not just configuring it. Peaks at senior (25.3%), drops sharply at staff (9.3%) — at the most senior levels, you're designing security architecture.
+          </p>
+          <div class="anno-bars__tags">
+            <span class="tag tag--outline">PKI</span>
+            <span class="tag tag--outline">SSL/TLS</span>
+            <span class="tag tag--outline">OpenSSL</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="anno-bars__row reveal">
+        <div class="anno-bars__left">
+          <span class="anno-bars__name">Compliance &amp; Standards</span>
+          <span class="anno-bars__pct">21.8%</span>
+        </div>
+        <div class="anno-bars__right">
+          <div class="anno-bars__bar"><div class="anno-bars__bar-fill" style="width:21.8%"></div></div>
+          <p class="anno-bars__desc">
+            Highest at entry (40.0%) and junior (40.0%) — compliance-focused roles are one of the more accessible entry points into security. Less code, more process and analysis.
+          </p>
+          <div class="anno-bars__tags">
+            <span class="tag tag--outline">PCI DSS</span>
+            <span class="tag tag--outline">OWASP</span>
+            <span class="tag tag--outline">FIPS</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+</div>
+
+<footer class="site-footer">
+  <div class="deco-line"></div>
+  <p></p>
+  <p style="margin-top:0.5rem">ingrid.fyi</p>
+</footer>
+
+<script>
+  /* === SHELL JS === */
+  /* Scroll reveal */
+  (function(){
+    var obs=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});
+    },{threshold:0.1,rootMargin:'0px 0px -32px 0px'});
+    document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el);});
+  }());
+  /* Header shrink */
+  window.addEventListener('scroll',function(){
+    document.getElementById('siteHeader').classList.toggle('scrolled',window.scrollY>50);
+  });
+
+  /* === COMPONENT JS (auto-collected) === */
+
+</script>
+
+</body>
+</html>

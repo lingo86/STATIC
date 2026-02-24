@@ -1,0 +1,20 @@
+## Specializations Within DevOps & Platform Engineering
+
+Five lanes, split by infrastructure layer. One dominates, but the entry-level distribution tells a different story than the aggregate:
+
+**Cloud Platform / K8s Engineer — 44.6%**
+The largest lane and the modern center of DevOps. Kubernetes, Docker, AWS/Azure/GCP, Terraform, Helm. You build and manage containerized infrastructure on the cloud. This lane grows steadily with seniority — from 34.6% at entry to 54.7% at staff. The direction is clear: the more senior you get in DevOps, the more likely you're working on cloud-native platform engineering. This is where the industry is consolidating.
+
+**CI/CD / Build Engineer — 23.5%**
+Jenkins, GitHub Actions, GitOps, artifact management. You own the build and deployment pipelines — the automation that takes code from a developer's branch to production. Near-invisible at entry level (3.8%), then jumps to 29.5% at mid before tapering off. The entry-level gap is stark: companies don't hire freshers specifically for CI/CD work. But by mid-career, nearly a third of DevOps roles are pipeline-centric.
+
+**SRE / Observability — 15.6%**
+Prometheus, Grafana, Datadog, SLOs, incident management. Site reliability engineering — keeping systems running, defining reliability targets, and building the monitoring/alerting infrastructure to catch problems before users do. Interesting seniority pattern: 26.9% at entry, drops to 13.7% at mid, then rises back to 19.7% at staff. The entry-level number reflects that SRE has become a recognized entry-point role — companies hire junior SREs to handle on-call rotations and monitoring setup.
+
+**Infrastructure / Systems Admin — 14.3%**
+Linux/Unix administration, Ansible/Chef/Puppet, VMs, web servers. The "traditional" infrastructure lane — managing servers, configuring systems, maintaining non-containerized environments. Highest at entry (30.8%) and junior (26.5%), drops to ~12% from mid onward. This is the legacy on-ramp: many DevOps careers start with sysadmin work, then transition toward cloud-native tooling. The declining share at senior levels tells you this lane is shrinking, not growing.
+
+**Network Engineer — 2.0%**
+TCP/IP, routing, DNS, load balancing, firewalls. A tiny slice at 2%. Peaks at junior (5.0%) and is near-zero elsewhere. Network engineering is increasingly absorbed into cloud platform work (VPCs, security groups, cloud load balancers) rather than existing as standalone DevOps roles.
+
+**The takeaway:** The entry-level story is notably different from the aggregate. Freshers enter through three roughly equal doors: cloud-native (34.6%), infrastructure/sysadmin (30.8%), and SRE (26.9%). CI/CD barely registers at entry. As you grow, the market funnels you toward cloud-native platform engineering — the sysadmin and pure network lanes are contracting. If you're starting out, any of the three entry doors works, but point yourself toward Kubernetes and cloud infrastructure as quickly as possible.

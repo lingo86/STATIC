@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>01 · Site Header</title>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="design-tokens.css">
+  <link rel="stylesheet" href="atoms.css">
+  <style>
+    /* ============================================
+       01 · SITE HEADER
+       Chrome component — always present at page top.
+       Two rows: nav bar + breadcrumb bar.
+       Not selected by LLM matcher.
+       ============================================ */
+
+    .site-header {
+      width: 100%;
+    }
+
+    /* --- Row 1: Navigation Bar --- */
+    .site-header__nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.1rem var(--content-padding);
+      background: var(--white);
+      border-bottom: 1px solid var(--ink);
+      box-shadow: var(--shadow-header);
+      transition: padding var(--ease-slow), box-shadow var(--ease-slow);
+    }
+
+    .site-header__nav.scrolled {
+      padding-top: 0.6rem;
+      padding-bottom: 0.6rem;
+      box-shadow: 0 4px 20px rgba(42, 36, 25, 0.12);
+    }
+
+    .site-header__left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2xl);
+    }
+
+    /* --- Logo --- */
+    .site-header__logo {
+      font-family: var(--font-prose);
+      font-weight: 700;
+      font-size: 1.5rem;
+      letter-spacing: -0.5px;
+      color: var(--ink);
+      line-height: 1;
+      user-select: none;
+    }
+
+    .site-header__logo-dot {
+      color: var(--signal);
+    }
+
+    /* --- Nav Links --- */
+    .site-header__links {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2xs);
+    }
+
+    .site-header__link {
+      font-family: var(--font-system);
+      font-weight: 400;
+      font-size: 0.7rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--ink-light);
+      padding: 0.4rem 0.75rem;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+      transition: color var(--ease-default);
+    }
+
+    .site-header__link:hover { color: var(--ink); }
+    .site-header__link--active { font-weight: 500; color: var(--signal); }
+
+    .site-header__link-arrow {
+      font-size: 0.55rem;
+      opacity: 0.5;
+      line-height: 1;
+    }
+
+    /* --- CTA Button --- */
+    .site-header__cta {
+      font-family: var(--font-system);
+      font-weight: 500;
+      font-size: var(--text-label);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--white);
+      background: var(--signal);
+      border: 1px solid var(--signal);
+      border-radius: var(--radius-sm);
+      padding: 0.4rem 1rem;
+      cursor: pointer;
+      line-height: 1.8;
+      transition: opacity var(--ease-default);
+    }
+
+    .site-header__cta:hover { opacity: 0.9; }
+
+    /* --- Row 2: Breadcrumb Bar --- */
+    .site-header__breadcrumb-bar {
+      background: var(--parchment);
+      border-bottom: var(--border-thin);
+      padding: 0.35rem var(--content-padding) 0.05rem;
+      width: 100%;
+    }
+
+    .site-header__breadcrumb {
+      font-family: var(--font-system);
+      font-weight: 400;
+      font-size: 0.7rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--ink-light);
+      line-height: 1.8;
+    }
+
+    .site-header__breadcrumb-sep {
+      color: var(--sepia);
+      margin: 0 0.15rem;
+    }
+
+    .site-header__breadcrumb-current {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+
+    /* --- Responsive --- */
+    @media (max-width: 899px) {
+      .site-header__nav {
+        padding: 0.8rem var(--space-xl);
+      }
+      .site-header__breadcrumb-bar {
+        padding-left: var(--space-xl);
+        padding-right: var(--space-xl);
+      }
+      .site-header__left { gap: var(--space-lg); }
+    }
+
+    @media (max-width: 599px) {
+      .site-header__nav {
+        padding: 0.6rem var(--space-md);
+      }
+      .site-header__breadcrumb-bar {
+        padding-left: var(--space-md);
+        padding-right: var(--space-md);
+      }
+      .site-header__logo { font-size: 1.3rem; }
+      .site-header__links { display: none; }
+    }
+
+
+    /* --- Preview scaffold --- */
+    .preview-body { min-height: 200vh; }
+    .preview-content {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: var(--space-3xl) var(--content-padding);
+    }
+    .preview-note {
+      font-family: var(--font-system);
+      font-size: var(--text-caption);
+      color: var(--ink-light);
+      letter-spacing: 0.5px;
+      line-height: 1.8;
+      border-left: 2px solid var(--sepia);
+      padding-left: var(--space-md);
+      max-width: 560px;
+    }
+  </style>
+</head>
+<body class="preview-body">
+
+  <!-- ============================================================
+       SITE HEADER — begin copy
+       ============================================================ -->
+  <div class="site-header">
+    <nav class="site-header__nav" id="siteHeaderNav" role="banner">
+      <div class="site-header__left">
+        <span class="site-header__logo">ingrid<span class="site-header__logo-dot">.</span>fyi</span>
+        <div class="site-header__links">
+          <span class="site-header__link site-header__link--active">
+            Explore <span class="site-header__link-arrow">&#9662;</span>
+          </span>
+          <span class="site-header__link">
+            Tools <span class="site-header__link-arrow">&#9662;</span>
+          </span>
+        </div>
+      </div>
+      <span class="site-header__cta">Sign In</span>
+    </nav>
+    <div class="site-header__breadcrumb-bar">
+      <div class="site-header__breadcrumb">
+        <span>Categoria</span>
+        <span class="site-header__breadcrumb-sep">/</span>
+        <span class="site-header__breadcrumb-current">Lorem Ipsum</span>
+      </div>
+    </div>
+  </div>
+  <!-- ============================================================
+       SITE HEADER — end copy
+       ============================================================ -->
+
+  <main class="preview-content">
+    <p class="section-label" style="margin-bottom: var(--space-sm)">Component 01</p>
+    <h1 style="font-family: var(--font-prose); font-weight: 700; font-size: var(--text-h2); color: var(--ink); margin-bottom: var(--space-md);">Site Header</h1>
+    <p class="preview-note">
+      Two-row header: sticky navigation bar with logo, nav links, and CTA,
+      plus a breadcrumb context bar. This is page chrome — not selected by
+      the LLM component matcher.
+    </p>
+  </main>
+
+  <script>
+    /* Header shrink on scroll */
+    window.addEventListener('scroll', function () {
+      document.getElementById('siteHeaderNav').classList.toggle('scrolled', window.scrollY > 50);
+    });
+  </script>
+
+</body>
+</html>

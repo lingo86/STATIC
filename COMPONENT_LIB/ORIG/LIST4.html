@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>List4</title>
+  <link rel="stylesheet" href="profiles/components/design-tokens.css">
+  <style>
+    /* ============================================
+       FOUNDATION TECHNOLOGIES COMPONENT
+       Section: Foundation Technologies — The Universals
+       ============================================ */
+
+    .foundation-section {
+      background-color: var(--color-bg);
+      width: 100%;
+    }
+
+    .foundation-section__inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: var(--space-2xl) 60px;
+    }
+
+    /* ---- Section Label ---- */
+    .foundation-section__label {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: var(--text-label);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--color-accent-teal);
+      line-height: 18.72px;
+      margin-bottom: var(--space-sm);
+    }
+
+    /* ---- Heading ---- */
+    .foundation-section__heading {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: var(--text-h2);
+      line-height: 1.2;
+      color: var(--color-text-primary);
+      margin-bottom: var(--space-md);
+    }
+
+    /* ---- Intro Paragraph ---- */
+    .foundation-section__intro {
+      font-family: var(--font-heading);
+      font-weight: 300;
+      font-size: var(--text-body);
+      line-height: 1.85;
+      color: var(--color-text-secondary);
+      max-width: 740px;
+      margin-bottom: var(--space-2xl);
+    }
+
+    .foundation-section__intro strong {
+      color: var(--color-text-primary);
+      font-weight: 600;
+    }
+
+    /* ---- Category Blocks ---- */
+    .category-blocks {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2xl);
+    }
+
+    /* ---- Category Block ---- */
+    .category-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    /* ---- Category Header ---- */
+    .category-header {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+
+    .category-header__title {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: var(--text-h4);
+      line-height: 1.3;
+      color: var(--color-text-primary);
+    }
+
+    .category-header__pct {
+      font-family: var(--font-mono);
+      font-weight: 300;
+      font-size: var(--text-label);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--color-text-secondary);
+    }
+
+    /* ---- Olive accent line ---- */
+    .category-accent {
+      width: 40px;
+      height: 2px;
+      background: var(--color-olive);
+      margin-bottom: var(--space-sm);
+    }
+
+    /* ---- Skill Rows Grid ---- */
+    .skill-rows-grid {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .skill-rows-grid--2col {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .skill-rows-grid--3col {
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    .skill-rows-grid--1col {
+      grid-template-columns: 1fr;
+    }
+
+    /* ---- Bordered Row ---- */
+    .skill-row {
+      background: var(--color-bg-white);
+      border-left: 2.4px solid var(--color-border);
+      padding: 19.2px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .skill-row__header {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .skill-row__title {
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--color-text-primary);
+    }
+
+    .skill-row__pct {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 11.2px;
+      color: var(--color-accent-teal);
+      letter-spacing: 0.5px;
+    }
+
+    .skill-row__subtitle {
+      font-family: var(--font-mono);
+      font-weight: 300;
+      font-size: var(--text-label);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--color-text-secondary);
+      line-height: 18.72px;
+    }
+
+    /* ---- Tag Group ---- */
+    .tag-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 5.6px 12px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-weight: 300;
+      font-size: var(--text-tag);
+      line-height: 18.72px;
+      white-space: nowrap;
+    }
+
+    /* Olive tags */
+    .tag--olive {
+      background: var(--tag-olive-bg);
+      border: 0.8px solid var(--tag-olive-border);
+      color: var(--color-olive);
+    }
+
+    /* ---- Coverage indicator strip ---- */
+    .coverage-strip {
+      display: flex;
+      gap: var(--space-lg);
+      margin-bottom: var(--space-xl);
+      flex-wrap: wrap;
+    }
+
+    .coverage-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .coverage-item__value {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: var(--text-h3);
+      color: var(--color-accent-teal);
+      line-height: 1;
+    }
+
+    .coverage-item__label {
+      font-family: var(--font-mono);
+      font-weight: 300;
+      font-size: var(--text-label);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--color-text-secondary);
+    }
+
+    /* ============================================
+       RESPONSIVE BREAKPOINTS
+       ============================================ */
+
+    @media (max-width: 1024px) {
+      .foundation-section__inner {
+        padding: var(--space-xl) 40px;
+      }
+
+      .foundation-section__heading {
+        font-size: 34px;
+      }
+
+      .skill-rows-grid--3col {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .foundation-section__inner {
+        padding: var(--space-lg) 24px;
+      }
+
+      .foundation-section__heading {
+        font-size: 28px;
+      }
+
+      .skill-rows-grid--2col,
+      .skill-rows-grid--3col {
+        grid-template-columns: 1fr;
+      }
+
+      .coverage-strip {
+        gap: var(--space-md);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================================================
+       FOUNDATION TECHNOLOGIES SECTION
+       ================================================ -->
+  <section class="foundation-section" aria-labelledby="foundation-heading">
+    <div class="foundation-section__inner">
+
+      <!-- Section label -->
+      <p class="foundation-section__label">
+        Foundation Technologies — The Universals
+      </p>
+
+      <!-- Main heading -->
+      <h2 class="foundation-section__heading" id="foundation-heading">
+        Skills Expected Across All Roles
+      </h2>
+
+      <!-- Coverage summary -->
+      <div class="coverage-strip" role="list" aria-label="Coverage statistics">
+        <div class="coverage-item" role="listitem">
+          <span class="coverage-item__value">79–82%</span>
+          <span class="coverage-item__label">HTML / CSS / JS postings</span>
+        </div>
+        <div class="coverage-item" role="listitem">
+          <span class="coverage-item__value">97%</span>
+          <span class="coverage-item__label">Web Fundamentals</span>
+        </div>
+        <div class="coverage-item" role="listitem">
+          <span class="coverage-item__value">69%</span>
+          <span class="coverage-item__label">Build & Dev Tools</span>
+        </div>
+        <div class="coverage-item" role="listitem">
+          <span class="coverage-item__value">40%</span>
+          <span class="coverage-item__label">Frontend Testing</span>
+        </div>
+      </div>
+
+      <!-- Intro -->
+      <p class="foundation-section__intro">
+        HTML, CSS, and JavaScript are the bedrock expectations of every frontend role — appearing in <strong>79–82% of all postings</strong> regardless of seniority, framework preference, or company type. These are not differentiators; they are table stakes. What varies is the depth and specificity expected: TypeScript at senior levels, ES6+ idioms assumed from junior upward, and semantic HTML increasingly tied to accessibility requirements.
+      </p>
+
+      <!-- Category blocks -->
+      <div class="category-blocks">
+
+        <!-- ============ WEB FUNDAMENTALS ============ -->
+        <article class="category-block" aria-labelledby="web-fundamentals-title">
+          <div class="category-header">
+            <h3 class="category-header__title" id="web-fundamentals-title">Web Fundamentals</h3>
+            <span class="category-header__pct">97% of postings</span>
+          </div>
+          <div class="category-accent" aria-hidden="true"></div>
+
+          <div class="skill-rows-grid skill-rows-grid--2col">
+
+            <!-- Core Languages -->
+            <div class="skill-row">
+              <div class="skill-row__header">
+                <span class="skill-row__title">Core Languages</span>
+                <span class="skill-row__pct">82%</span>
+              </div>
+              <p class="skill-row__subtitle">Languages — 82% of postings</p>
+              <div class="tag-group" role="list" aria-label="Core language skills">
+                <span class="tag tag--olive" role="listitem">HTML</span>
+                <span class="tag tag--olive" role="listitem">HTML5</span>
+                <span class="tag tag--olive" role="listitem">CSS</span>
+                <span class="tag tag--olive" role="listitem">CSS3</span>
+                <span class="tag tag--olive" role="listitem">JavaScript</span>
+                <span class="tag tag--olive" role="listitem">ES6+</span>
+                <span class="tag tag--olive" role="listitem">TypeScript</span>
+              </div>
+            </div>
+
+            <!-- Browser APIs -->
+            <div class="skill-row">
+              <div class="skill-row__header">
+                <span class="skill-row__title">Browser APIs</span>
+                <span class="skill-row__pct">8%</span>
+              </div>
+              <p class="skill-row__subtitle">Platform APIs — 8% of postings</p>
+              <div class="tag-group" role="list" aria-label="Browser API skills">
+                <span class="tag tag--olive" role="listitem">DOM</span>
+                <span class="tag tag--olive" role="listitem">Web APIs</span>
+                <span class="tag tag--olive" role="listitem">Service Workers</span>
+              </div>
+            </div>
+
+          </div>
+        </article>
+
+        <!-- ============ BUILD & DEVELOPMENT TOOLS ============ -->
+        <article class="category-block" aria-labelledby="build-tools-title">
+          <div class="category-header">
+            <h3 class="category-header__title" id="build-tools-title">Build &amp; Development Tools</h3>
+            <span class="category-header__pct">69% of postings</span>
+          </div>
+          <div class="category-accent" aria-hidden="true"></div>
+
+          <div class="skill-rows-grid skill-rows-grid--3col">
+
+            <!-- Build Tools -->
+            <div class="skill-row">
+              <div class="skill-row__header">
+                <span class="skill-row__title">Build Tools</span>
+                <span class="skill-row__pct">46%</span>
+              </div>
+              <p class="skill-row__subtitle">Bundlers &amp; tooling — 46% of postings</p>
+              <div class="tag-group" role="list" aria-label="Build tool skills">
+                <span class="tag tag--olive" role="listitem">Webpack</span>
+                <span class="tag tag--olive" role="listitem">npm</span>
+                <span class="tag tag--olive" role="listitem">Babel</span>
+                <span class="tag tag--olive" role="listitem">Vite</span>
+                <span class="tag tag--olive" role="listitem">Yarn</span>
+                <span class="tag tag--olive" role="listitem">Parcel</span>
+                <span class="tag tag--olive" role="listitem">esbuild</span>
+              </div>
+            </div>
+
+            <!-- Version Control -->
+            <div class="skill-row">
+              <div class="skill-row__header">
+                <span class="skill-row__title">Version Control</span>
+                <span class="skill-row__pct">55%</span>
+              </div>
+              <p class="skill-row__subtitle">Source control — 55% of postings</p>
+              <div class="tag-group" role="list" aria-label="Version control skills">
+                <span class="tag tag--olive" role="listitem">Git</span>
+                <span class="tag tag--olive" role="listitem">GitHub</span>
+                <span class="tag tag--olive" role="listitem">GitLab</span>
+                <span class="tag tag--olive" role="listitem">Bitbucket</span>
+              </div>
+            </div>
+
+            <!-- Dev Environment -->
+            <div class="skill-row">
+              <div class="skill-row__header">
+                <span class="skill-row__title">Dev Environment</span>
+                <span class="skill-row__pct">5%</span>
+              </div>
+              <p class="skill-row__subtitle">Tooling — 5% of postings</p>
+              <div class="tag-group" role="list" aria-label="Development environment skills">
+                <span class="tag tag--olive" role="listitem">VS Code</span>
+                <span class="tag tag--olive" role="listitem">Chrome DevTools</span>
+              </div>
+            </div>
+
+          </div>
+        </article>
+
+        <!-- ============ FRONTEND TESTING ============ -->
+        <article class="category-block" aria-labelledby="testing-title">
+          <div class="category-header">
+            <h3 class="category-header__title" id="testing-title">Frontend Testing</h3>
+            <span class="category-header__pct">40% of postings</span>
+          </div>
+          <div class="category-accent" aria-hidden="true"></div>
+
+          <div class="skill-rows-grid skill-rows-grid--1col">
+
+            <!-- Testing Frameworks -->
+            <div class="skill-row">
+              <div class="skill-row__header">
+                <span class="skill-row__title">Testing Frameworks</span>
+                <span class="skill-row__pct">40%</span>
+              </div>
+              <p class="skill-row__subtitle">Test libraries — 40% of postings</p>
+              <div class="tag-group" role="list" aria-label="Testing framework skills">
+                <span class="tag tag--olive" role="listitem">Jest</span>
+                <span class="tag tag--olive" role="listitem">Cypress</span>
+                <span class="tag tag--olive" role="listitem">Selenium</span>
+                <span class="tag tag--olive" role="listitem">Mocha</span>
+                <span class="tag tag--olive" role="listitem">Jasmine</span>
+                <span class="tag tag--olive" role="listitem">React Testing Library</span>
+                <span class="tag tag--olive" role="listitem">Playwright</span>
+                <span class="tag tag--olive" role="listitem">Enzyme</span>
+                <span class="tag tag--olive" role="listitem">Puppeteer</span>
+              </div>
+            </div>
+
+          </div>
+        </article>
+
+      </div><!-- /category-blocks -->
+
+    </div><!-- /inner -->
+  </section>
+
+</body>
+</html>

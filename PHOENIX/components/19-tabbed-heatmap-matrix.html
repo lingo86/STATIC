@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>19 · Tabbed Heatmap Matrix</title>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="design-tokens.css">
+  <link rel="stylesheet" href="atoms.css">
+  <style>
+    .heatmap { max-width: var(--mid-max); margin: 0 auto; }
+
+    /* --- Tabs --- */
+    .heatmap__tabs { display: flex; gap: var(--space-2xs); margin-bottom: var(--space-xl); flex-wrap: wrap; }
+    .heatmap__tab { font-family: var(--font-system); font-weight: 400; font-size: var(--text-tag); letter-spacing: 1px; color: var(--ink-light); padding: 0.4rem 0.9rem; border: 1px solid var(--sepia); border-radius: var(--radius-sm); background: transparent; cursor: pointer; transition: all var(--ease-default); }
+    .heatmap__tab:hover { border-color: var(--signal); color: var(--signal); }
+    .heatmap__tab--active { background: var(--signal); color: var(--white); border-color: var(--signal); font-weight: 600; }
+
+    /* --- Table --- */
+    .heatmap__matrix { width: 100%; border-collapse: collapse; margin-bottom: var(--space-lg); }
+    .heatmap__matrix th { font-family: var(--font-system); font-weight: 600; font-size: var(--text-overline); letter-spacing: 2px; text-transform: uppercase; color: var(--ink-light); padding: var(--space-xs) var(--space-sm); text-align: center; border-bottom: 2px solid var(--sepia); }
+    .heatmap__matrix th:first-child { text-align: left; }
+    .heatmap__matrix td { padding: var(--space-xs) var(--space-sm); text-align: center; border-bottom: 1px solid var(--sepia); }
+    .heatmap__matrix td:first-child { text-align: left; font-family: var(--font-prose); font-weight: 400; font-size: var(--text-body-sm); color: var(--ink); }
+
+    /* Color-only chips — no text, just solid color blocks */
+    .hm-chip {
+      display: inline-block;
+      width: 32px;
+      height: 18px;
+      border-radius: var(--radius-sm);
+    }
+    .hm-chip--very-high { background: #1a6b6b; }
+    .hm-chip--high      { background: #4a6741; }
+    .hm-chip--mid       { background: #c9a961; }
+    .hm-chip--low        { background: #b5654a; }
+    .hm-chip--very-low  { background: #d4c4a8; }
+    .hm-chip--absent    { background: var(--white); border: 1px solid var(--sepia); }
+
+    /* Legend */
+    .heatmap__legend { display: flex; align-items: center; gap: var(--space-lg); flex-wrap: wrap; }
+    .heatmap__legend-item { display: flex; align-items: center; gap: var(--space-xs); }
+    .heatmap__legend-swatch { width: 20px; height: 12px; border-radius: var(--radius-sm); }
+    .heatmap__legend-text { font-family: var(--font-system); font-size: var(--text-overline); color: var(--ink-light); letter-spacing: 1px; }
+
+    @media (max-width: 599px) { .hm-chip { width: 24px; height: 14px; } }
+    .preview-wrap { max-width: var(--max-width); margin: 0 auto; padding: var(--space-3xl) var(--content-padding); }
+  </style>
+</head>
+<body>
+  <div class="preview-wrap">
+    <div class="section-heading reveal">
+      <div class="section-heading__top-row">
+        <span class="section-heading__numeral">XII</span>
+        <span class="section-heading__label">Matrix</span>
+      </div>
+      <h2 class="section-heading__title">Thermographia Competentiarum</h2>
+    </div>
+
+    <div class="heatmap">
+      <div class="heatmap__tabs" id="heatmapTabs">
+        <span class="heatmap__tab heatmap__tab--active" data-view="praevalentia">Praevalentia</span>
+        <span class="heatmap__tab" data-view="crescentia">Crescentia</span>
+        <span class="heatmap__tab" data-view="lacunae">Lacunae</span>
+      </div>
+
+      <table class="heatmap__matrix">
+        <thead id="heatmapHead"></thead>
+        <tbody id="heatmapBody"></tbody>
+      </table>
+
+      <!-- Legend matching uploaded screenshot -->
+      <div class="heatmap__legend reveal">
+        <div class="heatmap__legend-item">
+          <div class="heatmap__legend-swatch" style="background:#1a6b6b"></div>
+          <span class="heatmap__legend-text">Very High</span>
+        </div>
+        <div class="heatmap__legend-item">
+          <div class="heatmap__legend-swatch" style="background:#4a6741"></div>
+          <span class="heatmap__legend-text">High</span>
+        </div>
+        <div class="heatmap__legend-item">
+          <div class="heatmap__legend-swatch" style="background:#c9a961"></div>
+          <span class="heatmap__legend-text">Mid</span>
+        </div>
+        <div class="heatmap__legend-item">
+          <div class="heatmap__legend-swatch" style="background:#b5654a"></div>
+          <span class="heatmap__legend-text">Low</span>
+        </div>
+        <div class="heatmap__legend-item">
+          <div class="heatmap__legend-swatch" style="background:#d4c4a8"></div>
+          <span class="heatmap__legend-text">Very Low</span>
+        </div>
+        <div class="heatmap__legend-item">
+          <div class="heatmap__legend-swatch" style="background:#fff; border:1px solid #d4c4a8"></div>
+          <span class="heatmap__legend-text">Absent</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var HEATMAP_DATA = {
+      praevalentia: {
+        columns: ['Iunior', 'Medius', 'Senior', 'Lead'],
+        rows: [
+          { label: 'Lorem Alpha',       values: [92, 88, 76, 58] },
+          { label: 'Ipsum Beta',        values: [71, 85, 91, 78] },
+          { label: 'Dolor Gamma',       values: [28, 45, 67, 82] },
+          { label: 'Amet Delta',        values: [12, 24, 41, 63] },
+          { label: 'Consectetur Eps',   values: [52, 48, 31, 15] },
+          { label: 'Adipiscing Zeta',   values: [0,  8,  22, 44] },
+        ]
+      },
+      crescentia: {
+        columns: ['A-I', 'A-II', 'A-III', 'A-IV'],
+        rows: [
+          { label: 'Fusce Eta',         values: [18, 34, 62, 85] },
+          { label: 'Bibendum Theta',    values: [42, 55, 48, 39] },
+          { label: 'Tincidunt Iota',    values: [5,  15, 41, 78] },
+          { label: 'Porttitor Kappa',   values: [67, 71, 74, 72] },
+          { label: 'Dignissim Lambda',  values: [0,  3,  12, 35] },
+        ]
+      },
+      lacunae: {
+        columns: ['Tiro', 'Iunior', 'Medius', 'Senior'],
+        rows: [
+          { label: 'Lacinia Mu',        values: [88, 72, 45, 12] },
+          { label: 'Euismod Nu',        values: [0,  0,  18, 56] },
+          { label: 'Convallis Xi',      values: [34, 28, 21, 8]  },
+          { label: 'Vestibulum Omicron',values: [61, 58, 62, 59] },
+          { label: 'Curabitur Pi',      values: [15, 42, 68, 91] },
+          { label: 'Malesuada Rho',     values: [0,  0,  5,  28] },
+          { label: 'Suspendisse Sigma', values: [78, 45, 22, 0]  },
+        ]
+      }
+    };
+
+    function chipClass(v) {
+      if (v === 0 || v === null) return 'absent';
+      if (v < 20) return 'very-low';
+      if (v < 40) return 'low';
+      if (v < 60) return 'mid';
+      if (v < 80) return 'high';
+      return 'very-high';
+    }
+
+    function renderHeatmap(viewKey) {
+      var data = HEATMAP_DATA[viewKey];
+      if (!data) return;
+
+      document.getElementById('heatmapHead').innerHTML =
+        '<tr><th>Competentia</th>' +
+        data.columns.map(function (c) { return '<th>' + c + '</th>'; }).join('') +
+        '</tr>';
+
+      var tbody = document.getElementById('heatmapBody');
+      tbody.innerHTML = '';
+      data.rows.forEach(function (row) {
+        var tr = document.createElement('tr');
+        var cells = '<td>' + row.label + '</td>';
+        row.values.forEach(function (v) {
+          cells += '<td><span class="hm-chip hm-chip--' + chipClass(v) + '"></span></td>';
+        });
+        tr.innerHTML = cells;
+        tbody.appendChild(tr);
+      });
+    }
+
+    document.getElementById('heatmapTabs').addEventListener('click', function (e) {
+      var tab = e.target.closest('.heatmap__tab');
+      if (!tab) return;
+      document.querySelectorAll('.heatmap__tab').forEach(function (t) { t.classList.remove('heatmap__tab--active'); });
+      tab.classList.add('heatmap__tab--active');
+      renderHeatmap(tab.getAttribute('data-view'));
+    });
+
+    renderHeatmap('praevalentia');
+
+    (function () {
+      var obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.reveal').forEach(function (el) { obs.observe(el); });
+    }());
+  </script>
+</body>
+</html>

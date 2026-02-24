@@ -1,0 +1,17 @@
+## Specializations Within Security Engineering
+
+Four lanes, more evenly distributed than most profiles. No single lane dominates — and the entry-level picture looks completely different from the aggregate.
+
+**IAM / Identity Engineer — 31.4%**
+The largest lane overall. OAuth 2.0, SAML, OpenID Connect, Active Directory, LDAP, SSO, RBAC, Zero Trust, CyberArk. You build and manage the systems that answer "who is this user, and what are they allowed to do?" Nearly invisible at entry (10.0%) and junior (10.0%), then jumps to 39.4% at mid level. This is a lane you grow *into* — companies don't hire freshers for IAM. They hire experienced engineers who understand distributed systems and can design identity architectures. The mid-level spike makes sense: IAM complexity explodes when companies hit enterprise scale.
+
+**Cloud Security / DevSecOps — 27.8%**
+Cloud security posture, container security, IaC security, secret management, Terraform, Kubernetes, Docker. The modern lane — securing cloud-native infrastructure. Absent at entry level, appears at junior (30.0%), and grows to dominate at senior (34.4%) and staff (37.2%). This is where security engineering is heading. As companies move to cloud, securing that infrastructure becomes the primary concern. This lane requires you to be a competent DevOps/cloud engineer first, then layer security expertise on top.
+
+**Application Security — 24.0%**
+Secure coding, threat modeling, SAST/DAST, OWASP, code review, secure API design. You find and prevent vulnerabilities in application code. This is the entry-level gateway: 50% of entry-level security roles are AppSec. Why? Because it builds directly on software engineering skills — if you can write code and understand web applications, you can learn to audit them for security flaws. The share drops steadily to 11.6% at staff, not because AppSec becomes irrelevant but because senior security engineers tend to move into broader architectural roles (IAM, cloud).
+
+**Infrastructure / Network Security — 16.3%**
+Firewalls, IDS/IPS, SIEM, penetration testing, encryption, PKI. The traditional security lane — protecting networks and infrastructure from intrusion. Second-largest at entry (20.0%) and junior (27.5%), then settles around 13-15% at mid and senior. Rises again at staff (20.9%), where architects design security perimeters for large organizations. This lane has the most overlap with traditional "cybersecurity" as it's popularly understood.
+
+**The takeaway:** The entry-level story is clear: application security is your way in (50% of entry roles). It's the lane where software engineering skills translate most directly into security work. From there, the market pulls you toward IAM (if you lean toward identity and enterprise systems) or cloud/DevSecOps (if you lean toward infrastructure). Network/infrastructure security is a viable junior-level entry but is the smallest lane at senior levels. If you want to end up in the highest-demand senior security roles, point yourself toward cloud security — it's the largest lane at both senior and staff levels.

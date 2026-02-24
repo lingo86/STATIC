@@ -1,0 +1,17 @@
+## Specializations Within AI & LLM Applications
+
+The market splits AI & LLM roles by how deep the AI specialization goes. Four lanes, two of which dominate:
+
+**LLM Application Developer — 46.3%**
+The core "AI engineer" role. You build systems around large language models — RAG pipelines, AI agents, prompt chains, vector database integrations. The tooling is LangChain, LlamaIndex, OpenAI/Anthropic APIs, Pinecone/Weaviate, and whatever emerged last month. This lane is strongest at junior level (62.4%) and entry level (53.3%), which tells you something important: the market is actively hiring less-experienced people into LLM-native roles. This is one of the few specializations where the entry door is *wider* than the mid-level door.
+
+**AI-Integrated Software Engineer — 43.8%**
+Nearly as large, but fundamentally different. These are backend or fullstack engineering roles where AI is *a feature*, not the job description. You might be building the API layer that serves an LLM's output, or the microservice architecture around an AI product — but your day-to-day is software engineering first, AI second. This lane dominates at mid level (47.8%) and stays strong at senior (41.9%). If you're a solid backend engineer who picks up AI integration skills, this is your lane.
+
+**ML/DL Engineer — 7.1%**
+The deep-technical slice. Model training, fine-tuning, PyTorch/TensorFlow, MLOps pipelines. This overlaps with the Data Science & ML profile but lives here when the context is LLM-adjacent — think fine-tuning a foundation model for a specific use case, or building the training infrastructure for a company's proprietary model. Small share, but peaks at senior level (10.6%). These roles want real ML depth, not API wrappers.
+
+**Conversational / Voice AI — 2.6%**
+Chatbots, voice assistants, NLP pipelines, speech-to-text/text-to-speech systems. A niche that predates the LLM wave — many of these roles are about traditional NLP and dialog management rather than GPT-style models. Peaks at mid level (3.8%), nearly vanishes at staff level (0.6%). A small, specialized pocket.
+
+**The split to pay attention to:** This profile is essentially two worlds wearing the same label. Half the market wants AI-native builders (LLM App Developers). The other half wants strong software engineers who can work in AI-adjacent codebases (AI-Integrated SWE). At entry and junior level, the LLM-native lane is bigger. At mid level, the SWE-integration lane takes over. Your entry strategy depends on which side you're stronger on — AI depth or engineering breadth.

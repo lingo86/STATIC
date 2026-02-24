@@ -1,0 +1,667 @@
+================================================================================
+AI & LLM APPLICATIONS — KNOWLEDGE BY SENIORITY (Practices, Patterns, Principles)
+================================================================================
+
+What the market expects you to KNOW at each level. These aren't tools you
+install — they're concepts, practices, architectural thinking, and professional
+knowledge you're expected to bring to the table.
+
+Bands are relative to each seniority level's postings.
+
+
+================================================================================
+ENTRY LEVEL
+================================================================================
+
+Entry level knowledge requirements are already broad. The market expects you to
+understand AI/ML fundamentals deeply, and to have working knowledge across
+system design, data handling, and development practices.
+
+--- AI & ML Core ---
+
+AI/ML General: [ABSOLUTELY ESSENTIAL]
+  LLMs, AI, Machine Learning, GenAI, Deep Learning, AI tools.
+  You need to understand what these things ARE and how they relate to each
+  other. Not at a research level — at a "can explain it to a product manager
+  and then build with it" level.
+
+LLM Practices: [HIGH]
+  Prompt engineering, RAG, agentic AI, embeddings, fine-tuning, LLM APIs,
+  agent orchestration, multi-agent architectures, context engineering,
+  evaluation frameworks, function calling, LLMOps.
+  This is a lot for Entry. It tells you the bar has shifted — "AI fresher"
+  now means "has built RAG pipelines and understands prompt engineering,"
+  not "took an ML course."
+
+NLP Techniques: [MODERATE]
+  NLP, tokenization, semantic search, NLU, text analytics, knowledge graphs,
+  information retrieval.
+
+DL Architectures: [MODERATE]
+  Transformers, attention mechanisms, neural networks. You need conceptual
+  understanding of what's under the hood.
+
+Statistical & Mathematical Foundations: [MODERATE]
+  Statistics, linear algebra, probability, optimization. The math layer.
+
+MLOps Practices: [MODERATE]
+  Model evaluation, monitoring, deployment, MLOps, distributed training.
+  Even at Entry, understanding the model lifecycle is expected.
+
+--- Software Engineering ---
+
+CS Fundamentals: [HIGH]
+  Problem solving, algorithms, data structures, complexity analysis.
+  Same as any engineering role. AI doesn't exempt you from DSA.
+
+Development Process: [HIGH]
+  Code reviews, POC development, rapid prototyping. You ship code.
+
+Programming General: [MODERATE]
+  Design patterns, debugging, performance optimization.
+
+API General: [HIGH]
+  APIs, API development, web APIs. You need to understand how services talk.
+
+REST API Practices: [MODERATE]
+  API integration, REST, REST API design, rate limiting.
+
+Non-REST Protocols: [MODERATE]  Webhooks, GraphQL.
+
+--- Architecture & Design ---
+
+System Design: [MODERATE]
+  System design, distributed systems, OOAD, cloud architecture, data architecture.
+  Entry-level system design is "understand the concepts," not "design from scratch."
+
+Architecture Styles: [MODERATE]
+  Microservices, cloud-native, N-tier, serverless.
+
+--- Operations & Process ---
+
+Data Pipeline Concepts: [MODERATE]
+  Data pipelines, wrangling, processing, transformation, cleansing.
+  AI work is data work. You need to know how data flows.
+
+Development Process - Agile: [MODERATE]  Agile, Scrum.
+SRE Practices: [MODERATE]  Troubleshooting, root cause analysis.
+DevOps General: [LOW]  Workflows, observability, CI/CD, SCM.
+CI/CD Practices: [LOW]  CI, CD, IaC, GitOps.
+Observability: [LOW]  Monitoring, logging, performance analysis.
+
+--- Niche/Emerging ---
+
+ML Paradigms: [LOW]
+  Reinforcement learning, active learning, supervised, unsupervised.
+
+Data Visualization: [LOW]  Visualization, dashboarding, storytelling.
+Analytics Types: [LOW]  BI, behavioral analytics, product analytics.
+Architecture General: [LOW]  Full-stack, reliability, software architecture.
+Speech & Audio: [LOW]  Speech processing, spoken conversational AI, signals.
+Database General: [LOW]  Indexing, query systems.
+Resilience Patterns: [LOW]  Scalability.
+Frontend General: [LOW]  Web development, web applications.
+Security General: [LOW]  Security, IAM.
+Auth Concepts: [LOW]  Authentication, RBAC.
+Data Analysis: [LOW]  Data mining, data analysis.
+Testing Practices: [LOW]  Benchmarking, defect tracking.
+Testing Levels: [LOW]  Unit testing, integration testing.
+Frontend Rendering: [LOW]  Responsive design, state management.
+UI/UX Practices: [LOW]  Component architecture, UX design, wireframes.
+Cloud Deployment Models: [LOW]  Multi-cloud, hybrid cloud.
+ML Techniques: [LOW]  Classification.
+Testing General: [LOW]  Testing.
+Operational Frameworks: [LOW]  Secret management.
+Architecture Patterns: [LOW]  Event-driven (EDA).
+Analytics General: [LOW]  Data science.
+Programming Paradigms: [LOW]  OOP, event-driven programming.
+Infrastructure General: [LOW]  SaaS.
+Resilience & Availability: [LOW]  Fault tolerance.
+Data Quality: [LOW]  Data quality.
+
+Computer Vision: [QUITE LOW]  Computer vision.
+Messaging Patterns: [QUITE LOW]  Event-driven messaging, pub/sub.
+Deployment Strategies: [QUITE LOW]  Deployment strategies.
+Performance Testing: [QUITE LOW]  Performance engineering.
+Encryption: [QUITE LOW]  Encryption.
+DB Programming: [QUITE LOW]  Indexing.
+DB Design: [QUITE LOW]  Schema design, data modeling.
+Microservices Patterns: [QUITE LOW]  System integration.
+Dev Process - Lifecycle: [QUITE LOW]  SDLC.
+Stack Archetypes: [QUITE LOW]  MERN Stack.
+
+    +-----------------------------------------------------------------+
+    | The Entry knowledge map is wide but shallow. You're expected to  |
+    | know a lot of things exist and understand them conceptually.    |
+    | The only areas where depth is expected: AI/ML fundamentals and  |
+    | LLM practices. That's where interview questions will probe.     |
+    +-----------------------------------------------------------------+
+
+
+================================================================================
+JUNIOR LEVEL
+================================================================================
+
+Junior level deepens the software engineering expectations significantly.
+CI/CD, MLOps, NLP, and observability all jump up. AI governance makes its
+first meaningful appearance.
+
+--- AI & ML Core ---
+
+AI/ML General: [ABSOLUTELY ESSENTIAL]
+  LLMs, GenAI, AI, ML, Deep Learning, AI tools. Same as Entry, now deeper.
+
+LLM Practices: [ABSOLUTELY ESSENTIAL]
+  Prompt engineering, RAG, agentic AI, embeddings, agent orchestration,
+  LLMOps, evaluation frameworks, LLM APIs, multi-agent architectures,
+  fine-tuning, function calling, chatbot development, context engineering.
+  Jumps to ABSOLUTELY ESSENTIAL. You're expected to not just understand
+  these — you should be building with them daily.
+
+NLP Techniques: [HIGH]
+  NLP, information retrieval, semantic search, vector search, NLU,
+  knowledge graphs, enterprise search, NER, tokenization. Broader and
+  deeper than Entry — vector search and NER appear.
+
+CS Fundamentals: [HIGH]
+  Problem solving, algorithms, data structures, complexity analysis.
+
+CI/CD Practices: [HIGH]
+  CI, CD, IaC, release management, Git Flow, GitOps. Major jump from
+  LOW at Entry. You're expected to own pipeline work.
+
+MLOps Practices: [HIGH]
+  MLOps, model evaluation, deployment, monitoring, versioning.
+  Model lifecycle management is now HIGH. You should know how models
+  get from experiment to production.
+
+--- Software Engineering ---
+
+Programming General: [MODERATE]
+  Debugging, performance optimization, design patterns, exception handling.
+
+Architecture Styles: [MODERATE]
+  Microservices, cloud-native, API-first, serverless, modular.
+
+System Design: [MODERATE]
+  Distributed systems, system design, LLD, HLD, data architecture,
+  cloud architecture, OOAD.
+
+Observability: [MODERATE]
+  Monitoring, logging, distributed tracing, telemetry, performance
+  analysis, instrumentation, profiling, alerting.
+  Major expansion from Entry. You're expected to understand production
+  observability — not just "what is monitoring" but which tools do what.
+
+REST API Practices: [MODERATE]
+  REST, REST API design, integration, documentation, SDK development,
+  API versioning. Documentation and versioning appear.
+
+Development Process: [MODERATE]
+  Code reviews, rapid prototyping, POC development, design thinking, TDD.
+
+API General: [MODERATE]  APIs, API development, web APIs, web services, SDKs.
+DevOps General: [MODERATE]  CI/CD, observability, workflows, build, DevOps, metrics.
+Agile: [MODERATE]  Agile, Scrum.
+Data Pipeline Concepts: [MODERATE]  Data processing, pipelines, ETL, transformation.
+UI/UX Practices: [MODERATE]  UI design, UX design, usability, design systems.
+
+--- AI Governance (NEW) ---
+
+AI Governance: [MODERATE]
+  Responsible AI, AI governance, GenAI ethics.
+  First meaningful appearance. At Junior, you're expected to be aware of
+  responsible AI principles — not to lead governance programs, but to
+  understand why they matter.
+
+--- Niche/Expanding ---
+
+Architecture General: [MODERATE]  Full-stack, software architecture, reliability.
+Data Visualization: [LOW]  Dashboarding, visualization, report generation.
+Testing Practices: [LOW]  Test automation, benchmarking, test data management.
+Testing Levels: [LOW]  Unit, integration, UAT, system testing.
+Data Analysis: [LOW]  Data analysis, data interpretation.
+Resilience Patterns: [LOW]  Scalability, application resiliency.
+Messaging Patterns: [LOW]  Message queuing, stream processing, event-driven.
+Non-REST Protocols: [LOW]  GraphQL, WebSockets, gRPC, Webhooks.
+Programming Paradigms: [LOW]  OOP, async, functional programming.
+DL Architectures: [LOW]  Transformers, neural networks.
+Compliance: [LOW]  SOC 2, GDPR, HIPAA.
+Architecture Patterns: [LOW]  Event-driven (EDA).
+DB Operations: [LOW]  Migration, query optimization, performance tuning.
+Frontend General: [LOW]  Web apps, web development.
+Scaling Strategies: [LOW]  Caching, autoscaling, horizontal scaling, load balancing.
+Analytics Types: [LOW]  Real-time, BI, predictive, OLAP.
+Frontend Rendering: [LOW]  Responsive design.
+SRE Practices: [LOW]
+  Troubleshooting, SRE, incident management, error budgets, root cause, live ops.
+Security General: [LOW]  Security, cybersecurity.
+Deployment Strategies: [LOW]  Deployment strategies, configuration management.
+Statistical Foundations: [LOW]  Statistics, Bayesian inference, probability.
+Accessibility: [LOW]  A11y best practices.
+ML Techniques: [LOW]  Recommendation systems, clustering, classification.
+Speech & Audio: [LOW]  Spoken conversational AI, speech processing.
+Auth Concepts: [LOW]  Authentication, zero trust.
+Testing General: [LOW]  Testing, automation frameworks.
+Data Quality: [LOW]  Data quality, governance, warehousing.
+Infrastructure General: [LOW]  Data storage, networking, SaaS.
+Performance Testing: [LOW]  Stress testing, performance engineering.
+Analytics General: [LOW]  Data science, analytics.
+Operational Frameworks: [LOW]  Secret management.
+
+DB Design: [QUITE LOW]  Data modeling, schema design.
+Resilience & Availability: [QUITE LOW]  Fault tolerance, HA, failover.
+Security Practices: [QUITE LOW]  Data privacy, secure coding.
+Microservices Patterns: [QUITE LOW]  System integration.
+Testing Types: [QUITE LOW]  Functional testing, A/B testing.
+ETL General: [QUITE LOW]  Data engineering.
+ML Paradigms: [QUITE LOW]  Few-shot, zero-shot, RL, supervised.
+LLM Training Techniques: [QUITE LOW]  RLHF, PEFT, distillation, quantization.
+Dev Process - Lifecycle: [QUITE LOW]  SDLC, STLC.
+Database General: [QUITE LOW]  Indexing, query systems.
+Concurrency: [QUITE LOW]  Multi-threading, parallel processing.
+DB Programming: [QUITE LOW]  Indexing.
+Memory & Systems: [QUITE LOW]  Memory management.
+Specialized Testing: [QUITE LOW]  Accessibility testing.
+Storage & Network: [QUITE LOW]  Distributed storage.
+Mobile Dev Practices: [QUITE LOW]  Cross-platform, mobile app development.
+
+
+================================================================================
+MID LEVEL
+================================================================================
+
+Mid level is the inflection point. Nearly everything that was MODERATE at Junior
+becomes HIGH here. Architecture, development lifecycle, and testing practices
+expand significantly.
+
+--- AI & ML Core ---
+
+AI/ML General: [ABSOLUTELY ESSENTIAL]
+LLM Practices: [HIGH]
+NLP Techniques: [MODERATE]
+MLOps Practices: [MODERATE]
+Data Pipeline Concepts: [MODERATE]
+
+--- Software Engineering (now HIGH across the board) ---
+
+DevOps General: [HIGH]
+  CI/CD, workflows, operations, observability, SCM, build, DevOps, metrics.
+  The full DevOps vocabulary at HIGH.
+
+Architecture Styles: [HIGH]
+  Cloud-native, microservices, API-first, modular, serverless, SOA,
+  clean architecture, N-tier. The architecture spectrum widens.
+
+CS Fundamentals: [HIGH]
+Programming General: [HIGH]
+Development Process - Practices: [HIGH]
+  Code reviews, POC dev, rapid prototyping, TDD, design thinking, shift left, BDD.
+REST API Practices: [HIGH]
+  REST, integration, design, rate limiting, documentation, SDK dev,
+  versioning, lifecycle management.
+
+--- Architecture & Design (expanding) ---
+
+Development Process - Lifecycle: [MODERATE]
+  SDLC, requirements analysis, STLC, ALM, change management.
+  Lifecycle awareness becomes real at Mid — you understand where code fits
+  in the broader organizational process.
+
+System Design: [MODERATE]
+Architecture General: [MODERATE]
+  Software architecture, full-stack, reliability, patterns, UML, middleware.
+Non-REST Protocols: [MODERATE]
+  GraphQL, WebSockets, gRPC, Webhooks, SOAP, GraphQL Design, SSE.
+  The full API protocol spectrum.
+
+--- Testing & Quality ---
+
+Testing Practices: [MODERATE]
+  Test automation, code coverage, benchmarking, defect tracking, test data
+  management, continuous testing.
+Observability: [MODERATE]
+Resilience Patterns: [MODERATE]  Scalability, application resiliency, circuit breaker.
+
+--- Process & Operations ---
+
+CI/CD Practices: [MODERATE]
+Agile: [MODERATE]  Agile, Scrum, Kanban, SAFe, Lean, Waterfall.
+API General: [MODERATE]
+SRE Practices: [LOW]
+  Troubleshooting, incident management, RCA, SRE, live ops, chaos engineering,
+  problem management, SLOs, FinOps, error budgets.
+
+--- Security & Compliance ---
+
+Security Practices: [LOW]
+  Data privacy, secure coding, secure API design, threat modeling,
+  DB security, anonymization. Security awareness broadens.
+AI Governance: [LOW]  Responsible AI, AI governance, GenAI ethics.
+
+--- Data & Analytics ---
+
+Data Analysis: [LOW]
+ML Paradigms: [LOW]  RL, supervised, few-shot, transfer, unsupervised, self-supervised.
+DL Architectures: [LOW]  Transformers, neural nets, CNN, RNN, GANs, LSTM, VAEs.
+ML Techniques: [LOW]
+  Feature engineering, recommendation systems, clustering, classification,
+  anomaly detection, regression, decision trees, gradient boosting, k-NN, SVM.
+Statistical Foundations: [QUITE LOW]  Statistics, Bayesian, time series.
+Computer Vision: [LOW]  CV, image processing, CV algorithms, video analytics.
+Speech & Audio: [LOW]  Spoken conversational AI, speech processing, speech LLMs.
+
+--- Remaining Categories ---
+
+Scaling Strategies: [LOW]
+Programming Paradigms: [LOW]  Async, OOP, event-driven, functional.
+DB Design: [LOW]  Schema design, data modeling, ORM.
+DB Operations: [LOW]  Performance tuning, query optimization, migration.
+Messaging Patterns: [LOW]  Message queuing, stream processing, pub/sub.
+Architecture Patterns: [LOW]  EDA, DDD, CQRS.
+Deployment Strategies: [LOW]
+Data Visualization: [LOW]
+Testing Levels: [LOW]  Unit, integration, E2E, system, UAT, component.
+Testing Types: [LOW]  A/B, contract, functional, regression, exploratory.
+Auth Concepts: [LOW]  Authentication, authorization, RBAC, SSO, ACLs.
+Resilience & Availability: [LOW]  Fault tolerance, HA, backup, DR.
+Concurrency: [LOW]  Concurrency, multi-threading, parallel processing.
+Security General: [LOW]
+UI/UX Practices: [LOW]
+Data Quality: [LOW]
+Infrastructure General: [LOW]
+Frontend General: [LOW]
+Compliance Standards: [QUITE LOW]  GDPR, OWASP, SOC 2, HIPAA.
+Cloud Deployment Models: [QUITE LOW]  Hybrid, multi, public, private.
+Analytics General: [QUITE LOW]  Data science, analytics.
+Analytics Types: [QUITE LOW]  Predictive, real-time, BI.
+Operational Frameworks: [QUITE LOW]  AIOps, DevSecOps, secret management, ITIL.
+Specialized Testing: [QUITE LOW]  Accessibility, API, security, cross-browser.
+ETL General: [QUITE LOW]  Data engineering.
+LLM Training Techniques: [QUITE LOW]  Quantization, pruning, distillation, PEFT.
+Frontend Rendering: [QUITE LOW]
+Performance Testing: [QUITE LOW]
+Code Principles: [QUITE LOW]  SOLID, DRY.
+DB Programming: [QUITE LOW]  Indexing, stored procedures.
+Encryption: [QUITE LOW]  Encryption, PKI, cryptography, mTLS.
+Mobile Dev: [QUITE LOW]  Mobile-first, mobile app, cross-platform.
+
+
+================================================================================
+SENIOR LEVEL
+================================================================================
+
+Senior is where everything hits its stride. Architecture, system design, MLOps,
+security, and SRE practices all reach HIGH or MODERATE. The knowledge breadth
+is the widest of any level.
+
+--- AI & ML Core ---
+
+AI/ML General: [ABSOLUTELY ESSENTIAL]
+LLM Practices: [HIGH]
+MLOps Practices: [HIGH]
+  MLOps, model eval, deployment, monitoring, versioning, distributed training.
+  Full MLOps ownership at Senior.
+
+--- Software Engineering (deep and wide) ---
+
+CS Fundamentals: [HIGH]
+Development Process - Practices: [HIGH]
+  Code reviews, TDD, POC, rapid prototyping, design thinking, BDD,
+  shift left, ATDD. ATDD and BDD appear at Senior.
+Programming General: [HIGH]
+Architecture Styles: [HIGH]
+  Microservices, cloud-native, modular, API-first, serverless, SOA,
+  clean architecture, N-tier, monolithic. Monolithic appears — you need
+  to understand legacy architectures too.
+System Design: [HIGH]
+  Distributed systems, system design, cloud architecture, HLD, LLD,
+  data architecture, OOAD. Now at HIGH — you design systems.
+CI/CD Practices: [MODERATE]
+REST API Practices: [MODERATE]
+  REST, design, integration, rate limiting, versioning, documentation,
+  SDK development, API lifecycle management.
+
+--- Architecture & Operations (Senior ownership) ---
+
+Architecture General: [MODERATE]
+  Software architecture, full-stack, reliability, patterns, UML, middleware.
+SRE Practices: [MODERATE]
+  Troubleshooting, RCA, incident management, SLOs, SRE, error budgets,
+  FinOps, chaos engineering, problem management, live ops. Full SRE.
+Security Practices: [MODERATE]
+  Secure coding, data privacy, secure API design, threat modeling,
+  anonymization, DB security. Security becomes part of your job.
+Observability: [MODERATE]
+DevOps General: [MODERATE]
+Agile: [MODERATE]
+  Agile, Scrum, Kanban, Lean, XP, Waterfall, SAFe. Full methodology set.
+
+--- NLP & Data ---
+
+NLP Techniques: [MODERATE]
+  NLP, vector search, information retrieval, semantic search, text analytics,
+  knowledge graphs, tokenization, NLU, BM25, sentiment analysis, NER.
+  BM25 appears — hybrid search understanding expected.
+Data Pipeline Concepts: [MODERATE]
+  Data pipelines, processing, ETL, wrangling, cleansing, transformation,
+  change data capture. CDC at Senior.
+API General: [MODERATE]
+Frontend General: [MODERATE]  Web apps, web development.
+Testing Practices: [MODERATE]
+Resilience Patterns: [MODERATE]  Scalability, app resiliency, circuit breaker.
+
+--- Expanded Senior Knowledge ---
+
+UI/UX Practices: [LOW]
+Security General: [LOW]
+AI Governance: [LOW]  Responsible AI, governance, GenAI ethics.
+Programming Paradigms: [LOW]  Async, OOP, event-driven, functional, reactive.
+Scaling Strategies: [LOW]
+Non-REST Protocols: [LOW]
+  GraphQL, gRPC, WebSockets, Webhooks, SOAP, SSE, GraphQL Design.
+Testing Levels: [LOW]
+DL Architectures: [LOW]
+  Transformers, RNN, neural nets, CNN, attention mechanism, diffusion,
+  LSTM, GANs, VAEs. Full DL architecture vocabulary.
+ML Paradigms: [LOW]
+  RL, supervised, unsupervised, few-shot, transfer, active, self-supervised,
+  semi-supervised, zero-shot. The full spectrum.
+Architecture Patterns: [LOW]  EDA, DDD, CQRS, event sourcing, BFF.
+Messaging Patterns: [LOW]
+  Message queuing, stream processing, pub/sub, enterprise integration,
+  event-driven messaging, batch processing.
+ML Techniques: [LOW]
+  Feature engineering, recommendations, regression, anomaly detection,
+  classification, clustering, feature extraction.
+Statistical Foundations: [LOW]
+  Statistics, time series forecasting, time series analysis, probability.
+Deployment Strategies: [LOW]  Deployment, canary, blue-green, config management.
+Development Process - Lifecycle: [LOW]  SDLC, requirements, STLC, ALM, change mgmt.
+Auth Concepts: [LOW]  Authentication, authorization, RBAC, MFA, SSO, ACLs.
+Data Analysis: [LOW]
+Speech & Audio: [LOW]
+Resilience & Availability: [LOW]  HA, fault tolerance, DR, failover, backup.
+Concurrency: [LOW]
+Computer Vision: [LOW]
+Performance Testing: [LOW]
+Microservices Patterns: [LOW]  System integration, service discovery.
+ETL General: [LOW]
+DB Design: [LOW]  Data modeling, schema design, partitioning, dimensional modeling.
+DB Operations: [LOW]
+Data Quality: [LOW]  Data governance, quality, warehousing.
+Data Visualization: [LOW]
+Analytics General: [LOW]
+Testing Types: [LOW]
+Operational Frameworks: [LOW]  DevSecOps, secret management, AIOps, ITIL.
+LLM Training Techniques: [LOW]  Quantization, distillation, PEFT, pruning, RLHF.
+Compliance Standards: [LOW]  HIPAA, GDPR, SOC 2, OWASP, PCI DSS.
+Testing General: [LOW]
+Infrastructure General: [LOW]
+
+Analytics Types: [QUITE LOW]  Predictive, real-time, BI.
+Code Principles: [QUITE LOW]  SOLID, dependency injection, DRY, KISS, YAGNI.
+DB Programming: [QUITE LOW]
+Cloud Deployment Models: [QUITE LOW]
+Frontend Rendering: [QUITE LOW]
+Accessibility: [QUITE LOW]
+Specialized Testing: [QUITE LOW]  Accessibility, security, SAST, DAST.
+Encryption: [QUITE LOW]  Cryptography, PKI, encryption, SSL/TLS.
+Mobile Dev: [QUITE LOW]
+Memory & Systems: [QUITE LOW]
+Quality Engineering: [QUITE LOW]
+Internationalization: [QUITE LOW]
+Behavioral Design Patterns: [QUITE LOW]  Mediator, observer, strategy.
+Structural Design Patterns: [QUITE LOW]  Adapter, decorator, facade, proxy.
+Creational Design Patterns: [QUITE LOW]  Singleton, factory, builder.
+Database General: [QUITE LOW]
+
+
+================================================================================
+STAFF LEVEL
+================================================================================
+
+Staff narrows and deepens. Fewer LOW categories, more MODERATE and HIGH.
+Architecture, SRE, security, and testing practices all consolidate at
+meaningful prevalence. Design patterns and advanced engineering practices
+become expected.
+
+--- AI & ML Core ---
+
+AI/ML General: [ABSOLUTELY ESSENTIAL]
+LLM Practices: [ABSOLUTELY ESSENTIAL]
+  Returns to ABSOLUTELY ESSENTIAL at Staff. At this level, you're setting
+  LLM strategy, not just implementing it.
+
+NLP Techniques: [MODERATE]
+  NLP, semantic search, vector search, information retrieval, knowledge
+  graphs, enterprise search, text analytics, NER, NLU, BM25.
+
+MLOps Practices: [MODERATE]
+  MLOps, model deployment, evaluation, monitoring, versioning, distributed
+  training.
+
+--- Architecture & System Design (Staff-grade) ---
+
+Architecture Styles: [HIGH]
+  Microservices, cloud-native, serverless, SOA, clean architecture,
+  API-first, monolithic. Full spectrum ownership.
+
+CI/CD Practices: [HIGH]
+  CI, CD, IaC, release management, GitOps. Elevated to HIGH.
+
+System Design: [HIGH]
+  Distributed systems, system design, cloud architecture, HLD, LLD,
+  data architecture, OOAD. You design the systems others build.
+
+CS Fundamentals: [HIGH]
+REST API Practices: [HIGH]
+  REST, design, versioning, lifecycle management, SDK development,
+  rate limiting, integration. Full API mastery.
+
+DevOps General: [HIGH]
+  CI/CD, observability, DevOps, metrics, build, workflows, SCM.
+
+Agile: [HIGH]
+  Agile, Scrum, XP, SAFe, Kanban. Full methodology fluency.
+
+Architecture General: [MODERATE]
+  Software architecture, full-stack, reliability, business rules,
+  architectural design patterns.
+
+Programming Paradigms: [MODERATE]  OOP, async, event-driven.
+
+--- Operations & Reliability ---
+
+SRE Practices: [MODERATE]
+  Troubleshooting, incident management, SRE, RCA, problem management,
+  SLOs, FinOps, error budgets, chaos engineering.
+
+Security Practices: [MODERATE]
+  Data privacy, secure API design, secure coding, threat modeling.
+
+Security General: [MODERATE]
+  Security, IAM, application security, cybersecurity.
+
+Observability: [MODERATE]
+Testing Practices: [MODERATE]
+  Test automation, benchmarking, test case design, continuous testing.
+
+Messaging Patterns: [MODERATE]
+  Message queuing, stream processing, enterprise integration patterns,
+  event-driven messaging.
+
+Resilience Patterns: [MODERATE]  Scalability, app resiliency, circuit breaker.
+Resilience & Availability: [MODERATE]  HA, fault tolerance.
+Code Principles: [MODERATE]  SOLID.
+Data Pipeline Concepts: [MODERATE]
+
+--- Advanced Knowledge ---
+
+ML Techniques: [MODERATE]
+  Classification, clustering, regression, recommendations, personalization,
+  fraud detection, feature engineering. Applied ML at Staff includes
+  business-oriented techniques like fraud detection.
+
+AI Governance: [MODERATE]
+  Responsible AI, governance, GenAI ethics. Elevated to MODERATE at Staff —
+  governance becomes part of leadership responsibility.
+
+Non-REST Protocols: [MODERATE]  GraphQL, gRPC, SOAP.
+Development Process - Practices: [MODERATE]
+  TDD, code reviews, POC, rapid prototyping, design thinking, BDD.
+
+Programming General: [MODERATE]
+
+--- Remaining Categories ---
+
+Auth Concepts: [LOW]
+Architecture Patterns: [LOW]  Event-driven (EDA).
+Operational Frameworks: [LOW]  DevSecOps, AIOps, secret management.
+Testing Levels: [LOW]  Unit, integration, E2E.
+Specialized Testing: [LOW]  API testing.
+Scaling Strategies: [LOW]  Capacity planning, caching, autoscaling, horizontal, LB.
+Infrastructure General: [LOW]
+DB Design: [LOW]  Data modeling, schema design.
+Dev Process - Lifecycle: [LOW]  SDLC, requirements analysis.
+Computer Vision: [LOW]  CV, image processing, video analytics.
+Data Quality: [LOW]  Data warehousing, quality, fabric, governance.
+Analytics General: [LOW]
+Analytics Types: [LOW]  Predictive, real-time, BI.
+Resilience & Availability: [LOW]  Fault tolerance, HA, DR.
+Encryption: [LOW]  Encryption.
+Deployment Strategies: [LOW]  Deployment, config management, canary releases.
+ML Paradigms: [LOW]  RL, supervised, unsupervised.
+Data Analysis: [LOW]
+DL Architectures: [LOW]  Transformers, neural nets, GANs, VAEs, diffusion.
+ETL General: [LOW]
+Concurrency: [LOW]  Concurrency, multi-threading.
+Testing Types: [LOW]  Regression, UI, A/B, contract.
+Performance Testing: [LOW]  Performance engineering, load testing, stress testing.
+Statistical Foundations: [QUITE LOW]  Statistics, probability, linear algebra.
+Microservices Patterns: [QUITE LOW]  Service registry, system integration.
+DB Programming: [QUITE LOW]  Indexing.
+Memory & Systems: [QUITE LOW]  Memory management, GC.
+Testing General: [QUITE LOW]  Automation frameworks.
+Quality Engineering: [QUITE LOW]  Software validation.
+Frontend Rendering: [QUITE LOW]  State management.
+Frontend General: [QUITE LOW]  Web apps, web development.
+Speech & Audio: [QUITE LOW]  Speech processing, spoken conversational AI.
+UI/UX Practices: [QUITE LOW]  UI design, usability.
+Cloud Deployment Models: [QUITE LOW]  Hybrid cloud.
+Frontend Architecture: [QUITE LOW]  Micro frontends.
+LLM Training Techniques: [QUITE LOW]  Distillation, quantization, pruning.
+Data Visualization: [QUITE LOW]
+Code Principles: [QUITE LOW]  Dependency injection.
+Frontend Performance: [QUITE LOW]
+Compliance Standards: [QUITE LOW]  GDPR.
+
+    +-----------------------------------------------------------------+
+    | The Staff knowledge profile reveals what leadership looks like  |
+    | in AI engineering: LLM Practices returns to ABSOLUTELY ESSENTIAL|
+    | (you set the strategy), architecture and system design hit HIGH  |
+    | (you design the systems), and governance reaches MODERATE (you  |
+    | own the responsible AI conversation). The shift from Senior to  |
+    | Staff isn't about knowing more tools — it's about owning more   |
+    | decisions.                                                      |
+    +-----------------------------------------------------------------+

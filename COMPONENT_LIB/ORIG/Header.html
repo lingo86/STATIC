@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Header</title>
+  <link rel="stylesheet" href="profiles/components/design-tokens.css">
+  <style>
+    /* ============================================
+       MAANG HEADER COMPONENT
+       Ingrid.fyi — top navigation + breadcrumb bar
+       Source: Figma node 0:1045
+       ============================================ */
+
+    /* --- Component Reset --- */
+    .maang-header *,
+    .maang-header *::before,
+    .maang-header *::after {
+      box-sizing: border-box;
+    }
+
+    /* --- Top Navigation Bar --- */
+    .maang-header__nav {
+      background: var(--color-bg-white);
+      border-bottom: 0.8px solid var(--color-text-primary);
+      box-shadow: 0 2px 12px rgba(42, 36, 25, 0.08);
+      padding: 0 var(--content-padding);
+      height: 69px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      width: 100%;
+    }
+
+    /* --- Left Group: Logo + Nav Links --- */
+    .maang-header__left {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+    }
+
+    /* --- Logo --- */
+    .maang-header__logo {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 24px;
+      letter-spacing: -0.5px;
+      color: var(--color-text-primary);
+      line-height: 43.2px;
+      user-select: none;
+      text-decoration: none;
+    }
+
+    .maang-header__logo-dot {
+      color: var(--color-accent-teal);
+    }
+
+    /* --- Navigation Links --- */
+    .maang-header__links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .maang-header__link {
+      font-family: var(--font-mono);
+      font-weight: 400;
+      font-size: 11.2px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--color-text-secondary);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .maang-header__link:hover {
+      color: var(--color-text-primary);
+    }
+
+    .maang-header__link--active {
+      font-weight: 500;
+      color: var(--color-accent-teal);
+    }
+
+    .maang-header__link-arrow {
+      font-size: 8.8px;
+      opacity: 0.5;
+      line-height: 1;
+    }
+
+    /* --- Sign In Button --- */
+    .maang-header__cta {
+      font-family: var(--font-mono);
+      font-weight: 500;
+      font-size: 10.4px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #fff;
+      background: var(--color-accent-teal);
+      border: 0.8px solid var(--color-accent-teal);
+      border-radius: var(--radius-sm);
+      padding: 6px 16px;
+      cursor: pointer;
+      text-decoration: none;
+      line-height: 18.72px;
+      transition: opacity 0.2s ease;
+    }
+
+    .maang-header__cta:hover {
+      opacity: 0.9;
+    }
+
+    /* --- Breadcrumb Bar --- */
+    .maang-header__breadcrumb-bar {
+      background: var(--color-bg);
+      border-bottom: 0.8px solid var(--color-border);
+      padding: 5.6px var(--content-padding) 0.8px;
+      width: 100%;
+    }
+
+    .maang-header__breadcrumb {
+      font-family: var(--font-mono);
+      font-weight: 400;
+      font-size: 11.2px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--color-text-secondary);
+      line-height: 20.16px;
+    }
+
+    .maang-header__breadcrumb-sep {
+      color: var(--color-border);
+      margin: 0 2px;
+    }
+
+    .maang-header__breadcrumb-current {
+      font-weight: 600;
+      color: var(--color-text-primary);
+    }
+
+    /* --- Responsive --- */
+    @media (max-width: 899px) {
+      .maang-header__nav {
+        padding: 0 var(--space-lg);
+        height: 62px;
+      }
+      .maang-header__breadcrumb-bar {
+        padding-left: var(--space-lg);
+        padding-right: var(--space-lg);
+      }
+      .maang-header__left {
+        gap: 24px;
+      }
+    }
+
+    @media (max-width: 599px) {
+      .maang-header__nav {
+        padding: 0 var(--space-sm);
+        height: 56px;
+      }
+      .maang-header__breadcrumb-bar {
+        padding-left: var(--space-sm);
+        padding-right: var(--space-sm);
+      }
+      .maang-header__logo {
+        font-size: 21px;
+      }
+      .maang-header__links {
+        display: none;
+      }
+    }
+
+    /* --- Reduced Motion --- */
+    @media (prefers-reduced-motion: reduce) {
+      .maang-header__nav,
+      .maang-header__link,
+      .maang-header__cta {
+        transition: none;
+      }
+    }
+
+
+    /* ============================================
+       PREVIEW SCAFFOLD
+       Everything below is for standalone preview
+       only — not part of the component.
+       ============================================ */
+    .preview-body {
+      font-family: var(--font-heading);
+      background: var(--color-bg);
+      color: var(--color-text-primary);
+      min-height: 200vh;
+    }
+
+    .preview-content {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: var(--space-xl) var(--content-padding);
+    }
+
+    .preview-label {
+      font-family: var(--font-mono);
+      font-size: var(--text-label);
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--color-accent-teal);
+      margin-bottom: var(--space-sm);
+    }
+
+    .preview-heading {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: var(--text-h3);
+      color: var(--color-text-primary);
+      margin-bottom: var(--space-md);
+    }
+
+    .preview-note {
+      font-family: var(--font-mono);
+      font-size: var(--text-caption);
+      color: var(--color-text-secondary);
+      letter-spacing: 0.5px;
+      line-height: 1.8;
+      border-left: 2px solid var(--color-border);
+      padding-left: var(--space-sm);
+      max-width: 560px;
+    }
+  </style>
+</head>
+<body class="preview-body">
+
+  <!--
+    ============================================================
+    MAANG HEADER COMPONENT — begin copy from here
+    ============================================================
+    Source: Figma node 0:1045 (MAANG Companies — Ingrid Full Page)
+
+    Two-row header:
+      Row 1 — Top nav: logo, navigation dropdowns, sign-in CTA
+      Row 2 — Breadcrumb bar showing current page context
+    ============================================================
+  -->
+  <div class="maang-header" data-node-id="0:1045">
+
+    <!-- Row 1: Top Navigation -->
+    <nav class="maang-header__nav" data-node-id="0:1046" role="banner">
+
+      <div class="maang-header__left">
+        <!-- Logo -->
+        <a href="/" class="maang-header__logo" aria-label="Ingrid dot fyi" data-node-id="0:1047">
+          ingrid<span class="maang-header__logo-dot" aria-hidden="true">.</span>fyi
+        </a>
+
+        <!-- Navigation Links -->
+        <div class="maang-header__links" data-node-id="0:1050">
+          <a href="#" class="maang-header__link maang-header__link--active" data-node-id="0:1051">
+            Explore <span class="maang-header__link-arrow" aria-hidden="true">&#9662;</span>
+          </a>
+          <a href="#" class="maang-header__link" data-node-id="0:1057">
+            Tools <span class="maang-header__link-arrow" aria-hidden="true">&#9662;</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Sign In CTA -->
+      <a href="#" class="maang-header__cta" data-node-id="0:1063">Sign In</a>
+    </nav>
+
+    <!-- Row 2: Breadcrumb Bar -->
+    <div class="maang-header__breadcrumb-bar" data-node-id="0:1066">
+      <div class="maang-header__breadcrumb" data-node-id="0:1068">
+        <span>Org Type</span>
+        <span class="maang-header__breadcrumb-sep" aria-hidden="true">/</span>
+        <span class="maang-header__breadcrumb-current">MAANG</span>
+      </div>
+    </div>
+
+  </div>
+  <!-- ============================================================
+    MAANG HEADER COMPONENT — end copy
+    ============================================================ -->
+
+
+  <!-- Preview scaffold — not part of the component -->
+  <main class="preview-content" aria-label="Component preview">
+    <p class="preview-label">Design System · Component</p>
+    <h1 class="preview-heading">MAANG Header — Ingrid.fyi</h1>
+    <p class="preview-note">
+      This is a standalone preview of the <code>header.html</code> component.<br>
+      Two-row header with top navigation bar and breadcrumb context bar.<br><br>
+      Copy the <code>&lt;div class="maang-header"&gt;</code> block into any MAANG page.
+      The component links to <code>design-tokens.css</code> for all tokens.
+    </p>
+  </main>
+
+</body>
+</html>

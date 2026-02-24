@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enterprise Platforms — Career Intelligence | Ingrid</title>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="design-tokens.css">
+  <link rel="stylesheet" href="atoms.css">
+  <style>
+    /* === SHELL STYLES === */
+    .site-header {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.1rem var(--content-padding);
+      background: var(--white); border-bottom: 1px solid var(--ink);
+      box-shadow: var(--shadow-header);
+      transition: padding var(--ease-slow);
+    }
+    .site-header.scrolled { padding: 0.6rem var(--content-padding); }
+    .site-title { font-family: var(--font-prose); font-weight: 700; font-size: 1.5rem; color: var(--ink); }
+    .site-title .dot { color: var(--signal); }
+    .breadcrumb { font-family: var(--font-system); font-size: 0.7rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ink-light); }
+    .page-wrap { max-width: var(--max-width); margin: 0 auto; padding: 0 var(--content-padding) var(--space-3xl); }
+    .fragment { margin-bottom: var(--space-3xl); }
+    .fragment:last-child { margin-bottom: 0; }
+    .site-footer { max-width: var(--max-width); margin: 0 auto; padding: 0 var(--content-padding) var(--space-2xl); font-family: var(--font-system); font-size: 0.7rem; color: var(--ink-light); letter-spacing: 0.5px; text-align: center; }
+    .site-footer .deco-line { width: 100px; height: 2px; background: linear-gradient(to right, transparent, var(--signal), transparent); margin: 0 auto var(--space-xl); }
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity var(--ease-reveal), transform var(--ease-reveal); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      * { transition-duration: 0s !important; animation-duration: 0s !important; }
+    }
+    @media (max-width: 899px) {
+      .site-header { padding: 0.8rem var(--space-xl); }
+      .page-wrap { padding: 0 var(--space-xl) var(--space-2xl); }
+    }
+    @media (max-width: 599px) {
+      .site-header { padding: 0.6rem var(--space-md); }
+      .site-title { font-size: 1.3rem; }
+      .page-wrap { padding: 0 var(--space-md) var(--space-xl); }
+    }
+
+    /* === COMPONENT STYLES (auto-collected) === */
+    /* --- prose-block --- */
+    /* ============================================
+       04 · PROSE BLOCK
+       Long-form text with optional blockquotes.
+       No structural layout — just flowing prose.
+       Has optional section/subsection header.
+       ============================================ */
+
+    .prose-block {
+      max-width: var(--narrow-max);
+      margin: 0 auto;
+    }
+
+    .prose-block__body {
+      font-family: var(--font-prose);
+      font-weight: 300;
+      font-size: var(--text-body);
+      line-height: var(--leading-body);
+      color: var(--ink);
+    }
+
+    .prose-block__body p {
+      margin-bottom: var(--space-lg);
+    }
+
+    .prose-block__body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose-block__body strong {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .prose-block__body em {
+      font-style: italic;
+      color: var(--ink-light);
+    }
+
+    /* --- Blockquote --- */
+    .prose-block__pullquote {
+      margin: var(--space-2xl) 0;
+      padding: var(--space-lg) 0 var(--space-lg) var(--space-xl);
+      border-left: 3px solid var(--signal);
+    }
+
+    .prose-block__pullquote-text {
+      font-family: var(--font-prose);
+      font-weight: 400;
+      font-size: 1.35rem;
+      line-height: var(--leading-snug);
+      color: var(--ink);
+      font-style: italic;
+    }
+
+    .prose-block__pullquote-cite {
+      display: block;
+      margin-top: var(--space-sm);
+      font-family: var(--font-system);
+      font-weight: 400;
+      font-size: var(--text-tag);
+      letter-spacing: 1px;
+      color: var(--ink-light);
+      font-style: normal;
+    }
+
+    /* --- Responsive --- */
+    @media (max-width: 599px) {
+      .prose-block__pullquote { padding-left: var(--space-lg); margin: var(--space-xl) 0; }
+      .prose-block__pullquote-text { font-size: 1.15rem; }
+    }
+
+    /* --- sticky-intro-stack --- */
+    /* ============================================
+       05 · STICKY INTRO STACK
+       Two-column: sticky left prose column +
+       scrolling right card stack.
+       Cards use the "anatomy card" style — rounded
+       rect with overline label sitting on the border.
+       ============================================ */
+
+    .sticky-intro {
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .sticky-intro__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-3xl);
+      align-items: start;
+    }
+
+    /* --- Left column: sticky prose --- */
+    .sticky-intro__left {
+      position: sticky;
+      top: 120px;
+    }
+
+    .sticky-intro__tagline {
+      font-family: var(--font-prose);
+      font-weight: 300;
+      font-size: var(--text-body);
+      line-height: var(--leading-body);
+      color: var(--ink-light);
+      margin-bottom: var(--space-xl);
+    }
+
+    .sticky-intro__tagline strong {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .sticky-intro__note {
+      font-family: var(--font-system);
+      font-weight: 300;
+      font-size: var(--text-tag);
+      line-height: 1.7;
+      color: var(--ink-light);
+      border-left: 2px solid var(--sepia);
+      padding-left: var(--space-md);
+    }
+
+    /* --- Right column: scrolling card stack --- */
+    .sticky-intro__cards {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+    }
+
+    /* ============================================
+       ANATOMY CARD
+       Rounded rect with overline label sitting
+       on the top border. Matches original exactly.
+       ============================================ */
+
+    .anatomy-card {
+      position: relative;
+      background: var(--white);
+      border: 1.6px solid var(--sepia);
+      border-radius: var(--radius-xl);          /* 16px */
+      padding: var(--space-xl);                 /* 32px */
+    }
+
+    /* ---- Overline: sits ON the top border ---- */
+    .anatomy-card__overline {
+      position: absolute;
+      top: -9.6px;
+      left: 24px;
+      background: var(--parchment);             /* cuts through the border */
+      padding: 0 10px;
+      font-family: var(--font-system);
+      font-weight: 600;
+      font-size: var(--text-overline);          /* ~0.6rem / 9.6px */
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      line-height: 1.8;
+      white-space: nowrap;
+    }
+
+    /* Overline color variants */
+    .anatomy-card__overline--signal { color: var(--signal); }
+    .anatomy-card__overline--moss   { color: var(--moss); }
+    .anatomy-card__overline--sage   { color: var(--sage); }
+    .anatomy-card__overline--rust   { color: var(--rust); }
+    .anatomy-card__overline--gold   { color: var(--gold); }
+
+    /* ---- Card heading ---- */
+    .anatomy-card__heading {
+      font-family: var(--font-prose);
+      font-weight: 700;
+      font-size: var(--text-h3);
+      line-height: 1.3;
+      color: var(--ink);
+      margin-bottom: var(--space-sm);
+      padding-top: 6px;                         /* clear of overline */
+    }
+
+    /* ---- Card description ---- */
+    .anatomy-card__desc {
+      font-family: var(--font-prose);
+      font-weight: 300;
+      font-size: var(--text-body-sm);
+      line-height: var(--leading-body);
+      color: var(--ink-light);
+      margin-bottom: var(--space-lg);
+    }
+
+    /* ---- Tags inside card ---- */
+    .anatomy-card__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    /* --- Responsive --- */
+    @media (max-width: 899px) {
+      .sticky-intro__grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-xl);
+      }
+      .sticky-intro__left {
+        position: static;
+      }
+      .anatomy-card {
+        border-radius: 12px;
+      }
+      .anatomy-card__overline {
+        top: -8px;
+        left: 20px;
+        font-size: 0.55rem;
+      }
+    }
+
+    @media (max-width: 599px) {
+      .anatomy-card {
+        padding: var(--space-lg);
+        border-radius: 10px;
+      }
+      .anatomy-card__overline {
+        top: -7px;
+        left: 16px;
+      }
+    }
+
+    /* --- expandable-bar-list --- */
+    .expand-bars { max-width: var(--mid-max); margin: 0 auto; }
+    .expand-bars__list { display: flex; flex-direction: column; gap: 0; }
+
+    .expand-bar { border-bottom: var(--border-thin); }
+    .expand-bar:last-child { border-bottom: none; }
+
+    .expand-bar__header { display: grid; grid-template-columns: 180px 1fr 48px 24px; align-items: center; gap: var(--space-md); padding: var(--space-md) 0; cursor: pointer; transition: background var(--ease-default); }
+    .expand-bar__header:hover { background: var(--signal-light); }
+
+    .expand-bar__label { font-family: var(--font-prose); font-weight: 400; font-size: var(--text-body-sm); color: var(--ink); }
+    .expand-bar__track { width: 100%; height: 8px; background: var(--parchment); border-radius: var(--radius-full); overflow: hidden; border: 1px solid var(--sepia); }
+    .expand-bar__fill { height: 100%; background: var(--signal); border-radius: var(--radius-full); transition: width 0.4s ease; }
+    .expand-bar__value { font-family: var(--font-system); font-weight: 600; font-size: var(--text-tag); color: var(--signal); text-align: right; letter-spacing: 0.5px; }
+    .expand-bar__chevron { font-family: var(--font-system); font-size: var(--text-caption); color: var(--ink-light); transition: transform var(--ease-default); user-select: none; text-align: center; }
+    .expand-bar--open .expand-bar__chevron { transform: rotate(180deg); }
+
+    .expand-bar__body { max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.35s ease; padding: 0 0 0 180px; }
+    .expand-bar--open .expand-bar__body { max-height: 300px; padding-top: var(--space-xs); padding-bottom: var(--space-md); }
+
+    .expand-bar__tags { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-left: var(--space-md); }
+    .expand-bar__desc { font-family: var(--font-prose); font-weight: 300; font-size: var(--text-caption); line-height: var(--leading-body); color: var(--ink-light); margin-left: var(--space-md); margin-bottom: var(--space-sm); }
+
+    @media (max-width: 899px) {
+      .expand-bar__header { grid-template-columns: 140px 1fr 40px 20px; }
+      .expand-bar__body { padding-left: 0; }
+      .expand-bar__desc, .expand-bar__tags { margin-left: 0; }
+    }
+    @media (max-width: 599px) {
+      .expand-bar__header { grid-template-columns: 100px 1fr 36px 18px; gap: var(--space-sm); }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <span class="site-title">ingrid<span class="dot">.</span>fyi</span>
+  <span class="breadcrumb"></span>
+</header>
+
+<div class="page-wrap">
+<div class="fragment" data-component="prose-block" id="enterprise-platforms-intro">
+
+<!-- DATA:BEGIN
+{
+  "heading": {
+    "label": "What is",
+    "title": "Enterprise Platforms"
+  },
+  "body": [
+    {
+      "type": "p",
+      "content": "Enterprise Platforms is the work of building, customizing, and integrating large-scale business software — SAP, Salesforce, ServiceNow, Dynamics 365, and similar platforms. You're not building software from scratch. You're making massive pre-built platforms do what a specific organization needs."
+    },
+    {
+      "type": "p",
+      "content": "The work is fundamentally different from general software engineering. Each platform has its own language (ABAP for SAP, Apex for Salesforce, GlideScript for ServiceNow), its own development environment, its own deployment model, and its own ecosystem of certifications and partners. You're less \"engineer\" and more \"platform specialist\" — deep expertise in one ecosystem, configuring business processes, building integrations, and extending platform capabilities."
+    },
+    {
+      "type": "p",
+      "content": "Your clients are internal business teams — finance, HR, IT operations, sales — who depend on these platforms for daily operations. When SAP goes down at a manufacturing company or Salesforce breaks at a sales org, business stops. The work is less technically glamorous than product engineering but deeply consequential."
+    },
+    {
+      "type": "pullquote",
+      "content": "This profile is a career bet on a platform ecosystem. SAP developers and Salesforce developers have almost zero skill overlap. Switching platforms mid-career is closer to starting over than pivoting."
+    },
+    {
+      "type": "p",
+      "content": "<strong>What this profile is <em>not</em>:</strong> Backend Development (which builds custom application logic), Domain-Specific Development (which is general engineering in a specific industry), or Data Analytics & BI (which focuses on reporting). Enterprise Platforms is about the platforms themselves — learning their ecosystems, mastering their tooling, and becoming the person who knows how to make them work."
+    },
+    {
+      "type": "p",
+      "content": "The upside: deep platform expertise is well-compensated and consistently in demand. The risk: you're tied to that platform's market trajectory."
+    }
+  ]
+}
+DATA:END -->
+
+<!-- RENDERED:BEGIN -->
+<div class="section-heading reveal">
+  <div class="section-heading__top-row">
+    <span class="section-heading__label">What is</span>
+  </div>
+  <h2 class="section-heading__title">Enterprise Platforms</h2>
+</div>
+
+<div class="prose-block reveal">
+  <div class="prose-block__body">
+    <p>
+      Enterprise Platforms is the work of building, customizing, and integrating large-scale business software — SAP, Salesforce, ServiceNow, Dynamics 365, and similar platforms. You're not building software from scratch. You're making massive pre-built platforms do what a specific organization needs.
+    </p>
+    <p>
+      The work is fundamentally different from general software engineering. Each platform has its own language (ABAP for SAP, Apex for Salesforce, GlideScript for ServiceNow), its own development environment, its own deployment model, and its own ecosystem of certifications and partners. You're less "engineer" and more "platform specialist" — deep expertise in one ecosystem, configuring business processes, building integrations, and extending platform capabilities.
+    </p>
+    <p>
+      Your clients are internal business teams — finance, HR, IT operations, sales — who depend on these platforms for daily operations. When SAP goes down at a manufacturing company or Salesforce breaks at a sales org, business stops. The work is less technically glamorous than product engineering but deeply consequential.
+    </p>
+
+    <blockquote class="prose-block__pullquote">
+      <p class="prose-block__pullquote-text">
+        This profile is a career bet on a platform ecosystem. SAP developers and Salesforce developers have almost zero skill overlap. Switching platforms mid-career is closer to starting over than pivoting.
+      </p>
+    </blockquote>
+    <p>
+      <strong>What this profile is <em>not</em>:</strong> Backend Development (which builds custom application logic), Domain-Specific Development (which is general engineering in a specific industry), or Data Analytics & BI (which focuses on reporting). Enterprise Platforms is about the platforms themselves — learning their ecosystems, mastering their tooling, and becoming the person who knows how to make them work.
+    </p>
+    <p>
+      The upside: deep platform expertise is well-compensated and consistently in demand. The risk: you're tied to that platform's market trajectory.
+    </p>
+  </div>
+</div>
+<!-- RENDERED:END -->
+
+</div>
+
+<div class="fragment" data-component="sticky-intro-stack" id="enterprise-platforms-specializations">
+
+<!-- DATA:BEGIN
+{
+  "heading": {
+    "label": "Specializations",
+    "title": "Specializations Within Enterprise Platforms",
+    "desc": "Six lanes, more evenly distributed than most profiles. No single platform dominates — the enterprise world is genuinely fragmented."
+  },
+  "tagline": "<strong>The takeaway:</strong> Enterprise Platforms is a fragmented market — your choice of platform matters more than anything else. For freshers, the accessible entry points are Salesforce (structured certification path, active ecosystem) and Other ERP/CRM (broad entry-level hiring). SAP and ServiceNow are harder to enter but have long, well-compensated careers. Integration is the most transferable lane. Low-code is easy to enter but hard to grow in.",
+  "note": "Whichever platform you choose, commit — depth is rewarded, breadth is not.",
+  "cards": [
+    {
+      "overline_style": "signal",
+      "overline": "24.6% · Largest Lane",
+      "heading": "SAP Developer",
+      "description": "ABAP, SAP Fiori, S/4HANA, BTP, CDS views. SAP runs core business processes at thousands of large enterprises. Nearly absent at entry level — peaks at mid (27.9%) and staff (29.5%). You enter through an SAP implementation partner or a large enterprise's IT team, learn the ecosystem on the job, and build depth over years. India has one of the world's largest SAP talent pools.",
+      "tags": [
+        {
+          "label": "ABAP",
+          "style": "signal-fill"
+        },
+        {
+          "label": "S/4HANA",
+          "style": "signal-fill"
+        },
+        {
+          "label": "SAP Fiori",
+          "style": "outline"
+        },
+        {
+          "label": "BTP",
+          "style": "outline"
+        }
+      ]
+    },
+    {
+      "overline_style": "moss",
+      "overline": "22.4% · Fragmented",
+      "heading": "Other ERP/CRM",
+      "description": "Dynamics 365, Workday, Oracle NetSuite, Adobe Experience. The catch-all for every enterprise platform that isn't SAP, Salesforce, or ServiceNow. Largest at entry level (43.5%) — many of these platforms have lower barriers to entry and active campus hiring through implementation partners. Your career is defined by whichever specific platform you land on.",
+      "tags": [
+        {
+          "label": "Dynamics 365",
+          "style": "moss-fill"
+        },
+        {
+          "label": "Workday",
+          "style": "outline"
+        },
+        {
+          "label": "Oracle NetSuite",
+          "style": "outline"
+        },
+        {
+          "label": "Adobe Experience",
+          "style": "outline"
+        }
+      ]
+    },
+    {
+      "overline_style": "sage",
+      "overline": "17.9% · The Glue",
+      "heading": "Enterprise Integration",
+      "description": "You connect enterprise systems to each other — making SAP talk to Salesforce, automating workflows between platforms, building the middleware layer. Consistent across seniority (15–21%), suggesting steady demand at all levels. Arguably the most transferable lane within enterprise platforms — integration skills apply across ecosystems.",
+      "tags": [
+        {
+          "label": "MuleSoft",
+          "style": "sage-fill"
+        },
+        {
+          "label": "UiPath",
+          "style": "outline"
+        },
+        {
+          "label": "Automation Anywhere",
+          "style": "outline"
+        },
+        {
+          "label": "API Integration",
+          "style": "outline"
+        }
+      ]
+    },
+    {
+      "overline_style": "rust",
+      "overline": "15.6% · Structured Path",
+      "heading": "Salesforce Developer",
+      "description": "Salesforce has a massive ecosystem and a highly structured certification path. Strong at entry (26.1%) — Salesforce actively cultivates new talent through Trailhead and partner programs, making it one of the more accessible entry points into enterprise platforms. Peaks again at staff (20.5%). A large, well-organized, and relatively predictable market.",
+      "tags": [
+        {
+          "label": "Apex",
+          "style": "rust-fill"
+        },
+        {
+          "label": "Lightning Web Components",
+          "style": "outline"
+        },
+        {
+          "label": "SOQL",
+          "style": "outline"
+        }
+      ]
+    },
+    {
+      "overline_style": "gold",
+      "overline": "10.6% · Low-Code",
+      "heading": "Power Platform / Low-Code",
+      "description": "Building business applications using visual tools rather than traditional programming. Peaks at junior (15.4%), drops to 6.1% at staff. The seniority curve tells you something: low-code platforms are where less-experienced developers build business solutions, but the senior market for pure low-code specialists is thin.",
+      "tags": [
+        {
+          "label": "Power Apps",
+          "style": "gold-fill"
+        },
+        {
+          "label": "Power Automate",
+          "style": "outline"
+        },
+        {
+          "label": "SharePoint",
+          "style": "outline"
+        },
+        {
+          "label": "Pega",
+          "style": "outline"
+        }
+      ]
+    },
+    {
+      "overline_style": "sage",
+      "overline": "8.8% · Stable Niche",
+      "heading": "ServiceNow Developer",
+      "description": "IT service management platform specialization. Consistent at 8–9% from junior through staff, absent at entry. ServiceNow is the default ITSM platform at large enterprises, and demand is tied to IT operations teams. A stable, narrow niche.",
+      "tags": [
+        {
+          "label": "ITSM",
+          "style": "sage-fill"
+        },
+        {
+          "label": "GlideScript",
+          "style": "outline"
+        },
+        {
+          "label": "Flow Designer",
+          "style": "outline"
+        },
+        {
+          "label": "CMDB",
+          "style": "outline"
+        }
+      ]
+    }
+  ]
+}
+DATA:END -->
+
+<!-- RENDERED:BEGIN -->
+<div class="section-heading reveal">
+  <div class="section-heading__top-row">
+    <span class="section-heading__label">Specializations</span>
+  </div>
+  <h2 class="section-heading__title">Specializations Within Enterprise Platforms</h2>
+  <p class="section-heading__desc">
+    Six lanes, more evenly distributed than most profiles. No single platform dominates — the enterprise world is genuinely fragmented.
+  </p>
+</div>
+
+<div class="sticky-intro">
+  <div class="sticky-intro__grid">
+
+    <div class="sticky-intro__left reveal">
+      <p class="sticky-intro__tagline">
+        <strong>The takeaway:</strong> Enterprise Platforms is a fragmented market — your choice of platform matters more than anything else. For freshers, the accessible entry points are Salesforce (structured certification path, active ecosystem) and Other ERP/CRM (broad entry-level hiring). SAP and ServiceNow are harder to enter but have long, well-compensated careers. Integration is the most transferable lane. Low-code is easy to enter but hard to grow in.
+      </p>
+      <p class="sticky-intro__note">
+        Whichever platform you choose, commit — depth is rewarded, breadth is not.
+      </p>
+    </div>
+
+    <div class="sticky-intro__cards">
+
+      <article class="anatomy-card reveal" role="listitem">
+        <span class="anatomy-card__overline anatomy-card__overline--signal">24.6% · Largest Lane</span>
+        <h3 class="anatomy-card__heading">SAP Developer</h3>
+        <p class="anatomy-card__desc">
+          ABAP, SAP Fiori, S/4HANA, BTP, CDS views. SAP runs core business processes at thousands of large enterprises. Nearly absent at entry level — peaks at mid (27.9%) and staff (29.5%). You enter through an SAP implementation partner or a large enterprise's IT team, learn the ecosystem on the job, and build depth over years. India has one of the world's largest SAP talent pools.
+        </p>
+        <div class="anatomy-card__tags">
+          <span class="tag tag--signal-fill">ABAP</span>
+          <span class="tag tag--signal-fill">S/4HANA</span>
+          <span class="tag tag--outline">SAP Fiori</span>
+          <span class="tag tag--outline">BTP</span>
+        </div>
+      </article>
+
+      <article class="anatomy-card reveal" role="listitem">
+        <span class="anatomy-card__overline anatomy-card__overline--moss">22.4% · Fragmented</span>
+        <h3 class="anatomy-card__heading">Other ERP/CRM</h3>
+        <p class="anatomy-card__desc">
+          Dynamics 365, Workday, Oracle NetSuite, Adobe Experience. The catch-all for every enterprise platform that isn't SAP, Salesforce, or ServiceNow. Largest at entry level (43.5%) — many of these platforms have lower barriers to entry and active campus hiring through implementation partners. Your career is defined by whichever specific platform you land on.
+        </p>
+        <div class="anatomy-card__tags">
+          <span class="tag tag--moss-fill">Dynamics 365</span>
+          <span class="tag tag--outline">Workday</span>
+          <span class="tag tag--outline">Oracle NetSuite</span>
+          <span class="tag tag--outline">Adobe Experience</span>
+        </div>
+      </article>
+
+      <article class="anatomy-card reveal" role="listitem">
+        <span class="anatomy-card__overline anatomy-card__overline--sage">17.9% · The Glue</span>
+        <h3 class="anatomy-card__heading">Enterprise Integration</h3>
+        <p class="anatomy-card__desc">
+          You connect enterprise systems to each other — making SAP talk to Salesforce, automating workflows between platforms, building the middleware layer. Consistent across seniority (15–21%), suggesting steady demand at all levels. Arguably the most transferable lane within enterprise platforms — integration skills apply across ecosystems.
+        </p>
+        <div class="anatomy-card__tags">
+          <span class="tag tag--sage-fill">MuleSoft</span>
+          <span class="tag tag--outline">UiPath</span>
+          <span class="tag tag--outline">Automation Anywhere</span>
+          <span class="tag tag--outline">API Integration</span>
+        </div>
+      </article>
+
+      <article class="anatomy-card reveal" role="listitem">
+        <span class="anatomy-card__overline anatomy-card__overline--rust">15.6% · Structured Path</span>
+        <h3 class="anatomy-card__heading">Salesforce Developer</h3>
+        <p class="anatomy-card__desc">
+          Salesforce has a massive ecosystem and a highly structured certification path. Strong at entry (26.1%) — Salesforce actively cultivates new talent through Trailhead and partner programs, making it one of the more accessible entry points into enterprise platforms. Peaks again at staff (20.5%). A large, well-organized, and relatively predictable market.
+        </p>
+        <div class="anatomy-card__tags">
+          <span class="tag tag--rust-fill">Apex</span>
+          <span class="tag tag--outline">Lightning Web Components</span>
+          <span class="tag tag--outline">SOQL</span>
+        </div>
+      </article>
+
+      <article class="anatomy-card reveal" role="listitem">
+        <span class="anatomy-card__overline anatomy-card__overline--gold">10.6% · Low-Code</span>
+        <h3 class="anatomy-card__heading">Power Platform / Low-Code</h3>
+        <p class="anatomy-card__desc">
+          Building business applications using visual tools rather than traditional programming. Peaks at junior (15.4%), drops to 6.1% at staff. The seniority curve tells you something: low-code platforms are where less-experienced developers build business solutions, but the senior market for pure low-code specialists is thin.
+        </p>
+        <div class="anatomy-card__tags">
+          <span class="tag tag--gold-fill">Power Apps</span>
+          <span class="tag tag--outline">Power Automate</span>
+          <span class="tag tag--outline">SharePoint</span>
+          <span class="tag tag--outline">Pega</span>
+        </div>
+      </article>
+
+      <article class="anatomy-card reveal" role="listitem">
+        <span class="anatomy-card__overline anatomy-card__overline--sage">8.8% · Stable Niche</span>
+        <h3 class="anatomy-card__heading">ServiceNow Developer</h3>
+        <p class="anatomy-card__desc">
+          IT service management platform specialization. Consistent at 8–9% from junior through staff, absent at entry. ServiceNow is the default ITSM platform at large enterprises, and demand is tied to IT operations teams. A stable, narrow niche.
+        </p>
+        <div class="anatomy-card__tags">
+          <span class="tag tag--sage-fill">ITSM</span>
+          <span class="tag tag--outline">GlideScript</span>
+          <span class="tag tag--outline">Flow Designer</span>
+          <span class="tag tag--outline">CMDB</span>
+        </div>
+      </article>
+
+    </div>
+
+  </div>
+</div>
+<!-- RENDERED:END -->
+
+</div>
+
+<div class="fragment" data-component="expandable-bar-list" id="enterprise-auxiliary">
+
+<!-- DATA:BEGIN
+{
+  "heading": {
+    "numeral": "III",
+    "label": "Auxiliary Skills",
+    "title": "What Else They Want From You",
+    "desc": "Auxiliaries reflect the integration-heavy, data-centric nature of the work. You're constantly moving data between systems."
+  },
+  "items": [
+    {
+      "name": "ETL & Data Integration",
+      "percentage": 44.2,
+      "description": "Enterprise platforms don't exist in isolation — they consume and produce data that flows to other systems. Starts at 30.4% at entry, climbs to 47-48% at senior and staff.",
+      "tags": [
+        "ETL",
+        "Data Movement",
+        "Integration"
+      ]
+    },
+    {
+      "name": "Database & Data",
+      "percentage": 40.0,
+      "description": "The data model is often the most important thing you'll work with. Starts at 26.1% at entry and stays at 39-43% from junior onward.",
+      "tags": [
+        "SQL",
+        "Data Models",
+        "Performance"
+      ]
+    },
+    {
+      "name": "CI/CD & DevOps",
+      "percentage": 33.0,
+      "description": "Lower than engineering profiles — many enterprise platforms have their own deployment mechanisms. But growing: 13.0% at entry to 46.2% at staff.",
+      "tags": [
+        "Git",
+        "CI/CD",
+        "Containers"
+      ]
+    },
+    {
+      "name": "Cloud Infrastructure",
+      "percentage": 29.4,
+      "description": "The enterprise migration to cloud drives this — SAP on Azure, Salesforce integrations via AWS. Nearly invisible at entry (4.3%), jumps to 47.7% at staff.",
+      "tags": [
+        "AWS",
+        "Azure",
+        "GCP"
+      ]
+    },
+    {
+      "name": "Frontend / UI",
+      "percentage": 24.3,
+      "description": "Enterprise platforms increasingly have web-based frontends. Highest at entry (39.1%) — many junior roles start with UI customization before deeper platform work.",
+      "tags": [
+        "SAP Fiori",
+        "Lightning Web",
+        "Angular"
+      ]
+    },
+    {
+      "name": "Java / .NET Development",
+      "percentage": 22.8,
+      "description": "Building backend services that extend platform functionality. Grows from 21.7% at entry to 31.4% at senior — complex customizations require proper backend engineering.",
+      "tags": [
+        "Java",
+        ".NET"
+      ]
+    },
+    {
+      "name": "BI & Reporting",
+      "percentage": 14.5,
+      "description": "Enterprise platforms generate massive amounts of business data. Often involves platform-native reporting tools rather than standalone BI platforms.",
+      "tags": [
+        "SAP Analytics",
+        "Salesforce Reports"
+      ]
+    },
+    {
+      "name": "CAD / Engineering Software",
+      "percentage": 1.8,
+      "description": "Only relevant where enterprise platforms intersect with product lifecycle management. Ignore unless you're specifically in manufacturing.",
+      "tags": [
+        "PLM",
+        "CAD"
+      ]
+    }
+  ]
+}
+DATA:END -->
+
+<!-- RENDERED:BEGIN -->
+<div class="section-heading reveal">
+  <div class="section-heading__top-row">
+    <span class="section-heading__numeral">III</span>
+    <span class="section-heading__label">Auxiliary Skills</span>
+  </div>
+  <h2 class="section-heading__title">What Else They Want From You</h2>
+  <p class="section-heading__desc">
+    Auxiliaries reflect the integration-heavy, data-centric nature of the work. You&#x27;re constantly moving data between systems.
+  </p>
+</div>
+
+<div class="expand-bars">
+  <div class="expand-bars__list">
+
+    <div class="expand-bar reveal">
+      <div class="expand-bar__header">
+        <span class="expand-bar__label">ETL &amp; Data Integration</span>
+        <div class="expand-bar__track"><div class="expand-bar__fill" style="width:44.2%"></div></div>
+        <span class="expand-bar__value">44.2%</span>
+        <span class="expand-bar__chevron">&#9662;</span>
+      </div>
+      <div class="expand-bar__body">
+        <p class="expand-bar__desc">Enterprise platforms don&#x27;t exist in isolation — they consume and produce data that flows to other systems. Starts at 30.4% at entry, climbs to 47-48% at senior and staff.</p>
+        <div class="expand-bar__tags">
+          <span class="tag tag--outline">ETL</span>
+          <span class="tag tag--outline">Data Movement</span>
+          <span class="tag tag--outline">Integration</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="expand-bar reveal">
+      <div class="expand-bar__header">
+        <span class="expand-bar__label">Database &amp; Data</span>
+        <div class="expand-bar__track"><div class="expand-bar__fill" style="width:40%"></div></div>
+        <span class="expand-bar__value">40%</span>
+        <span class="expand-bar__chevron">&#9662;</span>
+      </div>
+      <div class="expand-bar__body">
+        <p class="expand-bar__desc">The data model is often the most important thing you&#x27;ll work with. Starts at 26.1% at entry and stays at 39-43% from junior onward.</p>
+        <div class="expand-bar__tags">
+          <span class="tag tag--outline">SQL</span>
+          <span class="tag tag--outline">Data Models</span>
+          <span class="tag tag--outline">Performance</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="expand-bar reveal">
+      <div class="expand-bar__header">
+        <span class="expand-bar__label">CI/CD &amp; DevOps</span>
+        <div class="expand-bar__track"><div class="expand-bar__fill" style="width:33%"></div></div>
+        <span class="expand-bar__value">33%</span>
+        <span class="expand-bar__chevron">&#9662;</span>
+      </div>
+      <div class="expand-bar__body">
+        <p class="expand-bar__desc">Lower than engineering profiles — many enterprise platforms have their own deployment mechanisms. But growing: 13.0% at entry to 46.2% at staff.</p>
+        <div class="expand-bar__tags">
+          <span class="tag tag--outline">Git</span>
+          <span class="tag tag--outline">CI/CD</span>
+          <span class="tag tag--outline">Containers</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="expand-bar reveal">
+      <div class="expand-bar__header">
+        <span class="expand-bar__label">Cloud Infrastructure</span>
+        <div class="expand-bar__track"><div class="expand-bar__fill" style="width:29.4%"></div></div>
+        <span class="expand-bar__value">29.4%</span>
+        <span class="expand-bar__chevron">&#9662;</span>
+      </div>
+      <div class="expand-bar__body">
+        <p class="expand-bar__desc">The enterprise migration to cloud drives this — SAP on Azure, Salesforce integrations via AWS. Nearly invisible at entry (4.3%), jumps to 47.7% at staff.</p>
+        <div class="expand-bar__tags">
+          <span class="tag tag--outline">AWS</span>
+          <span class="tag tag--outline">Azure</span>
+          <span class="tag tag--outline">GCP</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="expand-bar reveal">
+      <div class="expand-bar__header">
+        <span class="expand-bar__label">Frontend / UI</span>
+        <div class="expand-bar__track"><div class="expand-bar__fill" style="width:24.3%"></div></div>
+        <span class="expand-bar__value">24.3%</span>
+        <span class="expand-bar__chevron">&#9662;</span>
+      </div>
+      <div class="expand-bar__body">
+        <p class="expand-bar__desc">Enterprise platforms increasingly have web-based frontends. Highest at entry (39.1%) — many junior roles start with UI customization before deeper platform work.</p>
+        <div class="expand-bar__tags">
+          <span class="tag tag--outline">SAP Fiori</span>
+          <span class="tag tag--outline">Lightning Web</span>
+          <span class="tag tag--outline">Angular</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="expand-bar reveal">
+      <div class="expand-bar__header">
+        <span class="expand-bar__label">Java / .NET Development</span>
+        <div class="expand-bar__track"><div class="expand-bar__fill" style="width:22.8%"></div></div>
+        <span class="expand-bar__value">22.8%</span>
+        <span class="expand-bar__chevron">&#9662;</span>
+      </div>
+      <div class="expand-bar__body">
+        <p class="expand-bar__desc">Building backend services that extend platform functionality. Grows from 21.7% at entry to 31.4% at senior — complex customizations require proper backend engineering.</p>
+        <div class="expand-bar__tags">
+          <span class="tag tag--outline">Java</span>
+          <span class="tag tag--outline">.NET</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="expand-bar reveal">
+      <div class="expand-bar__header">
+        <span class="expand-bar__label">BI &amp; Reporting</span>
+        <div class="expand-bar__track"><div class="expand-bar__fill" style="width:14.5%"></div></div>
+        <span class="expand-bar__value">14.5%</span>
+        <span class="expand-bar__chevron">&#9662;</span>
+      </div>
+      <div class="expand-bar__body">
+        <p class="expand-bar__desc">Enterprise platforms generate massive amounts of business data. Often involves platform-native reporting tools rather than standalone BI platforms.</p>
+        <div class="expand-bar__tags">
+          <span class="tag tag--outline">SAP Analytics</span>
+          <span class="tag tag--outline">Salesforce Reports</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="expand-bar reveal">
+      <div class="expand-bar__header">
+        <span class="expand-bar__label">CAD / Engineering Software</span>
+        <div class="expand-bar__track"><div class="expand-bar__fill" style="width:1.8%"></div></div>
+        <span class="expand-bar__value">1.8%</span>
+        <span class="expand-bar__chevron">&#9662;</span>
+      </div>
+      <div class="expand-bar__body">
+        <p class="expand-bar__desc">Only relevant where enterprise platforms intersect with product lifecycle management. Ignore unless you&#x27;re specifically in manufacturing.</p>
+        <div class="expand-bar__tags">
+          <span class="tag tag--outline">PLM</span>
+          <span class="tag tag--outline">CAD</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+<!-- RENDERED:END -->
+
+</div>
+</div>
+
+<footer class="site-footer">
+  <div class="deco-line"></div>
+  <p></p>
+  <p style="margin-top:0.5rem">ingrid.fyi</p>
+</footer>
+
+<script>
+  /* === SHELL JS === */
+  /* Scroll reveal */
+  (function(){
+    var obs=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});
+    },{threshold:0.1,rootMargin:'0px 0px -32px 0px'});
+    document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el);});
+  }());
+  /* Header shrink */
+  window.addEventListener('scroll',function(){
+    document.getElementById('siteHeader').classList.toggle('scrolled',window.scrollY>50);
+  });
+
+  /* === COMPONENT JS (auto-collected) === */
+  /* --- expandable-bar-list --- */
+  document.querySelectorAll('.expand-bars__list').forEach(function (list) {
+  list.addEventListener('click', function (e) {
+    var h = e.target.closest('.expand-bar__header');
+    if (!h || h.classList.contains('expand-bar__header--flat')) return;
+    h.parentElement.classList.toggle('expand-bar--open');
+  });
+});
+</script>
+
+</body>
+</html>

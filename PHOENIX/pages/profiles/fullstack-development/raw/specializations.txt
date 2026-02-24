@@ -1,0 +1,20 @@
+## Specializations Within Fullstack Development
+
+Five lanes, defined by backend ecosystem. The frontend is treated as an auxiliary — what changes is what's on the server side.
+
+**Java / Spring Fullstack — 41.8%**
+The dominant lane. Spring Boot, Hibernate, Maven on the backend, typically paired with React or Angular on the frontend. Mirrors the backend market: Java is king in India, and fullstack is no exception. Strongest at entry (53.1%) and senior (49.8%) levels. The entry-level strength means freshers learning Java+React or Java+Angular are targeting the largest slice of the fullstack market. The senior strength confirms this isn't a lane you outgrow — Java fullstack is a viable long-term career.
+
+**C# / .NET Fullstack — 25.1%**
+ASP.NET Core, Entity Framework, Azure, paired with Angular or React. The second lane, enterprise-heavy. Low at entry (9.4%) but grows to 35.6% at staff — the steepest seniority climb across all fullstack lanes. .NET fullstack roles live in mature enterprise environments that hire experienced developers. If you enter this lane, the career trajectory is long and well-compensated, but the entry door is narrow.
+
+**Backend-Agnostic Fullstack — 18.3%**
+No single backend ecosystem dominates — emphasis on databases, cloud, and general architecture alongside frontend work. Peaks at junior (25.3%) and mid (22.9%), drops at senior (11.1%) and staff (9.6%). The seniority pattern is clear: the market tolerates generalism early but insists you pick a backend stack eventually. This lane is a holding pattern, not a destination.
+
+**JavaScript / Node.js Fullstack — 9.3%**
+MERN (MongoDB, Express, React, Node) or MEAN (MongoDB, Express, Angular, Node). The "single-language stack" — JavaScript everywhere. Relatively flat across seniority (7-14%), with a slight entry-level peak (14.1%). Popular in startups and bootcamp curricula, but a much smaller slice of the Indian fullstack market than the discourse suggests. Node.js fullstack is real, but it's not the default.
+
+**Python Fullstack — 5.5%**
+Django, Flask, FastAPI paired with a frontend framework. The smallest lane. Peaks at junior (10.5%), drops to 2.5% at staff. Like Python backend, the market for Python-based web applications in India is modest — Python's strength lies in data/ML, not web stacks. Viable but narrow.
+
+**The takeaway:** Java fullstack is the volume play, just like Java backend. .NET fullstack has a narrow entry but strong senior demand. Node.js fullstack is smaller than its online hype suggests. Backend-agnostic is fine for your first couple of years but the market forces specialization. If you're a fresher choosing a fullstack stack, Java+React gives you the widest aperture in the Indian market.

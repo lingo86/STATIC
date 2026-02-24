@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>05 · Sticky Intro Stack</title>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="design-tokens.css">
+  <link rel="stylesheet" href="atoms.css">
+  <style>
+    /* ============================================
+       05 · STICKY INTRO STACK
+       Two-column: sticky left prose column +
+       scrolling right card stack.
+       Cards use the "anatomy card" style — rounded
+       rect with overline label sitting on the border.
+       ============================================ */
+
+    .sticky-intro {
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .sticky-intro__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-3xl);
+      align-items: start;
+    }
+
+    /* --- Left column: sticky prose --- */
+    .sticky-intro__left {
+      position: sticky;
+      top: 120px;
+    }
+
+    .sticky-intro__tagline {
+      font-family: var(--font-prose);
+      font-weight: 300;
+      font-size: var(--text-body);
+      line-height: var(--leading-body);
+      color: var(--ink-light);
+      margin-bottom: var(--space-xl);
+    }
+
+    .sticky-intro__tagline strong {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .sticky-intro__note {
+      font-family: var(--font-system);
+      font-weight: 300;
+      font-size: var(--text-tag);
+      line-height: 1.7;
+      color: var(--ink-light);
+      border-left: 2px solid var(--sepia);
+      padding-left: var(--space-md);
+    }
+
+    /* --- Right column: scrolling card stack --- */
+    .sticky-intro__cards {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+    }
+
+
+    /* ============================================
+       ANATOMY CARD
+       Rounded rect with overline label sitting
+       on the top border. Matches original exactly.
+       ============================================ */
+
+    .anatomy-card {
+      position: relative;
+      background: var(--white);
+      border: 1.6px solid var(--sepia);
+      border-radius: var(--radius-xl);          /* 16px */
+      padding: var(--space-xl);                 /* 32px */
+    }
+
+    /* ---- Overline: sits ON the top border ---- */
+    .anatomy-card__overline {
+      position: absolute;
+      top: -9.6px;
+      left: 24px;
+      background: var(--parchment);             /* cuts through the border */
+      padding: 0 10px;
+      font-family: var(--font-system);
+      font-weight: 600;
+      font-size: var(--text-overline);          /* ~0.6rem / 9.6px */
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      line-height: 1.8;
+      white-space: nowrap;
+    }
+
+    /* Overline color variants */
+    .anatomy-card__overline--signal { color: var(--signal); }
+    .anatomy-card__overline--moss   { color: var(--moss); }
+    .anatomy-card__overline--sage   { color: var(--sage); }
+    .anatomy-card__overline--rust   { color: var(--rust); }
+    .anatomy-card__overline--gold   { color: var(--gold); }
+
+    /* ---- Card heading ---- */
+    .anatomy-card__heading {
+      font-family: var(--font-prose);
+      font-weight: 700;
+      font-size: var(--text-h3);
+      line-height: 1.3;
+      color: var(--ink);
+      margin-bottom: var(--space-sm);
+      padding-top: 6px;                         /* clear of overline */
+    }
+
+    /* ---- Card description ---- */
+    .anatomy-card__desc {
+      font-family: var(--font-prose);
+      font-weight: 300;
+      font-size: var(--text-body-sm);
+      line-height: var(--leading-body);
+      color: var(--ink-light);
+      margin-bottom: var(--space-lg);
+    }
+
+    /* ---- Tags inside card ---- */
+    .anatomy-card__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+
+    /* --- Responsive --- */
+    @media (max-width: 899px) {
+      .sticky-intro__grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-xl);
+      }
+      .sticky-intro__left {
+        position: static;
+      }
+      .anatomy-card {
+        border-radius: 12px;
+      }
+      .anatomy-card__overline {
+        top: -8px;
+        left: 20px;
+        font-size: 0.55rem;
+      }
+    }
+
+    @media (max-width: 599px) {
+      .anatomy-card {
+        padding: var(--space-lg);
+        border-radius: 10px;
+      }
+      .anatomy-card__overline {
+        top: -7px;
+        left: 16px;
+      }
+    }
+
+
+    /* --- Preview scaffold --- */
+    .preview-wrap {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: var(--space-3xl) var(--content-padding);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="preview-wrap">
+
+    <!-- Optional section heading -->
+    <div class="section-heading reveal">
+      <div class="section-heading__top-row">
+        <span class="section-heading__numeral">II</span>
+        <span class="section-heading__label">Classificatio</span>
+      </div>
+      <h2 class="section-heading__title">Ordinationes Primariae</h2>
+      <p class="section-heading__desc">
+        Suspendisse potenti cras dignissim eros at lorem molestie vel ultrices enim convallis.
+      </p>
+    </div>
+
+    <!-- ============================================================
+         STICKY INTRO STACK — begin copy
+         ============================================================ -->
+    <div class="sticky-intro">
+      <div class="sticky-intro__grid">
+
+        <div class="sticky-intro__left reveal">
+          <p class="sticky-intro__tagline">
+            <strong>Quinque genera principalia</strong> emergunt ex analysi corporum datorum. Unumquodque genus propriam characteristicam demonstrat, cum intersectionibus variabilibus inter se.
+          </p>
+          <p class="sticky-intro__note">
+            Nota: Percentualia infra referuntur ad proportionem positionum quae singulum genus in descriptione suo continent. Summa excedit 100% propter superpositionem.
+          </p>
+        </div>
+
+        <div class="sticky-intro__cards">
+
+          <article class="anatomy-card reveal" role="listitem">
+            <span class="anatomy-card__overline anatomy-card__overline--moss">Genus Alpha · Fundamenta</span>
+            <h3 class="anatomy-card__heading">Architectura Fundamentalis</h3>
+            <p class="anatomy-card__desc">
+              Praesent lacinia tortor nec magna varius, at ultricies felis consectetur. Integer at malesuada nisl vel posuere sapien donec euismod.
+            </p>
+            <div class="anatomy-card__tags">
+              <span class="tag tag--signal-fill">Structura</span>
+              <span class="tag tag--outline">Processus</span>
+              <span class="tag tag--outline">Instrumentum</span>
+            </div>
+          </article>
+
+          <article class="anatomy-card reveal" role="listitem">
+            <span class="anatomy-card__overline anatomy-card__overline--signal">Genus Beta · Specialisatio</span>
+            <h3 class="anatomy-card__heading">Interfacies Usuum</h3>
+            <p class="anatomy-card__desc">
+              Donec euismod velit vel libero pretium, nec fermentum ipsum tempus vitae commodo magna ultrices sed dignissim.
+            </p>
+            <div class="anatomy-card__tags">
+              <span class="tag tag--signal-fill">Visualis</span>
+              <span class="tag tag--rust-fill">Interactio</span>
+              <span class="tag tag--outline">Accessibilitas</span>
+              <span class="tag tag--outline">Responsiva</span>
+            </div>
+          </article>
+
+          <article class="anatomy-card reveal" role="listitem">
+            <span class="anatomy-card__overline anatomy-card__overline--sage">Genus Gamma · Praxis</span>
+            <h3 class="anatomy-card__heading">Disciplinae Professionales</h3>
+            <p class="anatomy-card__desc">
+              Etiam convallis mauris id justo facilisis, vel varius arcu bibendum porttitor metus ac velit tempor.
+            </p>
+            <div class="anatomy-card__tags">
+              <span class="tag tag--moss-fill">Pipeline</span>
+              <span class="tag tag--outline">Probatio</span>
+              <span class="tag tag--outline">Documentatio</span>
+            </div>
+          </article>
+
+          <article class="anatomy-card reveal" role="listitem">
+            <span class="anatomy-card__overline anatomy-card__overline--rust">Genus Delta · Complementa</span>
+            <h3 class="anatomy-card__heading">Technologiae Auxiliares</h3>
+            <p class="anatomy-card__desc">
+              Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae curabitur.
+            </p>
+            <div class="anatomy-card__tags">
+              <span class="tag tag--gold-fill">Analytica</span>
+              <span class="tag tag--outline">Securitas</span>
+              <span class="tag tag--outline">Retia</span>
+            </div>
+          </article>
+
+        </div>
+
+      </div>
+    </div>
+    <!-- ============================================================
+         STICKY INTRO STACK — end copy
+         ============================================================ -->
+
+  </div>
+
+  <script>
+    (function () {
+      var obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+      }, { threshold: 0.1, rootMargin: '0px 0px -32px 0px' });
+      document.querySelectorAll('.reveal').forEach(function (el) { obs.observe(el); });
+    }());
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>12 · Feature Card Grid</title>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="design-tokens.css">
+  <link rel="stylesheet" href="atoms.css">
+  <style>
+    /* ============================================
+       12 · FEATURE CARD GRID
+       Auto-fit grid. Cards have large stat numbers.
+       One card can be "featured" (wider, accent border).
+       Optional footnote callout below grid.
+       ============================================ */
+
+    .feature-grid {
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .feature-grid__cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+
+    /* --- Card --- */
+    .feature-card {
+      background: var(--white);
+      border: var(--border-thin);
+      padding: var(--space-xl) var(--space-lg);
+      transition: box-shadow var(--ease-slow), border-color var(--ease-slow);
+    }
+
+    .feature-card:hover { box-shadow: var(--shadow-hover); border-color: var(--signal); }
+
+    /* Featured variant */
+    .feature-card--featured {
+      grid-column: span 2;
+      border-color: var(--signal);
+      border-width: 2px;
+    }
+
+    .feature-card__stat {
+      font-family: var(--font-prose);
+      font-weight: 700;
+      font-size: var(--text-stat);
+      line-height: 1;
+      color: var(--signal);
+      margin-bottom: var(--space-xs);
+    }
+
+    .feature-card__stat--ink { color: var(--ink); }
+
+    .feature-card__label {
+      font-family: var(--font-system);
+      font-weight: 600;
+      font-size: var(--text-label);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--ink-light);
+      margin-bottom: var(--space-md);
+    }
+
+    .feature-card__desc {
+      font-family: var(--font-prose);
+      font-weight: 300;
+      font-size: var(--text-body-sm);
+      line-height: var(--leading-body);
+      color: var(--ink-light);
+    }
+
+    /* --- Footnote callout --- */
+    .feature-grid__footnote {
+      background: var(--signal-light);
+      border-left: 3px solid var(--signal);
+      padding: var(--space-md) var(--space-lg);
+      font-family: var(--font-prose);
+      font-weight: 300;
+      font-size: var(--text-caption);
+      line-height: var(--leading-body);
+      color: var(--ink-light);
+    }
+
+    .feature-grid__footnote strong {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+
+    /* --- Responsive --- */
+    @media (max-width: 899px) {
+      .feature-card--featured { grid-column: span 1; }
+    }
+    @media (max-width: 599px) {
+      .feature-grid__cards { grid-template-columns: 1fr; }
+    }
+
+
+    /* --- Preview scaffold --- */
+    .preview-wrap {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: var(--space-3xl) var(--content-padding);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="preview-wrap">
+
+    <div class="section-heading reveal">
+      <div class="section-heading__top-row">
+        <span class="section-heading__numeral">VIII</span>
+        <span class="section-heading__label">Summa Statisticae</span>
+      </div>
+      <h2 class="section-heading__title">Numeri Principales</h2>
+    </div>
+
+    <!-- ============================================================
+         FEATURE CARD GRID — begin copy
+         ============================================================ -->
+    <div class="feature-grid">
+      <div class="feature-grid__cards">
+
+        <div class="feature-card feature-card--featured reveal">
+          <p class="feature-card__stat">1,247</p>
+          <p class="feature-card__label">Positiones Totales</p>
+          <p class="feature-card__desc">
+            Praesent lacinia tortor nec magna varius at ultricies felis consectetur integer malesuada nisl.
+          </p>
+        </div>
+
+        <div class="feature-card reveal">
+          <p class="feature-card__stat">83%</p>
+          <p class="feature-card__label">Cum Fundamento</p>
+          <p class="feature-card__desc">
+            Donec euismod velit vel libero pretium nec fermentum ipsum tempus.
+          </p>
+        </div>
+
+        <div class="feature-card reveal">
+          <p class="feature-card__stat feature-card__stat--ink">₹18L</p>
+          <p class="feature-card__label">Median Stipendium</p>
+          <p class="feature-card__desc">
+            Etiam convallis mauris id justo facilisis vel varius arcu bibendum.
+          </p>
+        </div>
+
+        <div class="feature-card reveal">
+          <p class="feature-card__stat">47</p>
+          <p class="feature-card__label">Competentiae Distinctae</p>
+          <p class="feature-card__desc">
+            Vestibulum ante ipsum primis faucibus orci luctus posuere cubilia curae.
+          </p>
+        </div>
+
+      </div>
+
+      <div class="feature-grid__footnote reveal">
+        <strong>Nota methodologica:</strong> Lorem ipsum dolor sit amet consectetur adipiscing elit fusce bibendum felis vitae arcu pharetra vel commodo magna ultrices.
+      </div>
+    </div>
+    <!-- ============================================================
+         FEATURE CARD GRID — end copy
+         ============================================================ -->
+
+  </div>
+
+  <script>
+    (function () {
+      var obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+      }, { threshold: 0.1, rootMargin: '0px 0px -32px 0px' });
+      document.querySelectorAll('.reveal').forEach(function (el) { obs.observe(el); });
+    }());
+  </script>
+
+</body>
+</html>

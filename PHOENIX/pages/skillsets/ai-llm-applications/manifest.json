@@ -1,0 +1,20 @@
+{
+  "page_id": "skillset-ai-llm",
+  "title": "AI & LLM Applications Skills — Career Intelligence | Ingrid",
+  "breadcrumb": "",
+  "footer_stats": "",
+
+  "components_used": [
+    "hero-centered",
+    "filtered-taxonomy-browser",
+    "tabbed-heatmap-matrix",
+    "keyed-insight-list"
+  ],
+
+  "fragments": [
+    "fragments/overview.html",
+    "fragments/taxonomy-data.html",
+    "fragments/seniority-heatmap.html",
+    "fragments/observations.html"
+  ]
+}

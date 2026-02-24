@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CardSet3</title>
+  <link rel="stylesheet" href="profiles/components/design-tokens.css">
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=IBM+Plex+Mono:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    /* Role Taxonomy Section */
+    .taxonomy {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: var(--space-xl) 60px;
+    }
+
+    .taxonomy__label {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: var(--text-label);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--color-accent-teal);
+      line-height: 18.72px;
+      margin-bottom: var(--space-md);
+    }
+
+    .taxonomy__heading {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: var(--text-h2);
+      line-height: 1.8;
+      color: var(--color-text-primary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .taxonomy__subtitle {
+      font-family: var(--font-heading);
+      font-weight: 300;
+      font-size: var(--text-body);
+      line-height: 30.24px;
+      color: var(--color-text-secondary);
+      max-width: 720px;
+      margin-bottom: var(--space-xl);
+    }
+
+    /* Role Cards Grid */
+    .role-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xl);
+    }
+
+    .role-card {
+      background: var(--color-bg-white);
+      border: 0.8px solid var(--color-border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .role-card__body {
+      padding: 28.8px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .role-card__rank {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: var(--text-label);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--color-text-secondary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .role-card__percentage {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 28.8px;
+      line-height: 1.2;
+      color: var(--color-accent-teal);
+      margin-bottom: 6px;
+    }
+
+    .role-card__title {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 22.4px;
+      line-height: 1.4;
+      color: var(--color-text-primary);
+      margin-bottom: var(--space-sm);
+    }
+
+    .role-card__description {
+      font-family: var(--font-heading);
+      font-weight: 300;
+      font-size: var(--text-body-sm);
+      line-height: 1.8;
+      color: var(--color-text-secondary);
+      flex: 1;
+    }
+
+    /* Note area with top border separator */
+    .role-card__note {
+      border-top: 0.8px solid var(--color-border);
+      padding: 16px 28.8px;
+      font-family: var(--font-mono);
+      font-weight: 300;
+      font-size: 11.2px;
+      line-height: 1.7;
+      color: var(--color-olive);
+      letter-spacing: 0.3px;
+    }
+
+    /* Progress bar at bottom */
+    .role-card__bar {
+      height: 4px;
+      background: var(--color-bg);
+    }
+
+    .role-card__bar-fill {
+      height: 100%;
+      background: var(--color-accent-teal);
+      border-radius: 0 2px 2px 0;
+    }
+
+    /* Notable Absences */
+    .absences {
+      margin-top: var(--space-xl);
+    }
+
+    .absences__label {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: var(--text-label);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--color-terra-cotta);
+      margin-bottom: var(--space-md);
+    }
+
+    .absences__grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-sm);
+    }
+
+    .absence-item {
+      border-left: 2.4px solid var(--color-terra-cotta);
+      padding-left: var(--space-sm);
+    }
+
+    .absence-item__title {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: var(--text-body);
+      color: var(--color-text-primary);
+      line-height: 1.4;
+    }
+
+    .absence-item__value {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: var(--text-caption);
+      color: var(--color-terra-cotta);
+      letter-spacing: 1px;
+      margin-top: 4px;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .role-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .absences__grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--space-sm);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .taxonomy {
+        padding: var(--space-xl) var(--space-md);
+      }
+
+      .taxonomy__heading {
+        font-size: 32px;
+        line-height: 1.4;
+      }
+
+      .role-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .absences__grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .taxonomy {
+        padding: var(--space-lg) var(--space-sm);
+      }
+
+      .absences__grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="taxonomy" aria-labelledby="taxonomy-heading">
+    <p class="taxonomy__label">Phylum: Role Taxonomy</p>
+    <h2 id="taxonomy-heading" class="taxonomy__heading">What They Hire For</h2>
+    <p class="taxonomy__subtitle">
+      The role mix looks nothing like the broader Indian tech market. Backend, systems, AI, and DevOps
+      account for six in ten roles.
+    </p>
+
+    <div class="role-grid">
+
+      <!-- Rank 1 -->
+      <article class="role-card">
+        <div class="role-card__body">
+          <p class="role-card__rank">Rank 1</p>
+          <p class="role-card__percentage">~20%</p>
+          <h3 class="role-card__title">Backend Development</h3>
+          <p class="role-card__description">
+            MAANG backend is not CRUD APIs &mdash; it's distributed systems, high-throughput
+            services, and infrastructure-grade reliability. This demands systems-level thinking,
+            not framework proficiency.
+          </p>
+        </div>
+        <div class="role-card__note">
+          Starts as the dominant entry-level role (~63%) but steadily declines to ~9% at staff.
+        </div>
+        <div class="role-card__bar">
+          <div class="role-card__bar-fill" style="width: 100%;"></div>
+        </div>
+      </article>
+
+      <!-- Rank 2 -->
+      <article class="role-card">
+        <div class="role-card__body">
+          <p class="role-card__rank">Rank 2</p>
+          <p class="role-card__percentage">~14%</p>
+          <h3 class="role-card__title">Systems &amp; Embedded</h3>
+          <p class="role-card__description">
+            MAANG's first differentiator from the rest of the Indian market. If you have genuine
+            low-level systems interest &mdash; OS internals, firmware, hardware interfaces &mdash;
+            this is a genuine, deep career track for you.
+          </p>
+        </div>
+        <div class="role-card__note">
+          Grows from ~3% at entry to ~21% at senior &mdash; the single largest senior role.
+        </div>
+        <div class="role-card__bar">
+          <div class="role-card__bar-fill" style="width: 70%;"></div>
+        </div>
+      </article>
+
+      <!-- Rank 3 -->
+      <article class="role-card">
+        <div class="role-card__body">
+          <p class="role-card__rank">Rank 3</p>
+          <p class="role-card__percentage">~13%</p>
+          <h3 class="role-card__title">AI &amp; LLM Applications</h3>
+          <p class="role-card__description">
+            Roughly one in eight roles. This isn't a trend-driven spike &mdash; AI/ML is
+            embedded in how these companies operate, from recommendations to search to
+            infrastructure optimization.
+          </p>
+        </div>
+        <div class="role-card__note">
+          Holds steady at 10&ndash;20% across all levels, then spikes to ~21% at staff.
+        </div>
+        <div class="role-card__bar">
+          <div class="role-card__bar-fill" style="width: 65%;"></div>
+        </div>
+      </article>
+
+      <!-- Rank 4 -->
+      <article class="role-card">
+        <div class="role-card__body">
+          <p class="role-card__rank">Rank 4</p>
+          <p class="role-card__percentage">~12%</p>
+          <h3 class="role-card__title">DevOps &amp; Platform Engineering</h3>
+          <p class="role-card__description">
+            The most interesting entry vector into MAANG after backend. Platform engineering
+            here means building developer infrastructure at scale, with a clear trajectory
+            to staff.
+          </p>
+        </div>
+        <div class="role-card__note">
+          Moves from ~3% at entry to ~21% at junior to ~28% at staff.
+        </div>
+        <div class="role-card__bar">
+          <div class="role-card__bar-fill" style="width: 60%;"></div>
+        </div>
+      </article>
+
+      <!-- Rank 5 -->
+      <article class="role-card">
+        <div class="role-card__body">
+          <p class="role-card__rank">Rank 5</p>
+          <p class="role-card__percentage">~9%</p>
+          <h3 class="role-card__title">Domain-Specific Development</h3>
+          <p class="role-card__description">
+            Reflects the breadth of MAANG's product surface &mdash; ads systems, payments,
+            commerce, media streaming. Specialized roles that require both engineering depth
+            and domain knowledge.
+          </p>
+        </div>
+        <div class="role-card__bar">
+          <div class="role-card__bar-fill" style="width: 45%;"></div>
+        </div>
+      </article>
+
+      <!-- Rank 6 -->
+      <article class="role-card">
+        <div class="role-card__body">
+          <p class="role-card__rank">Rank 6</p>
+          <p class="role-card__percentage">~6%</p>
+          <h3 class="role-card__title">Fullstack Development</h3>
+          <p class="role-card__description">
+            Surprisingly thin. MAANG doesn't hire many generalist product engineers &mdash;
+            the preference is for specialists who go deep rather than engineers who span
+            the stack.
+          </p>
+        </div>
+        <div class="role-card__bar">
+          <div class="role-card__bar-fill" style="width: 30%;"></div>
+        </div>
+      </article>
+
+      <!-- Rank 7 -->
+      <article class="role-card">
+        <div class="role-card__body">
+          <p class="role-card__rank">Rank 7</p>
+          <p class="role-card__percentage">~6%</p>
+          <h3 class="role-card__title">Generalist Software Engineer</h3>
+          <p class="role-card__description">
+            Exists but is concentrated at junior and mid levels. As seniority increases,
+            roles become increasingly specialized &mdash; the generalist label fades.
+          </p>
+        </div>
+        <div class="role-card__bar">
+          <div class="role-card__bar-fill" style="width: 30%;"></div>
+        </div>
+      </article>
+
+      <!-- Rank 8 -->
+      <article class="role-card">
+        <div class="role-card__body">
+          <p class="role-card__rank">Rank 8</p>
+          <p class="role-card__percentage">~5%</p>
+          <h3 class="role-card__title">Data Engineering</h3>
+          <p class="role-card__description">
+            Steady demand, with concentration in e-commerce and advertising verticals.
+            Pipeline engineering, data platform work, and large-scale ETL at MAANG
+            complexity.
+          </p>
+        </div>
+        <div class="role-card__bar">
+          <div class="role-card__bar-fill" style="width: 25%;"></div>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- Notable Absences -->
+    <div class="absences">
+      <p class="absences__label">Notable Absences</p>
+      <div class="absences__grid">
+        <div class="absence-item">
+          <p class="absence-item__title">QA &amp; Testing</p>
+          <p class="absence-item__value">&lt;2%</p>
+        </div>
+        <div class="absence-item">
+          <p class="absence-item__title">Enterprise Platforms</p>
+          <p class="absence-item__value">~3%</p>
+        </div>
+        <div class="absence-item">
+          <p class="absence-item__title">Frontend Development</p>
+          <p class="absence-item__value">~1%</p>
+        </div>
+        <div class="absence-item">
+          <p class="absence-item__title">Data Analytics &amp; BI</p>
+          <p class="absence-item__value">&lt;1%</p>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+</body>
+</html>

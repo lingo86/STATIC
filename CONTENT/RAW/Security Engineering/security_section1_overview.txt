@@ -1,0 +1,11 @@
+## What is Security Engineering?
+
+Security Engineering is the work of protecting software systems from being compromised. You build the defenses — authentication systems, encryption layers, access controls, security scanning pipelines — and you find the weaknesses before attackers do.
+
+The role sits across the entire software stack. You might be designing an identity system that controls who can access what. Or embedding security checks into CI/CD pipelines so vulnerabilities get caught before deployment. Or analyzing network traffic for intrusion attempts. Or reviewing application code for injection flaws and broken auth.
+
+The defining axis of this profile is **security domain** — identity, cloud/infrastructure, application, or network. Each domain requires a different knowledge base and different tooling, though the security mindset (think like an attacker, design like a defender) runs through all of them.
+
+**What this profile is *not*:** DevOps (which manages infrastructure and deployment — though DevSecOps blurs this line significantly), Backend Development (which builds application logic), or Systems Engineering (which works at the OS/kernel level). Security engineers work *across* these layers rather than owning any one of them. You're the person who makes sure what everyone else builds is hardened against attack.
+
+One characteristic of this profile: it skews experienced. Security requires understanding the systems you're protecting, which means most roles expect you to already know how software is built before you can learn how to secure it. Entry-level security roles exist but they're a small slice of the market.

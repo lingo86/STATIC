@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BarChart6 — Color-Banded Horizontal Bar Chart</title>
+  <link rel="stylesheet" href="profiles/components/design-tokens.css">
+  <style>
+    /* ============================================
+       BARCHART6 COMPONENT
+       Horizontal bar chart with right-aligned labels,
+       rounded colour-banded bars, percentage annotations,
+       and click-to-expand tag strips.
+       Source: Figma node 2:666
+       ============================================ */
+
+    .barchart6 *,
+    .barchart6 *::before,
+    .barchart6 *::after {
+      box-sizing: border-box;
+    }
+
+    .barchart6 {
+      width: 100%;
+    }
+
+    /* --- Section Header --- */
+    .barchart6__section-label {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 10.4px;
+      line-height: 18.72px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--color-accent-teal);
+      margin-bottom: 8px;
+    }
+
+    .barchart6__heading {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 40px;
+      line-height: 72px;
+      color: var(--color-text-primary);
+      margin: 0 0 8px;
+    }
+
+    .barchart6__desc {
+      font-family: var(--font-heading);
+      font-weight: 300;
+      font-size: 16px;
+      line-height: 28.8px;
+      color: var(--color-text-secondary);
+      margin: 0 0 32px;
+      max-width: 800px;
+    }
+
+    /* --- Rows Container --- */
+    .barchart6__rows {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+    }
+
+    /* --- Row wrapper (bar + expandable tags) --- */
+    .barchart6__row-wrapper {
+      width: 100%;
+    }
+
+    /* --- Bar Row --- */
+    .barchart6__row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 8px;
+      height: 40.3px;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: background 0.12s ease;
+      user-select: none;
+    }
+
+    .barchart6__row:hover {
+      background: rgba(26, 107, 107, 0.04);
+    }
+
+    .barchart6__row-wrapper--expanded .barchart6__row {
+      background: rgba(26, 107, 107, 0.06);
+    }
+
+    /* --- Label (right-aligned) --- */
+    .barchart6__label {
+      width: 180px;
+      flex-shrink: 0;
+      font-family: var(--font-heading);
+      font-weight: 400;
+      font-size: 14.4px;
+      line-height: 25.92px;
+      color: var(--color-text-primary);
+      text-align: right;
+    }
+
+    /* --- Bar Track --- */
+    .barchart6__track {
+      flex: 1;
+      min-width: 0;
+      height: 20px;
+      background: rgba(26, 107, 107, 0.04);
+      border-radius: 3px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* --- Bar Fill --- */
+    .barchart6__fill {
+      height: 100%;
+      border-radius: 3px;
+      transition: width 0.5s ease, opacity 0.15s ease;
+    }
+
+    .barchart6__row:hover .barchart6__fill {
+      opacity: 0.85;
+    }
+
+    /* Band colours */
+    .barchart6__fill--very-high { background-color: var(--color-accent-teal); }
+    .barchart6__fill--high      { background-color: #4a6741; }
+    .barchart6__fill--mid       { background-color: #b5654a; }
+    .barchart6__fill--low       { background-color: #8a9a7e; }
+    .barchart6__fill--very-low  { background-color: #c9a961; }
+
+    /* --- Percentage --- */
+    .barchart6__pct {
+      width: 42px;
+      flex-shrink: 0;
+      font-family: var(--font-mono);
+      font-weight: 500;
+      font-size: 10.4px;
+      line-height: 18.72px;
+      color: var(--color-text-secondary);
+    }
+
+    /* --- Expandable Tag Strip --- */
+    .barchart6__tags-panel {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, opacity 0.25s ease;
+      opacity: 0;
+    }
+
+    .barchart6__row-wrapper--expanded .barchart6__tags-panel {
+      opacity: 1;
+    }
+
+    .barchart6__tags-inner {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 6px 8px 10px 200px;
+    }
+
+    .barchart6__tag {
+      background: rgba(26, 107, 107, 0.08);
+      border: 0.8px solid rgba(26, 107, 107, 0.2);
+      padding: 4px 10px;
+      font-family: var(--font-mono);
+      font-weight: 400;
+      font-size: 10.4px;
+      line-height: 18.72px;
+      color: var(--color-accent-teal);
+      white-space: nowrap;
+      border-radius: 2px;
+    }
+
+    /* --- Responsive --- */
+    @media (max-width: 899px) {
+      .barchart6__heading {
+        font-size: 32px;
+        line-height: 56px;
+      }
+      .barchart6__label {
+        width: 140px;
+        font-size: 13px;
+      }
+      .barchart6__tags-inner {
+        padding-left: 158px;
+      }
+    }
+
+    @media (max-width: 599px) {
+      .barchart6__heading {
+        font-size: 26px;
+        line-height: 44px;
+      }
+      .barchart6__label {
+        width: 100px;
+        font-size: 11.5px;
+      }
+      .barchart6__row {
+        gap: 8px;
+        padding: 0 4px;
+      }
+      .barchart6__pct {
+        width: 36px;
+        font-size: 9.6px;
+      }
+      .barchart6__tags-inner {
+        padding-left: 112px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .barchart6__fill,
+      .barchart6__row,
+      .barchart6__tags-panel {
+        transition: none;
+      }
+    }
+
+
+    /* ============================================
+       PREVIEW SCAFFOLD
+       ============================================ */
+    .preview-body {
+      font-family: var(--font-heading);
+      background: var(--color-bg);
+      color: var(--color-text-primary);
+      margin: 0;
+    }
+
+    .preview-content {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--content-padding);
+    }
+
+    .preview-label {
+      font-family: var(--font-mono);
+      font-size: var(--text-label);
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--color-accent-teal);
+      margin-bottom: var(--space-sm);
+    }
+
+    .preview-heading {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: var(--text-h3);
+      color: var(--color-text-primary);
+      margin-bottom: var(--space-lg);
+    }
+  </style>
+</head>
+<body class="preview-body">
+
+  <main class="preview-content" aria-label="Component preview">
+    <p class="preview-label">Design System · Component</p>
+    <h1 class="preview-heading">BarChart6 — Color-Banded Horizontal Bars</h1>
+
+    <!--
+      ============================================================
+      BARCHART6 COMPONENT — begin copy from here
+      ============================================================
+      Source: Figma node 2:666
+
+      Usage:
+      1. Edit BARCHART6_DATA in the <script> to supply rows.
+      2. Each row: label, percent, band, and tags array.
+      3. Bands: "very-high" (teal), "high" (olive),
+         "mid" (terra cotta), "low" (sage), "very-low" (gold).
+      4. Click any bar row to expand its tag strip below.
+         Click again (or click another row) to collapse.
+      5. Tags animate in, subsequent rows push down gently.
+      ============================================================
+    -->
+    <div class="barchart6" id="barchart6" data-node-id="2:666">
+      <p class="barchart6__section-label"></p>
+      <h2 class="barchart6__heading"></h2>
+      <p class="barchart6__desc"></p>
+      <div class="barchart6__rows"></div>
+    </div>
+    <!-- ============================================================
+      BARCHART6 COMPONENT — end copy
+      ============================================================ -->
+
+  </main>
+
+  <script>
+    /* ===========================================================
+       BARCHART6 — DATA + RENDERER
+       ===========================================================
+       Edit BARCHART6_DATA to repurpose the component.
+
+       Structure:
+         sectionLabel — uppercase overline text
+         heading      — large section heading
+         description  — paragraph below heading
+         rows         — ordered list of row objects, each with:
+           label   — right-aligned row name
+           percent — numeric value (0–100)
+           band    — colour tier: very-high | high | mid | low | very-low
+           tags    — [ "Tag A", "Tag B", ... ] shown on expand
+       =========================================================== */
+    var BARCHART6_DATA = {
+      sectionLabel: 'Praxes et Principia',
+      heading: 'Cognitio Professionalis',
+      description: 'Fundamenta conceptualia et praxes methodologicae quae practitiones seniores a mere instrumentorum operatoribus distinguunt.',
+
+      rows: [
+        { label: 'Conceptus Primarii',        percent: 72.3, band: 'very-high', tags: ['Lorem Ipsum', 'Dolor Sit', 'Amet Consec', 'Adipiscing Elit', 'Sed Eiusmod'] },
+        { label: 'Praxes Operativae',         percent: 56.7, band: 'very-high', tags: ['Tempor Incidi', 'Labore Dolore', 'Magna Aliqua', 'Veniam Quis'] },
+        { label: 'Fundamenta Scientiae',      percent: 39.3, band: 'very-high', tags: ['Nostrud Exerc', 'Ullamco Laboris', 'Nisi Aliquip'] },
+        { label: 'Technicae Linguisticae',    percent: 34.0, band: 'very-high', tags: ['Commodo Conseq', 'Duis Aute', 'Irure Dolor'] },
+        { label: 'Technicae Analyticae',      percent: 26.7, band: 'high', tags: ['Reprehenderit', 'Voluptate Velit', 'Esse Cillum'] },
+        { label: 'Programmatio',              percent: 25.4, band: 'high', tags: ['Fugiat Nulla', 'Pariatur Except', 'Sint Occaecat'] },
+        { label: 'Paradigmata Exemplaria',    percent: 24.2, band: 'high', tags: ['Cupidatat Non', 'Proident Sunt'] },
+        { label: 'Canales Datorum',           percent: 22.4, band: 'high', tags: ['Culpa Qui', 'Officia Deserunt', 'Mollit Anim'] },
+        { label: 'Architecturae Profundae',   percent: 19.9, band: 'mid', tags: ['Laborum Dolor', 'Amet Consect'] },
+        { label: 'Statistica et Mathesis',    percent: 19.6, band: 'mid', tags: ['Adipiscing Elit', 'Sed Eiusmod', 'Tempor Incidi'] },
+        { label: 'Visio Computatralis',       percent: 18.1, band: 'mid', tags: ['Labore Dolore', 'Magna Aliqua'] },
+        { label: 'Designum Systematum',       percent: 17.9, band: 'mid', tags: ['Veniam Quis', 'Nostrud Exerc', 'Ullamco Labor'] },
+        { label: 'Integratio Continua',       percent: 16.4, band: 'low', tags: ['Nisi Aliquip', 'Commodo Conseq'] },
+        { label: 'Analysis Datorum',          percent: 15.1, band: 'low', tags: ['Duis Aute', 'Irure Dolor'] },
+        { label: 'Praxes Evolutionis',        percent: 14.1, band: 'low', tags: ['Reprehenderit', 'Voluptate Velit'] },
+        { label: 'Operationes Dev',           percent: 11.8, band: 'low', tags: ['Esse Cillum', 'Fugiat Nulla'] },
+        { label: 'Architectura',              percent: 11.8, band: 'very-low', tags: ['Pariatur Except', 'Sint Occaecat'] },
+        { label: 'Agilis',                    percent: 10.3, band: 'very-low', tags: ['Cupidatat Non'] },
+        { label: 'Observabilitas',            percent: 8.8,  band: 'very-low', tags: ['Proident Sunt', 'Culpa Qui'] },
+        { label: 'Vox et Sonus',              percent: 7.6,  band: 'very-low', tags: ['Officia Deserunt'] }
+      ]
+    };
+
+    /* --- Renderer ------------------------------------------------ */
+    (function () {
+      var root     = document.getElementById('barchart6');
+      var data     = BARCHART6_DATA;
+      var rowsEl   = root.querySelector('.barchart6__rows');
+
+      /* Header */
+      root.querySelector('.barchart6__section-label').textContent = data.sectionLabel;
+      root.querySelector('.barchart6__heading').textContent = data.heading;
+      root.querySelector('.barchart6__desc').textContent = data.description;
+
+      /* Find max percent for proportional scaling */
+      var maxPct = 0;
+      data.rows.forEach(function (r) {
+        if (r.percent > maxPct) maxPct = r.percent;
+      });
+      if (maxPct === 0) maxPct = 100;
+
+      /* Track currently expanded wrapper */
+      var expandedWrapper = null;
+
+      /* Render rows */
+      data.rows.forEach(function (rowData) {
+        /* Wrapper: contains bar row + expandable tags panel */
+        var wrapper = document.createElement('div');
+        wrapper.className = 'barchart6__row-wrapper';
+
+        /* Bar row */
+        var row = document.createElement('div');
+        row.className = 'barchart6__row';
+
+        var label = document.createElement('div');
+        label.className = 'barchart6__label';
+        label.textContent = rowData.label;
+
+        var track = document.createElement('div');
+        track.className = 'barchart6__track';
+
+        var fill = document.createElement('div');
+        fill.className = 'barchart6__fill barchart6__fill--' + rowData.band;
+        var widthPct = (rowData.percent / maxPct) * 100;
+        fill.style.width = widthPct + '%';
+        track.appendChild(fill);
+
+        var pct = document.createElement('div');
+        pct.className = 'barchart6__pct';
+        pct.textContent = rowData.percent + '%';
+
+        row.appendChild(label);
+        row.appendChild(track);
+        row.appendChild(pct);
+
+        /* Tags panel (expandable) */
+        var panel = document.createElement('div');
+        panel.className = 'barchart6__tags-panel';
+
+        var inner = document.createElement('div');
+        inner.className = 'barchart6__tags-inner';
+
+        (rowData.tags || []).forEach(function (tagText) {
+          var tag = document.createElement('span');
+          tag.className = 'barchart6__tag';
+          tag.textContent = tagText;
+          inner.appendChild(tag);
+        });
+
+        panel.appendChild(inner);
+
+        /* Click handler */
+        row.addEventListener('click', function () {
+          var isExpanded = wrapper.classList.contains('barchart6__row-wrapper--expanded');
+
+          /* Collapse currently open (if different) */
+          if (expandedWrapper && expandedWrapper !== wrapper) {
+            collapseWrapper(expandedWrapper);
+          }
+
+          if (isExpanded) {
+            collapseWrapper(wrapper);
+            expandedWrapper = null;
+          } else {
+            expandWrapper(wrapper, panel);
+            expandedWrapper = wrapper;
+          }
+        });
+
+        wrapper.appendChild(row);
+        wrapper.appendChild(panel);
+        rowsEl.appendChild(wrapper);
+      });
+
+      function expandWrapper(wrapper, panel) {
+        wrapper.classList.add('barchart6__row-wrapper--expanded');
+        /* Measure natural height then animate to it */
+        var inner = panel.querySelector('.barchart6__tags-inner');
+        var targetHeight = inner.scrollHeight;
+        panel.style.maxHeight = targetHeight + 'px';
+      }
+
+      function collapseWrapper(wrapper) {
+        wrapper.classList.remove('barchart6__row-wrapper--expanded');
+        var panel = wrapper.querySelector('.barchart6__tags-panel');
+        panel.style.maxHeight = '0';
+      }
+    }());
+  </script>
+
+</body>
+</html>

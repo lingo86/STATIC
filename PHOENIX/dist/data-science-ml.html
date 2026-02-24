@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Science & ML — Career Intelligence | Ingrid</title>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="design-tokens.css">
+  <link rel="stylesheet" href="atoms.css">
+  <style>
+    /* === SHELL STYLES === */
+    .site-header {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.1rem var(--content-padding);
+      background: var(--white); border-bottom: 1px solid var(--ink);
+      box-shadow: var(--shadow-header);
+      transition: padding var(--ease-slow);
+    }
+    .site-header.scrolled { padding: 0.6rem var(--content-padding); }
+    .site-title { font-family: var(--font-prose); font-weight: 700; font-size: 1.5rem; color: var(--ink); }
+    .site-title .dot { color: var(--signal); }
+    .breadcrumb { font-family: var(--font-system); font-size: 0.7rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ink-light); }
+    .page-wrap { max-width: var(--max-width); margin: 0 auto; padding: 0 var(--content-padding) var(--space-3xl); }
+    .fragment { margin-bottom: var(--space-3xl); }
+    .fragment:last-child { margin-bottom: 0; }
+    .site-footer { max-width: var(--max-width); margin: 0 auto; padding: 0 var(--content-padding) var(--space-2xl); font-family: var(--font-system); font-size: 0.7rem; color: var(--ink-light); letter-spacing: 0.5px; text-align: center; }
+    .site-footer .deco-line { width: 100px; height: 2px; background: linear-gradient(to right, transparent, var(--signal), transparent); margin: 0 auto var(--space-xl); }
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity var(--ease-reveal), transform var(--ease-reveal); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      * { transition-duration: 0s !important; animation-duration: 0s !important; }
+    }
+    @media (max-width: 899px) {
+      .site-header { padding: 0.8rem var(--space-xl); }
+      .page-wrap { padding: 0 var(--space-xl) var(--space-2xl); }
+    }
+    @media (max-width: 599px) {
+      .site-header { padding: 0.6rem var(--space-md); }
+      .site-title { font-size: 1.3rem; }
+      .page-wrap { padding: 0 var(--space-md) var(--space-xl); }
+    }
+
+    /* === COMPONENT STYLES (auto-collected) === */
+    /* --- prose-block --- */
+    /* ============================================
+       04 · PROSE BLOCK
+       Long-form text with optional blockquotes.
+       No structural layout — just flowing prose.
+       Has optional section/subsection header.
+       ============================================ */
+
+    .prose-block {
+      max-width: var(--narrow-max);
+      margin: 0 auto;
+    }
+
+    .prose-block__body {
+      font-family: var(--font-prose);
+      font-weight: 300;
+      font-size: var(--text-body);
+      line-height: var(--leading-body);
+      color: var(--ink);
+    }
+
+    .prose-block__body p {
+      margin-bottom: var(--space-lg);
+    }
+
+    .prose-block__body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose-block__body strong {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .prose-block__body em {
+      font-style: italic;
+      color: var(--ink-light);
+    }
+
+    /* --- Blockquote --- */
+    .prose-block__pullquote {
+      margin: var(--space-2xl) 0;
+      padding: var(--space-lg) 0 var(--space-lg) var(--space-xl);
+      border-left: 3px solid var(--signal);
+    }
+
+    .prose-block__pullquote-text {
+      font-family: var(--font-prose);
+      font-weight: 400;
+      font-size: 1.35rem;
+      line-height: var(--leading-snug);
+      color: var(--ink);
+      font-style: italic;
+    }
+
+    .prose-block__pullquote-cite {
+      display: block;
+      margin-top: var(--space-sm);
+      font-family: var(--font-system);
+      font-weight: 400;
+      font-size: var(--text-tag);
+      letter-spacing: 1px;
+      color: var(--ink-light);
+      font-style: normal;
+    }
+
+    /* --- Responsive --- */
+    @media (max-width: 599px) {
+      .prose-block__pullquote { padding-left: var(--space-lg); margin: var(--space-xl) 0; }
+      .prose-block__pullquote-text { font-size: 1.15rem; }
+    }
+
+    /* --- sticky-intro-stack --- */
+    /* ============================================
+       05 · STICKY INTRO STACK
+       Two-column: sticky left prose column +
+       scrolling right card stack.
+       Cards use the "anatomy card" style — rounded
+       rect with overline label sitting on the border.
+       ============================================ */
+
+    .sticky-intro {
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .sticky-intro__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-3xl);
+      align-items: start;
+    }
+
+    /* --- Left column: sticky prose --- */
+    .sticky-intro__left {
+      position: sticky;
+      top: 120px;
+    }
+
+    .sticky-intro__tagline {
+      font-family: var(--font-prose);
+      font-weight: 300;
+      font-size: var(--text-body);
+      line-height: var(--leading-body);
+      color: var(--ink-light);
+      margin-bottom: var(--space-xl);
+    }
+
+    .sticky-intro__tagline strong {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .sticky-intro__note {
+      font-family: var(--font-system);
+      font-weight: 300;
+      font-size: var(--text-tag);
+      line-height: 1.7;
+      color: var(--ink-light);
+      border-left: 2px solid var(--sepia);
+      padding-left: var(--space-md);
+    }
+
+    /* --- Right column: scrolling card stack --- */
+    .sticky-intro__cards {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+    }
+
+    /* ============================================
+       ANATOMY CARD
+       Rounded rect with overline label sitting
+       on the top border. Matches original exactly.
+       ============================================ */
+
+    .anatomy-card {
+      position: relative;
+      background: var(--white);
+      border: 1.6px solid var(--sepia);
+      border-radius: var(--radius-xl);          /* 16px */
+      padding: var(--space-xl);                 /* 32px */
+    }
+
+    /* ---- Overline: sits ON the top border ---- */
+    .anatomy-card__overline {
+      position: absolute;
+      top: -9.6px;
+      left: 24px;
+      background: var(--parchment);             /* cuts through the border */
+      padding: 0 10px;
+      font-family: var(--font-system);
+      font-weight: 600;
+      font-size: var(--text-overline);          /* ~0.6rem / 9.6px */
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      line-height: 1.8;
+      white-space: nowrap;
+    }
+
+    /* Overline color variants */
+    .anatomy-card__overline--signal { color: var(--signal); }
+    .anatomy-card__overline--moss   { color: var(--moss); }
+    .anatomy-card__overline--sage   { color: var(--sage); }
+    .anatomy-card__overline--rust   { color: var(--rust); }
+    .anatomy-card__overline--gold   { color: var(--gold); }
+
+    /* ---- Card heading ---- */
+    .anatomy-card__heading {
+      font-family: var(--font-prose);
+      font-weight: 700;
+      font-size: var(--text-h3);
+      line-height: 1.3;
+      color: var(--ink);
+      margin-bottom: var(--space-sm);
+      padding-top: 6px;                         /* clear of overline */
+    }
+
+    /* ---- Card description ---- */
+    .anatomy-card__desc {
+      font-family: var(--font-prose);
+      font-weight: 300;
+      font-size: var(--text-body-sm);
+      line-height: var(--leading-body);
+      color: var(--ink-light);
+      margin-bottom: var(--space-lg);
+    }
+
+    /* ---- Tags inside card ---- */
+    .anatomy-card__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    /* --- Responsive --- */
+    @media (max-width: 899px) {
+      .sticky-intro__grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-xl);
+      }
+      .sticky-intro__left {
+        position: static;
+      }
+      .anatomy-card {
+        border-radius: 12px;
+      }
+      .anatomy-card__overline {
+        top: -8px;
+        left: 20px;
+        font-size: 0.55rem;
+      }
+    }
+
+    @media (max-width: 599px) {
+      .anatomy-card {
+        padding: var(--space-lg);
+        border-radius: 10px;
+      }
+      .anatomy-card__overline {
+        top: -7px;
+        left: 16px;
+      }
+    }
+
+    /* --- annotated-bar-rows --- */
+    /* ============================================
+       15 · ANNOTATED BAR ROWS
+       Rows with label | gradient bar | description.
+       Optional breakdown tags per row.
+       (Merged from BarChart2 + BarChart3)
+       ============================================ */
+
+    .anno-bars {
+      max-width: var(--mid-max);
+      margin: 0 auto;
+    }
+
+    .anno-bars__list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    /* --- Row --- */
+    .anno-bars__row {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: var(--space-xl);
+      padding: var(--space-lg) 0;
+      border-bottom: var(--border-thin);
+      align-items: start;
+    }
+
+    .anno-bars__row:last-child { border-bottom: none; }
+
+    /* Left column: label + pct */
+    .anno-bars__left {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2xs);
+    }
+
+    .anno-bars__name {
+      font-family: var(--font-prose);
+      font-weight: 700;
+      font-size: var(--text-body);
+      color: var(--ink);
+      line-height: var(--leading-snug);
+    }
+
+    .anno-bars__pct {
+      font-family: var(--font-system);
+      font-weight: 600;
+      font-size: var(--text-tag);
+      color: var(--signal);
+      letter-spacing: 0.5px;
+    }
+
+    /* Right column: bar + description + tags */
+    .anno-bars__right {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .anno-bars__bar {
+      width: 100%;
+      height: 8px;
+      background: var(--parchment);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+      border: 1px solid var(--sepia);
+    }
+
+    .anno-bars__bar-fill {
+      height: 100%;
+      background: linear-gradient(to right, var(--signal), var(--moss));
+      border-radius: var(--radius-full);
+    }
+
+    .anno-bars__desc {
+      font-family: var(--font-prose);
+      font-weight: 300;
+      font-size: var(--text-body-sm);
+      line-height: var(--leading-body);
+      color: var(--ink-light);
+    }
+
+    /* Optional breakdown tags */
+    .anno-bars__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2xs);
+    }
+
+    /* --- Responsive --- */
+    @media (max-width: 899px) {
+      .anno-bars__row { grid-template-columns: 140px 1fr; gap: var(--space-md); }
+    }
+    @media (max-width: 599px) {
+      .anno-bars__row { grid-template-columns: 1fr; gap: var(--space-sm); }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <span class="site-title">ingrid<span class="dot">.</span>fyi</span>
+  <span class="breadcrumb"></span>
+</header>
+
+<div class="page-wrap">
+<div class="fragment" data-component="prose-block" id="data-science-ml-intro">
+
+<!-- DATA:BEGIN
+{
+  "heading": {
+    "label": "What is",
+    "title": "Data Science & ML"
+  },
+  "body": [
+    {
+      "type": "p",
+      "content": "Data Science & ML is the work of building systems that learn from data — classification models, recommendation engines, language understanding, image recognition, generative AI. You take raw data, extract patterns, and turn those patterns into something a product can use."
+    },
+    {
+      "type": "p",
+      "content": "The role spans a wide spectrum. On one end, you're doing classical statistics — feature engineering, regression, A/B testing. On the other, you're training deep neural networks or fine-tuning large language models. What connects it all: you write code (mostly Python), you work with data (lots of it), and you produce models that make predictions or generate outputs."
+    },
+    {
+      "type": "p",
+      "content": "Your upstream dependency is the data engineering team (they build the pipelines that feed you clean data). Your downstream consumers are product teams (who integrate your models into user-facing features) and business teams (who use your analysis for decisions). In some companies, you own the full loop from data to deployment. In others, ML engineers handle the production side while you focus on experimentation."
+    },
+    {
+      "type": "pullquote",
+      "content": "This profile is in flux. A year ago, Classical ML dominated. Today, GenAI/LLM roles make up a third of the market and growing. The skillset is shifting under your feet."
+    },
+    {
+      "type": "p",
+      "content": "<strong>What this profile is <em>not</em>:</strong> AI & LLM Applications (which focuses on building products <em>around</em> AI, often without training models), Data Engineering (which builds the data infrastructure you depend on), or Data Analytics & BI (which focuses on reporting and dashboards rather than predictive modeling). The rough distinction with AI & LLM Applications: if you're training or fine-tuning models, you're in DS & ML. If you're wiring up API calls to foundation models and building application logic around them, you're in AI & LLM."
+    }
+  ]
+}
+DATA:END -->
+
+<!-- RENDERED:BEGIN -->
+<div class="section-heading reveal">
+  <div class="section-heading__top-row">
+    <span class="section-heading__label">What is</span>
+  </div>
+  <h2 class="section-heading__title">Data Science &amp; ML</h2>
+</div>
+
+<div class="prose-block reveal">
+  <div class="prose-block__body">
+    <p>
+      Data Science & ML is the work of building systems that learn from data — classification models, recommendation engines, language understanding, image recognition, generative AI. You take raw data, extract patterns, and turn those patterns into something a product can use.
+    </p>
+    <p>
+      The role spans a wide spectrum. On one end, you're doing classical statistics — feature engineering, regression, A/B testing. On the other, you're training deep neural networks or fine-tuning large language models. What connects it all: you write code (mostly Python), you work with data (lots of it), and you produce models that make predictions or generate outputs.
+    </p>
+    <p>
+      Your upstream dependency is the data engineering team (they build the pipelines that feed you clean data). Your downstream consumers are product teams (who integrate your models into user-facing features) and business teams (who use your analysis for decisions). In some companies, you own the full loop from data to deployment. In others, ML engineers handle the production side while you focus on experimentation.
+    </p>
+
+    <blockquote class="prose-block__pullquote">
+      <p class="prose-block__pullquote-text">
+        This profile is in flux. A year ago, Classical ML dominated. Today, GenAI/LLM roles make up a third of the market and growing. The skillset is shifting under your feet.
+      </p>
+    </blockquote>
+    <p>
+      <strong>What this profile is <em>not</em>:</strong> AI & LLM Applications (which focuses on building products <em>around</em> AI, often without training models), Data Engineering (which builds the data infrastructure you depend on), or Data Analytics & BI (which focuses on reporting and dashboards rather than predictive modeling). The rough distinction with AI & LLM Applications: if you're training or fine-tuning models, you're in DS & ML. If you're wiring up API calls to foundation models and building application logic around them, you're in AI & LLM.
+    </p>
+  </div>
+</div>
+<!-- RENDERED:END -->
+
+</div>
+
+<div class="fragment" data-component="sticky-intro-stack" id="data-science-ml-specializations">
+
+<!-- DATA:BEGIN
+{
+  "heading": {
+    "label": "Specializations",
+    "title": "Specializations Within Data Science & ML",
+    "desc": "Six lanes, split by ML domain. The top two are in a near dead-heat, with four smaller specializations carving out distinct niches."
+  },
+  "tagline": "<strong>The takeaway:</strong> Classical ML and GenAI are the two main lanes, and they require different skill profiles. Classical ML rewards statistical depth, feature engineering, and domain knowledge. GenAI rewards familiarity with foundation models, fine-tuning workflows, and the rapidly evolving LLM toolchain. NLP sits between them. CV has a deceptive entry-level bulge — lots of freshers have CV skills, but the job market for it is smaller than it appears.",
+  "note": "If you're a fresher, note that entry-level roles are more evenly distributed across lanes than senior roles — the market hasn't decided what it wants from junior DS hires yet.",
+  "cards": [
+    {
+      "overline_style": "signal",
+      "overline": "35.6% · Largest Lane",
+      "heading": "Classical ML / Stats",
+      "description": "The \"traditional\" data science work that existed well before the GenAI wave. Dominates at junior (38.7%), senior (38.8%), and staff (42.9%) levels. The staff-level peak says: the most senior DS roles still value statistical rigor and classical methods over hype. Companies still need people who can build a fraud detection model or a recommendation engine without reaching for a transformer.",
+      "tags": [
+        {
+          "label": "Scikit-learn",
+          "style": "signal-fill"
+        },
+        {
+          "label": "Feature Engineering",
+          "style": "outline"
+        },
+        {
+          "label": "Time Series",
+          "style": "outline"
+        },
+        {
+          "label": "Recommendation Systems",
+          "style": "outline"
+        }
+      ]
+    },
+    {
+      "overline_style": "moss",
+      "overline": "33.0% · Fastest-Growing",
+      "heading": "GenAI / LLM Applications",
+      "description": "Neck and neck with classical ML, and the fastest-growing lane. Peaks at mid level (36.6%) and senior (35.3%). At entry level, only 21.1% — companies aren't yet hiring freshers specifically for GenAI DS work at scale. Unlike the AI &amp; LLM Applications profile, these roles expect you to understand model internals, fine-tuning, and ML fundamentals — not just API integration.",
+      "tags": [
+        {
+          "label": "RAG",
+          "style": "moss-fill"
+        },
+        {
+          "label": "Fine-tuning",
+          "style": "moss-fill"
+        },
+        {
+          "label": "LangChain",
+          "style": "outline"
+        },
+        {
+          "label": "Prompt Engineering",
+          "style": "outline"
+        }
+      ]
+    },
+    {
+      "overline_style": "sage",
+      "overline": "15.5% · Pre-LLM Language",
+      "heading": "NLP / NLU",
+      "description": "Text analytics, named entity recognition, semantic search. Still significant at 15–16% across mid, senior, and staff. Many production NLP systems aren't LLM-based — they're custom models trained on domain-specific text data. Search ranking, document classification, sentiment analysis. This lane predates GenAI and coexists with it.",
+      "tags": [
+        {
+          "label": "HuggingFace",
+          "style": "sage-fill"
+        },
+        {
+          "label": "NER",
+          "style": "outline"
+        },
+        {
+          "label": "Semantic Search",
+          "style": "outline"
+        }
+      ]
+    },
+    {
+      "overline_style": "rust",
+      "overline": "10.7% · Academic Favourite",
+      "heading": "Computer Vision",
+      "description": "The largest lane at entry level (28.9%), then drops to 5.9% at senior. CV is heavily taught in academic ML programs — the \"hello world\" of deep learning. But the production CV market in India is relatively small, concentrated in automotive, manufacturing, and surveillance. The entry-level bulge reflects supply (what people learn) more than demand (what companies need at scale).",
+      "tags": [
+        {
+          "label": "OpenCV",
+          "style": "rust-fill"
+        },
+        {
+          "label": "CNNs",
+          "style": "outline"
+        },
+        {
+          "label": "Image Processing",
+          "style": "outline"
+        }
+      ]
+    },
+    {
+      "overline_style": "gold",
+      "overline": "3.0% · Niche",
+      "heading": "Speech & Audio",
+      "description": "Speech recognition, signal processing, text-to-speech. Peaks slightly at entry (5.3%) and mid (4.1%). Tied to companies building voice interfaces, transcription services, or regional-language speech products. Requires specialized signal processing knowledge that most general DS curricula don't cover.",
+      "tags": [
+        {
+          "label": "Speech Recognition",
+          "style": "gold-fill"
+        },
+        {
+          "label": "Signal Processing",
+          "style": "outline"
+        },
+        {
+          "label": "TTS",
+          "style": "outline"
+        }
+      ]
+    },
+    {
+      "overline_style": "sage",
+      "overline": "1.8% · Hardware Boundary",
+      "heading": "Edge / Embedded ML",
+      "description": "Model optimization for edge devices — optimizing models to run on phones, cameras, or industrial sensors. The smallest lane at under 2%, with knowledge that overlaps more with systems engineering than typical data science. A genuine niche with very few roles but very little competition.",
+      "tags": [
+        {
+          "label": "ONNX",
+          "style": "sage-fill"
+        },
+        {
+          "label": "CUDA",
+          "style": "outline"
+        },
+        {
+          "label": "IoT",
+          "style": "outline"
+        }
+      ]
+    }
+  ]
+}
+DATA:END -->
+
+<!-- RENDERED:BEGIN -->
+<div class="section-heading reveal">
+  <div class="section-heading__top-row">
+    <span class="section-heading__label">Specializations</span>
+  </div>
+  <h2 class="section-heading__title">Specializations Within Data Science &amp; ML</h2>
+  <p class="section-heading__desc">
+    Six lanes, split by ML domain. The top two are in a near dead-heat, with four smaller specializations carving out distinct niches.
+  </p>
+</div>
+
+<div class="sticky-intro">
+  <div class="sticky-intro__grid">
+
+    <div class="sticky-intro__left reveal">
+      <p class="sticky-intro__tagline">
+        <strong>The takeaway:</strong> Classical ML and GenAI are the two main lanes, and they require different skill profiles. Classical ML rewards statistical depth, feature engineering, and domain knowledge. GenAI rewards familiarity with foundation models, fine-tuning workflows, and the rapidly evolving LLM toolchain. NLP sits between them. CV has a deceptive entry-level bulge — lots of freshers have CV skills, but the job market for it is smaller than it appears.
+      </p>
+      <p class="sticky-intro__note">
+        If you're a fresher, note that entry-level roles are more evenly distributed across lanes than senior roles — the market hasn't decided what it wants from junior DS hires yet.
+      </p>
+    </div>
+
+    <div class="sticky-intro__cards">
+
+      <article class="anatomy-card reveal" role="listitem">
+        <span class="anatomy-card__overline anatomy-card__overline--signal">35.6% · Largest Lane</span>
+        <h3 class="anatomy-card__heading">Classical ML / Stats</h3>
+        <p class="anatomy-card__desc">
+          The "traditional" data science work that existed well before the GenAI wave. Dominates at junior (38.7%), senior (38.8%), and staff (42.9%) levels. The staff-level peak says: the most senior DS roles still value statistical rigor and classical methods over hype. Companies still need people who can build a fraud detection model or a recommendation engine without reaching for a transformer.
+        </p>
+        <div class="anatomy-card__tags">
+          <span class="tag tag--signal-fill">Scikit-learn</span>
+          <span class="tag tag--outline">Feature Engineering</span>
+          <span class="tag tag--outline">Time Series</span>
+          <span class="tag tag--outline">Recommendation Systems</span>
+        </div>
+      </article>
+
+      <article class="anatomy-card reveal" role="listitem">
+        <span class="anatomy-card__overline anatomy-card__overline--moss">33.0% · Fastest-Growing</span>
+        <h3 class="anatomy-card__heading">GenAI / LLM Applications</h3>
+        <p class="anatomy-card__desc">
+          Neck and neck with classical ML, and the fastest-growing lane. Peaks at mid level (36.6%) and senior (35.3%). At entry level, only 21.1% — companies aren't yet hiring freshers specifically for GenAI DS work at scale. Unlike the AI &amp; LLM Applications profile, these roles expect you to understand model internals, fine-tuning, and ML fundamentals — not just API integration.
+        </p>
+        <div class="anatomy-card__tags">
+          <span class="tag tag--moss-fill">RAG</span>
+          <span class="tag tag--moss-fill">Fine-tuning</span>
+          <span class="tag tag--outline">LangChain</span>
+          <span class="tag tag--outline">Prompt Engineering</span>
+        </div>
+      </article>
+
+      <article class="anatomy-card reveal" role="listitem">
+        <span class="anatomy-card__overline anatomy-card__overline--sage">15.5% · Pre-LLM Language</span>
+        <h3 class="anatomy-card__heading">NLP / NLU</h3>
+        <p class="anatomy-card__desc">
+          Text analytics, named entity recognition, semantic search. Still significant at 15–16% across mid, senior, and staff. Many production NLP systems aren't LLM-based — they're custom models trained on domain-specific text data. Search ranking, document classification, sentiment analysis. This lane predates GenAI and coexists with it.
+        </p>
+        <div class="anatomy-card__tags">
+          <span class="tag tag--sage-fill">HuggingFace</span>
+          <span class="tag tag--outline">NER</span>
+          <span class="tag tag--outline">Semantic Search</span>
+        </div>
+      </article>
+
+      <article class="anatomy-card reveal" role="listitem">
+        <span class="anatomy-card__overline anatomy-card__overline--rust">10.7% · Academic Favourite</span>
+        <h3 class="anatomy-card__heading">Computer Vision</h3>
+        <p class="anatomy-card__desc">
+          The largest lane at entry level (28.9%), then drops to 5.9% at senior. CV is heavily taught in academic ML programs — the "hello world" of deep learning. But the production CV market in India is relatively small, concentrated in automotive, manufacturing, and surveillance. The entry-level bulge reflects supply (what people learn) more than demand (what companies need at scale).
+        </p>
+        <div class="anatomy-card__tags">
+          <span class="tag tag--rust-fill">OpenCV</span>
+          <span class="tag tag--outline">CNNs</span>
+          <span class="tag tag--outline">Image Processing</span>
+        </div>
+      </article>
+
+      <article class="anatomy-card reveal" role="listitem">
+        <span class="anatomy-card__overline anatomy-card__overline--gold">3.0% · Niche</span>
+        <h3 class="anatomy-card__heading">Speech &amp; Audio</h3>
+        <p class="anatomy-card__desc">
+          Speech recognition, signal processing, text-to-speech. Peaks slightly at entry (5.3%) and mid (4.1%). Tied to companies building voice interfaces, transcription services, or regional-language speech products. Requires specialized signal processing knowledge that most general DS curricula don't cover.
+        </p>
+        <div class="anatomy-card__tags">
+          <span class="tag tag--gold-fill">Speech Recognition</span>
+          <span class="tag tag--outline">Signal Processing</span>
+          <span class="tag tag--outline">TTS</span>
+        </div>
+      </article>
+
+      <article class="anatomy-card reveal" role="listitem">
+        <span class="anatomy-card__overline anatomy-card__overline--sage">1.8% · Hardware Boundary</span>
+        <h3 class="anatomy-card__heading">Edge / Embedded ML</h3>
+        <p class="anatomy-card__desc">
+          Model optimization for edge devices — optimizing models to run on phones, cameras, or industrial sensors. The smallest lane at under 2%, with knowledge that overlaps more with systems engineering than typical data science. A genuine niche with very few roles but very little competition.
+        </p>
+        <div class="anatomy-card__tags">
+          <span class="tag tag--sage-fill">ONNX</span>
+          <span class="tag tag--outline">CUDA</span>
+          <span class="tag tag--outline">IoT</span>
+        </div>
+      </article>
+
+    </div>
+
+  </div>
+</div>
+<!-- RENDERED:END -->
+
+</div>
+
+<div class="fragment" data-component="annotated-bar-rows" id="data-science-ml-auxiliary">
+
+<!-- DATA:BEGIN
+{
+  "heading": {
+    "numeral": "III",
+    "label": "Auxiliary Skills",
+    "title": "What Else They Want From You",
+    "desc": "Four skills are each expected by roughly half the market. The era of the \"Jupyter notebook data scientist\" is over — you're part researcher, part engineer, part infrastructure operator."
+  },
+  "items": [
+    {
+      "name": "MLOps & ML Infra",
+      "percentage": 59.1,
+      "description": "Not just build models but manage their lifecycle — training, experiment tracking, deploying to production, monitoring drift. Jumps from 26.3% at entry to 58.7% at junior.",
+      "tags": [
+        "MLflow",
+        "Kubeflow",
+        "SageMaker"
+      ]
+    },
+    {
+      "name": "Data Engineering Overlap",
+      "percentage": 52.5,
+      "description": "Handle ingestion, transformation, and storage yourself — nobody hands you a clean CSV. Grows from 31.6% at entry to 64.3% at staff.",
+      "tags": [
+        "Databases",
+        "ETL",
+        "Data Warehouses"
+      ]
+    },
+    {
+      "name": "Deep Learning Frameworks",
+      "percentage": 51.7,
+      "description": "Already 39.5% at entry level. Stays flat around 50-54% across all levels above entry. PyTorch has become dominant; TensorFlow is declining in new postings.",
+      "tags": [
+        "PyTorch",
+        "TensorFlow",
+        "Keras"
+      ]
+    },
+    {
+      "name": "Cloud & Containers",
+      "percentage": 50.8,
+      "description": "Peaks at senior (54.7%) but drops at staff (35.7%) — staff-level DS roles shift focus toward model architecture and team leadership. At entry, it's 28.9%.",
+      "tags": [
+        "AWS",
+        "Docker",
+        "Kubernetes"
+      ]
+    },
+    {
+      "name": "App Development",
+      "percentage": 27.7,
+      "description": "Build the application layer around your models — APIs, web interfaces, demo apps. Spikes at junior level (37.3%), suggesting many junior DS roles are \"build the whole thing\" positions.",
+      "tags": [
+        "Flask",
+        "FastAPI",
+        "React"
+      ]
+    },
+    {
+      "name": "Big Data Processing",
+      "percentage": 22.1,
+      "description": "Separates \"works with datasets that fit in memory\" from \"works with datasets that don't.\" Industry-dependent — fintech, telecom, and e-commerce.",
+      "tags": [
+        "Spark",
+        "PySpark",
+        "Hadoop"
+      ]
+    }
+  ]
+}
+DATA:END -->
+
+<!-- RENDERED:BEGIN -->
+<div class="section-heading reveal">
+  <div class="section-heading__top-row">
+    <span class="section-heading__numeral">III</span>
+    <span class="section-heading__label">Auxiliary Skills</span>
+  </div>
+  <h2 class="section-heading__title">What Else They Want From You</h2>
+  <p class="section-heading__desc">
+    Four skills are each expected by roughly half the market. The era of the &quot;Jupyter notebook data scientist&quot; is over — you&#x27;re part researcher, part engineer, part infrastructure operator.
+  </p>
+</div>
+
+<div class="anno-bars">
+  <div class="anno-bars__list">
+
+    <div class="anno-bars__row reveal">
+      <div class="anno-bars__left">
+        <span class="anno-bars__name">MLOps &amp; ML Infra</span>
+        <span class="anno-bars__pct">59.1%</span>
+      </div>
+      <div class="anno-bars__right">
+        <div class="anno-bars__bar"><div class="anno-bars__bar-fill" style="width:59.1%"></div></div>
+        <p class="anno-bars__desc">
+          Not just build models but manage their lifecycle — training, experiment tracking, deploying to production, monitoring drift. Jumps from 26.3% at entry to 58.7% at junior.
+        </p>
+        <div class="anno-bars__tags">
+          <span class="tag tag--outline">MLflow</span>
+          <span class="tag tag--outline">Kubeflow</span>
+          <span class="tag tag--outline">SageMaker</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="anno-bars__row reveal">
+      <div class="anno-bars__left">
+        <span class="anno-bars__name">Data Engineering Overlap</span>
+        <span class="anno-bars__pct">52.5%</span>
+      </div>
+      <div class="anno-bars__right">
+        <div class="anno-bars__bar"><div class="anno-bars__bar-fill" style="width:52.5%"></div></div>
+        <p class="anno-bars__desc">
+          Handle ingestion, transformation, and storage yourself — nobody hands you a clean CSV. Grows from 31.6% at entry to 64.3% at staff.
+        </p>
+        <div class="anno-bars__tags">
+          <span class="tag tag--outline">Databases</span>
+          <span class="tag tag--outline">ETL</span>
+          <span class="tag tag--outline">Data Warehouses</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="anno-bars__row reveal">
+      <div class="anno-bars__left">
+        <span class="anno-bars__name">Deep Learning Frameworks</span>
+        <span class="anno-bars__pct">51.7%</span>
+      </div>
+      <div class="anno-bars__right">
+        <div class="anno-bars__bar"><div class="anno-bars__bar-fill" style="width:51.7%"></div></div>
+        <p class="anno-bars__desc">
+          Already 39.5% at entry level. Stays flat around 50-54% across all levels above entry. PyTorch has become dominant; TensorFlow is declining in new postings.
+        </p>
+        <div class="anno-bars__tags">
+          <span class="tag tag--outline">PyTorch</span>
+          <span class="tag tag--outline">TensorFlow</span>
+          <span class="tag tag--outline">Keras</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="anno-bars__row reveal">
+      <div class="anno-bars__left">
+        <span class="anno-bars__name">Cloud &amp; Containers</span>
+        <span class="anno-bars__pct">50.8%</span>
+      </div>
+      <div class="anno-bars__right">
+        <div class="anno-bars__bar"><div class="anno-bars__bar-fill" style="width:50.8%"></div></div>
+        <p class="anno-bars__desc">
+          Peaks at senior (54.7%) but drops at staff (35.7%) — staff-level DS roles shift focus toward model architecture and team leadership. At entry, it&#x27;s 28.9%.
+        </p>
+        <div class="anno-bars__tags">
+          <span class="tag tag--outline">AWS</span>
+          <span class="tag tag--outline">Docker</span>
+          <span class="tag tag--outline">Kubernetes</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="anno-bars__row reveal">
+      <div class="anno-bars__left">
+        <span class="anno-bars__name">App Development</span>
+        <span class="anno-bars__pct">27.7%</span>
+      </div>
+      <div class="anno-bars__right">
+        <div class="anno-bars__bar"><div class="anno-bars__bar-fill" style="width:27.7%"></div></div>
+        <p class="anno-bars__desc">
+          Build the application layer around your models — APIs, web interfaces, demo apps. Spikes at junior level (37.3%), suggesting many junior DS roles are &quot;build the whole thing&quot; positions.
+        </p>
+        <div class="anno-bars__tags">
+          <span class="tag tag--outline">Flask</span>
+          <span class="tag tag--outline">FastAPI</span>
+          <span class="tag tag--outline">React</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="anno-bars__row reveal">
+      <div class="anno-bars__left">
+        <span class="anno-bars__name">Big Data Processing</span>
+        <span class="anno-bars__pct">22.1%</span>
+      </div>
+      <div class="anno-bars__right">
+        <div class="anno-bars__bar"><div class="anno-bars__bar-fill" style="width:22.1%"></div></div>
+        <p class="anno-bars__desc">
+          Separates &quot;works with datasets that fit in memory&quot; from &quot;works with datasets that don&#x27;t.&quot; Industry-dependent — fintech, telecom, and e-commerce.
+        </p>
+        <div class="anno-bars__tags">
+          <span class="tag tag--outline">Spark</span>
+          <span class="tag tag--outline">PySpark</span>
+          <span class="tag tag--outline">Hadoop</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+<!-- RENDERED:END -->
+
+</div>
+</div>
+
+<footer class="site-footer">
+  <div class="deco-line"></div>
+  <p></p>
+  <p style="margin-top:0.5rem">ingrid.fyi</p>
+</footer>
+
+<script>
+  /* === SHELL JS === */
+  /* Scroll reveal */
+  (function(){
+    var obs=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});
+    },{threshold:0.1,rootMargin:'0px 0px -32px 0px'});
+    document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el);});
+  }());
+  /* Header shrink */
+  window.addEventListener('scroll',function(){
+    document.getElementById('siteHeader').classList.toggle('scrolled',window.scrollY>50);
+  });
+
+  /* === COMPONENT JS (auto-collected) === */
+
+</script>
+
+</body>
+</html>

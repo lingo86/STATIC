@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>15 · Annotated Bar Rows</title>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="design-tokens.css">
+  <link rel="stylesheet" href="atoms.css">
+  <style>
+    /* ============================================
+       15 · ANNOTATED BAR ROWS
+       Rows with label | gradient bar | description.
+       Optional breakdown tags per row.
+       (Merged from BarChart2 + BarChart3)
+       ============================================ */
+
+    .anno-bars {
+      max-width: var(--mid-max);
+      margin: 0 auto;
+    }
+
+    .anno-bars__list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    /* --- Row --- */
+    .anno-bars__row {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: var(--space-xl);
+      padding: var(--space-lg) 0;
+      border-bottom: var(--border-thin);
+      align-items: start;
+    }
+
+    .anno-bars__row:last-child { border-bottom: none; }
+
+    /* Left column: label + pct */
+    .anno-bars__left {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2xs);
+    }
+
+    .anno-bars__name {
+      font-family: var(--font-prose);
+      font-weight: 700;
+      font-size: var(--text-body);
+      color: var(--ink);
+      line-height: var(--leading-snug);
+    }
+
+    .anno-bars__pct {
+      font-family: var(--font-system);
+      font-weight: 600;
+      font-size: var(--text-tag);
+      color: var(--signal);
+      letter-spacing: 0.5px;
+    }
+
+    /* Right column: bar + description + tags */
+    .anno-bars__right {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .anno-bars__bar {
+      width: 100%;
+      height: 8px;
+      background: var(--parchment);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+      border: 1px solid var(--sepia);
+    }
+
+    .anno-bars__bar-fill {
+      height: 100%;
+      background: linear-gradient(to right, var(--signal), var(--moss));
+      border-radius: var(--radius-full);
+    }
+
+    .anno-bars__desc {
+      font-family: var(--font-prose);
+      font-weight: 300;
+      font-size: var(--text-body-sm);
+      line-height: var(--leading-body);
+      color: var(--ink-light);
+    }
+
+    /* Optional breakdown tags */
+    .anno-bars__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2xs);
+    }
+
+
+    /* --- Responsive --- */
+    @media (max-width: 899px) {
+      .anno-bars__row { grid-template-columns: 140px 1fr; gap: var(--space-md); }
+    }
+    @media (max-width: 599px) {
+      .anno-bars__row { grid-template-columns: 1fr; gap: var(--space-sm); }
+    }
+
+
+    /* --- Preview scaffold --- */
+    .preview-wrap {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: var(--space-3xl) var(--content-padding);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="preview-wrap">
+
+    <div class="section-heading reveal">
+      <div class="section-heading__top-row">
+        <span class="section-heading__numeral">IX</span>
+        <span class="section-heading__label">Analysis</span>
+      </div>
+      <h2 class="section-heading__title">Praevalentia Annotata</h2>
+      <p class="section-heading__desc">
+        Singulae competentiae cum descriptione contextual et decomposition in sub-elementa.
+      </p>
+    </div>
+
+    <!-- ============================================================
+         ANNOTATED BAR ROWS — begin copy
+         ============================================================ -->
+    <div class="anno-bars">
+      <div class="anno-bars__list">
+
+        <div class="anno-bars__row reveal">
+          <div class="anno-bars__left">
+            <span class="anno-bars__name">Lorem Framework</span>
+            <span class="anno-bars__pct">82%</span>
+          </div>
+          <div class="anno-bars__right">
+            <div class="anno-bars__bar"><div class="anno-bars__bar-fill" style="width:82%"></div></div>
+            <p class="anno-bars__desc">
+              Praesent lacinia tortor nec magna varius at ultricies felis consectetur integer malesuada nisl vel posuere sapien.
+            </p>
+            <div class="anno-bars__tags">
+              <span class="tag tag--outline">Structura</span>
+              <span class="tag tag--outline">Componentum</span>
+              <span class="tag tag--outline">Routatio</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="anno-bars__row reveal">
+          <div class="anno-bars__left">
+            <span class="anno-bars__name">Ipsum Biblioteca</span>
+            <span class="anno-bars__pct">67%</span>
+          </div>
+          <div class="anno-bars__right">
+            <div class="anno-bars__bar"><div class="anno-bars__bar-fill" style="width:67%"></div></div>
+            <p class="anno-bars__desc">
+              Donec euismod velit vel libero pretium nec fermentum ipsum tempus etiam convallis mauris.
+            </p>
+            <div class="anno-bars__tags">
+              <span class="tag tag--outline">Status</span>
+              <span class="tag tag--outline">Effectus</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="anno-bars__row reveal">
+          <div class="anno-bars__left">
+            <span class="anno-bars__name">Dolor Instrumentum</span>
+            <span class="anno-bars__pct">43%</span>
+          </div>
+          <div class="anno-bars__right">
+            <div class="anno-bars__bar"><div class="anno-bars__bar-fill" style="width:43%"></div></div>
+            <p class="anno-bars__desc">
+              Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae porttitor.
+            </p>
+          </div>
+        </div>
+
+        <div class="anno-bars__row reveal">
+          <div class="anno-bars__left">
+            <span class="anno-bars__name">Amet Utilitas</span>
+            <span class="anno-bars__pct">29%</span>
+          </div>
+          <div class="anno-bars__right">
+            <div class="anno-bars__bar"><div class="anno-bars__bar-fill" style="width:29%"></div></div>
+            <p class="anno-bars__desc">
+              Curabitur porttitor ante vel eros bibendum tincidunt suspendisse potenti cras dignissim.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <!-- ============================================================
+         ANNOTATED BAR ROWS — end copy
+         ============================================================ -->
+
+  </div>
+
+  <script>
+    (function () {
+      var obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+      }, { threshold: 0.1, rootMargin: '0px 0px -32px 0px' });
+      document.querySelectorAll('.reveal').forEach(function (el) { obs.observe(el); });
+    }());
+  </script>
+
+</body>
+</html>

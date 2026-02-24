@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BarChart3</title>
+  <link rel="stylesheet" href="profiles/components/design-tokens.css">
+  <style>
+    /* ============================================
+       BARCHART3 COMPONENT
+       Two-column horizontal bar chart:
+       Left: Category name + teal percentage
+       Right: Gradient bar + description below
+       Source: Figma node 13:485
+       ============================================ */
+
+    .barchart3 *,
+    .barchart3 *::before,
+    .barchart3 *::after {
+      box-sizing: border-box;
+    }
+
+    .barchart3 {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      width: 100%;
+    }
+
+    /* --- Row --- */
+    .barchart3__row {
+      display: flex;
+      align-items: flex-start;
+      gap: 32px;
+      width: 100%;
+    }
+
+    /* --- Left Column: Label + Percentage --- */
+    .barchart3__left {
+      width: 200px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      padding-top: 4px;
+    }
+
+    .barchart3__name {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 17.6px;
+      line-height: 28px;
+      color: var(--color-text-primary);
+      flex: 1;
+      min-width: 0;
+    }
+
+    .barchart3__pct {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 14.4px;
+      line-height: 28px;
+      color: var(--color-accent-teal);
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    /* --- Right Column: Bar + Description --- */
+    .barchart3__right {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Bar track */
+    .barchart3__track {
+      width: 100%;
+      height: 28px;
+      background: rgba(26, 107, 107, 0.06);
+      border: 0.8px solid rgba(26, 107, 107, 0.10);
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Gradient fill — teal to sage */
+    .barchart3__fill {
+      height: 100%;
+      background: linear-gradient(to right, #1a6b6b, #8a9a7e);
+      transition: width 0.5s ease;
+    }
+
+    /* Description text below bar */
+    .barchart3__desc {
+      font-family: var(--font-heading);
+      font-weight: 300;
+      font-size: 13.6px;
+      line-height: 21.76px;
+      color: var(--color-text-secondary);
+      margin: 0;
+    }
+
+    /* --- Responsive --- */
+    @media (max-width: 899px) {
+      .barchart3__row {
+        gap: 20px;
+      }
+      .barchart3__left {
+        width: 160px;
+      }
+      .barchart3__name {
+        font-size: 15.2px;
+      }
+    }
+
+    @media (max-width: 599px) {
+      .barchart3__row {
+        flex-direction: column;
+        gap: 8px;
+      }
+      .barchart3__left {
+        width: 100%;
+      }
+      .barchart3__right {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .barchart3__fill {
+        transition: none;
+      }
+    }
+
+
+    /* ============================================
+       PREVIEW SCAFFOLD
+       ============================================ */
+    .preview-body {
+      font-family: var(--font-heading);
+      background: var(--color-bg);
+      color: var(--color-text-primary);
+      margin: 0;
+    }
+
+    .preview-content {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--content-padding);
+    }
+
+    .preview-label {
+      font-family: var(--font-mono);
+      font-size: var(--text-label);
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--color-accent-teal);
+      margin-bottom: var(--space-sm);
+    }
+
+    .preview-heading {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: var(--text-h3);
+      color: var(--color-text-primary);
+      margin-bottom: var(--space-lg);
+    }
+  </style>
+</head>
+<body class="preview-body">
+
+  <main class="preview-content" aria-label="Component preview">
+    <p class="preview-label">Design System · Component</p>
+    <h1 class="preview-heading">BarChart3 — Two-Column Horizontal Bars</h1>
+
+    <!--
+      ============================================================
+      BARCHART3 COMPONENT — begin copy from here
+      ============================================================
+      Source: Figma node 13:485
+
+      Usage:
+      1. Edit BARCHART3_DATA in the <script> to supply rows.
+      2. Each row: name, percent, and description.
+      3. Left column shows name + teal percentage.
+         Right column shows a gradient bar (teal→sage)
+         with description text underneath.
+      ============================================================
+    -->
+    <div class="barchart3" id="barchart3" data-node-id="13:485"></div>
+    <!-- ============================================================
+      BARCHART3 COMPONENT — end copy
+      ============================================================ -->
+
+  </main>
+
+  <script>
+    /* ===========================================================
+       BARCHART3 — DATA + RENDERER
+       ===========================================================
+       Edit BARCHART3_DATA to repurpose the component.
+
+       Structure:
+         rows — ordered list of row objects, each with:
+           name        — category label (bold, left column)
+           percent     — numeric value (0–100)
+           description — text shown below the bar
+       =========================================================== */
+    var BARCHART3_DATA = {
+      rows: [
+        {
+          name: 'Infrastructura Nubis',
+          percent: 94,
+          description: 'Fundamentum omnium systematum modernorum. Paene universaliter requisitum in omnibus gradibus.'
+        },
+        {
+          name: 'Architectura Datorum',
+          percent: 55,
+          description: 'Plus quam dimidium positionum hanc capacitatem requirit. Crescit cum senioritate.'
+        },
+        {
+          name: 'Securitas Operativa',
+          percent: 38,
+          description: 'Praesentia stabilis trans omnes gradus. Momentum criticum in systematibus productionalibus.'
+        },
+        {
+          name: 'Automatizatio',
+          percent: 12,
+          description: 'Requisitum selectivum. Plerumque in positionibus mediis et senioribus apparet.'
+        },
+        {
+          name: 'Observabilitas',
+          percent: 8,
+          description: 'Capacitas emergentes quae momentum crescens habet in systematibus distributis.'
+        },
+        {
+          name: 'Conformitas',
+          percent: 4,
+          description: 'Rara sed critica. Praecipue in industriis regulatis invenitur.'
+        },
+        {
+          name: 'Experimentatio',
+          percent: 3,
+          description: 'Minima praesentia. Reservata positionibus specialisatis et investigationis.'
+        }
+      ]
+    };
+
+    /* --- Renderer ------------------------------------------------ */
+    (function () {
+      var root = document.getElementById('barchart3');
+      var rows = BARCHART3_DATA.rows;
+
+      rows.forEach(function (rowData) {
+        var row = document.createElement('div');
+        row.className = 'barchart3__row';
+
+        /* Left column */
+        var left = document.createElement('div');
+        left.className = 'barchart3__left';
+
+        var name = document.createElement('span');
+        name.className = 'barchart3__name';
+        name.textContent = rowData.name;
+
+        var pct = document.createElement('span');
+        pct.className = 'barchart3__pct';
+        pct.textContent = rowData.percent + '%';
+
+        left.appendChild(name);
+        left.appendChild(pct);
+
+        /* Right column */
+        var right = document.createElement('div');
+        right.className = 'barchart3__right';
+
+        var track = document.createElement('div');
+        track.className = 'barchart3__track';
+
+        var fill = document.createElement('div');
+        fill.className = 'barchart3__fill';
+        var widthPct = rowData.percent > 0 ? Math.max(rowData.percent, 2) : 0;
+        fill.style.width = widthPct + '%';
+
+        track.appendChild(fill);
+
+        var desc = document.createElement('p');
+        desc.className = 'barchart3__desc';
+        desc.textContent = rowData.description;
+
+        right.appendChild(track);
+        right.appendChild(desc);
+
+        row.appendChild(left);
+        row.appendChild(right);
+        root.appendChild(row);
+      });
+    }());
+  </script>
+
+</body>
+</html>

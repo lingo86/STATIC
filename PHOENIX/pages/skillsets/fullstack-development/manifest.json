@@ -1,0 +1,20 @@
+{
+  "page_id": "skillset-fullstack",
+  "title": "Fullstack Development Skills — Career Intelligence | Ingrid",
+  "breadcrumb": "",
+  "footer_stats": "",
+
+  "components_used": [
+    "hero-centered",
+    "filtered-taxonomy-browser",
+    "tabbed-heatmap-matrix",
+    "keyed-insight-list"
+  ],
+
+  "fragments": [
+    "fragments/overview.html",
+    "fragments/skill-knowledge-data.html",
+    "fragments/distribution-data.html",
+    "fragments/observations.html"
+  ]
+}

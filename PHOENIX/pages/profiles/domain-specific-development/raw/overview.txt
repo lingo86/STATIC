@@ -1,0 +1,11 @@
+## What is Domain-Specific Development?
+
+Domain-Specific Development is a catch-all profile for software engineering roles where the *industry context* matters as much as the technical stack. You're a software engineer, but you're building in a domain — fintech, healthcare, gaming, CAD/simulation, content platforms — where you need specialized knowledge beyond general engineering.
+
+The day-to-day looks like backend or fullstack development in most cases. You're writing Java, Python, or C#, working with databases and APIs. But the difference is that the business logic is non-trivial. A fintech developer needs to understand payment flows, settlement cycles, and regulatory compliance. A healthcare developer works with clinical data standards (HL7/FHIR) and HIPAA constraints. A game developer needs to understand rendering pipelines and physics engines.
+
+Here's the honest nuance: more than half of this profile (56.3%) is actually general software engineers who happen to work at domain-specific companies — no specialized domain skills required, just industry context. The other half is genuinely domain-specialized, where you can't do the job without knowing the vertical.
+
+**What this profile is *not*:** A standalone career path in the way Frontend or Backend is. It's a modifier on top of general engineering skills. You don't "become" a domain-specific developer — you become a software engineer who develops deep expertise in a particular industry over time.
+
+The strategic question for freshers isn't whether to enter this profile, but whether to enter a *domain* early and build expertise there, or stay generalist and specialize later. Both paths work; the tradeoffs are about depth vs. flexibility.

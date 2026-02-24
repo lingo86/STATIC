@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generalist Software Engineer � Career Intelligence | Ingrid</title>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="design-tokens.css">
+  <link rel="stylesheet" href="atoms.css">
+  <style>
+    /* === SHELL STYLES === */
+    .site-header {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.1rem var(--content-padding);
+      background: var(--white); border-bottom: 1px solid var(--ink);
+      box-shadow: var(--shadow-header);
+      transition: padding var(--ease-slow);
+    }
+    .site-header.scrolled { padding: 0.6rem var(--content-padding); }
+    .site-title { font-family: var(--font-prose); font-weight: 700; font-size: 1.5rem; color: var(--ink); }
+    .site-title .dot { color: var(--signal); }
+    .breadcrumb { font-family: var(--font-system); font-size: 0.7rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ink-light); }
+    .page-wrap { max-width: var(--max-width); margin: 0 auto; padding: 0 var(--content-padding) var(--space-3xl); }
+    .fragment { margin-bottom: var(--space-3xl); }
+    .fragment:last-child { margin-bottom: 0; }
+    .site-footer { max-width: var(--max-width); margin: 0 auto; padding: 0 var(--content-padding) var(--space-2xl); font-family: var(--font-system); font-size: 0.7rem; color: var(--ink-light); letter-spacing: 0.5px; text-align: center; }
+    .site-footer .deco-line { width: 100px; height: 2px; background: linear-gradient(to right, transparent, var(--signal), transparent); margin: 0 auto var(--space-xl); }
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity var(--ease-reveal), transform var(--ease-reveal); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      * { transition-duration: 0s !important; animation-duration: 0s !important; }
+    }
+    @media (max-width: 899px) {
+      .site-header { padding: 0.8rem var(--space-xl); }
+      .page-wrap { padding: 0 var(--space-xl) var(--space-2xl); }
+    }
+    @media (max-width: 599px) {
+      .site-header { padding: 0.6rem var(--space-md); }
+      .site-title { font-size: 1.3rem; }
+      .page-wrap { padding: 0 var(--space-md) var(--space-xl); }
+    }
+
+    /* === COMPONENT STYLES (auto-collected) === */
+    /* --- prose-block --- */
+    /* ============================================
+       04 � PROSE BLOCK
+       Long-form text with optional blockquotes.
+       No structural layout � just flowing prose.
+       Has optional section/subsection header.
+       ============================================ */
+
+    .prose-block {
+      max-width: var(--narrow-max);
+      margin: 0 auto;
+    }
+
+    .prose-block__body {
+      font-family: var(--font-prose);
+      font-weight: 300;
+      font-size: var(--text-body);
+      line-height: var(--leading-body);
+      color: var(--ink);
+    }
+
+    .prose-block__body p {
+      margin-bottom: var(--space-lg);
+    }
+
+    .prose-block__body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose-block__body strong {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .prose-block__body em {
+      font-style: italic;
+      color: var(--ink-light);
+    }
+
+    /* --- Blockquote --- */
+    .prose-block__pullquote {
+      margin: var(--space-2xl) 0;
+      padding: var(--space-lg) 0 var(--space-lg) var(--space-xl);
+      border-left: 3px solid var(--signal);
+    }
+
+    .prose-block__pullquote-text {
+      font-family: var(--font-prose);
+      font-weight: 400;
+      font-size: 1.35rem;
+      line-height: var(--leading-snug);
+      color: var(--ink);
+      font-style: italic;
+    }
+
+    .prose-block__pullquote-cite {
+      display: block;
+      margin-top: var(--space-sm);
+      font-family: var(--font-system);
+      font-weight: 400;
+      font-size: var(--text-tag);
+      letter-spacing: 1px;
+      color: var(--ink-light);
+      font-style: normal;
+    }
+
+    /* --- Responsive --- */
+    @media (max-width: 599px) {
+      .prose-block__pullquote { padding-left: var(--space-lg); margin: var(--space-xl) 0; }
+      .prose-block__pullquote-text { font-size: 1.15rem; }
+    }
+
+    /* --- sticky-intro-stack --- */
+    /* ============================================
+       05 � STICKY INTRO STACK
+       Two-column: sticky left prose column +
+       scrolling right card stack.
+       Cards use the "anatomy card" style � rounded
+       rect with overline label sitting on the border.
+       ============================================ */
+
+    .sticky-intro {
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .sticky-intro__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-3xl);
+      align-items: start;
+    }
+
+    /* --- Left column: sticky prose --- */
+    .sticky-intro__left {
+      position: sticky;
+      top: 120px;
+    }
+
+    .sticky-intro__tagline {
+      font-family: var(--font-prose);
+      font-weight: 300;
+      font-size: var(--text-body);
+      line-height: var(--leading-body);
+      color: var(--ink-light);
+      margin-bottom: var(--space-xl);
+    }
+
+    .sticky-intro__tagline strong {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .sticky-intro__note {
+      font-family: var(--font-system);
+      font-weight: 300;
+      font-size: var(--text-tag);
+      line-height: 1.7;
+      color: var(--ink-light);
+      border-left: 2px solid var(--sepia);
+      padding-left: var(--space-md);
+    }
+
+    /* --- Right column: scrolling card stack --- */
+    .sticky-intro__cards {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+    }
+
+    /* ============================================
+       ANATOMY CARD
+       Rounded rect with overline label sitting
+       on the top border. Matches original exactly.
+       ============================================ */
+
+    .anatomy-card {
+      position: relative;
+      background: var(--white);
+      border: 1.6px solid var(--sepia);
+      border-radius: var(--radius-xl);          /* 16px */
+      padding: var(--space-xl);                 /* 32px */
+    }
+
+    /* ---- Overline: sits ON the top border ---- */
+    .anatomy-card__overline {
+      position: absolute;
+      top: -9.6px;
+      left: 24px;
+      background: var(--parchment);             /* cuts through the border */
+      padding: 0 10px;
+      font-family: var(--font-system);
+      font-weight: 600;
+      font-size: var(--text-overline);          /* ~0.6rem / 9.6px */
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      line-height: 1.8;
+      white-space: nowrap;
+    }
+
+    /* Overline color variants */
+    .anatomy-card__overline--signal { color: var(--signal); }
+    .anatomy-card__overline--moss   { color: var(--moss); }
+    .anatomy-card__overline--sage   { color: var(--sage); }
+    .anatomy-card__overline--rust   { color: var(--rust); }
+    .anatomy-card__overline--gold   { color: var(--gold); }
+
+    /* ---- Card heading ---- */
+    .anatomy-card__heading {
+      font-family: var(--font-prose);
+      font-weight: 700;
+      font-size: var(--text-h3);
+      line-height: 1.3;
+      color: var(--ink);
+      margin-bottom: var(--space-sm);
+      padding-top: 6px;                         /* clear of overline */
+    }
+
+    /* ---- Card description ---- */
+    .anatomy-card__desc {
+      font-family: var(--font-prose);
+      font-weight: 300;
+      font-size: var(--text-body-sm);
+      line-height: var(--leading-body);
+      color: var(--ink-light);
+      margin-bottom: var(--space-lg);
+    }
+
+    /* ---- Tags inside card ---- */
+    .anatomy-card__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    /* --- Responsive --- */
+    @media (max-width: 899px) {
+      .sticky-intro__grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-xl);
+      }
+      .sticky-intro__left {
+        position: static;
+      }
+      .anatomy-card {
+        border-radius: 12px;
+      }
+      .anatomy-card__overline {
+        top: -8px;
+        left: 20px;
+        font-size: 0.55rem;
+      }
+    }
+
+    @media (max-width: 599px) {
+      .anatomy-card {
+        padding: var(--space-lg);
+        border-radius: 10px;
+      }
+      .anatomy-card__overline {
+        top: -7px;
+        left: 16px;
+      }
+    }
+
+    /* --- annotated-bar-rows --- */
+    /* ============================================
+       15 � ANNOTATED BAR ROWS
+       Rows with label | gradient bar | description.
+       Optional breakdown tags per row.
+       (Merged from BarChart2 + BarChart3)
+       ============================================ */
+
+    .anno-bars {
+      max-width: var(--mid-max);
+      margin: 0 auto;
+    }
+
+    .anno-bars__list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    /* --- Row --- */
+    .anno-bars__row {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: var(--space-xl);
+      padding: var(--space-lg) 0;
+      border-bottom: var(--border-thin);
+      align-items: start;
+    }
+
+    .anno-bars__row:last-child { border-bottom: none; }
+
+    /* Left column: label + pct */
+    .anno-bars__left {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2xs);
+    }
+
+    .anno-bars__name {
+      font-family: var(--font-prose);
+      font-weight: 700;
+      font-size: var(--text-body);
+      color: var(--ink);
+      line-height: var(--leading-snug);
+    }
+
+    .anno-bars__pct {
+      font-family: var(--font-system);
+      font-weight: 600;
+      font-size: var(--text-tag);
+      color: var(--signal);
+      letter-spacing: 0.5px;
+    }
+
+    /* Right column: bar + description + tags */
+    .anno-bars__right {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .anno-bars__bar {
+      width: 100%;
+      height: 8px;
+      background: var(--parchment);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+      border: 1px solid var(--sepia);
+    }
+
+    .anno-bars__bar-fill {
+      height: 100%;
+      background: linear-gradient(to right, var(--signal), var(--moss));
+      border-radius: var(--radius-full);
+    }
+
+    .anno-bars__desc {
+      font-family: var(--font-prose);
+      font-weight: 300;
+      font-size: var(--text-body-sm);
+      line-height: var(--leading-body);
+      color: var(--ink-light);
+    }
+
+    /* Optional breakdown tags */
+    .anno-bars__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2xs);
+    }
+
+    /* --- Responsive --- */
+    @media (max-width: 899px) {
+      .anno-bars__row { grid-template-columns: 140px 1fr; gap: var(--space-md); }
+    }
+    @media (max-width: 599px) {
+      .anno-bars__row { grid-template-columns: 1fr; gap: var(--space-sm); }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <span class="site-title">ingrid<span class="dot">.</span>fyi</span>
+  <span class="breadcrumb"></span>
+</header>
+
+<div class="page-wrap">
+<div class="fragment" data-component="prose-block" id="generalist-software-engineer-intro">
+
+  <div class="section-heading reveal">
+    <div class="section-heading__top-row">
+      <span class="section-heading__label">What is</span>
+    </div>
+    <h2 class="section-heading__title">Generalist / Software Engineer</h2>
+  </div>
+
+  <div class="prose-block reveal">
+    <div class="prose-block__body">
+      <p>
+        This is the "none of the above" profile. Generalist Software Engineer captures roles that don't commit to a specific technology stack, framework, or domain. The job posting says "Software Engineer" and lists CS fundamentals, system design, agile, SDLC — but doesn't go deep enough into any ecosystem to be classified as Backend, Frontend, Fullstack, or anything else.
+      </p>
+      <p>
+        There are two ways to read this profile, and both are real.
+      </p>
+      <p>
+        <strong>The optimistic read:</strong> These are companies hiring for problem-solving ability and engineering maturity, not for a specific tool. They want engineers who can adapt, learn on the job, and be deployed across teams. Some of the best engineering organizations hire this way — they'll figure out where to place you after you join.
+      </p>
+      <p>
+        <strong>The pragmatic read:</strong> Many of these postings are vague because the company hasn't thought clearly about what they need. The job description is a generic template. The skills listed are "everything and nothing." This is especially common at service companies and body-shopping firms that hire engineers as fungible resources and assign them to client projects later.
+      </p>
+
+      <blockquote class="prose-block__pullquote">
+        <p class="prose-block__pullquote-text">
+          This is not a career destination. Nobody aspires to be a "generalist" at year 10. It's a starting position — common at entry and junior levels — that you're expected to grow out of as you develop depth in a specific area.
+        </p>
+      </blockquote>
+
+      <p>
+        The strategic question isn't whether to <em>enter</em> this profile (you might not have a choice — many campus placements land here), but how quickly you <em>exit</em> it by building real depth in a specialization.
+      </p>
+    </div>
+  </div>
+
+</div>
+
+<div class="fragment" data-component="sticky-intro-stack" id="generalist-swe-specializations">
+
+  <div class="section-heading reveal">
+    <div class="section-heading__top-row">
+      <span class="section-heading__label">Specializations</span>
+    </div>
+    <h2 class="section-heading__title">Specializations Within Generalist / Software Engineer</h2>
+    <p class="section-heading__desc">
+      "Specializations" is a generous word here. These are leanings — faint signals in otherwise unspecialized postings. Four variants, none of which constitute a real technology commitment.
+    </p>
+  </div>
+
+  <div class="sticky-intro">
+    <div class="sticky-intro__grid">
+
+      <div class="sticky-intro__left reveal">
+        <p class="sticky-intro__tagline">
+          <strong>The takeaway:</strong> These aren't real specializations — they're shadows of specializations. The profile is defined by what it lacks (stack commitment) more than what it has. If you land in a generalist role, pay close attention to what you actually work on in the first 6 months. That's your real specialization forming, regardless of what the job title says.
+        </p>
+        <p class="sticky-intro__note">
+          Push to get assigned to a specific stack or team rather than floating across projects — that's how generalist turns into a real career trajectory.
+        </p>
+      </div>
+
+      <div class="sticky-intro__cards">
+
+        <article class="anatomy-card reveal" role="listitem">
+          <span class="anatomy-card__overline anatomy-card__overline--signal">45.7% · True Generalist</span>
+          <h3 class="anatomy-card__heading">Process &amp; Knowledge-Centric</h3>
+          <p class="anatomy-card__desc">
+            SDLC, system design, debugging, testing methodology — no specific tech stack at all, pure process and methodology focus. These postings are about engineering discipline, not tool expertise. Dominant at every seniority level (35–48%). At entry level it's 34.9%, meaning about a third of entry-level generalist roles care about how you think about software, not what you code in.
+          </p>
+          <div class="anatomy-card__tags">
+            <span class="tag tag--signal-fill">SDLC</span>
+            <span class="tag tag--outline">System Design</span>
+            <span class="tag tag--outline">Testing Methodology</span>
+          </div>
+        </article>
+
+        <article class="anatomy-card reveal" role="listitem">
+          <span class="anatomy-card__overline anatomy-card__overline--moss">21.5% · Shallow Stack Signal</span>
+          <h3 class="anatomy-card__heading">App-Development-Leaning</h3>
+          <p class="anatomy-card__desc">
+            Some .NET, Java, React, or Angular signal — but too shallow for the posting to qualify as Backend, Frontend, or Fullstack. Think "knows Java" rather than "Java/Spring ecosystem engineer." Highest at entry (33.3%) and senior (26.5%). The posting is vague, but the actual work will likely lean toward a real stack once you're on the job.
+          </p>
+          <div class="anatomy-card__tags">
+            <span class="tag tag--moss-fill">.NET / Java</span>
+            <span class="tag tag--outline">React / Angular</span>
+          </div>
+        </article>
+
+        <article class="anatomy-card reveal" role="listitem">
+          <span class="anatomy-card__overline anatomy-card__overline--sage">19.0% · Infra-Adjacent</span>
+          <h3 class="anatomy-card__heading">Infrastructure-Leaning</h3>
+          <p class="anatomy-card__desc">
+            Some cloud, systems, database, or networking signal — but not enough to qualify as DevOps or Backend. Peaks at mid level (22.3%). The posting hints at infrastructure work but doesn't commit. You might end up doing DevOps-adjacent work, DBA work, or cloud ops.
+          </p>
+          <div class="anatomy-card__tags">
+            <span class="tag tag--sage-fill">Cloud</span>
+            <span class="tag tag--outline">Systems</span>
+            <span class="tag tag--outline">Database</span>
+          </div>
+        </article>
+
+        <article class="anatomy-card reveal" role="listitem">
+          <span class="anatomy-card__overline anatomy-card__overline--rust">10.8% · Consumer Product</span>
+          <h3 class="anatomy-card__heading">Mobile-Leaning</h3>
+          <p class="anatomy-card__desc">
+            Generic mobile mentions without platform depth. Has distinctive NLP and accessibility testing signals, suggesting it often appears in companies building consumer products with mobile and voice interfaces. Peaks at junior (14.7%) and staff (15.2%).
+          </p>
+          <div class="anatomy-card__tags">
+            <span class="tag tag--rust-fill">Mobile</span>
+            <span class="tag tag--outline">NLP</span>
+            <span class="tag tag--outline">Accessibility Testing</span>
+          </div>
+        </article>
+
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<div class="fragment" data-component="annotated-bar-rows" id="generalist-auxiliary">
+
+  <div class="section-heading reveal">
+    <div class="section-heading__top-row">
+      <span class="section-heading__numeral">III</span>
+      <span class="section-heading__label">Auxiliary Skills</span>
+    </div>
+    <h2 class="section-heading__title">What Else They Want From You</h2>
+    <p class="section-heading__desc">
+      The thinnest auxiliary profile of any engineering role. When a role doesn't commit to a stack, the auxiliary expectations are equally unspecific.
+    </p>
+  </div>
+
+  <div class="anno-bars">
+    <div class="anno-bars__list">
+
+      <div class="anno-bars__row reveal">
+        <div class="anno-bars__left">
+          <span class="anno-bars__name">Testing</span>
+          <span class="anno-bars__pct">61.6%</span>
+        </div>
+        <div class="anno-bars__right">
+          <div class="anno-bars__bar"><div class="anno-bars__bar-fill" style="width:61.6%"></div></div>
+          <p class="anno-bars__desc">
+            The highest testing auxiliary rate across any profile. Peaks at mid level (69.8%). When companies can't specify what technology you'll use, they fall back on "you should know how to test software."
+          </p>
+          <div class="anno-bars__tags">
+            <span class="tag tag--outline">Testing Frameworks</span>
+            <span class="tag tag--outline">QA</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="anno-bars__row reveal">
+        <div class="anno-bars__left">
+          <span class="anno-bars__name">AI / ML Awareness</span>
+          <span class="anno-bars__pct">19.3%</span>
+        </div>
+        <div class="anno-bars__right">
+          <div class="anno-bars__bar"><div class="anno-bars__bar-fill" style="width:19.3%"></div></div>
+          <p class="anno-bars__desc">
+            Not deep enough for Data Science or AI &amp; LLM Applications, but enough to signal awareness. Flat across seniority (15-21%). Reflects the post-2023 reality: even generalist postings now sprinkle in AI/ML.
+          </p>
+          <div class="anno-bars__tags">
+            <span class="tag tag--outline">AI/ML</span>
+            <span class="tag tag--outline">Awareness</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="anno-bars__row reveal">
+        <div class="anno-bars__left">
+          <span class="anno-bars__name">Project Management</span>
+          <span class="anno-bars__pct">19.0%</span>
+        </div>
+        <div class="anno-bars__right">
+          <div class="anno-bars__bar"><div class="anno-bars__bar-fill" style="width:19%"></div></div>
+          <p class="anno-bars__desc">
+            Grows from 4.8% at entry to 24.7% at senior. Senior generalist roles shade into tech lead and engineering manager territory, where project management tools become daily workspace.
+          </p>
+          <div class="anno-bars__tags">
+            <span class="tag tag--outline">Jira</span>
+            <span class="tag tag--outline">Confluence</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="anno-bars__row reveal">
+        <div class="anno-bars__left">
+          <span class="anno-bars__name">Version Control</span>
+          <span class="anno-bars__pct">13.4%</span>
+        </div>
+        <div class="anno-bars__right">
+          <div class="anno-bars__bar"><div class="anno-bars__bar-fill" style="width:13.4%"></div></div>
+          <p class="anno-bars__desc">
+            Only 13.4% explicitly call out Git — it's so fundamental that most don't bother listing it. Slight peaks at mid (16.3%) and staff (17.4%).
+          </p>
+          <div class="anno-bars__tags">
+            <span class="tag tag--outline">Git</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+</div>
+
+<footer class="site-footer">
+  <div class="deco-line"></div>
+  <p></p>
+  <p style="margin-top:0.5rem">ingrid.fyi</p>
+</footer>
+
+<script>
+  /* === SHELL JS === */
+  /* Scroll reveal */
+  (function(){
+    var obs=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});
+    },{threshold:0.1,rootMargin:'0px 0px -32px 0px'});
+    document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el);});
+  }());
+  /* Header shrink */
+  window.addEventListener('scroll',function(){
+    document.getElementById('siteHeader').classList.toggle('scrolled',window.scrollY>50);
+  });
+
+  /* === COMPONENT JS (auto-collected) === */
+
+</script>
+
+</body>
+</html>

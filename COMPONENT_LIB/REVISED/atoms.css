@@ -1,0 +1,305 @@
+/* ============================================
+   INGRID ATOMS
+   Smallest reusable pieces shared across all components.
+   Link this AFTER design-tokens.css.
+
+   Contents:
+     1. Tags (outline, filled, category-colored)
+     2. Badges (prevalence indicators)
+     3. Stat numbers (large display figures)
+     4. Dividers / Separators
+     5. Section label (taxonomic classifier)
+     6. Section heading (Roman numeral + title)
+     7. Subsection heading (Arabic numeral + title)
+   ============================================ */
+
+
+/* ============================================
+   1. TAGS
+   ============================================ */
+
+/* --- Base tag --- */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.75rem;
+  font-family: var(--font-system);
+  font-weight: 400;
+  font-size: var(--text-tag);
+  line-height: 1.5;
+  white-space: nowrap;
+  border-radius: var(--radius-sm);
+  transition: background var(--ease-default), color var(--ease-default), transform var(--ease-default);
+}
+
+/* --- Outline tag (default) --- */
+.tag--outline {
+  background: transparent;
+  border: 1px solid var(--sepia);
+  color: var(--ink-light);
+}
+
+/* --- Signal tag (teal) --- */
+.tag--signal {
+  background: var(--signal-light);
+  border: 1px solid var(--signal-glow);
+  color: var(--signal);
+}
+
+/* --- Category-colored filled tags --- */
+.tag--signal-fill { background: var(--signal);  color: var(--white); border: none; font-weight: 600; letter-spacing: 0.5px; }
+.tag--rust-fill   { background: var(--rust);    color: var(--white); border: none; font-weight: 600; letter-spacing: 0.5px; }
+.tag--moss-fill   { background: var(--moss);    color: var(--white); border: none; font-weight: 600; letter-spacing: 0.5px; }
+.tag--gold-fill   { background: var(--gold);    color: var(--white); border: none; font-weight: 600; letter-spacing: 0.5px; }
+.tag--ink-fill    { background: var(--ink);     color: var(--white); border: none; font-weight: 600; letter-spacing: 0.5px; }
+
+/* --- Rust outline tag (for auxiliary/secondary items) --- */
+.tag--rust {
+  background: transparent;
+  border: 1px solid var(--rust);
+  color: var(--rust);
+}
+
+/* --- Moss outline tag --- */
+.tag--moss {
+  background: transparent;
+  border: 1px solid var(--moss);
+  color: var(--moss);
+}
+
+/* --- Interactive hover (applied to tags with .tag--interactive) --- */
+.tag--interactive { cursor: pointer; }
+.tag--interactive:hover {
+  background: var(--signal);
+  color: var(--white);
+  border-color: var(--signal);
+  transform: translateY(-2px);
+}
+.tag--interactive:active {
+  transform: scale(0.97);
+}
+
+
+/* ============================================
+   2. BADGES
+   Small prevalence/priority indicators.
+   ============================================ */
+
+.badge {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-system);
+  font-weight: 600;
+  font-size: var(--text-overline);
+  line-height: 1.6;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.badge--very-high { background: rgba(26, 107, 107, 0.12);  color: var(--signal); }
+.badge--high      { background: rgba(74, 103, 65, 0.12);   color: var(--moss); }
+.badge--mid       { background: rgba(201, 169, 97, 0.15);  color: var(--gold); }
+.badge--low       { background: rgba(181, 101, 74, 0.12);  color: var(--rust); }
+.badge--very-low  { background: rgba(90, 82, 74, 0.08);    color: var(--ink-light); }
+
+
+/* ============================================
+   3. STAT NUMBERS
+   Large display figures for hero stats, coverage strips.
+   ============================================ */
+
+.stat {
+  font-family: var(--font-prose);
+  font-weight: 700;
+  font-size: var(--text-stat);
+  line-height: 1;
+  color: var(--signal);
+}
+
+.stat--ink {
+  color: var(--ink);
+}
+
+.stat--small {
+  font-size: 1.8rem;
+}
+
+.stat__label {
+  display: block;
+  font-family: var(--font-system);
+  font-weight: 300;
+  font-size: var(--text-label);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--ink-light);
+  margin-top: var(--space-2xs);
+}
+
+
+/* ============================================
+   4. DIVIDERS / SEPARATORS
+   ============================================ */
+
+/* Horizontal sepia line (default) */
+.divider {
+  width: 100%;
+  height: 1px;
+  background: var(--sepia);
+  border: none;
+  margin: var(--space-xl) 0;
+}
+
+/* Decorative gradient line (signal) */
+.divider--deco {
+  width: 100px;
+  height: 2px;
+  background: var(--gradient-deco);
+  margin: var(--space-2xl) auto;
+}
+
+/* Short accent line (used under category headers) */
+.divider--accent {
+  width: 40px;
+  height: 2px;
+  background: var(--moss);
+  margin: 0 0 var(--space-sm);
+}
+
+
+/* ============================================
+   5. SECTION LABEL
+   The "taxonomic classifier" — always above section headings.
+   ============================================ */
+
+.section-label {
+  font-family: var(--font-system);
+  font-weight: 600;
+  font-size: var(--text-label);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--signal);
+  line-height: 1.8;
+}
+
+
+/* ============================================
+   6. SECTION HEADING
+   Top-level: Roman numeral + label + title + optional description.
+   ============================================ */
+
+.section-heading {
+  padding: 0 0 var(--space-xl);
+  margin-bottom: var(--space-2xl);
+  border-bottom: 2px solid var(--sepia);
+}
+
+.section-heading__top-row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.section-heading__numeral {
+  font-family: var(--font-prose);
+  font-weight: 700;
+  font-size: var(--text-numeral);
+  line-height: 1;
+  color: var(--sepia);
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.section-heading__label {
+  font-family: var(--font-system);
+  font-weight: 600;
+  font-size: var(--text-label);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--signal);
+  line-height: 1.8;
+}
+
+.section-heading__title {
+  font-family: var(--font-prose);
+  font-weight: 700;
+  font-size: var(--text-h2);
+  line-height: var(--leading-heading);
+  color: var(--ink);
+  margin-bottom: var(--space-sm);
+}
+
+.section-heading__desc {
+  font-family: var(--font-prose);
+  font-weight: 300;
+  font-size: var(--text-body);
+  line-height: var(--leading-loose);
+  color: var(--ink-light);
+  max-width: 740px;
+}
+
+
+/* ============================================
+   7. SUBSECTION HEADING
+   Within a section: Arabic numeral + title + optional description.
+   Left border accent.
+   ============================================ */
+
+.subsection-heading {
+  padding-left: var(--space-lg);
+  border-left: var(--border-accent);
+  margin-bottom: var(--space-xl);
+}
+
+.subsection-heading__top-row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-2xs);
+}
+
+.subsection-heading__numeral {
+  font-family: var(--font-system);
+  font-weight: 600;
+  font-size: 0.7rem;
+  letter-spacing: 1.5px;
+  color: var(--signal);
+  flex-shrink: 0;
+}
+
+.subsection-heading__title {
+  font-family: var(--font-prose);
+  font-weight: 700;
+  font-size: var(--text-h3);
+  line-height: 1.3;
+  color: var(--ink);
+  margin-bottom: var(--space-xs);
+}
+
+.subsection-heading__desc {
+  font-family: var(--font-prose);
+  font-weight: 300;
+  font-size: var(--text-body-sm);
+  line-height: var(--leading-body);
+  color: var(--ink-light);
+  max-width: 640px;
+}
+
+
+/* ============================================
+   RESPONSIVE — ATOMS
+   ============================================ */
+
+@media (max-width: 899px) {
+  .section-heading__numeral { font-size: 2.25rem; }
+}
+
+@media (max-width: 599px) {
+  .section-heading { margin-bottom: var(--space-xl); padding-bottom: var(--space-lg); }
+  .section-heading__numeral { font-size: 1.75rem; }
+  .section-heading__top-row { gap: var(--space-xs); }
+  .subsection-heading { padding-left: var(--space-md); }
+  .tag { padding: 0.3rem 0.6rem; font-size: 0.68rem; }
+}

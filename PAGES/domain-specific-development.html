@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Domain-Specific Development � Career Intelligence | Ingrid</title>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="design-tokens.css">
+  <link rel="stylesheet" href="atoms.css">
+  <style>
+    /* === SHELL STYLES === */
+    .site-header {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.1rem var(--content-padding);
+      background: var(--white); border-bottom: 1px solid var(--ink);
+      box-shadow: var(--shadow-header);
+      transition: padding var(--ease-slow);
+    }
+    .site-header.scrolled { padding: 0.6rem var(--content-padding); }
+    .site-title { font-family: var(--font-prose); font-weight: 700; font-size: 1.5rem; color: var(--ink); }
+    .site-title .dot { color: var(--signal); }
+    .breadcrumb { font-family: var(--font-system); font-size: 0.7rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ink-light); }
+    .page-wrap { max-width: var(--max-width); margin: 0 auto; padding: 0 var(--content-padding) var(--space-3xl); }
+    .fragment { margin-bottom: var(--space-3xl); }
+    .fragment:last-child { margin-bottom: 0; }
+    .site-footer { max-width: var(--max-width); margin: 0 auto; padding: 0 var(--content-padding) var(--space-2xl); font-family: var(--font-system); font-size: 0.7rem; color: var(--ink-light); letter-spacing: 0.5px; text-align: center; }
+    .site-footer .deco-line { width: 100px; height: 2px; background: linear-gradient(to right, transparent, var(--signal), transparent); margin: 0 auto var(--space-xl); }
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity var(--ease-reveal), transform var(--ease-reveal); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      * { transition-duration: 0s !important; animation-duration: 0s !important; }
+    }
+    @media (max-width: 899px) {
+      .site-header { padding: 0.8rem var(--space-xl); }
+      .page-wrap { padding: 0 var(--space-xl) var(--space-2xl); }
+    }
+    @media (max-width: 599px) {
+      .site-header { padding: 0.6rem var(--space-md); }
+      .site-title { font-size: 1.3rem; }
+      .page-wrap { padding: 0 var(--space-md) var(--space-xl); }
+    }
+
+    /* === COMPONENT STYLES (auto-collected) === */
+    /* --- prose-block --- */
+    /* ============================================
+       04 � PROSE BLOCK
+       Long-form text with optional blockquotes.
+       No structural layout � just flowing prose.
+       Has optional section/subsection header.
+       ============================================ */
+
+    .prose-block {
+      max-width: var(--narrow-max);
+      margin: 0 auto;
+    }
+
+    .prose-block__body {
+      font-family: var(--font-prose);
+      font-weight: 300;
+      font-size: var(--text-body);
+      line-height: var(--leading-body);
+      color: var(--ink);
+    }
+
+    .prose-block__body p {
+      margin-bottom: var(--space-lg);
+    }
+
+    .prose-block__body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose-block__body strong {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .prose-block__body em {
+      font-style: italic;
+      color: var(--ink-light);
+    }
+
+    /* --- Blockquote --- */
+    .prose-block__pullquote {
+      margin: var(--space-2xl) 0;
+      padding: var(--space-lg) 0 var(--space-lg) var(--space-xl);
+      border-left: 3px solid var(--signal);
+    }
+
+    .prose-block__pullquote-text {
+      font-family: var(--font-prose);
+      font-weight: 400;
+      font-size: 1.35rem;
+      line-height: var(--leading-snug);
+      color: var(--ink);
+      font-style: italic;
+    }
+
+    .prose-block__pullquote-cite {
+      display: block;
+      margin-top: var(--space-sm);
+      font-family: var(--font-system);
+      font-weight: 400;
+      font-size: var(--text-tag);
+      letter-spacing: 1px;
+      color: var(--ink-light);
+      font-style: normal;
+    }
+
+    /* --- Responsive --- */
+    @media (max-width: 599px) {
+      .prose-block__pullquote { padding-left: var(--space-lg); margin: var(--space-xl) 0; }
+      .prose-block__pullquote-text { font-size: 1.15rem; }
+    }
+
+    /* --- sticky-intro-stack --- */
+    /* ============================================
+       05 � STICKY INTRO STACK
+       Two-column: sticky left prose column +
+       scrolling right card stack.
+       Cards use the "anatomy card" style � rounded
+       rect with overline label sitting on the border.
+       ============================================ */
+
+    .sticky-intro {
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .sticky-intro__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-3xl);
+      align-items: start;
+    }
+
+    /* --- Left column: sticky prose --- */
+    .sticky-intro__left {
+      position: sticky;
+      top: 120px;
+    }
+
+    .sticky-intro__tagline {
+      font-family: var(--font-prose);
+      font-weight: 300;
+      font-size: var(--text-body);
+      line-height: var(--leading-body);
+      color: var(--ink-light);
+      margin-bottom: var(--space-xl);
+    }
+
+    .sticky-intro__tagline strong {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .sticky-intro__note {
+      font-family: var(--font-system);
+      font-weight: 300;
+      font-size: var(--text-tag);
+      line-height: 1.7;
+      color: var(--ink-light);
+      border-left: 2px solid var(--sepia);
+      padding-left: var(--space-md);
+    }
+
+    /* --- Right column: scrolling card stack --- */
+    .sticky-intro__cards {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+    }
+
+    /* ============================================
+       ANATOMY CARD
+       Rounded rect with overline label sitting
+       on the top border. Matches original exactly.
+       ============================================ */
+
+    .anatomy-card {
+      position: relative;
+      background: var(--white);
+      border: 1.6px solid var(--sepia);
+      border-radius: var(--radius-xl);          /* 16px */
+      padding: var(--space-xl);                 /* 32px */
+    }
+
+    /* ---- Overline: sits ON the top border ---- */
+    .anatomy-card__overline {
+      position: absolute;
+      top: -9.6px;
+      left: 24px;
+      background: var(--parchment);             /* cuts through the border */
+      padding: 0 10px;
+      font-family: var(--font-system);
+      font-weight: 600;
+      font-size: var(--text-overline);          /* ~0.6rem / 9.6px */
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      line-height: 1.8;
+      white-space: nowrap;
+    }
+
+    /* Overline color variants */
+    .anatomy-card__overline--signal { color: var(--signal); }
+    .anatomy-card__overline--moss   { color: var(--moss); }
+    .anatomy-card__overline--sage   { color: var(--sage); }
+    .anatomy-card__overline--rust   { color: var(--rust); }
+    .anatomy-card__overline--gold   { color: var(--gold); }
+
+    /* ---- Card heading ---- */
+    .anatomy-card__heading {
+      font-family: var(--font-prose);
+      font-weight: 700;
+      font-size: var(--text-h3);
+      line-height: 1.3;
+      color: var(--ink);
+      margin-bottom: var(--space-sm);
+      padding-top: 6px;                         /* clear of overline */
+    }
+
+    /* ---- Card description ---- */
+    .anatomy-card__desc {
+      font-family: var(--font-prose);
+      font-weight: 300;
+      font-size: var(--text-body-sm);
+      line-height: var(--leading-body);
+      color: var(--ink-light);
+      margin-bottom: var(--space-lg);
+    }
+
+    /* ---- Tags inside card ---- */
+    .anatomy-card__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    /* --- Responsive --- */
+    @media (max-width: 899px) {
+      .sticky-intro__grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-xl);
+      }
+      .sticky-intro__left {
+        position: static;
+      }
+      .anatomy-card {
+        border-radius: 12px;
+      }
+      .anatomy-card__overline {
+        top: -8px;
+        left: 20px;
+        font-size: 0.55rem;
+      }
+    }
+
+    @media (max-width: 599px) {
+      .anatomy-card {
+        padding: var(--space-lg);
+        border-radius: 10px;
+      }
+      .anatomy-card__overline {
+        top: -7px;
+        left: 16px;
+      }
+    }
+
+    /* --- annotated-bar-rows --- */
+    /* ============================================
+       15 � ANNOTATED BAR ROWS
+       Rows with label | gradient bar | description.
+       Optional breakdown tags per row.
+       (Merged from BarChart2 + BarChart3)
+       ============================================ */
+
+    .anno-bars {
+      max-width: var(--mid-max);
+      margin: 0 auto;
+    }
+
+    .anno-bars__list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    /* --- Row --- */
+    .anno-bars__row {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: var(--space-xl);
+      padding: var(--space-lg) 0;
+      border-bottom: var(--border-thin);
+      align-items: start;
+    }
+
+    .anno-bars__row:last-child { border-bottom: none; }
+
+    /* Left column: label + pct */
+    .anno-bars__left {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2xs);
+    }
+
+    .anno-bars__name {
+      font-family: var(--font-prose);
+      font-weight: 700;
+      font-size: var(--text-body);
+      color: var(--ink);
+      line-height: var(--leading-snug);
+    }
+
+    .anno-bars__pct {
+      font-family: var(--font-system);
+      font-weight: 600;
+      font-size: var(--text-tag);
+      color: var(--signal);
+      letter-spacing: 0.5px;
+    }
+
+    /* Right column: bar + description + tags */
+    .anno-bars__right {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .anno-bars__bar {
+      width: 100%;
+      height: 8px;
+      background: var(--parchment);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+      border: 1px solid var(--sepia);
+    }
+
+    .anno-bars__bar-fill {
+      height: 100%;
+      background: linear-gradient(to right, var(--signal), var(--moss));
+      border-radius: var(--radius-full);
+    }
+
+    .anno-bars__desc {
+      font-family: var(--font-prose);
+      font-weight: 300;
+      font-size: var(--text-body-sm);
+      line-height: var(--leading-body);
+      color: var(--ink-light);
+    }
+
+    /* Optional breakdown tags */
+    .anno-bars__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2xs);
+    }
+
+    /* --- Responsive --- */
+    @media (max-width: 899px) {
+      .anno-bars__row { grid-template-columns: 140px 1fr; gap: var(--space-md); }
+    }
+    @media (max-width: 599px) {
+      .anno-bars__row { grid-template-columns: 1fr; gap: var(--space-sm); }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <span class="site-title">ingrid<span class="dot">.</span>fyi</span>
+  <span class="breadcrumb"></span>
+</header>
+
+<div class="page-wrap">
+<div class="fragment" data-component="prose-block" id="domain-specific-development-intro">
+
+  <div class="section-heading reveal">
+    <div class="section-heading__top-row">
+      <span class="section-heading__label">What is</span>
+    </div>
+    <h2 class="section-heading__title">Domain-Specific Development</h2>
+  </div>
+
+  <div class="prose-block reveal">
+    <div class="prose-block__body">
+      <p>
+        Domain-Specific Development is a catch-all profile for software engineering roles where the <em>industry context</em> matters as much as the technical stack. You're a software engineer, but you're building in a domain — fintech, healthcare, gaming, CAD/simulation, content platforms — where you need specialized knowledge beyond general engineering.
+      </p>
+      <p>
+        The day-to-day looks like backend or fullstack development in most cases. You're writing Java, Python, or C#, working with databases and APIs. But the difference is that the business logic is non-trivial. A fintech developer needs to understand payment flows, settlement cycles, and regulatory compliance. A healthcare developer works with clinical data standards (HL7/FHIR) and HIPAA constraints. A game developer needs to understand rendering pipelines and physics engines.
+      </p>
+      <p>
+        Here's the honest nuance: more than half of this profile (56.3%) is actually general software engineers who happen to work at domain-specific companies — no specialized domain skills required, just industry context. The other half is genuinely domain-specialized, where you can't do the job without knowing the vertical.
+      </p>
+
+      <blockquote class="prose-block__pullquote">
+        <p class="prose-block__pullquote-text">
+          This is not a standalone career path in the way Frontend or Backend is. It's a modifier on top of general engineering skills. You don't "become" a domain-specific developer — you become a software engineer who develops deep expertise in a particular industry over time.
+        </p>
+      </blockquote>
+
+      <p>
+        The strategic question for freshers isn't whether to enter this profile, but whether to enter a <em>domain</em> early and build expertise there, or stay generalist and specialize later. Both paths work; the tradeoffs are about depth vs. flexibility.
+      </p>
+    </div>
+  </div>
+
+</div>
+
+<div class="fragment" data-component="sticky-intro-stack" id="domain-specific-specializations">
+
+  <div class="section-heading reveal">
+    <div class="section-heading__top-row">
+      <span class="section-heading__label">Specializations</span>
+    </div>
+    <h2 class="section-heading__title">Specializations Within Domain-Specific Development</h2>
+    <p class="section-heading__desc">
+      Six lanes, but one dominates — and it's the least "domain-specific" of the bunch.
+    </p>
+  </div>
+
+  <div class="sticky-intro">
+    <div class="sticky-intro__grid">
+
+      <div class="sticky-intro__left reveal">
+        <p class="sticky-intro__tagline">
+          <strong>The takeaway:</strong> The real question is: do you want the domain, or do you want the company? More than half the roles here are general engineering that happens to sit inside a domain company. For the genuinely specialized lanes, fintech is the clear volume play in India — and it rewards experience heavily. CAD and healthcare are niches you typically enter through specific companies rather than career planning. Gaming is tiny.
+        </p>
+      </div>
+
+      <div class="sticky-intro__cards">
+
+        <article class="anatomy-card reveal" role="listitem">
+          <span class="anatomy-card__overline anatomy-card__overline--signal">56.3% · Majority Lane</span>
+          <h3 class="anatomy-card__heading">General SWE (at Domain Companies)</h3>
+          <p class="anatomy-card__desc">
+            Standard backend/fullstack engineering at companies that happen to operate in specific industries. No domain-specific skills required — just software engineering with industry context. Stable at 52–63% across all seniority levels. Your resume says "fintech company" but your work might be indistinguishable from general backend development.
+          </p>
+          <div class="anatomy-card__tags">
+            <span class="tag tag--signal-fill">Backend / Fullstack</span>
+            <span class="tag tag--outline">Internal Tools</span>
+            <span class="tag tag--outline">Platform Features</span>
+          </div>
+        </article>
+
+        <article class="anatomy-card reveal" role="listitem">
+          <span class="anatomy-card__overline anatomy-card__overline--moss">20.0% · Domain Specialist</span>
+          <h3 class="anatomy-card__heading">Fintech / Payments</h3>
+          <p class="anatomy-card__desc">
+            The largest genuinely domain-specialized lane. Payment systems, banking integrations, trading platforms, regulatory compliance. Grows significantly with seniority — 9.5% at entry, 25.6% at senior, 24.0% at staff. Domain expertise is learned on the job, not in college. India's UPI/payments ecosystem makes this lane particularly active in Bangalore, Mumbai, and Pune.
+          </p>
+          <div class="anatomy-card__tags">
+            <span class="tag tag--moss-fill">Payment Systems</span>
+            <span class="tag tag--outline">PCI DSS</span>
+            <span class="tag tag--outline">Banking Integrations</span>
+            <span class="tag tag--outline">RBI Guidelines</span>
+          </div>
+        </article>
+
+        <article class="anatomy-card reveal" role="listitem">
+          <span class="anatomy-card__overline anatomy-card__overline--sage">9.7% · Mid-Level Specialty</span>
+          <h3 class="anatomy-card__heading">CMS / Content Platform</h3>
+          <p class="anatomy-card__desc">
+            AEM (Adobe Experience Manager), Apache Sling, headless CMS platforms. Near-zero at entry, peaks at 13.3% at mid, drops to 2.1% at staff. Implementation roles at agencies and enterprises managing large content platforms. Not a career most people plan for; you fall into it because the company runs AEM and you become the expert.
+          </p>
+          <div class="anatomy-card__tags">
+            <span class="tag tag--sage-fill">AEM</span>
+            <span class="tag tag--outline">Apache Sling</span>
+            <span class="tag tag--outline">Headless CMS</span>
+          </div>
+        </article>
+
+        <article class="anatomy-card reveal" role="listitem">
+          <span class="anatomy-card__overline anatomy-card__overline--rust">8.6% · Math-Heavy</span>
+          <h3 class="anatomy-card__heading">CAD / Engineering Software</h3>
+          <p class="anatomy-card__desc">
+            Building the software tools that mechanical and structural engineers use. Requires math-heavy CS skills — geometry, linear algebra, numerical methods. Peaks at entry (19.0%) and junior (13.4%), likely reflecting specific companies (Dassault Systèmes, Siemens, Altair) running campus hiring programs in India. Drops at senior levels as the market narrows.
+          </p>
+          <div class="anatomy-card__tags">
+            <span class="tag tag--rust-fill">CAD / CAE</span>
+            <span class="tag tag--outline">Simulation</span>
+            <span class="tag tag--outline">Computational Geometry</span>
+          </div>
+        </article>
+
+        <article class="anatomy-card reveal" role="listitem">
+          <span class="anatomy-card__overline anatomy-card__overline--gold">3.6% · Regulated Niche</span>
+          <h3 class="anatomy-card__heading">Healthcare / Life Sciences</h3>
+          <p class="anatomy-card__desc">
+            Small but consistent across seniority (3–9%). Healthcare software has strict regulatory requirements and slower development cycles. The market in India is growing but still niche — concentrated in companies with US healthcare clients or medical device manufacturers with India engineering centers.
+          </p>
+          <div class="anatomy-card__tags">
+            <span class="tag tag--gold-fill">HL7 / FHIR</span>
+            <span class="tag tag--outline">HIPAA</span>
+            <span class="tag tag--outline">Clinical Systems</span>
+          </div>
+        </article>
+
+        <article class="anatomy-card reveal" role="listitem">
+          <span class="anatomy-card__overline anatomy-card__overline--sage">1.4% · Smallest Lane</span>
+          <h3 class="anatomy-card__heading">Game Developer</h3>
+          <p class="anatomy-card__desc">
+            India has a small but growing game development industry. Peaks at entry (4.8%) and junior (5.9%), nearly vanishes at senior (0.6%). Most game development hiring in India is at mobile gaming studios and outsourcing firms. The AAA game development market remains overwhelmingly outside India.
+          </p>
+          <div class="anatomy-card__tags">
+            <span class="tag tag--sage-fill">Game Engines</span>
+            <span class="tag tag--outline">Graphics Programming</span>
+            <span class="tag tag--outline">Game Design</span>
+          </div>
+        </article>
+
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<div class="fragment" data-component="annotated-bar-rows" id="domain-specific-auxiliary">
+
+  <div class="section-heading reveal">
+    <div class="section-heading__top-row">
+      <span class="section-heading__numeral">III</span>
+      <span class="section-heading__label">Auxiliary Skills</span>
+    </div>
+    <h2 class="section-heading__title">What Else They Want From You</h2>
+    <p class="section-heading__desc">
+      The auxiliary profile looks a lot like general backend/fullstack engineering — because that's what most of these roles fundamentally are.
+    </p>
+  </div>
+
+  <div class="anno-bars">
+    <div class="anno-bars__list">
+
+      <div class="anno-bars__row reveal">
+        <div class="anno-bars__left">
+          <span class="anno-bars__name">DevOps / CI/CD</span>
+          <span class="anno-bars__pct">57.1%</span>
+        </div>
+        <div class="anno-bars__right">
+          <div class="anno-bars__bar"><div class="anno-bars__bar-fill" style="width:57.1%"></div></div>
+          <p class="anno-bars__desc">
+            Standard software engineering hygiene. Steep seniority climb: 14.3% at entry to 75.0% at staff. Domain companies aren't different from other companies here.
+          </p>
+          <div class="anno-bars__tags">
+            <span class="tag tag--outline">Git</span>
+            <span class="tag tag--outline">CI/CD</span>
+            <span class="tag tag--outline">Monitoring</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="anno-bars__row reveal">
+        <div class="anno-bars__left">
+          <span class="anno-bars__name">Enterprise Systems</span>
+          <span class="anno-bars__pct">56.4%</span>
+        </div>
+        <div class="anno-bars__right">
+          <div class="anno-bars__bar"><div class="anno-bars__bar-fill" style="width:56.4%"></div></div>
+          <p class="anno-bars__desc">
+            The most domain-characteristic auxiliary. Integrating with SAP, Salesforce, or custom enterprise systems. High even at entry (47.6%) and grows to 59-61% at mid through staff.
+          </p>
+          <div class="anno-bars__tags">
+            <span class="tag tag--outline">ERP/CRM</span>
+            <span class="tag tag--outline">SAP</span>
+            <span class="tag tag--outline">Salesforce</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="anno-bars__row reveal">
+        <div class="anno-bars__left">
+          <span class="anno-bars__name">Cloud &amp; Containers</span>
+          <span class="anno-bars__pct">42.0%</span>
+        </div>
+        <div class="anno-bars__right">
+          <div class="anno-bars__bar"><div class="anno-bars__bar-fill" style="width:42%"></div></div>
+          <p class="anno-bars__desc">
+            Low at entry (14.3%), skyrockets to 76.0% at staff. One of the steepest seniority curves across any profile — domain companies give freshers a pass but expect total fluency at the top.
+          </p>
+          <div class="anno-bars__tags">
+            <span class="tag tag--outline">AWS</span>
+            <span class="tag tag--outline">Docker</span>
+            <span class="tag tag--outline">Kubernetes</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="anno-bars__row reveal">
+        <div class="anno-bars__left">
+          <span class="anno-bars__name">Frontend / UI</span>
+          <span class="anno-bars__pct">27.1%</span>
+        </div>
+        <div class="anno-bars__right">
+          <div class="anno-bars__bar"><div class="anno-bars__bar-fill" style="width:27.1%"></div></div>
+          <p class="anno-bars__desc">
+            The "fullstack-leaning" domain roles where you build the user-facing layer. Relatively flat across seniority (20-28%), suggesting it's role-dependent rather than experience-dependent.
+          </p>
+          <div class="anno-bars__tags">
+            <span class="tag tag--outline">React</span>
+            <span class="tag tag--outline">Angular</span>
+            <span class="tag tag--outline">Vue</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="anno-bars__row reveal">
+        <div class="anno-bars__left">
+          <span class="anno-bars__name">Messaging &amp; Events</span>
+          <span class="anno-bars__pct">15.7%</span>
+        </div>
+        <div class="anno-bars__right">
+          <div class="anno-bars__bar"><div class="anno-bars__bar-fill" style="width:15.7%"></div></div>
+          <p class="anno-bars__desc">
+            Most common in fintech — real-time payment processing and event-driven architectures. At senior/staff levels reaches 21-31%.
+          </p>
+          <div class="anno-bars__tags">
+            <span class="tag tag--outline">Kafka</span>
+            <span class="tag tag--outline">Event Streaming</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="anno-bars__row reveal">
+        <div class="anno-bars__left">
+          <span class="anno-bars__name">Mobile Development</span>
+          <span class="anno-bars__pct">7.2%</span>
+        </div>
+        <div class="anno-bars__right">
+          <div class="anno-bars__bar"><div class="anno-bars__bar-fill" style="width:7.2%"></div></div>
+          <p class="anno-bars__desc">
+            Primarily in fintech/banking. Reflects the occasional domain company that wants mobile alongside backend work — especially banking and payments apps.
+          </p>
+          <div class="anno-bars__tags">
+            <span class="tag tag--outline">Mobile Apps</span>
+            <span class="tag tag--outline">Fintech</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+</div>
+
+<footer class="site-footer">
+  <div class="deco-line"></div>
+  <p></p>
+  <p style="margin-top:0.5rem">ingrid.fyi</p>
+</footer>
+
+<script>
+  /* === SHELL JS === */
+  /* Scroll reveal */
+  (function(){
+    var obs=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});
+    },{threshold:0.1,rootMargin:'0px 0px -32px 0px'});
+    document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el);});
+  }());
+  /* Header shrink */
+  window.addEventListener('scroll',function(){
+    document.getElementById('siteHeader').classList.toggle('scrolled',window.scrollY>50);
+  });
+
+  /* === COMPONENT JS (auto-collected) === */
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,11 @@
+## What is AI & LLM Applications?
+
+This profile covers engineers building software products that are *powered by* AI — particularly large language models. You're not the person training GPT from scratch. You're the person making it do something useful inside a product.
+
+The work sits at the intersection of software engineering and applied AI. You might be wiring up a RAG pipeline so a chatbot can answer questions from internal documents. Or building an agent framework that chains multiple LLM calls together. Or integrating an AI feature into an existing backend — say, auto-generating summaries or smart search.
+
+The defining question for this profile is: **how deep does the AI go?** Some roles are essentially software engineering jobs where AI is one component among many. Others are deeply specialized in LLM orchestration, prompt engineering, or model fine-tuning. The market is split almost evenly between these two ends, which makes this profile unusual.
+
+**What this profile is *not*:** Data Science & ML (which focuses on training models, statistical analysis, and research). AI & LLM Applications is about *using* models in production software, not building them from scratch. There's a grey zone — some roles here do involve fine-tuning and MLOps — but the center of gravity is application-layer work.
+
+This is also one of the newest profiles in the market. The tooling (LangChain, vector databases, prompt engineering patterns) is barely two years old. The implication: established career ladders don't really exist yet, best practices are still forming, and the skill landscape shifts fast.

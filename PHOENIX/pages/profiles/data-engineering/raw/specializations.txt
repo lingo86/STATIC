@@ -1,0 +1,11 @@
+## Specializations Within Data Engineering
+
+Unlike most profiles, data engineering has a simple two-lane split. But the size difference between those lanes tells you everything:
+
+**Data Platform / Pipeline Engineer — 90.9%**
+The overwhelming majority. This is what "data engineering" means in practice: building and managing data pipelines, ETL/ELT processes, data warehouses, and lakehouses using Spark, Kafka, Airflow, Snowflake, Databricks, and cloud-native tools. You own the full data lifecycle — ingestion, transformation, storage, orchestration, and monitoring. This lane is 81.2% at entry level and climbs to 92.4% at staff. The market has essentially decided: data engineering *is* data platform engineering.
+
+**Database-Centric Data Engineer — 9.1%**
+The smaller lane. These roles focus on databases and cloud infrastructure without the big data / pipeline / streaming stack. Closer to a DBA (database administrator) or database developer than a pipeline engineer. You're managing schemas, writing stored procedures, optimizing queries, and maintaining database health — but you're not building Spark jobs or orchestrating Airflow DAGs. This lane is largest at entry (18.8%) and junior (20.2%) levels, then drops to ~8% from mid onward. Translation: it's a viable entry point, but the market pushes you toward the platform lane as you grow.
+
+**The takeaway:** Data engineering has converged. 9 out of 10 roles expect the full pipeline/platform toolkit. The database-centric lane serves as a stepping stone — especially at entry and junior levels — but it's not where the career grows. If you're entering data engineering, learn SQL deeply (that's your entry ticket), then build toward Spark, Airflow, and cloud warehouses as fast as you can.

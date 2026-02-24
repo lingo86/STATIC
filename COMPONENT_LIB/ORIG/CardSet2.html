@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CardSet2</title>
+  <link rel="stylesheet" href="profiles/components/design-tokens.css">
+  <style>
+    /* ============================================
+       CARDSET2 COMPONENT
+       Numbered section cards arranged in a grid.
+       Each card: roman numeral, label, heading,
+       description, and a bullet list with
+       right-aligned annotations.
+       Source: Figma node 0:128
+       ============================================ */
+
+    .cardset2 *,
+    .cardset2 *::before,
+    .cardset2 *::after {
+      box-sizing: border-box;
+    }
+
+    /* --- Grid --- */
+    .cardset2 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      width: 100%;
+      max-width: 100%;
+    }
+
+    /* --- Card --- */
+    .cardset2__card {
+      background: var(--color-bg-white);
+      border: 0.8px solid var(--color-border);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    /* --- Roman Numeral --- */
+    .cardset2__numeral {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 40px;
+      line-height: 40px;
+      color: var(--color-border);
+      margin-bottom: 16px;
+      user-select: none;
+    }
+
+    /* --- Section Label --- */
+    .cardset2__label {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 10.4px;
+      line-height: 18.72px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--color-accent-teal);
+      margin-bottom: 8px;
+    }
+
+    /* --- Heading --- */
+    .cardset2__heading {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 22.4px;
+      line-height: 40.32px;
+      color: var(--color-text-primary);
+      margin: 0 0 16px;
+    }
+
+    /* --- Description --- */
+    .cardset2__desc {
+      font-family: var(--font-heading);
+      font-weight: 300;
+      font-size: 15.2px;
+      line-height: 25.84px;
+      color: var(--color-text-secondary);
+      margin: 0 0 24px;
+    }
+
+    /* --- Item List --- */
+    .cardset2__list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      flex: 1;
+    }
+
+    .cardset2__item {
+      display: flex;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 0.8px solid var(--color-border);
+      gap: 12px;
+    }
+
+    .cardset2__item:last-child {
+      border-bottom: none;
+    }
+
+    /* Teal bullet dot */
+    .cardset2__dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 3px;
+      background: var(--color-accent-teal);
+      flex-shrink: 0;
+    }
+
+    /* Item name */
+    .cardset2__item-name {
+      font-family: var(--font-heading);
+      font-weight: 400;
+      font-size: 15.2px;
+      line-height: 27.36px;
+      color: var(--color-text-primary);
+      flex: 1;
+      min-width: 0;
+    }
+
+    /* Right-aligned annotation */
+    .cardset2__item-note {
+      font-family: var(--font-mono);
+      font-weight: 300;
+      font-size: 11.2px;
+      line-height: 20.16px;
+      color: var(--color-text-secondary);
+      flex-shrink: 0;
+      white-space: nowrap;
+      text-align: right;
+    }
+
+    /* --- Responsive --- */
+    @media (max-width: 1099px) {
+      .cardset2 {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+    }
+
+    @media (max-width: 599px) {
+      .cardset2 {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .cardset2__card {
+        padding: 24px;
+      }
+      .cardset2__numeral {
+        font-size: 32px;
+        line-height: 32px;
+      }
+      .cardset2__heading {
+        font-size: 20px;
+        line-height: 36px;
+      }
+    }
+
+
+    /* ============================================
+       PREVIEW SCAFFOLD
+       ============================================ */
+    .preview-body {
+      font-family: var(--font-heading);
+      background: var(--color-bg);
+      color: var(--color-text-primary);
+      margin: 0;
+    }
+
+    .preview-content {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: var(--space-xl) var(--content-padding);
+    }
+
+    .preview-label {
+      font-family: var(--font-mono);
+      font-size: var(--text-label);
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--color-accent-teal);
+      margin-bottom: var(--space-sm);
+    }
+
+    .preview-heading {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: var(--text-h3);
+      color: var(--color-text-primary);
+      margin-bottom: var(--space-lg);
+    }
+  </style>
+</head>
+<body class="preview-body">
+
+  <main class="preview-content" aria-label="Component preview">
+    <p class="preview-label">Design System · Component</p>
+    <h1 class="preview-heading">CardSet2 — Numbered Section Cards</h1>
+
+    <!--
+      ============================================================
+      CARDSET2 COMPONENT — begin copy from here
+      ============================================================
+      Source: Figma node 0:128
+
+      Usage:
+      1. Edit CARDSET2_DATA in the <script> to supply your own
+         cards. Each card has: numeral, label, heading,
+         description, and an items list.
+      2. Each item has a name and a right-aligned annotation.
+      3. Cards flow into a 3-column grid (2-col on tablet,
+         1-col on mobile).
+      ============================================================
+    -->
+    <div class="cardset2" id="cardset2" data-node-id="0:128"></div>
+    <!-- ============================================================
+      CARDSET2 COMPONENT — end copy
+      ============================================================ -->
+
+  </main>
+
+  <script>
+    /* ===========================================================
+       CARDSET2 — DATA + RENDERER
+       ===========================================================
+       Edit CARDSET2_DATA to repurpose the component.
+
+       Structure:
+         cards — ordered list of card objects, each with:
+           numeral     — decorative number/symbol (e.g. "I", "II")
+           label       — uppercase section label
+           heading     — card title
+           description — body text
+           items       — [ { name, note }, ... ]
+       =========================================================== */
+    var CARDSET2_DATA = {
+      cards: [
+        {
+          numeral: 'I',
+          label: 'Primum',
+          heading: 'Lorem Ipsum Dolor Sit Amet',
+          description: 'Suspendisse potenti. Cras dignissim eros at lorem molestie, vel ultrices enim convallis. Nulla facilisi sed metus ac velit.',
+          items: [
+            { name: 'Consectetur Adipiscing',   note: 'essentia' },
+            { name: 'Elit Sed Do Eiusmod',      note: 'essentia' },
+            { name: 'Tempor Incididunt',         note: 'essentia' },
+            { name: 'Ut Labore et Dolore',       note: 'saepe expectatum' },
+            { name: 'Magna Aliqua Veniam',       note: 'conceptus' },
+            { name: 'Quis Nostrud Exerc',        note: 'conceptus' }
+          ]
+        },
+        {
+          numeral: 'II',
+          label: 'Secundum',
+          heading: 'Nemo Enim Ipsam Voluptatem',
+          description: 'Quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione.',
+          items: [
+            { name: 'Neque Porro Quisquam',     note: 'primarium' },
+            { name: 'Dolorem Ipsum Quia',        note: 'meta-structura' },
+            { name: 'Adipisci Velit Sed',        note: 'exemplar' },
+            { name: 'Quia Non Numquam',          note: 'cognitio' }
+          ]
+        },
+        {
+          numeral: 'III',
+          label: 'Tertium',
+          heading: 'Sed Ut Perspiciatis Unde Omnis',
+          description: 'Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit consequuntur.',
+          items: [
+            { name: 'Totam Rem Aperiam',         note: 'instrumentum' },
+            { name: 'Eaque Ipsa Quae Ab',        note: 'cursus et fasciculi' },
+            { name: 'Inventore Veritatis',        note: 'praxis' },
+            { name: 'Quasi Architecto Beatae',   note: 'probatio' },
+            { name: 'Vitae Dicta Sunt',           note: 'conceptus' },
+            { name: 'Explicabo Nemo Enim',        note: 'fundamenta' }
+          ]
+        },
+        {
+          numeral: 'IV',
+          label: 'Quartum',
+          heading: 'At Vero Eos et Accusamus',
+          description: 'Iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti.',
+          items: [
+            { name: 'Quas Molestias Excepturi',  note: 'saepe coniugatum' },
+            { name: 'Sint Occaecati Cupiditate',  note: 'basis datorum' },
+            { name: 'Non Provident Similique',    note: 'conscientia' },
+            { name: 'Sunt in Culpa Qui Officia',  note: 'praxis progressionis' },
+            { name: 'Deserunt Mollitia Animi',    note: 'optimizatio' },
+            { name: 'Laborum et Dolorum Fuga',    note: 'collaboratio' }
+          ]
+        }
+      ]
+    };
+
+    /* --- Renderer ------------------------------------------------ */
+    (function () {
+      var root  = document.getElementById('cardset2');
+      var cards = CARDSET2_DATA.cards;
+
+      cards.forEach(function (card) {
+        var el = document.createElement('div');
+        el.className = 'cardset2__card';
+
+        /* Numeral */
+        var numeral = document.createElement('div');
+        numeral.className = 'cardset2__numeral';
+        numeral.textContent = card.numeral;
+
+        /* Label */
+        var label = document.createElement('p');
+        label.className = 'cardset2__label';
+        label.textContent = card.label;
+
+        /* Heading */
+        var heading = document.createElement('h3');
+        heading.className = 'cardset2__heading';
+        heading.textContent = card.heading;
+
+        /* Description */
+        var desc = document.createElement('p');
+        desc.className = 'cardset2__desc';
+        desc.textContent = card.description;
+
+        /* Item list */
+        var list = document.createElement('ul');
+        list.className = 'cardset2__list';
+
+        card.items.forEach(function (item) {
+          var li = document.createElement('li');
+          li.className = 'cardset2__item';
+
+          var dot = document.createElement('span');
+          dot.className = 'cardset2__dot';
+
+          var name = document.createElement('span');
+          name.className = 'cardset2__item-name';
+          name.textContent = item.name;
+
+          var note = document.createElement('span');
+          note.className = 'cardset2__item-note';
+          note.textContent = item.note;
+
+          li.appendChild(dot);
+          li.appendChild(name);
+          li.appendChild(note);
+          list.appendChild(li);
+        });
+
+        el.appendChild(numeral);
+        el.appendChild(label);
+        el.appendChild(heading);
+        el.appendChild(desc);
+        el.appendChild(list);
+        root.appendChild(el);
+      });
+    }());
+  </script>
+
+</body>
+</html>

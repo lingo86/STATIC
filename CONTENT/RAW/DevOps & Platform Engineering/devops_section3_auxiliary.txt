@@ -1,0 +1,28 @@
+## Auxiliary Skillsets — What Else They Want From You
+
+DevOps has one auxiliary that towers above everything else, then a graduated set of expectations that grow with seniority.
+
+**App Development Overlap — 75.3%**
+By far the dominant auxiliary. Three-quarters of DevOps postings expect familiarity with application development — Java/Spring, React, Node.js, .NET. This isn't because DevOps engineers are expected to write applications. It's because you need to *understand* the applications you're deploying, debugging, and scaling. You'll read application code, configure application-specific build steps, troubleshoot runtime issues, and design infrastructure that fits the application's architecture. Already 69.2% at entry, climbs to 81.2% at staff. This is the auxiliary that defines modern DevOps: you're not just an infrastructure operator, you're embedded in the development workflow.
+
+**Cloud Platform Services — 44.9%**
+Specific AWS/Azure/GCP services — S3, Lambda, EC2, and their equivalents. Distinct from the core cloud-native specialization (which is about containers and orchestration), this auxiliary is about knowing the managed services ecosystem. Which storage service to use, how serverless fits in, what the networking layer looks like. Peaks at entry (50.0%) and staff (56.1%), with a dip at mid (40.7%). The entry-level strength suggests cloud certifications and service-level knowledge are a viable entry ticket.
+
+**Database Administration — 32.4%**
+DB management, performance tuning, backup/recovery. About a third of DevOps roles touch databases — not designing schemas, but keeping database infrastructure healthy. Grows from 19.2% at entry to 44.4% at staff. The seniority curve reflects that database reliability becomes your problem as you gain infrastructure ownership.
+
+**Security / DevSecOps — 28.2%**
+IAM, encryption, security tooling, compliance. About 1 in 4 postings. Security in DevOps means baking security into pipelines and infrastructure — not penetration testing, but making sure deployments are secure by default. Relatively flat from entry (30.8%) to mid (25.9%), then climbs to 37.7% at staff. Entry-level security awareness is valued; staff-level security ownership is expected.
+
+**AI / ML Infrastructure — 12.7%**
+MLOps, LLM deployment, GPU cluster management. A small but emerging auxiliary. About 1 in 8 DevOps postings now involve supporting ML workloads. Flat across seniority (~8-15%), suggesting this is company-dependent — if the company runs ML, the DevOps team supports it regardless of level.
+
+**Messaging & Streaming — 12.6%**
+Kafka, RabbitMQ. Similar prevalence to AI/ML infra. Shows up when DevOps engineers manage the messaging infrastructure that microservices depend on. Low at entry (3.8%), grows to 26.5% at staff. A niche that matters in event-driven architectures.
+
+**Big Data Infrastructure — 7.9%**
+Spark, Hadoop, data warehouses. The smallest auxiliary. DevOps engineers managing big data clusters. Rare, concentrated in data-heavy companies, and consistent across seniority (~7-11%).
+
+---
+
+**The pattern:** DevOps is unique in how heavily it leans on application development knowledge as an auxiliary. The role isn't siloed — it requires deep understanding of what the development teams are building. Beyond that, the seniority story is about expanding surface area: you start with cloud services and basic security awareness, then progressively own databases, messaging, and security posture. The ML infrastructure auxiliary is the new entrant — small today, but growing alongside every company's AI ambitions.

@@ -1,0 +1,18 @@
+{
+  "page_id": "data-science-ml",
+  "title": "Data Science & ML — Career Intelligence | Ingrid",
+  "breadcrumb": "",
+  "footer_stats": "",
+
+  "components_used": [
+    "prose-block",
+    "sticky-intro-stack",
+    "annotated-bar-rows"
+  ],
+
+  "fragments": [
+    "../FRAGMENTS/04-data-science-ml-prose.html",
+    "../FRAGMENTS/05-data-science-ml-specializations-fragment.html",
+    "../FRAGMENTS/15-data-science-ml-auxiliary.html"
+  ]
+}

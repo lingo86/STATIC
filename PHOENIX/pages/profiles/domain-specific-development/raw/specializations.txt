@@ -1,0 +1,23 @@
+## Specializations Within Domain-Specific Development
+
+Six lanes, but one dominates — and it's the least "domain-specific" of the bunch.
+
+**General SWE (at Domain Companies) — 56.3%**
+The majority. Standard backend/fullstack engineering at companies that happen to operate in specific industries. No domain-specific skills required in the posting — just software engineering with industry context. Stable at 52-63% across all seniority levels. These roles exist because domain companies still need general engineers to build infrastructure, internal tools, and platform features that aren't domain-sensitive. Your resume says "fintech company" but your work might be indistinguishable from general backend development.
+
+**Fintech / Payments — 20.0%**
+The largest genuinely domain-specialized lane. Payment systems, banking integrations, trading platforms, regulatory compliance (PCI DSS, RBI guidelines). Grows significantly with seniority — 9.5% at entry, 25.6% at senior, 24.0% at staff. The seniority skew makes sense: fintech domain expertise is learned on the job, not in college. Companies hire experienced engineers who've internalized the complexities of money movement, compliance, and financial data handling. India's UPI/payments ecosystem makes this lane particularly active in Bangalore, Mumbai, and Pune.
+
+**CMS / Content Platform — 9.7%**
+AEM (Adobe Experience Manager), Apache Sling, headless CMS platforms. A mid-level specialty — near-zero at entry, peaks at 13.3% at mid, drops to 2.1% at staff. These are implementation roles at agencies and enterprises managing large content platforms. Not a career most people plan for; you fall into it because the company runs AEM and you become the expert. Steady work, but a narrow market.
+
+**CAD / Engineering Software — 8.6%**
+CAD, CAE, simulation, computational geometry. Building the software tools that mechanical and structural engineers use. Requires math-heavy CS skills — geometry, linear algebra, numerical methods. Peaks at entry (19.0%) and junior (13.4%) levels, which is unusual and likely reflects specific companies (think Dassault Systèmes, Siemens, Altair) running campus hiring programs in India. Drops at senior levels as the market narrows.
+
+**Healthcare / Life Sciences — 3.6%**
+HL7/FHIR, clinical systems, HIPAA, medical device software. Small but consistent across seniority (3-9%). Healthcare software has strict regulatory requirements and slower development cycles. The market in India is growing but still niche — concentrated in companies with US healthcare clients or medical device manufacturers with India engineering centers.
+
+**Game Developer — 1.4%**
+Game engines, graphics programming, game design. The smallest lane at under 2%. India has a small but growing game development industry. Peaks at entry (4.8%) and junior (5.9%), nearly vanishes at senior (0.6%). Most game development hiring in India is at mobile gaming studios and outsourcing firms. The AAA game development market remains overwhelmingly outside India.
+
+**The takeaway:** If you're looking at this profile, the real question is: do you want the domain, or do you want the company? More than half the roles here are general engineering that happens to sit inside a domain company. For the genuinely specialized lanes, fintech is the clear volume play in India — and it rewards experience heavily. CAD and healthcare are niches that you typically enter through specific companies rather than career planning. Gaming is tiny.

@@ -1,0 +1,40 @@
+## Auxiliary Skillsets — What Else They Want From You
+
+Data engineering has the longest auxiliary list of any profile — eleven distinct tags. This isn't because the role is unfocused. It's because data engineering sits at the crossroads of infrastructure, processing, storage, and tooling, and the market expects you to touch multiple layers.
+
+**Cloud & Infrastructure — 76.5%**
+The top auxiliary, and it's not even close to optional. AWS, Azure, GCP, Docker, Kubernetes, Terraform. Three-quarters of postings expect cloud fluency. It's already 75% at entry level and hits 87.3% at staff. Data engineering is cloud engineering — your pipelines run on cloud compute, your warehouses are cloud services, your orchestration is cloud-managed. This isn't auxiliary in spirit; it's core in practice.
+
+**ETL & Orchestration — 61.2%**
+ADF, Glue, Informatica, Airflow. Six in ten postings expect you to work with dedicated ETL/orchestration tools beyond just writing scripts. Jumps from 37.5% at entry to 61-62% from junior onward and stays there. The entry-level gap is meaningful: freshers can get in without Airflow expertise, but it becomes expected fast.
+
+**Batch Processing — 53.6%**
+Spark, Hadoop, Hive. More than half of postings involve large-scale batch data processing. Starts at 50% even at entry level and peaks at 67.8% at staff. Spark is the workhorse here — Hadoop and Hive are legacy but still present. If you learn one big data tool, make it Spark.
+
+**DevOps / CI/CD — 47.7%**
+Git, CI/CD pipelines, monitoring. Almost half the postings expect you to operate like a software engineer when it comes to deployment and operations. Steep seniority climb: 18.8% at entry to 60.2% at staff. Early-career data engineers get a pass; senior ones don't.
+
+**Cloud DWH / Lakehouse — 45.3%**
+Snowflake, Databricks, BigQuery, Redshift, Delta Lake. The modern storage layer. 45% of postings explicitly call for cloud warehouse or lakehouse experience. Relatively flat across seniority (39-48%), meaning this is company-dependent — if the company uses Snowflake, everyone on the data team needs to know it, regardless of level.
+
+**App Development Overlap — 37.2%**
+Java/Spring, .NET, React, Node.js. Over a third of data engineering postings expect application development skills. This reflects two realities: hybrid roles where data engineers also build backend services, and the fact that many data pipelines are written in Java (especially Spark jobs). Peaks at entry (43.8%) and staff (54.2%) — freshers coming from CS backgrounds and staff engineers who own end-to-end systems.
+
+**Streaming / Real-Time — 35.3%**
+Kafka, Flink, Kinesis. About a third of roles involve real-time data processing. This is the "advanced" counterpart to batch — you're not processing yesterday's data, you're processing data as it arrives. Grows with seniority: 31.2% at entry to 54.2% at staff. Streaming is where data engineering gets genuinely hard, and the market reserves it for experienced hands.
+
+**NoSQL / Polyglot — 26.3%**
+MongoDB, Cassandra, DynamoDB, Redis, Elasticsearch. About a quarter of roles expect you to work with non-relational databases. Highest at entry (37.5%) and staff (39.0%), with a dip in the middle. The entry number likely reflects job postings that combine data engineering with general database work.
+
+**ML / AI Adjacent — 23.0%**
+MLOps, ML infrastructure, LLM tooling. Nearly a quarter of data engineering roles now touch the ML stack — building the data infrastructure that feeds models, managing feature stores, or setting up ML pipelines. Low at entry (6.2%), peaks at staff (35.6%). This is a growing intersection — as companies productionize AI, data engineers are increasingly responsible for the data layer underneath it.
+
+**Data Governance & Quality — 21.9%**
+Data catalogs, lineage tracking, quality frameworks. About 1 in 5 postings. Relatively flat across seniority (18-25%), suggesting this is company-maturity-dependent rather than experience-dependent. Companies that care about governance expect it from everyone; companies that don't, don't.
+
+**BI / Reporting — 17.9%**
+BI tools and visualization. The smallest auxiliary. Shows up when data engineers are expected to extend into the consumption layer — building or maintaining the dashboards and reports that sit on top of their pipelines. More common at junior (20.2%) and mid (18.9%) levels than at staff (16.9%), suggesting it's a "wearing multiple hats" expectation in smaller teams.
+
+---
+
+**The pattern:** Data engineering is a role with concentric rings of complexity. The core ring is cloud + ETL + batch processing — expected of the majority at all levels. The second ring is DevOps, cloud warehouses, and streaming — expected from mid-level onward. The outer ring is ML adjacency, governance, and app development overlap — these define the senior/staff data engineer who owns broad infrastructure. The sheer breadth of auxiliaries explains why this profile skews experienced: there's a lot to learn, and companies know it.

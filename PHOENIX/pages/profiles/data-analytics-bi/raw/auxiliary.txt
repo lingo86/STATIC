@@ -1,0 +1,19 @@
+## Auxiliary Skillsets — What Else They Want From You
+
+BI roles have a lighter auxiliary load compared to engineering profiles, but the expectations that do exist are sharply defined.
+
+**ETL & Data Integration — 47.1%**
+Nearly half of BI postings expect you to understand or participate in ETL pipelines, change data capture, and data orchestration. This is the "don't just consume the data, help move it" expectation. Barely present at junior level (16.7%), but hits 48-49% at mid and senior. The more senior you get in BI, the more the boundary between analyst and data engineer blurs — you're expected to own the data flow into your reports, not just the reports themselves. At staff level, it's 100%.
+
+**Programming / Scripting — 32.8%**
+Python and R for data manipulation, automation, and analysis beyond what SQL and BI tools can do. Here's a notable signal: 100% of entry-level BI postings expect programming skills. That sounds extreme (and it's a small sample), but the direction is clear — companies hiring junior BI talent want more than just drag-and-drop dashboard builders. They want people who can script. Stays relevant at 27-37% across mid and senior.
+
+**DevOps / Engineering — 24.9%**
+Git, CI/CD, containers. About a quarter of BI postings expect engineering-oriented practices. This is the "BI-as-code" trend — version-controlling your dashboards, automating report deployments, treating BI artifacts like software. Not present at entry/junior levels, appears at mid (24.4%) and grows to senior (29.4%). This auxiliary separates traditional BI analysts from modern analytics engineers.
+
+**Data Governance & Modeling — 17.5%**
+Dimensional modeling, data quality frameworks, governance policies. The smallest auxiliary but one that grows sharply with seniority — 15% at mid, 23.5% at senior, 50% at staff. The pattern is clear: junior BI work is about building reports. Senior BI work is about making sure the data underneath those reports is modeled correctly, governed properly, and trustworthy. This isn't a tool skill — it's a thinking skill.
+
+---
+
+**The pattern:** BI starts as a tool-centric role (learn SQL, learn Power BI, build dashboards) and evolves into something broader. The auxiliaries tell the story of that evolution: first you learn to move data yourself (ETL), then you automate and version your work (DevOps), then you own the quality and structure of the data layer (Governance). Programming is the throughline — it's expected early and stays relevant throughout.

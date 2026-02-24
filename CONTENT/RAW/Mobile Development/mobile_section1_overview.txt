@@ -1,0 +1,11 @@
+## What is Mobile Development?
+
+Mobile Development is building applications that run on phones and tablets — Android, iOS, or both. You own the entire client-side experience: the UI, local data storage, device API integrations (camera, GPS, notifications), and the communication layer with backend services.
+
+The defining axis is **platform choice**. You're either building for Android (Kotlin/Java), iOS (Swift), or both simultaneously using cross-platform frameworks (React Native, Flutter). This isn't just a language preference — it determines your toolchain, your deployment process, your testing approach, and which companies will hire you.
+
+Mobile sits between frontend (you build user interfaces) and systems engineering (you deal with memory management, battery optimization, and platform-specific constraints). Unlike web frontend, you're shipping a compiled artifact to an app store with review cycles, version fragmentation, and device diversity. A web developer can push a fix in minutes. Your fix goes through a release pipeline and waits for users to update.
+
+**What this profile is *not*:** Frontend Development (which targets web browsers), Fullstack Development (which spans web frontend and backend), or Android Platform/BSP Engineering (which customizes the OS itself — that lives under Systems & Embedded). There's a meaningful overlap with frontend when cross-platform frameworks like React Native are involved, since you're essentially writing React for mobile.
+
+One market reality worth noting: India's mobile development market has shifted significantly toward cross-platform. Companies want one codebase serving both platforms. That doesn't make native skills irrelevant — it changes where they're valued.

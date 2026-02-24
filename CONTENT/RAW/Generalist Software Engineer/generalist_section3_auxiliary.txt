@@ -1,0 +1,19 @@
+## Auxiliary Skillsets — What Else They Want From You
+
+The generalist auxiliary profile is thin — four tags, and they're all basic engineering hygiene rather than technical depth. This is consistent with the profile's nature: when a role doesn't commit to a stack, the auxiliary expectations are equally unspecific.
+
+**Testing — 61.6%**
+The dominant auxiliary, by far. Testing frameworks and QA overlap. Six in ten generalist postings mention testing — the highest testing auxiliary rate across any profile. Peaks at mid level (69.8%). The interpretation: when companies can't specify what technology you'll use, they fall back on "you should know how to test software." Testing is the one technical discipline that's stack-agnostic, which makes it the natural auxiliary for a stack-agnostic profile.
+
+**AI / ML Awareness — 19.3%**
+Generic AI/ML knowledge — not deep enough for Data Science or AI & LLM Applications, but enough to signal awareness. About 1 in 5 postings. Remarkably flat across seniority (15-21%). This likely reflects the post-2023 reality: even generalist job postings now sprinkle in AI/ML as a desired awareness area. Whether that translates to actual AI work on the job is debatable.
+
+**Project Management — 19.0%**
+Jira, Confluence. About 1 in 5 postings. Grows from 4.8% at entry to 24.7% at senior. The seniority curve makes sense: senior generalist roles shade into tech lead and engineering manager territory, where project management tools become daily workspace.
+
+**Version Control — 13.4%**
+Git. The fact that only 13.4% of postings explicitly call out Git tells you how basic the expectations are in this profile — Git is so fundamental that most don't bother listing it. Slight peaks at mid (16.3%) and staff (17.4%).
+
+---
+
+**The pattern:** The auxiliary profile confirms what the core distribution suggests: this is a lightly-defined profile. Testing is the only majority expectation. Everything else is sub-20%. Compare this to Backend (where cloud, APIs, and DevOps are each above 50%) or Fullstack (where four auxiliaries exceed 50%). The generalist profile's thin auxiliary stack isn't a perk — it's a warning. Low specificity in the posting usually means the company will figure out what you do after you join. Your job is to make sure what you end up doing builds toward a real, marketable specialization.

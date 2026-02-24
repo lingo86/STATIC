@@ -1,0 +1,25 @@
+## Auxiliary Skillsets — What Else They Want From You
+
+QA auxiliaries follow a clear progression: CI/CD is the dominant expectation, and everything else layers on with seniority.
+
+**CI/CD Integration — 58.3%**
+The top auxiliary. Jenkins, GitHub Actions — running your tests inside deployment pipelines, not as standalone scripts. Nearly 6 in 10 postings expect this. The seniority curve is dramatic: 9.1% at entry, 57.9% at junior, and 76.5% at staff. At entry level, companies let you write tests locally. From junior onward, you're expected to integrate them into the pipeline. By staff level, you likely *own* the test infrastructure within CI/CD. This is the single most important auxiliary to learn after your core automation skills.
+
+**Database Testing — 33.6%**
+SQL, data validation, backend data integrity checks. A third of QA postings expect you to validate data at the database layer — not just what the UI shows, but what actually got written. Relatively flat across seniority (23-37%), suggesting this is domain-dependent. If the product is data-intensive (fintech, e-commerce, analytics), your QA work includes database validation.
+
+**Cloud & Containers — 27.7%**
+AWS, Azure, GCP, Docker, Kubernetes. About 1 in 4 postings. This is about running test infrastructure in the cloud — spinning up test environments, containerized test execution, cloud-based device farms. Barely present at entry (10.9%), grows to 51.5% at staff. The staff-level spike is significant: senior QA leadership owns the test infrastructure, and that infrastructure increasingly lives in the cloud.
+
+**Monitoring & Observability — 14.8%**
+Grafana, APM tools. About 1 in 7 postings. This is the "production quality" auxiliary — monitoring application health post-deployment, not just pre-release testing. Grows from near-zero at entry (1.8%) to 23.5% at staff. Reflects the shift toward continuous quality: senior QA engineers care about what happens *after* deployment, not just before.
+
+**Security Testing — 9.8%**
+Penetration testing, vulnerability scanning. About 1 in 10 postings. The overlap between QA and security engineering. Consistent at 9-10% from junior through senior, jumps to 19.1% at staff. Most QA engineers won't specialize here, but the expectation to at least run security scans as part of test suites is growing.
+
+**Healthcare / Regulated — 1.2%**
+Compliance-driven QA in regulated industries. Tiny overall, but worth noting because it represents a distinct QA environment — stricter documentation, validation protocols, and audit trails. If you end up in healthcare or medical device companies, QA looks fundamentally different from standard product companies.
+
+---
+
+**The pattern:** QA's auxiliary story is about growing from "I write test scripts" to "I own the quality infrastructure." The progression is legible: learn automation first, then integrate into CI/CD, then take ownership of test environments (cloud), then expand into monitoring and production quality. Database testing is a parallel constant throughout. Security testing is a small but growing crossover. The entry-level auxiliary bar is notably low — the market lets you in with just testing skills and expects you to build the infrastructure knowledge on the job.

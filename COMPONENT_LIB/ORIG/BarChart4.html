@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BarChart4</title>
+  <link rel="stylesheet" href="profiles/components/design-tokens.css" />
+  <style>
+    /* =============================================
+       COMPENSATION SECTION — Component Styles
+       ============================================= */
+
+    .comp-section {
+      background: var(--color-bg);
+      padding: var(--space-2xl) var(--content-padding);
+    }
+
+    /* --- Section Header --- */
+    .comp-header {
+      margin-bottom: var(--space-xl);
+    }
+
+    .comp-header__label {
+      margin-bottom: var(--space-sm);
+    }
+
+    .comp-header__heading {
+      margin-bottom: var(--space-sm);
+      line-height: 1.2;
+    }
+
+    .comp-header__desc {
+      max-width: 780px;
+      line-height: 1.75;
+    }
+
+    /* --- Tab Bar --- */
+    .comp-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0;
+      margin-bottom: var(--space-lg);
+      border: var(--border-thin);
+      width: fit-content;
+    }
+
+    .comp-tab {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 22px;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: var(--text-label);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--color-text-secondary);
+      background: transparent;
+      border: none;
+      border-right: var(--border-thin);
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+      line-height: 1;
+    }
+
+    .comp-tab:last-child {
+      border-right: none;
+    }
+
+    .comp-tab:hover:not(.comp-tab--active) {
+      background: rgba(26, 107, 107, 0.05);
+      color: var(--color-accent-teal);
+    }
+
+    .comp-tab--active {
+      background: var(--color-accent-teal);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    /* --- Table Wrapper --- */
+    .comp-table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* --- Data Table --- */
+    .comp-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+    }
+
+    /* Column header row */
+    .comp-table__head tr {
+      border-bottom: var(--border-thin);
+    }
+
+    .comp-table__th {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: var(--text-label);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--color-accent-teal);
+      text-align: left;
+      padding: 0 0 14px 0;
+    }
+
+    .comp-table__th--right {
+      text-align: right;
+    }
+
+    .comp-table__th--range {
+      /* Range column takes remaining space */
+      width: 100%;
+      padding-left: 24px;
+    }
+
+    /* Data rows */
+    .comp-table__body tr {
+      border-bottom: var(--border-thin);
+    }
+
+    .comp-table__body tr:last-child {
+      border-bottom: none;
+    }
+
+    .comp-table__td {
+      padding: 20px 0;
+      vertical-align: middle;
+    }
+
+    .comp-table__td--right {
+      text-align: right;
+    }
+
+    .comp-table__td--range {
+      padding-left: 24px;
+      min-width: 260px;
+    }
+
+    /* City column */
+    .comp-city {
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 16px;
+      color: var(--color-text-primary);
+      white-space: nowrap;
+      padding-right: 32px;
+    }
+
+    /* Postings column */
+    .comp-postings {
+      font-family: var(--font-mono);
+      font-weight: 300;
+      font-size: var(--text-label);
+      color: var(--color-text-secondary);
+      letter-spacing: 1px;
+      white-space: nowrap;
+      padding-right: 32px;
+    }
+
+    /* Median column */
+    .comp-median {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: var(--text-h4); /* 20.8px */
+      color: var(--color-text-primary);
+      white-space: nowrap;
+      padding-right: 32px;
+    }
+
+    /* --- Range Bar Cell --- */
+    .comp-range {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .comp-range__bar-track {
+      position: relative;
+      height: 6px;
+      background: var(--color-border);
+      border-radius: 99px;
+      overflow: visible; /* allow marker dot to overflow slightly */
+    }
+
+    .comp-range__bar-fill {
+      position: absolute;
+      top: 0;
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(
+        to right,
+        var(--color-accent-teal),
+        var(--color-olive)
+      );
+    }
+
+    .comp-range__bar-marker {
+      position: absolute;
+      top: 50%;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--color-accent-teal);
+      border: 2px solid var(--color-bg);
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 0 1.2px var(--color-accent-teal);
+      z-index: 1;
+    }
+
+    .comp-range__label {
+      font-family: var(--font-mono);
+      font-weight: 300;
+      font-size: var(--text-label); /* 10.4px */
+      color: var(--color-text-secondary);
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+
+    /* --- Tab Panel --- */
+    .comp-panel {
+      display: none;
+    }
+
+    .comp-panel--active {
+      display: block;
+    }
+
+    /* --- No Data State --- */
+    .comp-no-data {
+      padding: var(--space-xl) 0;
+      font-family: var(--font-mono);
+      font-size: var(--text-label);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--color-border);
+      text-align: center;
+    }
+
+    /* --- Footnote --- */
+    .comp-footnote {
+      margin-top: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: var(--border-thin);
+      font-family: var(--font-mono);
+      font-weight: 300;
+      font-size: 9.6px;
+      letter-spacing: 1px;
+      color: var(--color-border);
+      text-transform: uppercase;
+    }
+
+    /* =============================================
+       RESPONSIVE
+       ============================================= */
+
+    @media (max-width: 900px) {
+      .comp-section {
+        padding: var(--space-xl) var(--space-lg);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .comp-section {
+        padding: var(--space-xl) var(--space-sm);
+      }
+
+      .comp-header__heading {
+        font-size: 28px;
+      }
+
+      .comp-tabs {
+        width: 100%;
+      }
+
+      .comp-tab {
+        flex: 1 1 auto;
+        padding: 10px 12px;
+        font-size: 9px;
+        letter-spacing: 1.5px;
+      }
+
+      .comp-city {
+        padding-right: 16px;
+      }
+
+      .comp-postings,
+      .comp-median {
+        padding-right: 16px;
+      }
+
+      .comp-table__td--range {
+        padding-left: 12px;
+        min-width: 180px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- =============================================
+     COMPENSATION SECTION
+     ============================================= -->
+<section class="comp-section" aria-labelledby="comp-heading">
+
+  <!-- Header -->
+  <div class="comp-header">
+    <p class="section-label comp-header__label">II. Compensation</p>
+    <h2 class="heading-2 comp-header__heading" id="comp-heading">
+      Salary Ranges by Seniority &amp; City
+    </h2>
+    <p class="body-text comp-header__desc">
+      Estimated annual compensation in lakhs per annum. The bar shows the range,
+      the marker indicates median. Only city-seniority combinations with
+      sufficient data are shown.
+    </p>
+  </div>
+
+  <!-- Tab Bar -->
+  <div class="comp-tabs" role="tablist" aria-label="Seniority level">
+    <button
+      class="comp-tab"
+      role="tab"
+      aria-selected="false"
+      aria-controls="panel-entry"
+      id="tab-entry"
+      data-panel="panel-entry"
+    >Entry</button>
+    <button
+      class="comp-tab comp-tab--active"
+      role="tab"
+      aria-selected="true"
+      aria-controls="panel-junior"
+      id="tab-junior"
+      data-panel="panel-junior"
+    >Junior</button>
+    <button
+      class="comp-tab"
+      role="tab"
+      aria-selected="false"
+      aria-controls="panel-mid"
+      id="tab-mid"
+      data-panel="panel-mid"
+    >Mid</button>
+    <button
+      class="comp-tab"
+      role="tab"
+      aria-selected="false"
+      aria-controls="panel-senior"
+      id="tab-senior"
+      data-panel="panel-senior"
+    >Senior</button>
+    <button
+      class="comp-tab"
+      role="tab"
+      aria-selected="false"
+      aria-controls="panel-staff"
+      id="tab-staff"
+      data-panel="panel-staff"
+    >Staff</button>
+  </div>
+
+  <!-- ── ENTRY panel ──────────────────────────── -->
+  <div class="comp-panel" id="panel-entry" role="tabpanel" aria-labelledby="tab-entry">
+    <div class="comp-table-wrap">
+      <table class="comp-table" aria-label="Entry-level salary ranges by city">
+        <thead class="comp-table__head">
+          <tr>
+            <th class="comp-table__th">City</th>
+            <th class="comp-table__th comp-table__th--right">Postings</th>
+            <th class="comp-table__th comp-table__th--right">Median</th>
+            <th class="comp-table__th comp-table__th--range">Range (LPA)</th>
+          </tr>
+        </thead>
+        <tbody class="comp-table__body">
+          <!-- Bangalore -->
+          <tr>
+            <td class="comp-table__td comp-city">Bangalore</td>
+            <td class="comp-table__td comp-postings comp-table__td--right">3</td>
+            <td class="comp-table__td comp-median comp-table__td--right">&#8377;6L</td>
+            <td class="comp-table__td comp-table__td--range">
+              <div class="comp-range">
+                <div class="comp-range__bar-track" aria-label="Range ₹4L to ₹10L, median ₹6L">
+                  <!-- fill: (4→10) window = 10L total; start = (4-4)/10 = 0%, fill = (10-4)/10 = 60% -->
+                  <div class="comp-range__bar-fill" style="left: 0%; width: 60%;"></div>
+                  <!-- marker: (6-4)/(10-4) = 33.3% -->
+                  <div class="comp-range__bar-marker" style="left: 33.3%;"></div>
+                </div>
+                <span class="comp-range__label">&#8377;4L &mdash; &#8377;10L</span>
+              </div>
+            </td>
+          </tr>
+          <!-- Delhi NCR -->
+          <tr>
+            <td class="comp-table__td comp-city">Delhi NCR</td>
+            <td class="comp-table__td comp-postings comp-table__td--right">2</td>
+            <td class="comp-table__td comp-median comp-table__td--right">&#8377;5L</td>
+            <td class="comp-table__td comp-table__td--range">
+              <div class="comp-range">
+                <div class="comp-range__bar-track" aria-label="Range ₹3L to ₹8L, median ₹5L">
+                  <div class="comp-range__bar-fill" style="left: 0%; width: 62.5%;"></div>
+                  <!-- marker: (5-3)/(8-3) = 40% -->
+                  <div class="comp-range__bar-marker" style="left: 40%;"></div>
+                </div>
+                <span class="comp-range__label">&#8377;3L &mdash; &#8377;8L</span>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="comp-footnote">* Ranges based on disclosed compensation data from job postings. Actuals may vary.</p>
+  </div>
+
+  <!-- ── JUNIOR panel (active) ─────────────────── -->
+  <div class="comp-panel comp-panel--active" id="panel-junior" role="tabpanel" aria-labelledby="tab-junior">
+    <div class="comp-table-wrap">
+      <table class="comp-table" aria-label="Junior-level salary ranges by city">
+        <thead class="comp-table__head">
+          <tr>
+            <th class="comp-table__th">City</th>
+            <th class="comp-table__th comp-table__th--right">Postings</th>
+            <th class="comp-table__th comp-table__th--right">Median</th>
+            <th class="comp-table__th comp-table__th--range">Range (LPA)</th>
+          </tr>
+        </thead>
+        <tbody class="comp-table__body">
+
+          <!-- Bangalore -->
+          <!-- Global min=5, max=50 for bar positioning across all rows in this view -->
+          <!-- Per-row: min=10, max=50, median=27 -->
+          <!-- fill left%: (10-5)/(50-5)*100 = 11.1%, fill width%: (50-10)/(50-5)*100 = 88.9% -->
+          <!-- marker%: (27-5)/(50-5)*100 = 48.9% -->
+          <tr>
+            <td class="comp-table__td comp-city">Bangalore</td>
+            <td class="comp-table__td comp-postings comp-table__td--right">2</td>
+            <td class="comp-table__td comp-median comp-table__td--right">&#8377;27L</td>
+            <td class="comp-table__td comp-table__td--range">
+              <div class="comp-range">
+                <div class="comp-range__bar-track" aria-label="Range ₹10L to ₹50L, median ₹27L">
+                  <div class="comp-range__bar-fill" style="left: 11.1%; width: 88.9%;"></div>
+                  <div class="comp-range__bar-marker" style="left: 48.9%;"></div>
+                </div>
+                <span class="comp-range__label">&#8377;10L &mdash; &#8377;50L</span>
+              </div>
+            </td>
+          </tr>
+
+          <!-- Delhi NCR -->
+          <!-- min=5, max=10, median=7 -->
+          <!-- fill left%: (5-5)/(50-5)*100 = 0%, fill width%: (10-5)/(50-5)*100 = 11.1% -->
+          <!-- marker%: (7-5)/(50-5)*100 = 4.4% -->
+          <tr>
+            <td class="comp-table__td comp-city">Delhi NCR</td>
+            <td class="comp-table__td comp-postings comp-table__td--right">1</td>
+            <td class="comp-table__td comp-median comp-table__td--right">&#8377;7L</td>
+            <td class="comp-table__td comp-table__td--range">
+              <div class="comp-range">
+                <div class="comp-range__bar-track" aria-label="Range ₹5L to ₹10L, median ₹7L">
+                  <div class="comp-range__bar-fill" style="left: 0%; width: 11.1%;"></div>
+                  <div class="comp-range__bar-marker" style="left: 4.4%;"></div>
+                </div>
+                <span class="comp-range__label">&#8377;5L &mdash; &#8377;10L</span>
+              </div>
+            </td>
+          </tr>
+
+          <!-- Hyderabad -->
+          <!-- min=14, max=32, median=22 -->
+          <!-- fill left%: (14-5)/(50-5)*100 = 20%, fill width%: (32-14)/(50-5)*100 = 40% -->
+          <!-- marker%: (22-5)/(50-5)*100 = 37.8% -->
+          <tr>
+            <td class="comp-table__td comp-city">Hyderabad</td>
+            <td class="comp-table__td comp-postings comp-table__td--right">1</td>
+            <td class="comp-table__td comp-median comp-table__td--right">&#8377;22L</td>
+            <td class="comp-table__td comp-table__td--range">
+              <div class="comp-range">
+                <div class="comp-range__bar-track" aria-label="Range ₹14L to ₹32L, median ₹22L">
+                  <div class="comp-range__bar-fill" style="left: 20%; width: 40%;"></div>
+                  <div class="comp-range__bar-marker" style="left: 37.8%;"></div>
+                </div>
+                <span class="comp-range__label">&#8377;14L &mdash; &#8377;32L</span>
+              </div>
+            </td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+    <p class="comp-footnote">* Ranges based on disclosed compensation data from job postings. Actuals may vary.</p>
+  </div>
+
+  <!-- ── MID panel ──────────────────────────────── -->
+  <div class="comp-panel" id="panel-mid" role="tabpanel" aria-labelledby="tab-mid">
+    <div class="comp-table-wrap">
+      <table class="comp-table" aria-label="Mid-level salary ranges by city">
+        <thead class="comp-table__head">
+          <tr>
+            <th class="comp-table__th">City</th>
+            <th class="comp-table__th comp-table__th--right">Postings</th>
+            <th class="comp-table__th comp-table__th--right">Median</th>
+            <th class="comp-table__th comp-table__th--range">Range (LPA)</th>
+          </tr>
+        </thead>
+        <tbody class="comp-table__body">
+          <!-- Bangalore -->
+          <tr>
+            <td class="comp-table__td comp-city">Bangalore</td>
+            <td class="comp-table__td comp-postings comp-table__td--right">5</td>
+            <td class="comp-table__td comp-median comp-table__td--right">&#8377;42L</td>
+            <td class="comp-table__td comp-table__td--range">
+              <div class="comp-range">
+                <!-- global: min=15, max=80; row: min=20, max=75, median=42 -->
+                <!-- left: (20-15)/(80-15)*100=7.7%, width: (75-20)/(80-15)*100=84.6% -->
+                <!-- marker: (42-15)/(80-15)*100=41.5% -->
+                <div class="comp-range__bar-track" aria-label="Range ₹20L to ₹75L, median ₹42L">
+                  <div class="comp-range__bar-fill" style="left: 7.7%; width: 84.6%;"></div>
+                  <div class="comp-range__bar-marker" style="left: 41.5%;"></div>
+                </div>
+                <span class="comp-range__label">&#8377;20L &mdash; &#8377;75L</span>
+              </div>
+            </td>
+          </tr>
+          <!-- Hyderabad -->
+          <tr>
+            <td class="comp-table__td comp-city">Hyderabad</td>
+            <td class="comp-table__td comp-postings comp-table__td--right">3</td>
+            <td class="comp-table__td comp-median comp-table__td--right">&#8377;35L</td>
+            <td class="comp-table__td comp-table__td--range">
+              <div class="comp-range">
+                <!-- row: min=18, max=55, median=35 -->
+                <!-- left: (18-15)/(80-15)*100=4.6%, width: (55-18)/(80-15)*100=56.9% -->
+                <!-- marker: (35-15)/(80-15)*100=30.8% -->
+                <div class="comp-range__bar-track" aria-label="Range ₹18L to ₹55L, median ₹35L">
+                  <div class="comp-range__bar-fill" style="left: 4.6%; width: 56.9%;"></div>
+                  <div class="comp-range__bar-marker" style="left: 30.8%;"></div>
+                </div>
+                <span class="comp-range__label">&#8377;18L &mdash; &#8377;55L</span>
+              </div>
+            </td>
+          </tr>
+          <!-- Pune -->
+          <tr>
+            <td class="comp-table__td comp-city">Pune</td>
+            <td class="comp-table__td comp-postings comp-table__td--right">2</td>
+            <td class="comp-table__td comp-median comp-table__td--right">&#8377;28L</td>
+            <td class="comp-table__td comp-table__td--range">
+              <div class="comp-range">
+                <!-- row: min=15, max=45, median=28 -->
+                <!-- left: (15-15)/(80-15)*100=0%, width: (45-15)/(80-15)*100=46.2% -->
+                <!-- marker: (28-15)/(80-15)*100=20% -->
+                <div class="comp-range__bar-track" aria-label="Range ₹15L to ₹45L, median ₹28L">
+                  <div class="comp-range__bar-fill" style="left: 0%; width: 46.2%;"></div>
+                  <div class="comp-range__bar-marker" style="left: 20%;"></div>
+                </div>
+                <span class="comp-range__label">&#8377;15L &mdash; &#8377;45L</span>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="comp-footnote">* Ranges based on disclosed compensation data from job postings. Actuals may vary.</p>
+  </div>
+
+  <!-- ── SENIOR panel ───────────────────────────── -->
+  <div class="comp-panel" id="panel-senior" role="tabpanel" aria-labelledby="tab-senior">
+    <div class="comp-table-wrap">
+      <table class="comp-table" aria-label="Senior-level salary ranges by city">
+        <thead class="comp-table__head">
+          <tr>
+            <th class="comp-table__th">City</th>
+            <th class="comp-table__th comp-table__th--right">Postings</th>
+            <th class="comp-table__th comp-table__th--right">Median</th>
+            <th class="comp-table__th comp-table__th--range">Range (LPA)</th>
+          </tr>
+        </thead>
+        <tbody class="comp-table__body">
+          <!-- Bangalore -->
+          <tr>
+            <td class="comp-table__td comp-city">Bangalore</td>
+            <td class="comp-table__td comp-postings comp-table__td--right">8</td>
+            <td class="comp-table__td comp-median comp-table__td--right">&#8377;68L</td>
+            <td class="comp-table__td comp-table__td--range">
+              <div class="comp-range">
+                <!-- global: min=30, max=150; row: min=40, max=140, median=68 -->
+                <!-- left: (40-30)/(150-30)*100=8.3%, width: (140-40)/(150-30)*100=83.3% -->
+                <!-- marker: (68-30)/(150-30)*100=31.7% -->
+                <div class="comp-range__bar-track" aria-label="Range ₹40L to ₹140L, median ₹68L">
+                  <div class="comp-range__bar-fill" style="left: 8.3%; width: 83.3%;"></div>
+                  <div class="comp-range__bar-marker" style="left: 31.7%;"></div>
+                </div>
+                <span class="comp-range__label">&#8377;40L &mdash; &#8377;140L</span>
+              </div>
+            </td>
+          </tr>
+          <!-- Delhi NCR -->
+          <tr>
+            <td class="comp-table__td comp-city">Delhi NCR</td>
+            <td class="comp-table__td comp-postings comp-table__td--right">4</td>
+            <td class="comp-table__td comp-median comp-table__td--right">&#8377;55L</td>
+            <td class="comp-table__td comp-table__td--range">
+              <div class="comp-range">
+                <!-- row: min=30, max=90, median=55 -->
+                <!-- left: 0%, width: (90-30)/120*100=50% -->
+                <!-- marker: (55-30)/120*100=20.8% -->
+                <div class="comp-range__bar-track" aria-label="Range ₹30L to ₹90L, median ₹55L">
+                  <div class="comp-range__bar-fill" style="left: 0%; width: 50%;"></div>
+                  <div class="comp-range__bar-marker" style="left: 20.8%;"></div>
+                </div>
+                <span class="comp-range__label">&#8377;30L &mdash; &#8377;90L</span>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="comp-footnote">* Ranges based on disclosed compensation data from job postings. Actuals may vary.</p>
+  </div>
+
+  <!-- ── STAFF panel ────────────────────────────── -->
+  <div class="comp-panel" id="panel-staff" role="tabpanel" aria-labelledby="tab-staff">
+    <div class="comp-table-wrap">
+      <table class="comp-table" aria-label="Staff-level salary ranges by city">
+        <thead class="comp-table__head">
+          <tr>
+            <th class="comp-table__th">City</th>
+            <th class="comp-table__th comp-table__th--right">Postings</th>
+            <th class="comp-table__th comp-table__th--right">Median</th>
+            <th class="comp-table__th comp-table__th--range">Range (LPA)</th>
+          </tr>
+        </thead>
+        <tbody class="comp-table__body">
+          <!-- Bangalore -->
+          <tr>
+            <td class="comp-table__td comp-city">Bangalore</td>
+            <td class="comp-table__td comp-postings comp-table__td--right">3</td>
+            <td class="comp-table__td comp-median comp-table__td--right">&#8377;110L</td>
+            <td class="comp-table__td comp-table__td--range">
+              <div class="comp-range">
+                <!-- global: min=60, max=250; row: min=80, max=220, median=110 -->
+                <!-- left: (80-60)/(250-60)*100=10.5%, width: (220-80)/(250-60)*100=73.7% -->
+                <!-- marker: (110-60)/(250-60)*100=26.3% -->
+                <div class="comp-range__bar-track" aria-label="Range ₹80L to ₹220L, median ₹110L">
+                  <div class="comp-range__bar-fill" style="left: 10.5%; width: 73.7%;"></div>
+                  <div class="comp-range__bar-marker" style="left: 26.3%;"></div>
+                </div>
+                <span class="comp-range__label">&#8377;80L &mdash; &#8377;220L</span>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="comp-footnote">* Ranges based on disclosed compensation data from job postings. Actuals may vary.</p>
+  </div>
+
+</section>
+
+<!-- =============================================
+     TAB SWITCHING — Vanilla JS
+     ============================================= -->
+<script>
+  (function () {
+    'use strict';
+
+    var tabs = document.querySelectorAll('.comp-tab');
+
+    function activateTab(targetTab) {
+      // Deactivate all tabs and hide all panels
+      tabs.forEach(function (tab) {
+        tab.classList.remove('comp-tab--active');
+        tab.setAttribute('aria-selected', 'false');
+
+        var panelId = tab.getAttribute('data-panel');
+        var panel = document.getElementById(panelId);
+        if (panel) {
+          panel.classList.remove('comp-panel--active');
+        }
+      });
+
+      // Activate the clicked tab and show its panel
+      targetTab.classList.add('comp-tab--active');
+      targetTab.setAttribute('aria-selected', 'true');
+
+      var activePanelId = targetTab.getAttribute('data-panel');
+      var activePanel = document.getElementById(activePanelId);
+      if (activePanel) {
+        activePanel.classList.add('comp-panel--active');
+      }
+    }
+
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        activateTab(tab);
+      });
+
+      // Keyboard navigation: arrow keys move between tabs
+      tab.addEventListener('keydown', function (e) {
+        var tabList = Array.from(tabs);
+        var currentIndex = tabList.indexOf(tab);
+
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+          e.preventDefault();
+          var next = tabList[(currentIndex + 1) % tabList.length];
+          next.focus();
+          activateTab(next);
+        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          var prev = tabList[(currentIndex - 1 + tabList.length) % tabList.length];
+          prev.focus();
+          activateTab(prev);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          tabList[0].focus();
+          activateTab(tabList[0]);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          tabList[tabList.length - 1].focus();
+          activateTab(tabList[tabList.length - 1]);
+        }
+      });
+    });
+  }());
+</script>
+
+</body>
+</html>

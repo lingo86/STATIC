@@ -1,0 +1,13 @@
+## What is Generalist / Software Engineer?
+
+This is the "none of the above" profile. Generalist Software Engineer captures roles that don't commit to a specific technology stack, framework, or domain. The job posting says "Software Engineer" and lists CS fundamentals, system design, agile, SDLC — but doesn't go deep enough into any ecosystem to be classified as Backend, Frontend, Fullstack, or anything else.
+
+There are two ways to read this profile, and both are real.
+
+**The optimistic read:** These are companies hiring for problem-solving ability and engineering maturity, not for a specific tool. They want engineers who can adapt, learn on the job, and be deployed across teams. Some of the best engineering organizations hire this way — they'll figure out where to place you after you join.
+
+**The pragmatic read:** Many of these postings are vague because the company hasn't thought clearly about what they need. The job description is a generic template. The skills listed are "everything and nothing." This is especially common at service companies and body-shopping firms that hire engineers as fungible resources and assign them to client projects later.
+
+**What this profile is *not*:** It's not a career destination. Nobody aspires to be a "generalist" at year 10. It's a starting position — common at entry and junior levels — that you're expected to grow out of as you develop depth in a specific area. The profile exists because the hiring market produces a significant number of roles that don't fit neatly into specialized categories.
+
+The strategic question isn't whether to *enter* this profile (you might not have a choice — many campus placements land here), but how quickly you *exit* it by building real depth in a specialization.

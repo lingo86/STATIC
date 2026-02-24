@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>10 · Numbered Section Grid</title>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="design-tokens.css">
+  <link rel="stylesheet" href="atoms.css">
+  <style>
+    /* ============================================
+       10 · NUMBERED SECTION GRID
+       3-col grid. Each card has: roman numeral,
+       label, heading, and annotated item list.
+       ============================================ */
+
+    .numsec-grid {
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .numsec-grid__cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: var(--space-xl);
+    }
+
+    /* --- Card --- */
+    .numsec-card {
+      background: var(--white);
+      border: var(--border-thin);
+      padding: var(--space-xl);
+      transition: box-shadow var(--ease-slow), border-color var(--ease-slow);
+    }
+
+    .numsec-card:hover { box-shadow: var(--shadow-hover); border-color: var(--signal); }
+
+    .numsec-card__numeral {
+      font-family: var(--font-prose);
+      font-weight: 700;
+      font-size: 2rem;
+      line-height: 1;
+      color: var(--sepia);
+      margin-bottom: var(--space-xs);
+    }
+
+    .numsec-card__label {
+      font-family: var(--font-system);
+      font-weight: 600;
+      font-size: var(--text-overline);
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--signal);
+      margin-bottom: var(--space-sm);
+    }
+
+    .numsec-card__title {
+      font-family: var(--font-prose);
+      font-weight: 700;
+      font-size: var(--text-h4);
+      line-height: var(--leading-heading);
+      color: var(--ink);
+      margin-bottom: var(--space-lg);
+    }
+
+    /* --- Item list --- */
+    .numsec-card__items {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .numsec-card__item {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--border-thin);
+    }
+
+    .numsec-card__item:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .numsec-card__item-name {
+      font-family: var(--font-prose);
+      font-weight: 400;
+      font-size: var(--text-body-sm);
+      color: var(--ink);
+      flex: 1;
+    }
+
+    .numsec-card__item-note {
+      font-family: var(--font-system);
+      font-weight: 400;
+      font-size: var(--text-tag);
+      color: var(--ink-light);
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+
+
+    /* --- Responsive --- */
+    @media (max-width: 599px) {
+      .numsec-grid__cards { grid-template-columns: 1fr; }
+    }
+
+
+    /* --- Preview scaffold --- */
+    .preview-wrap {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: var(--space-3xl) var(--content-padding);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="preview-wrap">
+
+    <div class="section-heading reveal">
+      <div class="section-heading__top-row">
+        <span class="section-heading__numeral">VI</span>
+        <span class="section-heading__label">Ordinatio</span>
+      </div>
+      <h2 class="section-heading__title">Sectiones Principales</h2>
+    </div>
+
+    <!-- ============================================================
+         NUMBERED SECTION GRID — begin copy
+         ============================================================ -->
+    <div class="numsec-grid">
+      <div class="numsec-grid__cards">
+
+        <div class="numsec-card reveal">
+          <p class="numsec-card__numeral">I</p>
+          <p class="numsec-card__label">Architectura</p>
+          <h3 class="numsec-card__title">Structura Principalis</h3>
+          <div class="numsec-card__items">
+            <div class="numsec-card__item">
+              <span class="numsec-card__item-name">Lorem Primum Framework</span>
+              <span class="numsec-card__item-note">Fundamentalis</span>
+            </div>
+            <div class="numsec-card__item">
+              <span class="numsec-card__item-name">Ipsum Secundum Lib</span>
+              <span class="numsec-card__item-note">Frequens</span>
+            </div>
+            <div class="numsec-card__item">
+              <span class="numsec-card__item-name">Dolor Tertium Util</span>
+              <span class="numsec-card__item-note">Optionalis</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="numsec-card reveal">
+          <p class="numsec-card__numeral">II</p>
+          <p class="numsec-card__label">Interfacies</p>
+          <h3 class="numsec-card__title">Praesentatio Datorum</h3>
+          <div class="numsec-card__items">
+            <div class="numsec-card__item">
+              <span class="numsec-card__item-name">Amet Quartum Vis</span>
+              <span class="numsec-card__item-note">Criticum</span>
+            </div>
+            <div class="numsec-card__item">
+              <span class="numsec-card__item-name">Consectetur Quintum</span>
+              <span class="numsec-card__item-note">Frequens</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="numsec-card reveal">
+          <p class="numsec-card__numeral">III</p>
+          <p class="numsec-card__label">Operationes</p>
+          <h3 class="numsec-card__title">Processus Continuus</h3>
+          <div class="numsec-card__items">
+            <div class="numsec-card__item">
+              <span class="numsec-card__item-name">Adipiscing Sextum CI</span>
+              <span class="numsec-card__item-note">Criticum</span>
+            </div>
+            <div class="numsec-card__item">
+              <span class="numsec-card__item-name">Elit Septimum CD</span>
+              <span class="numsec-card__item-note">Frequens</span>
+            </div>
+            <div class="numsec-card__item">
+              <span class="numsec-card__item-name">Fusce Octavum Mon</span>
+              <span class="numsec-card__item-note">Emergens</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <!-- ============================================================
+         NUMBERED SECTION GRID — end copy
+         ============================================================ -->
+
+  </div>
+
+  <script>
+    (function () {
+      var obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+      }, { threshold: 0.1, rootMargin: '0px 0px -32px 0px' });
+      document.querySelectorAll('.reveal').forEach(function (el) { obs.observe(el); });
+    }());
+  </script>
+
+</body>
+</html>

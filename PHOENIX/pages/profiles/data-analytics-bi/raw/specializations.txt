@@ -1,0 +1,20 @@
+## Specializations Within Data Analytics & BI
+
+BI roles split by platform and tool stack. Five lanes, with one clear dominant:
+
+**Power BI / Microsoft BI — 58.2%**
+The majority lane. Power BI, DAX, Power Query, SSRS, SSAS — the Microsoft analytics ecosystem. Nearly 6 in 10 BI postings live here, and the dominance is strongest at senior level (64.7%). This makes sense: Power BI has become the default enterprise BI tool in India, especially in companies already running Microsoft infrastructure. If you're choosing one BI platform to learn, this is the volume play. Note that it barely appears at entry and junior levels — most companies hiring Power BI specialists want experienced hands.
+
+**Other BI Platforms — 23.3%**
+Tableau, Qlik, SAP BI, Looker, MicroStrategy. This is a catch-all for every non-Microsoft, non-Oracle BI tool. Collectively the second-largest lane, with its highest share at junior level (50.0%). Tableau is the most recognizable name here and often the one taught in courses, but the market is fragmented — which platform you need depends entirely on the company. This lane is where you'll find more startup-friendly and cloud-native BI stacks.
+
+**SQL / Database-Heavy — 10.1%**
+Roles centered on SQL, stored procedures, query optimization, and the reporting layer — without a specific BI platform as the focus. These are "data analyst" roles where the output is query results and basic reports rather than polished dashboards. Interesting seniority pattern: 66.7% of entry-level BI postings fall here, making it the default entry point. The market lets you in through SQL before expecting platform-specific expertise.
+
+**Oracle BI / EPM — 5.3%**
+OBIEE, Oracle Analytics Cloud, Oracle EPM. A niche tied to companies running Oracle infrastructure — typically large enterprises, manufacturing, and traditional finance. Almost entirely mid-level (6.3%) and above. Not a lane you'd choose proactively; you end up here because the company you join runs Oracle.
+
+**Cloud DWH & Analytics — 3.2%**
+Snowflake, Redshift, BigQuery, Synapse, Databricks. The smallest lane, but arguably the most forward-looking. These roles sit at the boundary of BI and Data Engineering — you're not just building dashboards, you're working directly with cloud data warehouses and modern analytics infrastructure. Small today (3.9% at mid, 2.0% at senior), but this is where the industry is moving.
+
+**The takeaway:** Power BI is the safe bet for volume. SQL is your entry ticket — two-thirds of entry-level BI roles are SQL/database-heavy with no platform requirement. If you're thinking long-term, keeping an eye on cloud analytics (Snowflake, BigQuery) is smart even if the current market share is small — that's the direction the tooling is heading.

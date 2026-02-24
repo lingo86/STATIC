@@ -1,0 +1,31 @@
+## Auxiliary Skillsets — What Else They Want From You
+
+Enterprise Platforms auxiliaries reflect the integration-heavy, data-centric nature of the work. You're constantly moving data between systems, so the top skills are about data management and connectivity.
+
+**ETL & Data Integration — 44.2%**
+The top auxiliary. Data movement between enterprise systems — extraction, transformation, loading. Nearly half of postings expect this. Enterprise platforms don't exist in isolation; they consume and produce data that flows to other systems. Starts at 30.4% at entry, climbs to 47-48% at senior and staff. The more senior you get, the more you own the data flows in and out of your platform.
+
+**Database & Data — 40.0%**
+SQL, relational databases. Four in ten postings. Enterprise platforms sit on top of databases, and you need to understand the data layer — writing queries, optimizing performance, understanding data models. Starts at 26.1% at entry and stays at 39-43% from junior onward. Unlike pure engineering roles where databases are one of many concerns, in enterprise platforms the data model is often the most important thing you'll work with.
+
+**CI/CD & DevOps — 33.0%**
+Git, CI/CD, containers. A third of postings — lower than engineering profiles, reflecting that many enterprise platforms have their own deployment mechanisms rather than standard Git-based pipelines. But the number is growing: 13.0% at entry to 46.2% at staff. The enterprise world is slowly adopting modern DevOps practices, and senior platform engineers are leading that transition.
+
+**Cloud Infrastructure — 29.4%**
+AWS, Azure, GCP. About 3 in 10 postings. The enterprise migration to cloud drives this — SAP on Azure, Salesforce integrations via AWS, ServiceNow connected to cloud services. Nearly invisible at entry (4.3%), jumps to 47.7% at staff. Cloud becomes your concern when you own platform architecture decisions.
+
+**Frontend / UI — 24.3%**
+Angular, React, HTML/CSS. About 1 in 4 postings. Enterprise platforms increasingly have web-based frontends (SAP Fiori, Lightning Web Components, ServiceNow portals) that require modern frontend skills. Highest at entry (39.1%) — likely reflecting that many junior enterprise roles start with UI customization before getting into deeper platform work.
+
+**Java / .NET Development — 22.8%**
+Backend development alongside enterprise platforms. About 1 in 5 postings. This is the "enterprise platform + custom code" lane — building backend services that extend platform functionality. Grows from 21.7% at entry to 31.4% at senior, reflecting that the more complex customizations require proper backend engineering, not just platform configuration.
+
+**BI & Reporting — 14.5%**
+Analytics layer on enterprise data. About 1 in 7 postings. Enterprise platforms generate massive amounts of business data, and someone needs to build the reporting layer. Peaks at junior (19.9%) and senior (17.5%). Often involves platform-native reporting tools (SAP Analytics Cloud, Salesforce Reports) rather than standalone BI platforms.
+
+**CAD / Engineering Software — 1.8%**
+CAD, PLM. Tiny — only relevant where enterprise platforms intersect with product lifecycle management (SAP PLM, Siemens Teamcenter). Ignore unless you're specifically in manufacturing.
+
+---
+
+**The pattern:** Enterprise Platforms auxiliaries center on data — ETL and databases are the top two, reflecting that enterprise work is fundamentally about managing business data across systems. DevOps and cloud are growing but still behind engineering profiles, as enterprise platforms have their own deployment traditions. The frontend auxiliary is notable at entry level — many freshers start by customizing platform UIs before going deeper. Java/.NET grows at senior levels where complex customizations require real backend engineering. This profile rewards data skills more than infrastructure skills.

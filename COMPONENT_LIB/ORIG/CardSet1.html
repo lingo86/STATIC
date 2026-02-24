@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CardSet1</title>
+  <link rel="stylesheet" href="profiles/components/design-tokens.css">
+  <style>
+    /* ============================================
+       CARDSET1 COMPONENT
+       Role seniority progression cards — 4-col grid
+       Source: Figma node 0:428
+       ============================================ */
+
+    /* --- Component Reset --- */
+    .cardset1 *,
+    .cardset1 *::before,
+    .cardset1 *::after {
+      box-sizing: border-box;
+    }
+
+    /* --- Grid Container --- */
+    .cardset1 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      width: 100%;
+      max-width: 100%;
+    }
+
+    /* --- Individual Card --- */
+    .cardset1__card {
+      background: var(--color-bg-white);
+      border: 0.8px solid var(--color-border);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    /* --- Card Title --- */
+    .cardset1__title {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 18.4px;
+      line-height: 33.12px;
+      color: var(--color-text-primary);
+    }
+
+    /* --- Seniority Labels Row --- */
+    .cardset1__levels {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cardset1__level-label {
+      flex: 1 1 0;
+      font-family: var(--font-mono);
+      font-weight: 400;
+      font-size: 8.8px;
+      letter-spacing: 0.5px;
+      color: var(--color-text-secondary);
+      text-align: center;
+      line-height: 15.84px;
+    }
+
+    /* --- Bubbles Row --- */
+    .cardset1__bubbles {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Percentage bubble — base
+       Size is driven by --bubble-size set via JS.
+       Range: 28px (smallest, ~0%) to 48px (largest, ~63%).
+       Inactive bubbles use a fixed 30px. */
+    .cardset1__bubble {
+      width: var(--bubble-size, 40px);
+      height: var(--bubble-size, 40px);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: width 0.3s ease, height 0.3s ease;
+    }
+
+    /* Active bubble — teal with data */
+    .cardset1__bubble--active {
+      background: var(--color-accent-teal);
+    }
+
+    .cardset1__bubble--active .cardset1__bubble-text {
+      font-family: var(--font-mono);
+      font-weight: 500;
+      font-size: 11.2px;
+      line-height: 20.16px;
+      color: #fff;
+    }
+
+    /* Inactive bubble — sepia, no data */
+    .cardset1__bubble--inactive {
+      background: var(--color-border);
+      --bubble-size: 30px;
+    }
+
+    .cardset1__bubble--inactive .cardset1__bubble-text {
+      font-family: var(--font-mono);
+      font-weight: 500;
+      font-size: 9.6px;
+      line-height: 17.28px;
+      color: var(--color-text-secondary);
+    }
+
+    /* Arrow separator between bubbles */
+    .cardset1__arrow {
+      font-family: var(--font-heading);
+      font-weight: 300;
+      font-size: 12.8px;
+      line-height: 23.04px;
+      color: var(--color-border);
+      text-align: center;
+      flex-shrink: 1;
+      min-width: 6px;
+      padding: 0 2px;
+    }
+
+    /* --- Description --- */
+    .cardset1__desc {
+      font-family: var(--font-heading);
+      font-weight: 300;
+      font-size: 14.08px;
+      line-height: 22.528px;
+      color: var(--color-text-secondary);
+      margin-top: 4px;
+    }
+
+    /* --- Responsive --- */
+    @media (max-width: 1099px) {
+      .cardset1 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 599px) {
+      .cardset1 {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .cardset1__card {
+        padding: 20px;
+      }
+    }
+
+    /* --- Reduced Motion --- */
+    @media (prefers-reduced-motion: reduce) {
+      .cardset1__bubble {
+        transition: none;
+      }
+    }
+
+
+    /* ============================================
+       PREVIEW SCAFFOLD
+       ============================================ */
+    .preview-body {
+      font-family: var(--font-heading);
+      background: var(--color-bg);
+      color: var(--color-text-primary);
+      margin: 0;
+    }
+
+    .preview-content {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: var(--space-xl) var(--content-padding);
+    }
+
+    .preview-label {
+      font-family: var(--font-mono);
+      font-size: var(--text-label);
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--color-accent-teal);
+      margin-bottom: var(--space-sm);
+    }
+
+    .preview-heading {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: var(--text-h3);
+      color: var(--color-text-primary);
+      margin-bottom: var(--space-lg);
+    }
+  </style>
+</head>
+<body class="preview-body">
+
+  <!-- Preview scaffold -->
+  <main class="preview-content" aria-label="Component preview">
+    <p class="preview-label">Design System · Component</p>
+    <h1 class="preview-heading">CardSet1 — Role Seniority Progression</h1>
+
+    <!--
+      ============================================================
+      CARDSET1 COMPONENT — begin copy from here
+      ============================================================
+      Source: Figma node 0:428
+      4-column grid of role cards, each showing seniority-level
+      prevalence as teal/sepia bubbles connected by arrows.
+
+      Bubble sizing: each active bubble scales proportionally
+      to its percentage value across a uniform global scale.
+      Min 28px (0%), max 48px (highest value across all cards).
+      Inactive bubbles are fixed at 30px.
+      ============================================================
+    -->
+    <div class="cardset1" data-node-id="0:428">
+
+      <!-- Card 1: Backend -->
+      <div class="cardset1__card" data-node-id="0:429">
+        <h3 class="cardset1__title" data-node-id="0:431">Backend</h3>
+
+        <div class="cardset1__levels">
+          <span class="cardset1__level-label">Entry</span>
+          <span class="cardset1__level-label">Jr</span>
+          <span class="cardset1__level-label">Mid</span>
+          <span class="cardset1__level-label">Sr</span>
+          <span class="cardset1__level-label">Staff</span>
+        </div>
+
+        <div class="cardset1__bubbles" data-node-id="0:461">
+          <div class="cardset1__bubble cardset1__bubble--active" data-value="63"><span class="cardset1__bubble-text">63%</span></div>
+          <span class="cardset1__arrow" aria-hidden="true">&rarr;</span>
+          <div class="cardset1__bubble cardset1__bubble--active" data-value="12"><span class="cardset1__bubble-text">12%</span></div>
+          <span class="cardset1__arrow" aria-hidden="true">&rarr;</span>
+          <div class="cardset1__bubble cardset1__bubble--inactive"><span class="cardset1__bubble-text">&mdash;</span></div>
+          <span class="cardset1__arrow" aria-hidden="true">&rarr;</span>
+          <div class="cardset1__bubble cardset1__bubble--inactive"><span class="cardset1__bubble-text">&mdash;</span></div>
+          <span class="cardset1__arrow" aria-hidden="true">&rarr;</span>
+          <div class="cardset1__bubble cardset1__bubble--active" data-value="9"><span class="cardset1__bubble-text">9%</span></div>
+        </div>
+
+        <p class="cardset1__desc" data-node-id="0:490">
+          Starts dominant at entry, steadily declines. The work gets absorbed into systems and domain-specific roles.
+        </p>
+      </div>
+
+      <!-- Card 2: Systems & Embedded -->
+      <div class="cardset1__card" data-node-id="0:492">
+        <h3 class="cardset1__title" data-node-id="0:494">Systems &amp; Embedded</h3>
+
+        <div class="cardset1__levels">
+          <span class="cardset1__level-label">Entry</span>
+          <span class="cardset1__level-label">Jr</span>
+          <span class="cardset1__level-label">Mid</span>
+          <span class="cardset1__level-label">Sr</span>
+          <span class="cardset1__level-label">Staff</span>
+        </div>
+
+        <div class="cardset1__bubbles" data-node-id="0:524">
+          <div class="cardset1__bubble cardset1__bubble--active" data-value="3"><span class="cardset1__bubble-text">3%</span></div>
+          <span class="cardset1__arrow" aria-hidden="true">&rarr;</span>
+          <div class="cardset1__bubble cardset1__bubble--active" data-value="17"><span class="cardset1__bubble-text">17%</span></div>
+          <span class="cardset1__arrow" aria-hidden="true">&rarr;</span>
+          <div class="cardset1__bubble cardset1__bubble--inactive"><span class="cardset1__bubble-text">&mdash;</span></div>
+          <span class="cardset1__arrow" aria-hidden="true">&rarr;</span>
+          <div class="cardset1__bubble cardset1__bubble--active" data-value="21"><span class="cardset1__bubble-text">21%</span></div>
+          <span class="cardset1__arrow" aria-hidden="true">&rarr;</span>
+          <div class="cardset1__bubble cardset1__bubble--inactive"><span class="cardset1__bubble-text">&mdash;</span></div>
+        </div>
+
+        <p class="cardset1__desc" data-node-id="0:553">
+          Grows from ~3% at entry to ~21% at senior &mdash; the single largest senior role. A career track that compounds.
+        </p>
+      </div>
+
+      <!-- Card 3: DevOps -->
+      <div class="cardset1__card" data-node-id="0:555">
+        <h3 class="cardset1__title" data-node-id="0:557">DevOps</h3>
+
+        <div class="cardset1__levels">
+          <span class="cardset1__level-label">Entry</span>
+          <span class="cardset1__level-label">Jr</span>
+          <span class="cardset1__level-label">Mid</span>
+          <span class="cardset1__level-label">Sr</span>
+          <span class="cardset1__level-label">Staff</span>
+        </div>
+
+        <div class="cardset1__bubbles" data-node-id="0:587">
+          <div class="cardset1__bubble cardset1__bubble--active" data-value="3"><span class="cardset1__bubble-text">3%</span></div>
+          <span class="cardset1__arrow" aria-hidden="true">&rarr;</span>
+          <div class="cardset1__bubble cardset1__bubble--active" data-value="21"><span class="cardset1__bubble-text">21%</span></div>
+          <span class="cardset1__arrow" aria-hidden="true">&rarr;</span>
+          <div class="cardset1__bubble cardset1__bubble--inactive"><span class="cardset1__bubble-text">&mdash;</span></div>
+          <span class="cardset1__arrow" aria-hidden="true">&rarr;</span>
+          <div class="cardset1__bubble cardset1__bubble--active" data-value="17"><span class="cardset1__bubble-text">17%</span></div>
+          <span class="cardset1__arrow" aria-hidden="true">&rarr;</span>
+          <div class="cardset1__bubble cardset1__bubble--active" data-value="28"><span class="cardset1__bubble-text">28%</span></div>
+        </div>
+
+        <p class="cardset1__desc" data-node-id="0:616">
+          The steepest growth curve of any role. MAANG's platform engineering leadership is promoted through this track.
+        </p>
+      </div>
+
+      <!-- Card 4: AI/LLM -->
+      <div class="cardset1__card" data-node-id="0:618">
+        <h3 class="cardset1__title" data-node-id="0:620">AI/LLM</h3>
+
+        <div class="cardset1__levels">
+          <span class="cardset1__level-label">Entry</span>
+          <span class="cardset1__level-label">Jr</span>
+          <span class="cardset1__level-label">Mid</span>
+          <span class="cardset1__level-label">Sr</span>
+          <span class="cardset1__level-label">Staff</span>
+        </div>
+
+        <div class="cardset1__bubbles" data-node-id="0:650">
+          <div class="cardset1__bubble cardset1__bubble--active" data-value="19"><span class="cardset1__bubble-text">19%</span></div>
+          <span class="cardset1__arrow" aria-hidden="true">&rarr;</span>
+          <div class="cardset1__bubble cardset1__bubble--active" data-value="12"><span class="cardset1__bubble-text">12%</span></div>
+          <span class="cardset1__arrow" aria-hidden="true">&rarr;</span>
+          <div class="cardset1__bubble cardset1__bubble--inactive"><span class="cardset1__bubble-text">&mdash;</span></div>
+          <span class="cardset1__arrow" aria-hidden="true">&rarr;</span>
+          <div class="cardset1__bubble cardset1__bubble--inactive"><span class="cardset1__bubble-text">&mdash;</span></div>
+          <span class="cardset1__arrow" aria-hidden="true">&rarr;</span>
+          <div class="cardset1__bubble cardset1__bubble--active" data-value="21"><span class="cardset1__bubble-text">21%</span></div>
+        </div>
+
+        <p class="cardset1__desc" data-node-id="0:679">
+          Holds steady across levels, then spikes at staff. A career-long investment that pays off at the top.
+        </p>
+      </div>
+
+    </div>
+    <!-- ============================================================
+      CARDSET1 COMPONENT — end copy
+      ============================================================ -->
+
+  </main>
+
+  <script>
+    /* --- Bubble sizing ---
+       Uniform scale across ALL cards:
+       1. Collect every data-value from active bubbles
+       2. Find the global max
+       3. Map each value to a size between MIN_PX and MAX_PX
+       Inactive bubbles stay at their CSS default (30px). */
+    (function () {
+      var MIN_PX = 28;
+      var MAX_PX = 48;
+      var bubbles = document.querySelectorAll('.cardset1__bubble--active[data-value]');
+      if (!bubbles.length) return;
+
+      // 1. Find global max across all cards
+      var globalMax = 0;
+      bubbles.forEach(function (b) {
+        var v = parseFloat(b.getAttribute('data-value')) || 0;
+        if (v > globalMax) globalMax = v;
+      });
+      if (globalMax === 0) return;
+
+      // 2. Apply uniform scale: size = MIN + (value / globalMax) * (MAX - MIN)
+      bubbles.forEach(function (b) {
+        var v = parseFloat(b.getAttribute('data-value')) || 0;
+        var size = Math.round(MIN_PX + (v / globalMax) * (MAX_PX - MIN_PX));
+        b.style.setProperty('--bubble-size', size + 'px');
+      });
+    }());
+  </script>
+
+</body>
+</html>

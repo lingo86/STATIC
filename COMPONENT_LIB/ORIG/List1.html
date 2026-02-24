@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>List1</title>
+  <link rel="stylesheet" href="profiles/components/design-tokens.css">
+  <style>
+    /* ============================================
+       SKILL ANATOMY SECTION COMPONENT
+       Figma spec: Frontend Development — I. Skill Anatomy
+       2-column layout: sticky left prose + right card stack
+       ============================================ */
+
+    /* ---- Section wrapper ---- */
+    .skill-anatomy {
+      background-color: var(--color-bg);
+      width: 100%;
+    }
+
+    .skill-anatomy__inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 80px 60px 96px;
+    }
+
+    /* ---- 2-column grid ---- */
+    /* Left col: auto (shrink to content); Right col: 685px fixed */
+    .skill-anatomy__grid {
+      display: grid;
+      grid-template-columns: 1fr 685px;
+      gap: 80px;
+      align-items: start;
+    }
+
+    /* ---- LEFT COLUMN — section intro ---- */
+    .skill-anatomy__left {
+      position: sticky;
+      top: 40px; /* offset for any fixed header */
+    }
+
+    .skill-anatomy__label {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: var(--text-label);   /* 10.4px */
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--color-accent-teal);
+      line-height: 18.72px;
+      display: block;
+      margin-bottom: 20px;
+    }
+
+    .skill-anatomy__heading {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: var(--text-h2);      /* 40px */
+      line-height: 1.2;
+      color: var(--color-text-primary);
+      margin-bottom: 28px;
+    }
+
+    .skill-anatomy__description {
+      font-family: var(--font-heading);
+      font-weight: 300;
+      font-size: var(--text-body-sm); /* 15.2px */
+      line-height: 1.85;
+      color: var(--color-text-secondary);
+      max-width: 440px;
+    }
+
+    /* ---- RIGHT COLUMN — card stack ---- */
+    .skill-anatomy__cards {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* ============================================
+       CARD BASE
+       white bg, 1.6px border, 16px radius, 32px pad
+       ============================================ */
+    .anatomy-card {
+      position: relative;
+      background: var(--color-bg-white);
+      border: var(--border-medium);       /* 1.6px solid #d4c4a8 */
+      border-radius: var(--radius-lg);    /* 16px */
+      padding: var(--space-lg);           /* 32px */
+    }
+
+    /* ---- Card overline label (sits on the top border) ---- */
+    .anatomy-card__overline {
+      position: absolute;
+      top: -9.6px;
+      left: 24px;
+      background: var(--color-bg);        /* page background so it "cuts" border */
+      padding: 0 10px;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: var(--text-overline);    /* 9.6px */
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      line-height: 17.28px;
+      white-space: nowrap;
+    }
+
+    /* Overline colour variants */
+    .anatomy-card__overline--olive    { color: var(--color-olive); }
+    .anatomy-card__overline--teal     { color: var(--color-accent-teal); }
+    .anatomy-card__overline--sage     { color: var(--color-sage); }
+    .anatomy-card__overline--terra    { color: var(--color-terra-cotta); }
+
+    /* ---- Card heading ---- */
+    .anatomy-card__heading {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: var(--text-h3);          /* 24px */
+      line-height: 1.3;
+      color: var(--color-text-primary);
+      margin-bottom: 12px;
+      /* keep clear of overline: top padding absorbed by card padding */
+      padding-top: 6px;
+    }
+
+    /* ---- Card description ---- */
+    .anatomy-card__desc {
+      font-family: var(--font-heading);
+      font-weight: 300;
+      font-size: var(--text-body-sm);     /* 15.2px */
+      line-height: 1.8;
+      color: var(--color-text-secondary);
+      margin-bottom: 20px;
+    }
+
+    /* ---- Tag group inside cards ---- */
+    .anatomy-card__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* ============================================
+       TAG OVERRIDES
+       Outline tags use design-tokens .tag--outline
+       Filled framework tags are bespoke coloured
+       ============================================ */
+
+    /* Filled framework identity tags */
+    .tag--fw-react    { background: var(--color-accent-teal);  color: #fff; border: none; font-weight: 600; letter-spacing: 0.5px; }
+    .tag--fw-angular  { background: var(--color-terra-cotta);  color: #fff; border: none; font-weight: 600; letter-spacing: 0.5px; }
+    .tag--fw-vue      { background: var(--color-olive);         color: #fff; border: none; font-weight: 600; letter-spacing: 0.5px; }
+    .tag--fw-multi    { background: var(--color-amber);         color: #fff; border: none; font-weight: 600; letter-spacing: 0.5px; }
+    .tag--fw-agnostic { background: var(--color-charcoal);      color: #fff; border: none; font-weight: 600; letter-spacing: 0.5px; }
+
+    /* ============================================
+       SCROLL-REVEAL UTILITY
+       Adds a gentle fade+translate-up on entry
+       ============================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Staggered delay for each card */
+    .reveal--delay-1 { transition-delay: 0.08s; }
+    .reveal--delay-2 { transition-delay: 0.16s; }
+    .reveal--delay-3 { transition-delay: 0.24s; }
+    .reveal--delay-4 { transition-delay: 0.32s; }
+
+    /* ============================================
+       RESPONSIVE BREAKPOINTS
+       ============================================ */
+
+    /* Tablet — collapse to single column, drop sticky */
+    @media (max-width: 1100px) {
+      .skill-anatomy__inner {
+        padding: 64px 40px 80px;
+      }
+
+      .skill-anatomy__grid {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .skill-anatomy__left {
+        position: static;
+      }
+
+      .skill-anatomy__description {
+        max-width: 600px;
+      }
+    }
+
+    /* Narrow tablet */
+    @media (max-width: 768px) {
+      .skill-anatomy__inner {
+        padding: 56px 32px 72px;
+      }
+
+      .skill-anatomy__heading {
+        font-size: 32px;
+      }
+
+      .anatomy-card {
+        padding: 28px 24px;
+      }
+
+      .anatomy-card__overline {
+        left: 20px;
+      }
+    }
+
+    /* Mobile */
+    @media (max-width: 480px) {
+      .skill-anatomy__inner {
+        padding: 48px 20px 64px;
+      }
+
+      .skill-anatomy__heading {
+        font-size: 28px;
+      }
+
+      .skill-anatomy__cards {
+        gap: 20px;
+      }
+
+      .anatomy-card {
+        padding: 24px 20px;
+      }
+
+      .anatomy-card__overline {
+        left: 16px;
+        font-size: 8.8px;
+      }
+    }
+
+    /* Reduced-motion */
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================================================
+       SECTION I. SKILL ANATOMY
+       ================================================ -->
+  <section class="skill-anatomy" aria-labelledby="skill-anatomy-heading">
+    <div class="skill-anatomy__inner">
+      <div class="skill-anatomy__grid">
+
+        <!-- LEFT — section intro (sticky on desktop) -->
+        <div class="skill-anatomy__left reveal">
+          <span class="skill-anatomy__label" aria-label="Section I: Skill Anatomy">
+            I. Skill Anatomy
+          </span>
+          <h2 class="skill-anatomy__heading" id="skill-anatomy-heading">
+            The Complete Skill Landscape
+          </h2>
+          <p class="skill-anatomy__description">
+            Frontend development is not one job — it is a family of specialisations that share a common foundation. Every posting maps to a primary framework identity, surrounded by layers of supporting skills and professional knowledge that the market expects in combination.
+          </p>
+        </div>
+
+        <!-- RIGHT — stacked cards -->
+        <div class="skill-anatomy__cards" role="list">
+
+          <!-- ───────────────────────────────────────
+               CARD 1: Universal Frontend Skills
+               Overline colour: olive (#4a6741)
+               ─────────────────────────────────────── -->
+          <article class="anatomy-card reveal reveal--delay-1" role="listitem" aria-label="Universal Frontend Skills">
+            <span class="anatomy-card__overline anatomy-card__overline--olive"
+                  aria-label="Angular accounts for 10 percent">
+              Angular — 10%
+            </span>
+
+            <h3 class="anatomy-card__heading">Universal Frontend Skills</h3>
+
+            <p class="anatomy-card__desc">
+              The non-negotiables that every frontend engineer is expected to bring, regardless of specialisation. These are the atoms the entire discipline is built from — the floor below which no role drops.
+            </p>
+
+            <div class="anatomy-card__tags" role="list" aria-label="Universal skill tags">
+              <span class="tag tag--outline" role="listitem">HTML</span>
+              <span class="tag tag--outline" role="listitem">CSS</span>
+              <span class="tag tag--outline" role="listitem">JavaScript</span>
+              <span class="tag tag--outline" role="listitem">TypeScript</span>
+              <span class="tag tag--outline" role="listitem">Git</span>
+              <span class="tag tag--outline" role="listitem">Webpack</span>
+              <span class="tag tag--outline" role="listitem">Jest</span>
+              <span class="tag tag--outline" role="listitem">npm</span>
+            </div>
+          </article>
+
+          <!-- ───────────────────────────────────────
+               CARD 2: Framework Specialization
+               Overline colour: teal (#1a6b6b)
+               ─────────────────────────────────────── -->
+          <article class="anatomy-card reveal reveal--delay-2" role="listitem" aria-label="Framework Specialization">
+            <span class="anatomy-card__overline anatomy-card__overline--teal"
+                  aria-label="React accounts for 45 percent">
+              React — 45%
+            </span>
+
+            <h3 class="anatomy-card__heading">Framework Specialization</h3>
+
+            <p class="anatomy-card__desc">
+              Your primary technology identity. Most roles expect depth in one specialisation, though senior positions increasingly value multi-framework fluency. React dominates — nearly half of all postings are React-centric.
+            </p>
+
+            <div class="anatomy-card__tags" role="list" aria-label="Framework distribution tags">
+              <span class="tag tag--fw-react"    role="listitem">REACT 45%</span>
+              <span class="tag tag--fw-angular"  role="listitem">ANGULAR 10%</span>
+              <span class="tag tag--fw-vue"      role="listitem">VUE 4%</span>
+              <span class="tag tag--fw-multi"    role="listitem">MULTI 5%</span>
+              <span class="tag tag--fw-agnostic" role="listitem">AGNOSTIC 2%</span>
+            </div>
+          </article>
+
+          <!-- ───────────────────────────────────────
+               CARD 3: Professional Practices
+               Overline colour: sage (#8a9a7e)
+               ─────────────────────────────────────── -->
+          <article class="anatomy-card reveal reveal--delay-3" role="listitem" aria-label="Professional Practices">
+            <span class="anatomy-card__overline anatomy-card__overline--sage"
+                  aria-label="Multi-framework accounts for 5 percent">
+              Multi — 5%
+            </span>
+
+            <h3 class="anatomy-card__heading">Professional Practices</h3>
+
+            <p class="anatomy-card__desc">
+              The working methods and cross-cutting competencies that separate a tool operator from an engineer. These appear explicitly in postings and grow heavier as seniority increases — they are never optional at mid-level and above.
+            </p>
+
+            <div class="anatomy-card__tags" role="list" aria-label="Professional practice tags">
+              <span class="tag tag--outline" role="listitem">Responsive Design</span>
+              <span class="tag tag--outline" role="listitem">Problem Solving</span>
+              <span class="tag tag--outline" role="listitem">Agile</span>
+              <span class="tag tag--outline" role="listitem">Code Reviews</span>
+              <span class="tag tag--outline" role="listitem">CI/CD</span>
+              <span class="tag tag--outline" role="listitem">REST APIs</span>
+              <span class="tag tag--outline" role="listitem">UX Design</span>
+            </div>
+          </article>
+
+          <!-- ───────────────────────────────────────
+               CARD 4: Complementary Technologies
+               Overline colour: terra-cotta (#b5654a)
+               ─────────────────────────────────────── -->
+          <article class="anatomy-card reveal reveal--delay-4" role="listitem" aria-label="Complementary Technologies">
+            <span class="anatomy-card__overline anatomy-card__overline--terra"
+                  aria-label="Vue accounts for 4 percent">
+              Vue — 4%
+            </span>
+
+            <h3 class="anatomy-card__heading">Complementary Technologies</h3>
+
+            <p class="anatomy-card__desc">
+              The auxiliary skill layer. These extend beyond the frontend specialisation into testing infrastructure, cloud platforms, server runtimes, and mobile — most mid-to-senior roles expect at least a working familiarity across several of these areas.
+            </p>
+
+            <div class="anatomy-card__tags" role="list" aria-label="Complementary technology tags">
+              <span class="tag tag--outline" role="listitem">Node.js</span>
+              <span class="tag tag--outline" role="listitem">AWS</span>
+              <span class="tag tag--outline" role="listitem">Sass</span>
+              <span class="tag tag--outline" role="listitem">Redux</span>
+              <span class="tag tag--outline" role="listitem">React Native</span>
+              <span class="tag tag--outline" role="listitem">Azure</span>
+              <span class="tag tag--outline" role="listitem">Python</span>
+              <span class="tag tag--outline" role="listitem">Docker</span>
+              <span class="tag tag--outline" role="listitem">Tailwind</span>
+            </div>
+          </article>
+
+        </div><!-- /.skill-anatomy__cards -->
+
+      </div><!-- /.skill-anatomy__grid -->
+    </div><!-- /.skill-anatomy__inner -->
+  </section>
+
+  <script>
+    /* ============================================
+       INTERSECTION OBSERVER — scroll reveal
+       Staggered delays are handled via CSS classes;
+       the observer only toggles .visible.
+       ============================================ */
+    (function () {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1, rootMargin: '0px 0px -32px 0px' }
+      );
+
+      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HeatMap</title>
+  <link rel="stylesheet" href="profiles/components/design-tokens.css">
+  <style>
+    /* ============================================
+       HEATMAP COMPONENT
+       Tabbed category × level matrix with colour-
+       coded prevalence chips.
+       Source: Figma node 0:545
+       ============================================ */
+
+    .heatmap *,
+    .heatmap *::before,
+    .heatmap *::after {
+      box-sizing: border-box;
+    }
+
+    .heatmap {
+      width: 100%;
+    }
+
+    /* --- Tabs --- */
+    .heatmap__tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0;
+      margin-bottom: 24px;
+    }
+
+    .heatmap__tab {
+      font-family: var(--font-mono);
+      font-weight: 400;
+      font-size: 10.88px;
+      line-height: 19.584px;
+      color: var(--color-text-secondary);
+      background: none;
+      border: 0.8px solid var(--color-border);
+      padding: 6.6px 16px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      margin-left: -0.8px;
+    }
+
+    .heatmap__tab:first-child {
+      margin-left: 0;
+    }
+
+    .heatmap__tab:hover {
+      color: var(--color-text-primary);
+    }
+
+    .heatmap__tab--active {
+      font-weight: 500;
+      color: #fff;
+      background: var(--color-accent-teal);
+      border-color: var(--color-accent-teal);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* --- Table --- */
+    .heatmap__table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    /* Header row */
+    .heatmap__table thead th {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 9.92px;
+      line-height: 17.856px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--color-text-secondary);
+      border-bottom: 1.6px solid var(--color-border);
+      padding: 9px 12.8px;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .heatmap__table thead th:first-child {
+      text-align: left;
+      width: 42%;
+    }
+
+    /* Body rows */
+    .heatmap__table tbody tr {
+      transition: background 0.12s ease;
+    }
+
+    .heatmap__table tbody tr:hover {
+      background: rgba(26, 107, 107, 0.03);
+    }
+
+    .heatmap__table tbody td {
+      font-family: var(--font-heading);
+      font-weight: 400;
+      font-size: 14.08px;
+      line-height: 25.344px;
+      color: var(--color-text-primary);
+      border-bottom: 0.8px solid var(--color-border);
+      padding: 9px 12.8px;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .heatmap__table tbody td:first-child {
+      text-align: left;
+    }
+
+    /* Last row — no bottom border */
+    .heatmap__table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* --- Chip (the coloured rectangle in each cell) --- */
+    .heatmap__chip {
+      display: inline-block;
+      width: 28px;
+      height: 14px;
+      border-radius: 2px;
+      vertical-align: middle;
+      transition: background-color 0.25s ease, border-color 0.25s ease, opacity 0.25s ease;
+    }
+
+    /* Band colours */
+    .heatmap__chip--very-high {
+      background-color: var(--color-accent-teal);    /* #1a6b6b */
+    }
+    .heatmap__chip--high {
+      background-color: var(--color-olive);           /* #4a6741 */
+    }
+    .heatmap__chip--mid {
+      background-color: #c9a961;
+    }
+    .heatmap__chip--low {
+      background-color: var(--color-terra-cotta);     /* #b5654a */
+    }
+    .heatmap__chip--very-low {
+      background-color: var(--color-border);          /* #d4c4a8 */
+      opacity: 0.5;
+    }
+    .heatmap__chip--absent {
+      background-color: var(--color-bg);              /* #f8f6f0 */
+      border: 0.8px solid var(--color-border);
+    }
+
+    /* --- Legend --- */
+    .heatmap__legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .heatmap__legend-item {
+      display: flex;
+      align-items: center;
+      gap: 5.6px;
+    }
+
+    .heatmap__legend-chip {
+      width: 14px;
+      height: 10px;
+      border-radius: 1px;
+      flex-shrink: 0;
+    }
+
+    .heatmap__legend-label {
+      font-family: var(--font-mono);
+      font-weight: 300;
+      font-size: 9.6px;
+      line-height: 17.28px;
+      letter-spacing: 0.5px;
+      color: var(--color-text-secondary);
+    }
+
+    /* --- Responsive --- */
+    @media (max-width: 899px) {
+      .heatmap__table thead th:first-child {
+        width: 35%;
+      }
+      .heatmap__table tbody td:first-child {
+        font-size: 12.8px;
+      }
+    }
+
+    @media (max-width: 599px) {
+      .heatmap__table {
+        display: block;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      .heatmap__table thead,
+      .heatmap__table tbody {
+        min-width: 600px;
+        display: table;
+        width: 100%;
+      }
+      .heatmap__tab {
+        font-size: 9.6px;
+        padding: 5px 12px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .heatmap__chip,
+      .heatmap__table tbody tr,
+      .heatmap__tab {
+        transition: none;
+      }
+    }
+
+
+    /* ============================================
+       PREVIEW SCAFFOLD
+       ============================================ */
+    .preview-body {
+      font-family: var(--font-heading);
+      background: var(--color-bg);
+      color: var(--color-text-primary);
+      margin: 0;
+    }
+
+    .preview-content {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: var(--space-xl) var(--content-padding);
+    }
+
+    .preview-label {
+      font-family: var(--font-mono);
+      font-size: var(--text-label);
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--color-accent-teal);
+      margin-bottom: var(--space-sm);
+    }
+
+    .preview-heading {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: var(--text-h3);
+      color: var(--color-text-primary);
+      margin-bottom: var(--space-lg);
+    }
+  </style>
+</head>
+<body class="preview-body">
+
+  <main class="preview-content" aria-label="Component preview">
+    <p class="preview-label">Design System · Component</p>
+    <h1 class="preview-heading">HeatMap — Tabbed Category Matrix</h1>
+
+    <!--
+      ============================================================
+      HEATMAP COMPONENT — begin copy from here
+      ============================================================
+      Source: Figma node 0:545
+
+      Usage:
+      1. Edit HEATMAP_DATA in the <script> to supply your own
+         tabs, columns, rows, and per-tab band values.
+      2. The component builds the full row set from ALL tabs.
+         Rows missing in a specific tab render as "absent" chips.
+      3. Band values: "very-high", "high", "mid", "low",
+         "very-low", "absent" (or omit for absent).
+      ============================================================
+    -->
+    <div class="heatmap" id="heatmap" data-node-id="0:545">
+      <div class="heatmap__tabs" data-node-id="0:546"></div>
+      <table class="heatmap__table" data-node-id="0:553">
+        <thead data-node-id="0:554"></thead>
+        <tbody data-node-id="0:574"></tbody>
+      </table>
+      <div class="heatmap__legend" data-node-id="0:799"></div>
+    </div>
+    <!-- ============================================================
+      HEATMAP COMPONENT — end copy
+      ============================================================ -->
+
+  </main>
+
+  <script>
+    /* ===========================================================
+       HEATMAP — DATA + RENDERER
+       ===========================================================
+       Edit HEATMAP_DATA to repurpose the component.
+
+       Structure:
+         tabs    — ordered list of tab labels (first = default)
+         columns — ordered list of column header labels
+         bands   — ordered list of { key, label } for the legend
+         values  — { tabLabel: { rowLabel: [band, band, ...] } }
+                   One band string per column. Omitted rows or
+                   null/undefined entries render as "absent".
+       =========================================================== */
+    var HEATMAP_DATA = {
+      tabs: ['Group Alpha', 'Group Beta'],
+
+      columns: ['Level 1', 'Level 2', 'Level 3', 'Level 4', 'Level 5'],
+
+      bands: [
+        { key: 'very-high', label: 'Very High' },
+        { key: 'high',      label: 'High' },
+        { key: 'mid',       label: 'Mid' },
+        { key: 'low',       label: 'Low' },
+        { key: 'very-low',  label: 'Very Low' },
+        { key: 'absent',    label: 'Absent' }
+      ],
+
+      values: {
+        'Group Alpha': {
+          'Lorem Ipsum Dolor':        ['high',      'very-high', 'very-high', 'very-high', 'very-high'],
+          'Sit Amet Consectetur':     ['mid',       'mid',       'mid',       'mid',       'low'],
+          'Adipiscing Elit Sed':      ['high',      'very-high', 'very-high', 'very-high', 'very-high'],
+          'Eiusmod Tempor Incidi':    ['high',      'mid',       'high',      'high',      'high'],
+          'Labore et Dolore':         ['mid',       'low',       null,        null,        null],
+          'Magna Aliqua Veniam':      ['mid',       'low',       'low',       'low',       'low'],
+          'Quis Nostrud Exercit':     ['mid',       'high',      'high',      'high',      'mid'],
+          'Ullamco Laboris Nisi':     [null,        'mid',       'mid',       'mid',       null],
+          'Duis Aute Irure':          [null,        'low',       'low',       'low',       'low'],
+          'Reprehenderit Volup':      [null,        'low',       null,        null,        null],
+          'Velit Esse Cillum':        [null,        null,        'low',       'low',       'mid'],
+          'Fugiat Nulla Pariatur':    [null,        null,        'mid',       'mid',       'mid'],
+          'Excepteur Sint Occae':     [null,        null,        'low',       'low',       null],
+          'Cupidatat Non Proident':   [null,        null,        'very-low',  'low',       null],
+          'Sunt in Culpa Qui':        [null,        null,        null,        null,        'low'],
+          'Deserunt Mollit Anim':     [null,        null,        null,        null,        null]
+        },
+        'Group Beta': {
+          'Lorem Ipsum Dolor':        ['very-high', 'very-high', 'high',      'high',      'mid'],
+          'Sit Amet Consectetur':     ['high',      'high',      'mid',       'mid',       'low'],
+          'Adipiscing Elit Sed':      ['mid',       'mid',       'mid',       'low',       'low'],
+          'Eiusmod Tempor Incidi':    ['mid',       'low',       'low',       null,        null],
+          'Labore et Dolore':         ['high',      'very-high', 'very-high', 'very-high', 'very-high'],
+          'Magna Aliqua Veniam':      ['low',       'low',       'mid',       'mid',       'high'],
+          'Quis Nostrud Exercit':     [null,        null,        'low',       'mid',       'mid'],
+          'Ullamco Laboris Nisi':     [null,        null,        null,        'low',       'low'],
+          'Duis Aute Irure':          ['very-low',  'low',       'mid',       'mid',       'high'],
+          'Reprehenderit Volup':      [null,        null,        null,        null,        'low'],
+          'Fugiat Nulla Pariatur':    ['low',       'low',       'mid',       'high',      'high'],
+          'Sunt in Culpa Qui':        [null,        null,        'very-low',  'low',       'mid']
+        }
+      }
+    };
+
+    /* --- Renderer ------------------------------------------------ */
+    (function () {
+      var root    = document.getElementById('heatmap');
+      var tabsEl  = root.querySelector('.heatmap__tabs');
+      var thead   = root.querySelector('.heatmap__table thead');
+      var tbody   = root.querySelector('.heatmap__table tbody');
+      var legend  = root.querySelector('.heatmap__legend');
+      var data    = HEATMAP_DATA;
+
+      /* 1. Collect the master row set from ALL tabs (preserving first-seen order) */
+      var masterRows = [];
+      var seen = {};
+      data.tabs.forEach(function (tab) {
+        var tabData = data.values[tab] || {};
+        Object.keys(tabData).forEach(function (row) {
+          if (!seen[row]) {
+            seen[row] = true;
+            masterRows.push(row);
+          }
+        });
+      });
+
+      /* 2. Build table header (once) */
+      var headerRow = document.createElement('tr');
+      var thCat = document.createElement('th');
+      thCat.textContent = 'Category';
+      headerRow.appendChild(thCat);
+      data.columns.forEach(function (col) {
+        var th = document.createElement('th');
+        th.textContent = col;
+        headerRow.appendChild(th);
+      });
+      thead.appendChild(headerRow);
+
+      /* 3. Build table body rows (once — chips are updated on tab switch) */
+      var cellMap = {}; // { rowLabel: [td, td, ...] }
+      masterRows.forEach(function (rowLabel) {
+        var tr = document.createElement('tr');
+
+        var tdLabel = document.createElement('td');
+        tdLabel.textContent = rowLabel;
+        tr.appendChild(tdLabel);
+
+        var cells = [];
+        data.columns.forEach(function () {
+          var td = document.createElement('td');
+          var chip = document.createElement('span');
+          chip.className = 'heatmap__chip';
+          td.appendChild(chip);
+          tr.appendChild(td);
+          cells.push(chip);
+        });
+
+        tbody.appendChild(tr);
+        cellMap[rowLabel] = cells;
+      });
+
+      /* 4. Build tabs */
+      var activeTab = data.tabs[0];
+
+      data.tabs.forEach(function (label) {
+        var btn = document.createElement('button');
+        btn.className = 'heatmap__tab';
+        btn.textContent = label;
+        btn.setAttribute('type', 'button');
+        btn.addEventListener('click', function () { setActive(label); });
+        tabsEl.appendChild(btn);
+      });
+
+      function setActive(tabLabel) {
+        activeTab = tabLabel;
+
+        /* Update tab buttons */
+        var btns = tabsEl.querySelectorAll('.heatmap__tab');
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].classList.toggle('heatmap__tab--active', btns[i].textContent === tabLabel);
+        }
+
+        /* Update chips */
+        var tabData = data.values[tabLabel] || {};
+
+        masterRows.forEach(function (rowLabel) {
+          var rowBands = tabData[rowLabel] || [];
+          var chips = cellMap[rowLabel];
+
+          chips.forEach(function (chip, colIdx) {
+            var band = rowBands[colIdx] || null;
+            var bandClass = band ? ('heatmap__chip--' + band) : 'heatmap__chip--absent';
+
+            /* Reset all band classes then apply the correct one */
+            chip.className = 'heatmap__chip ' + bandClass;
+          });
+        });
+      }
+
+      /* 5. Build legend */
+      data.bands.forEach(function (band) {
+        var item = document.createElement('div');
+        item.className = 'heatmap__legend-item';
+
+        var chip = document.createElement('span');
+        chip.className = 'heatmap__legend-chip heatmap__chip--' + band.key;
+
+        var label = document.createElement('span');
+        label.className = 'heatmap__legend-label';
+        label.textContent = band.label;
+
+        item.appendChild(chip);
+        item.appendChild(label);
+        legend.appendChild(item);
+      });
+
+      /* Initial render */
+      setActive(activeTab);
+    }());
+  </script>
+
+</body>
+</html>

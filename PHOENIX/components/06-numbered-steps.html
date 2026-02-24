@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>06 · Numbered Steps</title>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="design-tokens.css">
+  <link rel="stylesheet" href="atoms.css">
+  <style>
+    /* ============================================
+       06 · NUMBERED STEPS
+       Vertical list with gradient circle numerals.
+       Each step: numeral circle + title + desc + tags.
+       ============================================ */
+
+    .numbered-steps {
+      max-width: var(--narrow-max);
+      margin: 0 auto;
+    }
+
+    .numbered-steps__list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2xl);
+    }
+
+    .numbered-steps__item {
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* --- Circle numeral --- */
+    .numbered-steps__circle {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--radius-full);
+      background: var(--gradient-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-prose);
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: var(--white);
+      flex-shrink: 0;
+      line-height: 1;
+    }
+
+    /* --- Content --- */
+    .numbered-steps__content {
+      padding-top: 0.15rem;
+    }
+
+    .numbered-steps__title {
+      font-family: var(--font-prose);
+      font-weight: 700;
+      font-size: var(--text-h3);
+      line-height: var(--leading-heading);
+      color: var(--ink);
+      margin-bottom: var(--space-xs);
+    }
+
+    .numbered-steps__desc {
+      font-family: var(--font-prose);
+      font-weight: 300;
+      font-size: var(--text-body);
+      line-height: var(--leading-body);
+      color: var(--ink-light);
+      margin-bottom: var(--space-md);
+    }
+
+    .numbered-steps__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+
+    /* --- Responsive --- */
+    @media (max-width: 599px) {
+      .numbered-steps__item {
+        grid-template-columns: 44px 1fr;
+        gap: var(--space-md);
+      }
+      .numbered-steps__circle {
+        width: 44px;
+        height: 44px;
+        font-size: 1.2rem;
+      }
+    }
+
+
+    /* --- Preview scaffold --- */
+    .preview-wrap {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: var(--space-3xl) var(--content-padding);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="preview-wrap">
+
+    <div class="section-heading reveal">
+      <div class="section-heading__top-row">
+        <span class="section-heading__numeral">III</span>
+        <span class="section-heading__label">Methodologia</span>
+      </div>
+      <h2 class="section-heading__title">Gradus Progressionis</h2>
+      <p class="section-heading__desc">
+        Septem gradus analytici a datorum collectione ad strategiam finalem ordinati sunt.
+      </p>
+    </div>
+
+    <!-- ============================================================
+         NUMBERED STEPS — begin copy
+         ============================================================ -->
+    <div class="numbered-steps">
+      <div class="numbered-steps__list">
+
+        <div class="numbered-steps__item reveal">
+          <div class="numbered-steps__circle">1</div>
+          <div class="numbered-steps__content">
+            <h3 class="numbered-steps__title">Collectio Datorum</h3>
+            <p class="numbered-steps__desc">
+              Praesent lacinia tortor nec magna varius, at ultricies felis consectetur. Integer at malesuada nisl vel posuere sapien donec euismod.
+            </p>
+            <div class="numbered-steps__tags">
+              <span class="tag tag--signal">Aggregatio</span>
+              <span class="tag tag--outline">Pipeline</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="numbered-steps__item reveal">
+          <div class="numbered-steps__circle">2</div>
+          <div class="numbered-steps__content">
+            <h3 class="numbered-steps__title">Purgatio et Normalisatio</h3>
+            <p class="numbered-steps__desc">
+              Donec euismod velit vel libero pretium, nec fermentum ipsum tempus. Etiam convallis mauris id justo facilisis vel varius.
+            </p>
+            <div class="numbered-steps__tags">
+              <span class="tag tag--signal">Qualitas</span>
+              <span class="tag tag--outline">Validatio</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="numbered-steps__item reveal">
+          <div class="numbered-steps__circle">3</div>
+          <div class="numbered-steps__content">
+            <h3 class="numbered-steps__title">Classificatio Automatica</h3>
+            <p class="numbered-steps__desc">
+              Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae porttitor ante vel eros.
+            </p>
+            <div class="numbered-steps__tags">
+              <span class="tag tag--signal">Taxonomia</span>
+              <span class="tag tag--outline">Clustering</span>
+              <span class="tag tag--outline">NLP</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="numbered-steps__item reveal">
+          <div class="numbered-steps__circle">4</div>
+          <div class="numbered-steps__content">
+            <h3 class="numbered-steps__title">Extractio Competentiarum</h3>
+            <p class="numbered-steps__desc">
+              Curabitur porttitor ante vel eros bibendum tincidunt suspendisse potenti cras dignissim.
+            </p>
+            <div class="numbered-steps__tags">
+              <span class="tag tag--signal">Mapping</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <!-- ============================================================
+         NUMBERED STEPS — end copy
+         ============================================================ -->
+
+  </div>
+
+  <script>
+    (function () {
+      var obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+      }, { threshold: 0.1, rootMargin: '0px 0px -32px 0px' });
+      document.querySelectorAll('.reveal').forEach(function (el) { obs.observe(el); });
+    }());
+  </script>
+
+</body>
+</html>

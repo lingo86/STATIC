@@ -1,0 +1,25 @@
+## Auxiliary Skillsets — What Else They Want From You
+
+Data Science & ML has a distinctive auxiliary profile: four skills are each expected by roughly half the market. That's unusual — most profiles have a clear hierarchy. Here, the expectation is that you operate across multiple layers simultaneously.
+
+**MLOps & ML Infra — 59.1%**
+The most common auxiliary. MLflow, Kubeflow, SageMaker, experiment tracking, model versioning, deployment pipelines. Six in ten postings expect you to not just build models but manage their lifecycle — training, tracking experiments, deploying to production, monitoring drift. Jumps from 26.3% at entry to 58.7% at junior, then stays at 60-64% through staff. The entry-level gap is your grace period: you can get hired without MLOps skills, but you'll need them almost immediately.
+
+**Data Engineering Overlap — 52.5%**
+Databases, ETL, data warehouses. More than half of DS/ML postings expect you to work with data infrastructure — not just consume clean datasets, but handle ingestion, transformation, and storage yourself. This is the "in practice, nobody hands you a clean CSV" reality. Grows steadily from 31.6% at entry to 64.3% at staff. The more senior you get, the more you're expected to own your data pipeline end-to-end.
+
+**Deep Learning Frameworks — 51.7%**
+PyTorch, TensorFlow, Keras, JAX. Just over half of postings require DL framework proficiency. Already 39.5% at entry level — reflecting that most DS/ML curricula now teach deep learning. Stays remarkably flat around 50-54% across all levels above entry. PyTorch has become the dominant framework; TensorFlow is still present but declining in new postings.
+
+**Cloud & Containers — 50.8%**
+AWS, Azure, GCP, Docker, Kubernetes. Half the market expects cloud fluency. The seniority pattern is unusual here: peaks at senior (54.7%) but *drops* at staff (35.7%). Staff-level DS roles likely shift focus toward model architecture and team leadership rather than cloud infrastructure management. At entry, it's 28.9% — a lower bar that climbs quickly.
+
+**App Development — 27.7%**
+Python web frameworks (Flask, FastAPI, Django), React, Node.js. About a quarter of roles expect you to build the application layer around your models — APIs, simple web interfaces, demo apps. Spikes at junior level (37.3%), suggesting many junior DS roles are "build the whole thing" positions at startups or small teams.
+
+**Big Data Processing — 22.1%**
+Spark, Hadoop, PySpark. About 1 in 5 roles involve large-scale data processing. Barely present at entry and junior, then climbs to 25-32% at mid through staff. This is the auxiliary that separates "works with datasets that fit in memory" from "works with datasets that don't." Industry-dependent — fintech, telecom, and e-commerce with massive user bases are where you'll see this.
+
+---
+
+**The pattern:** The DS/ML auxiliary landscape tells you that the era of the "Jupyter notebook data scientist" is over. The market expects you to deploy models (MLOps), manage your own data (DE overlap), work in the cloud, and understand deep learning frameworks — all at roughly equal priority. The four ~50% auxiliaries form a quad that defines the modern DS/ML role: you're part researcher, part engineer, part infrastructure operator. Freshers get a lighter version of this — but by junior level, the full stack is expected.

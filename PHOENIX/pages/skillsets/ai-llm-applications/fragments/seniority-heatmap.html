@@ -1,0 +1,376 @@
+<div class="fragment" data-component="tabbed-heatmap-matrix" id="skillset-ai-llm-seniority">
+
+<!-- DATA:BEGIN
+{
+  "heading": {
+    "numeral": "III",
+    "label": "Seniority Progression",
+    "title": "Skills & Knowledge by Seniority Level",
+    "desc": "How tool proficiency and knowledge expectations shift from Entry to Staff. Colour intensity indicates prevalence band at each seniority level."
+  },
+  "tabs": [
+    {
+      "key": "skills",
+      "label": "Skills (Tools & Frameworks)"
+    },
+    {
+      "key": "knowledge",
+      "label": "Knowledge (Practices & Patterns)"
+    }
+  ],
+  "legend": [
+    {
+      "color": "#1a6b6b",
+      "label": "Very High (80%+)"
+    },
+    {
+      "color": "#4a6741",
+      "label": "High (60–79%)"
+    },
+    {
+      "color": "#c9a961",
+      "label": "Mid (40–59%)"
+    },
+    {
+      "color": "#b5654a",
+      "label": "Low (20–39%)"
+    },
+    {
+      "color": "#d4c4a8",
+      "label": "Very Low (1–19%)"
+    },
+    {
+      "color": "background:var(--white);border:1px solid var(--sepia)",
+      "label": "Absent (0%)"
+    }
+  ],
+  "data": {
+    "skills": {
+      "columns": [
+        "Entry",
+        "Junior",
+        "Mid",
+        "Senior",
+        "Staff"
+      ],
+      "rows": [
+        {
+          "label": "Programming Languages",
+          "values": [
+            95,
+            95,
+            95,
+            95,
+            95
+          ]
+        },
+        {
+          "label": "LLM & AI Application Development",
+          "values": [
+            75,
+            75,
+            45,
+            75,
+            75
+          ]
+        },
+        {
+          "label": "Databases",
+          "values": [
+            45,
+            45,
+            75,
+            45,
+            45
+          ]
+        },
+        {
+          "label": "Python Ecosystem",
+          "values": [
+            45,
+            45,
+            25,
+            45,
+            0
+          ]
+        },
+        {
+          "label": "Deep Learning & ML Frameworks",
+          "values": [
+            45,
+            45,
+            25,
+            45,
+            45
+          ]
+        },
+        {
+          "label": "Other Ecosystems",
+          "values": [
+            75,
+            45,
+            45,
+            45,
+            45
+          ]
+        },
+        {
+          "label": "Containerization & Orchestration",
+          "values": [
+            0,
+            45,
+            45,
+            75,
+            75
+          ]
+        },
+        {
+          "label": "Cloud Platforms",
+          "values": [
+            0,
+            25,
+            25,
+            25,
+            45
+          ]
+        },
+        {
+          "label": "CI/CD & Version Control",
+          "values": [
+            0,
+            75,
+            0,
+            45,
+            0
+          ]
+        },
+        {
+          "label": "MLOps & ML Infrastructure",
+          "values": [
+            0,
+            45,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Java Ecosystem",
+          "values": [
+            0,
+            0,
+            45,
+            45,
+            45
+          ]
+        }
+      ]
+    },
+    "knowledge": {
+      "columns": [
+        "Entry",
+        "Junior",
+        "Mid",
+        "Senior",
+        "Staff"
+      ],
+      "rows": [
+        {
+          "label": "AI & ML Core",
+          "values": [
+            95,
+            95,
+            95,
+            95,
+            95
+          ]
+        },
+        {
+          "label": "Software Engineering",
+          "values": [
+            75,
+            45,
+            75,
+            75,
+            0
+          ]
+        },
+        {
+          "label": "Architecture & Design",
+          "values": [
+            45,
+            0,
+            45,
+            45,
+            75
+          ]
+        },
+        {
+          "label": "Operations & Process",
+          "values": [
+            45,
+            0,
+            45,
+            0,
+            45
+          ]
+        },
+        {
+          "label": "Niche & Emerging",
+          "values": [
+            25,
+            45,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "AI Governance & Ethics",
+          "values": [
+            0,
+            45,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Testing & Quality",
+          "values": [
+            0,
+            0,
+            45,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Security & Compliance",
+          "values": [
+            0,
+            0,
+            25,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "NLP & Data Sciences",
+          "values": [
+            0,
+            0,
+            25,
+            45,
+            0
+          ]
+        },
+        {
+          "label": "Remaining Categories",
+          "values": [
+            0,
+            0,
+            25,
+            25,
+            45
+          ]
+        }
+      ]
+    }
+  }
+}
+DATA:END -->
+
+<!-- RENDERED:BEGIN -->
+<div class="section-heading reveal">
+  <div class="section-heading__top-row">
+    <span class="section-heading__numeral">III</span>
+    <span class="section-heading__label">Seniority Progression</span>
+  </div>
+  <h2 class="section-heading__title">Skills &amp; Knowledge by Seniority Level</h2>
+  <p class="section-heading__desc">
+    How tool proficiency and knowledge expectations shift from Entry to Staff. Colour intensity indicates prevalence band at each seniority level.
+  </p>
+</div>
+
+<div class="heatmap">
+  <div class="heatmap__tabs" id="heatmapTabs">
+    <span class="heatmap__tab heatmap__tab--active" data-view="skills">Skills (Tools &amp; Frameworks)</span>
+    <span class="heatmap__tab" data-view="knowledge">Knowledge (Practices &amp; Patterns)</span>
+  </div>
+
+  <table class="heatmap__matrix">
+    <thead id="heatmapHead"></thead>
+    <tbody id="heatmapBody"></tbody>
+  </table>
+
+  <div class="heatmap__legend reveal">
+    <div class="heatmap__legend-item">
+      <div class="heatmap__legend-swatch" style="background:#1a6b6b"></div>
+      <span class="heatmap__legend-text">Very High (80%+)</span>
+    </div>
+    <div class="heatmap__legend-item">
+      <div class="heatmap__legend-swatch" style="background:#4a6741"></div>
+      <span class="heatmap__legend-text">High (60–79%)</span>
+    </div>
+    <div class="heatmap__legend-item">
+      <div class="heatmap__legend-swatch" style="background:#c9a961"></div>
+      <span class="heatmap__legend-text">Mid (40–59%)</span>
+    </div>
+    <div class="heatmap__legend-item">
+      <div class="heatmap__legend-swatch" style="background:#b5654a"></div>
+      <span class="heatmap__legend-text">Low (20–39%)</span>
+    </div>
+    <div class="heatmap__legend-item">
+      <div class="heatmap__legend-swatch" style="background:#d4c4a8"></div>
+      <span class="heatmap__legend-text">Very Low (1–19%)</span>
+    </div>
+    <div class="heatmap__legend-item">
+      <div class="heatmap__legend-swatch" style="background:var(--white);border:1px solid var(--sepia)"></div>
+      <span class="heatmap__legend-text">Absent (0%)</span>
+    </div>
+  </div>
+</div>
+
+<script>
+var HEATMAP_DATA = {"skills": {"columns": ["Entry", "Junior", "Mid", "Senior", "Staff"], "rows": [{"label": "Programming Languages", "values": [95, 95, 95, 95, 95]}, {"label": "LLM & AI Application Development", "values": [75, 75, 45, 75, 75]}, {"label": "Databases", "values": [45, 45, 75, 45, 45]}, {"label": "Python Ecosystem", "values": [45, 45, 25, 45, 0]}, {"label": "Deep Learning & ML Frameworks", "values": [45, 45, 25, 45, 45]}, {"label": "Other Ecosystems", "values": [75, 45, 45, 45, 45]}, {"label": "Containerization & Orchestration", "values": [0, 45, 45, 75, 75]}, {"label": "Cloud Platforms", "values": [0, 25, 25, 25, 45]}, {"label": "CI/CD & Version Control", "values": [0, 75, 0, 45, 0]}, {"label": "MLOps & ML Infrastructure", "values": [0, 45, 0, 0, 0]}, {"label": "Java Ecosystem", "values": [0, 0, 45, 45, 45]}]}, "knowledge": {"columns": ["Entry", "Junior", "Mid", "Senior", "Staff"], "rows": [{"label": "AI & ML Core", "values": [95, 95, 95, 95, 95]}, {"label": "Software Engineering", "values": [75, 45, 75, 75, 0]}, {"label": "Architecture & Design", "values": [45, 0, 45, 45, 75]}, {"label": "Operations & Process", "values": [45, 0, 45, 0, 45]}, {"label": "Niche & Emerging", "values": [25, 45, 0, 0, 0]}, {"label": "AI Governance & Ethics", "values": [0, 45, 0, 0, 0]}, {"label": "Testing & Quality", "values": [0, 0, 45, 0, 0]}, {"label": "Security & Compliance", "values": [0, 0, 25, 0, 0]}, {"label": "NLP & Data Sciences", "values": [0, 0, 25, 45, 0]}, {"label": "Remaining Categories", "values": [0, 0, 25, 25, 45]}]}};
+
+function chipClass(v) {
+  if (v === 0 || v === null) return 'absent';
+  if (v < 20) return 'very-low';
+  if (v < 40) return 'low';
+  if (v < 60) return 'mid';
+  if (v < 80) return 'high';
+  return 'very-high';
+}
+function renderHeatmap(viewKey) {
+  var data = HEATMAP_DATA[viewKey];
+  if (!data) return;
+  document.getElementById('heatmapHead').innerHTML =
+    '<tr><th>Competentia</th>' +
+    data.columns.map(function (c) { return '<th>' + c + '</th>'; }).join('') +
+    '</tr>';
+  var tbody = document.getElementById('heatmapBody');
+  tbody.innerHTML = '';
+  data.rows.forEach(function (row) {
+    var tr = document.createElement('tr');
+    var cells = '<td>' + row.label + '</td>';
+    row.values.forEach(function (v) {
+      cells += '<td><span class="hm-chip hm-chip--' + chipClass(v) + '"></span></td>';
+    });
+    tr.innerHTML = cells;
+    tbody.appendChild(tr);
+  });
+}
+document.getElementById('heatmapTabs').addEventListener('click', function (e) {
+  var tab = e.target.closest('.heatmap__tab');
+  if (!tab) return;
+  document.querySelectorAll('.heatmap__tab').forEach(function (t) { t.classList.remove('heatmap__tab--active'); });
+  tab.classList.add('heatmap__tab--active');
+  renderHeatmap(tab.getAttribute('data-view'));
+});
+renderHeatmap('skills');
+</script>
+<!-- RENDERED:END -->
+
+</div>

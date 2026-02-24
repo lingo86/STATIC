@@ -1,0 +1,18 @@
+{
+  "page_id": "backend",
+  "title": "Backend Development — Career Intelligence | Ingrid",
+  "breadcrumb": "",
+  "footer_stats": "",
+
+  "components_used": [
+    "prose-block",
+    "sticky-intro-stack",
+    "expandable-bar-list"
+  ],
+
+  "fragments": [
+    "../FRAGMENTS/04-backend-development-prose.html",
+    "../FRAGMENTS/05-backend-specializations-fragment.html",
+    "../FRAGMENTS/18-backend-development-auxiliary.html"
+  ]
+}

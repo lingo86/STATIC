@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI & LLM Applications — Career Intelligence | Ingrid</title>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="design-tokens.css">
+  <link rel="stylesheet" href="atoms.css">
+  <style>
+    /* === SHELL STYLES === */
+    .site-header {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.1rem var(--content-padding);
+      background: var(--white); border-bottom: 1px solid var(--ink);
+      box-shadow: var(--shadow-header);
+      transition: padding var(--ease-slow);
+    }
+    .site-header.scrolled { padding: 0.6rem var(--content-padding); }
+    .site-title { font-family: var(--font-prose); font-weight: 700; font-size: 1.5rem; color: var(--ink); }
+    .site-title .dot { color: var(--signal); }
+    .breadcrumb { font-family: var(--font-system); font-size: 0.7rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ink-light); }
+    .page-wrap { max-width: var(--max-width); margin: 0 auto; padding: 0 var(--content-padding) var(--space-3xl); }
+    .fragment { margin-bottom: var(--space-3xl); }
+    .fragment:last-child { margin-bottom: 0; }
+    .site-footer { max-width: var(--max-width); margin: 0 auto; padding: 0 var(--content-padding) var(--space-2xl); font-family: var(--font-system); font-size: 0.7rem; color: var(--ink-light); letter-spacing: 0.5px; text-align: center; }
+    .site-footer .deco-line { width: 100px; height: 2px; background: linear-gradient(to right, transparent, var(--signal), transparent); margin: 0 auto var(--space-xl); }
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity var(--ease-reveal), transform var(--ease-reveal); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      * { transition-duration: 0s !important; animation-duration: 0s !important; }
+    }
+    @media (max-width: 899px) {
+      .site-header { padding: 0.8rem var(--space-xl); }
+      .page-wrap { padding: 0 var(--space-xl) var(--space-2xl); }
+    }
+    @media (max-width: 599px) {
+      .site-header { padding: 0.6rem var(--space-md); }
+      .site-title { font-size: 1.3rem; }
+      .page-wrap { padding: 0 var(--space-md) var(--space-xl); }
+    }
+
+    /* === COMPONENT STYLES (auto-collected) === */
+    /* --- prose-block --- */
+    /* ============================================
+       04 · PROSE BLOCK
+       Long-form text with optional blockquotes.
+       No structural layout — just flowing prose.
+       Has optional section/subsection header.
+       ============================================ */
+
+    .prose-block {
+      max-width: var(--narrow-max);
+      margin: 0 auto;
+    }
+
+    .prose-block__body {
+      font-family: var(--font-prose);
+      font-weight: 300;
+      font-size: var(--text-body);
+      line-height: var(--leading-body);
+      color: var(--ink);
+    }
+
+    .prose-block__body p {
+      margin-bottom: var(--space-lg);
+    }
+
+    .prose-block__body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose-block__body strong {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .prose-block__body em {
+      font-style: italic;
+      color: var(--ink-light);
+    }
+
+    /* --- Blockquote --- */
+    .prose-block__pullquote {
+      margin: var(--space-2xl) 0;
+      padding: var(--space-lg) 0 var(--space-lg) var(--space-xl);
+      border-left: 3px solid var(--signal);
+    }
+
+    .prose-block__pullquote-text {
+      font-family: var(--font-prose);
+      font-weight: 400;
+      font-size: 1.35rem;
+      line-height: var(--leading-snug);
+      color: var(--ink);
+      font-style: italic;
+    }
+
+    .prose-block__pullquote-cite {
+      display: block;
+      margin-top: var(--space-sm);
+      font-family: var(--font-system);
+      font-weight: 400;
+      font-size: var(--text-tag);
+      letter-spacing: 1px;
+      color: var(--ink-light);
+      font-style: normal;
+    }
+
+    /* --- Responsive --- */
+    @media (max-width: 599px) {
+      .prose-block__pullquote { padding-left: var(--space-lg); margin: var(--space-xl) 0; }
+      .prose-block__pullquote-text { font-size: 1.15rem; }
+    }
+
+    /* --- sticky-intro-stack --- */
+    /* ============================================
+       05 · STICKY INTRO STACK
+       Two-column: sticky left prose column +
+       scrolling right card stack.
+       Cards use the "anatomy card" style — rounded
+       rect with overline label sitting on the border.
+       ============================================ */
+
+    .sticky-intro {
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .sticky-intro__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-3xl);
+      align-items: start;
+    }
+
+    /* --- Left column: sticky prose --- */
+    .sticky-intro__left {
+      position: sticky;
+      top: 120px;
+    }
+
+    .sticky-intro__tagline {
+      font-family: var(--font-prose);
+      font-weight: 300;
+      font-size: var(--text-body);
+      line-height: var(--leading-body);
+      color: var(--ink-light);
+      margin-bottom: var(--space-xl);
+    }
+
+    .sticky-intro__tagline strong {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .sticky-intro__note {
+      font-family: var(--font-system);
+      font-weight: 300;
+      font-size: var(--text-tag);
+      line-height: 1.7;
+      color: var(--ink-light);
+      border-left: 2px solid var(--sepia);
+      padding-left: var(--space-md);
+    }
+
+    /* --- Right column: scrolling card stack --- */
+    .sticky-intro__cards {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+    }
+
+    /* ============================================
+       ANATOMY CARD
+       Rounded rect with overline label sitting
+       on the top border. Matches original exactly.
+       ============================================ */
+
+    .anatomy-card {
+      position: relative;
+      background: var(--white);
+      border: 1.6px solid var(--sepia);
+      border-radius: var(--radius-xl);          /* 16px */
+      padding: var(--space-xl);                 /* 32px */
+    }
+
+    /* ---- Overline: sits ON the top border ---- */
+    .anatomy-card__overline {
+      position: absolute;
+      top: -9.6px;
+      left: 24px;
+      background: var(--parchment);             /* cuts through the border */
+      padding: 0 10px;
+      font-family: var(--font-system);
+      font-weight: 600;
+      font-size: var(--text-overline);          /* ~0.6rem / 9.6px */
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      line-height: 1.8;
+      white-space: nowrap;
+    }
+
+    /* Overline color variants */
+    .anatomy-card__overline--signal { color: var(--signal); }
+    .anatomy-card__overline--moss   { color: var(--moss); }
+    .anatomy-card__overline--sage   { color: var(--sage); }
+    .anatomy-card__overline--rust   { color: var(--rust); }
+    .anatomy-card__overline--gold   { color: var(--gold); }
+
+    /* ---- Card heading ---- */
+    .anatomy-card__heading {
+      font-family: var(--font-prose);
+      font-weight: 700;
+      font-size: var(--text-h3);
+      line-height: 1.3;
+      color: var(--ink);
+      margin-bottom: var(--space-sm);
+      padding-top: 6px;                         /* clear of overline */
+    }
+
+    /* ---- Card description ---- */
+    .anatomy-card__desc {
+      font-family: var(--font-prose);
+      font-weight: 300;
+      font-size: var(--text-body-sm);
+      line-height: var(--leading-body);
+      color: var(--ink-light);
+      margin-bottom: var(--space-lg);
+    }
+
+    /* ---- Tags inside card ---- */
+    .anatomy-card__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    /* --- Responsive --- */
+    @media (max-width: 899px) {
+      .sticky-intro__grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-xl);
+      }
+      .sticky-intro__left {
+        position: static;
+      }
+      .anatomy-card {
+        border-radius: 12px;
+      }
+      .anatomy-card__overline {
+        top: -8px;
+        left: 20px;
+        font-size: 0.55rem;
+      }
+    }
+
+    @media (max-width: 599px) {
+      .anatomy-card {
+        padding: var(--space-lg);
+        border-radius: 10px;
+      }
+      .anatomy-card__overline {
+        top: -7px;
+        left: 16px;
+      }
+    }
+
+    /* --- annotated-bar-rows --- */
+    /* ============================================
+       15 · ANNOTATED BAR ROWS
+       Rows with label | gradient bar | description.
+       Optional breakdown tags per row.
+       (Merged from BarChart2 + BarChart3)
+       ============================================ */
+
+    .anno-bars {
+      max-width: var(--mid-max);
+      margin: 0 auto;
+    }
+
+    .anno-bars__list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    /* --- Row --- */
+    .anno-bars__row {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: var(--space-xl);
+      padding: var(--space-lg) 0;
+      border-bottom: var(--border-thin);
+      align-items: start;
+    }
+
+    .anno-bars__row:last-child { border-bottom: none; }
+
+    /* Left column: label + pct */
+    .anno-bars__left {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2xs);
+    }
+
+    .anno-bars__name {
+      font-family: var(--font-prose);
+      font-weight: 700;
+      font-size: var(--text-body);
+      color: var(--ink);
+      line-height: var(--leading-snug);
+    }
+
+    .anno-bars__pct {
+      font-family: var(--font-system);
+      font-weight: 600;
+      font-size: var(--text-tag);
+      color: var(--signal);
+      letter-spacing: 0.5px;
+    }
+
+    /* Right column: bar + description + tags */
+    .anno-bars__right {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .anno-bars__bar {
+      width: 100%;
+      height: 8px;
+      background: var(--parchment);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+      border: 1px solid var(--sepia);
+    }
+
+    .anno-bars__bar-fill {
+      height: 100%;
+      background: linear-gradient(to right, var(--signal), var(--moss));
+      border-radius: var(--radius-full);
+    }
+
+    .anno-bars__desc {
+      font-family: var(--font-prose);
+      font-weight: 300;
+      font-size: var(--text-body-sm);
+      line-height: var(--leading-body);
+      color: var(--ink-light);
+    }
+
+    /* Optional breakdown tags */
+    .anno-bars__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2xs);
+    }
+
+    /* --- Responsive --- */
+    @media (max-width: 899px) {
+      .anno-bars__row { grid-template-columns: 140px 1fr; gap: var(--space-md); }
+    }
+    @media (max-width: 599px) {
+      .anno-bars__row { grid-template-columns: 1fr; gap: var(--space-sm); }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <span class="site-title">ingrid<span class="dot">.</span>fyi</span>
+  <span class="breadcrumb"></span>
+</header>
+
+<div class="page-wrap">
+<div class="fragment" data-component="prose-block" id="ai-llm-applications-intro">
+
+<!-- DATA:BEGIN
+{
+  "heading": {
+    "label": "What is",
+    "title": "AI & LLM Applications"
+  },
+  "body": [
+    {
+      "type": "p",
+      "content": "This profile covers engineers building software products that are <em>powered by</em> AI — particularly large language models. You're not the person training GPT from scratch. You're the person making it do something useful inside a product."
+    },
+    {
+      "type": "p",
+      "content": "The work sits at the intersection of software engineering and applied AI. You might be wiring up a RAG pipeline so a chatbot can answer questions from internal documents. Or building an agent framework that chains multiple LLM calls together. Or integrating an AI feature into an existing backend — say, auto-generating summaries or smart search."
+    },
+    {
+      "type": "p",
+      "content": "The defining question for this profile is: <strong>how deep does the AI go?</strong> Some roles are essentially software engineering jobs where AI is one component among many. Others are deeply specialized in LLM orchestration, prompt engineering, or model fine-tuning. The market is split almost evenly between these two ends, which makes this profile unusual."
+    },
+    {
+      "type": "pullquote",
+      "content": "This is one of the newest profiles in the market. The tooling is barely two years old. Established career ladders don't really exist yet, best practices are still forming, and the skill landscape shifts fast."
+    },
+    {
+      "type": "p",
+      "content": "<strong>What this profile is <em>not</em>:</strong> Data Science & ML (which focuses on training models, statistical analysis, and research). AI & LLM Applications is about <em>using</em> models in production software, not building them from scratch. There's a grey zone — some roles here do involve fine-tuning and MLOps — but the center of gravity is application-layer work."
+    }
+  ]
+}
+DATA:END -->
+
+<!-- RENDERED:BEGIN -->
+<div class="section-heading reveal">
+  <div class="section-heading__top-row">
+    <span class="section-heading__label">What is</span>
+  </div>
+  <h2 class="section-heading__title">AI &amp; LLM Applications</h2>
+</div>
+
+<div class="prose-block reveal">
+  <div class="prose-block__body">
+    <p>
+      This profile covers engineers building software products that are <em>powered by</em> AI — particularly large language models. You're not the person training GPT from scratch. You're the person making it do something useful inside a product.
+    </p>
+    <p>
+      The work sits at the intersection of software engineering and applied AI. You might be wiring up a RAG pipeline so a chatbot can answer questions from internal documents. Or building an agent framework that chains multiple LLM calls together. Or integrating an AI feature into an existing backend — say, auto-generating summaries or smart search.
+    </p>
+    <p>
+      The defining question for this profile is: <strong>how deep does the AI go?</strong> Some roles are essentially software engineering jobs where AI is one component among many. Others are deeply specialized in LLM orchestration, prompt engineering, or model fine-tuning. The market is split almost evenly between these two ends, which makes this profile unusual.
+    </p>
+
+    <blockquote class="prose-block__pullquote">
+      <p class="prose-block__pullquote-text">
+        This is one of the newest profiles in the market. The tooling is barely two years old. Established career ladders don't really exist yet, best practices are still forming, and the skill landscape shifts fast.
+      </p>
+    </blockquote>
+    <p>
+      <strong>What this profile is <em>not</em>:</strong> Data Science & ML (which focuses on training models, statistical analysis, and research). AI & LLM Applications is about <em>using</em> models in production software, not building them from scratch. There's a grey zone — some roles here do involve fine-tuning and MLOps — but the center of gravity is application-layer work.
+    </p>
+  </div>
+</div>
+<!-- RENDERED:END -->
+
+</div>
+
+<div class="fragment" data-component="sticky-intro-stack" id="ai-llm-specializations">
+
+<!-- DATA:BEGIN
+{
+  "heading": {
+    "label": "Specializations",
+    "title": "Specializations Within AI & LLM Applications",
+    "desc": "The market splits AI & LLM roles by how deep the AI specialization goes. Four lanes, two of which dominate."
+  },
+  "tagline": "<strong>The split to pay attention to:</strong> This profile is essentially two worlds wearing the same label. Half the market wants AI-native builders (LLM App Developers). The other half wants strong software engineers who can work in AI-adjacent codebases (AI-Integrated SWE). At entry and junior level, the LLM-native lane is bigger. At mid level, the SWE-integration lane takes over. Your entry strategy depends on which side you're stronger on — AI depth or engineering breadth.",
+  "cards": [
+    {
+      "overline_style": "signal",
+      "overline": "46.3% · Dominant Lane",
+      "heading": "LLM Application Developer",
+      "description": "The core \"AI engineer\" role. You build systems around large language models — RAG pipelines, AI agents, prompt chains, vector database integrations. Strongest at junior level (62.4%) and entry level (53.3%) — one of the few specializations where the entry door is wider than the mid-level door.",
+      "tags": [
+        {
+          "label": "LangChain",
+          "style": "signal-fill"
+        },
+        {
+          "label": "LlamaIndex",
+          "style": "signal-fill"
+        },
+        {
+          "label": "OpenAI / Anthropic APIs",
+          "style": "outline"
+        },
+        {
+          "label": "Pinecone / Weaviate",
+          "style": "outline"
+        }
+      ]
+    },
+    {
+      "overline_style": "moss",
+      "overline": "43.8% · Near-Equal Lane",
+      "heading": "AI-Integrated Software Engineer",
+      "description": "Backend or fullstack engineering roles where AI is a feature, not the job description. You might build the API layer that serves an LLM's output, or the microservice architecture around an AI product — software engineering first, AI second. Dominates at mid level (47.8%) and stays strong at senior (41.9%).",
+      "tags": [
+        {
+          "label": "Backend / Fullstack",
+          "style": "moss-fill"
+        },
+        {
+          "label": "API Layer",
+          "style": "outline"
+        },
+        {
+          "label": "Microservices",
+          "style": "outline"
+        }
+      ]
+    },
+    {
+      "overline_style": "sage",
+      "overline": "7.1% · Deep Technical",
+      "heading": "ML/DL Engineer",
+      "description": "Model training, fine-tuning, MLOps pipelines. Lives here when the context is LLM-adjacent — fine-tuning a foundation model or building training infrastructure for a proprietary model. Small share, but peaks at senior level (10.6%). These roles want real ML depth, not API wrappers.",
+      "tags": [
+        {
+          "label": "PyTorch / TensorFlow",
+          "style": "sage-fill"
+        },
+        {
+          "label": "Fine-tuning",
+          "style": "outline"
+        },
+        {
+          "label": "MLOps",
+          "style": "outline"
+        }
+      ]
+    },
+    {
+      "overline_style": "rust",
+      "overline": "2.6% · Niche",
+      "heading": "Conversational / Voice AI",
+      "description": "Chatbots, voice assistants, NLP pipelines, speech-to-text/text-to-speech systems. A niche that predates the LLM wave — many roles focus on traditional NLP and dialog management. Peaks at mid level (3.8%), nearly vanishes at staff level (0.6%).",
+      "tags": [
+        {
+          "label": "NLP",
+          "style": "rust-fill"
+        },
+        {
+          "label": "Dialog Management",
+          "style": "outline"
+        },
+        {
+          "label": "Speech-to-Text",
+          "style": "outline"
+        }
+      ]
+    }
+  ]
+}
+DATA:END -->
+
+<!-- RENDERED:BEGIN -->
+<div class="section-heading reveal">
+  <div class="section-heading__top-row">
+    <span class="section-heading__label">Specializations</span>
+  </div>
+  <h2 class="section-heading__title">Specializations Within AI &amp; LLM Applications</h2>
+  <p class="section-heading__desc">
+    The market splits AI &amp; LLM roles by how deep the AI specialization goes. Four lanes, two of which dominate.
+  </p>
+</div>
+
+<div class="sticky-intro">
+  <div class="sticky-intro__grid">
+
+    <div class="sticky-intro__left reveal">
+      <p class="sticky-intro__tagline">
+        <strong>The split to pay attention to:</strong> This profile is essentially two worlds wearing the same label. Half the market wants AI-native builders (LLM App Developers). The other half wants strong software engineers who can work in AI-adjacent codebases (AI-Integrated SWE). At entry and junior level, the LLM-native lane is bigger. At mid level, the SWE-integration lane takes over. Your entry strategy depends on which side you're stronger on — AI depth or engineering breadth.
+      </p>
+    </div>
+
+    <div class="sticky-intro__cards">
+
+      <article class="anatomy-card reveal" role="listitem">
+        <span class="anatomy-card__overline anatomy-card__overline--signal">46.3% · Dominant Lane</span>
+        <h3 class="anatomy-card__heading">LLM Application Developer</h3>
+        <p class="anatomy-card__desc">
+          The core "AI engineer" role. You build systems around large language models — RAG pipelines, AI agents, prompt chains, vector database integrations. Strongest at junior level (62.4%) and entry level (53.3%) — one of the few specializations where the entry door is wider than the mid-level door.
+        </p>
+        <div class="anatomy-card__tags">
+          <span class="tag tag--signal-fill">LangChain</span>
+          <span class="tag tag--signal-fill">LlamaIndex</span>
+          <span class="tag tag--outline">OpenAI / Anthropic APIs</span>
+          <span class="tag tag--outline">Pinecone / Weaviate</span>
+        </div>
+      </article>
+
+      <article class="anatomy-card reveal" role="listitem">
+        <span class="anatomy-card__overline anatomy-card__overline--moss">43.8% · Near-Equal Lane</span>
+        <h3 class="anatomy-card__heading">AI-Integrated Software Engineer</h3>
+        <p class="anatomy-card__desc">
+          Backend or fullstack engineering roles where AI is a feature, not the job description. You might build the API layer that serves an LLM's output, or the microservice architecture around an AI product — software engineering first, AI second. Dominates at mid level (47.8%) and stays strong at senior (41.9%).
+        </p>
+        <div class="anatomy-card__tags">
+          <span class="tag tag--moss-fill">Backend / Fullstack</span>
+          <span class="tag tag--outline">API Layer</span>
+          <span class="tag tag--outline">Microservices</span>
+        </div>
+      </article>
+
+      <article class="anatomy-card reveal" role="listitem">
+        <span class="anatomy-card__overline anatomy-card__overline--sage">7.1% · Deep Technical</span>
+        <h3 class="anatomy-card__heading">ML/DL Engineer</h3>
+        <p class="anatomy-card__desc">
+          Model training, fine-tuning, MLOps pipelines. Lives here when the context is LLM-adjacent — fine-tuning a foundation model or building training infrastructure for a proprietary model. Small share, but peaks at senior level (10.6%). These roles want real ML depth, not API wrappers.
+        </p>
+        <div class="anatomy-card__tags">
+          <span class="tag tag--sage-fill">PyTorch / TensorFlow</span>
+          <span class="tag tag--outline">Fine-tuning</span>
+          <span class="tag tag--outline">MLOps</span>
+        </div>
+      </article>
+
+      <article class="anatomy-card reveal" role="listitem">
+        <span class="anatomy-card__overline anatomy-card__overline--rust">2.6% · Niche</span>
+        <h3 class="anatomy-card__heading">Conversational / Voice AI</h3>
+        <p class="anatomy-card__desc">
+          Chatbots, voice assistants, NLP pipelines, speech-to-text/text-to-speech systems. A niche that predates the LLM wave — many roles focus on traditional NLP and dialog management. Peaks at mid level (3.8%), nearly vanishes at staff level (0.6%).
+        </p>
+        <div class="anatomy-card__tags">
+          <span class="tag tag--rust-fill">NLP</span>
+          <span class="tag tag--outline">Dialog Management</span>
+          <span class="tag tag--outline">Speech-to-Text</span>
+        </div>
+      </article>
+
+    </div>
+
+  </div>
+</div>
+<!-- RENDERED:END -->
+
+</div>
+
+<div class="fragment" data-component="annotated-bar-rows" id="ai-llm-auxiliary">
+
+<!-- DATA:BEGIN
+{
+  "heading": {
+    "numeral": "III",
+    "label": "Auxiliary Skills",
+    "title": "What Else They Want From You",
+    "desc": "This profile has the heaviest auxiliary load of almost any engineering role. Most postings expect you to operate across backend, cloud, and DevOps — not just the AI layer."
+  },
+  "items": [
+    {
+      "name": "Backend & Data Layer",
+      "percentage": 81.3,
+      "description": "Four out of five postings expect you to work with databases, messaging systems, or data pipelines. Stays above 78% at every seniority level — table stakes from day one.",
+      "tags": [
+        "Databases",
+        "Messaging",
+        "Pipelines",
+        "Embeddings"
+      ]
+    },
+    {
+      "name": "DevOps / CI/CD",
+      "percentage": 63.2,
+      "description": "Almost two-thirds of postings expect this. The AI space moves fast — the ability to deploy, version, and monitor your own models and services is assumed. Climbs from 41.7% at entry to 70.4% at staff.",
+      "tags": [
+        "Git",
+        "CI/CD",
+        "Monitoring"
+      ]
+    },
+    {
+      "name": "Cloud & Containers",
+      "percentage": 61.5,
+      "description": "Nearly identical in prevalence to DevOps, and they travel together. Jumps from 46.7% at entry to 89.5% at staff. Cloud is where the cost, scale, and deployment decisions live.",
+      "tags": [
+        "AWS",
+        "Docker",
+        "Kubernetes",
+        "Terraform"
+      ]
+    },
+    {
+      "name": "Frontend / UI",
+      "percentage": 35.6,
+      "description": "Roles where you build the user-facing interface for AI features: chat UIs, dashboards, prompt playgrounds. Peaks at junior level (41.5%).",
+      "tags": [
+        "React",
+        "Angular",
+        "Next.js"
+      ]
+    },
+    {
+      "name": "Enterprise AI Platforms",
+      "percentage": 27.6,
+      "description": "Managed AI services. About 1 in 4 postings expect familiarity with enterprise-grade AI platform tooling. Highest at staff level (40.7%).",
+      "tags": [
+        "Amazon Bedrock",
+        "Azure AI Foundry"
+      ]
+    },
+    {
+      "name": "AI Governance & Ethics",
+      "percentage": 11.5,
+      "description": "The smallest auxiliary but a growing one. Barely 3.3% at entry level, but 14-15% at junior through staff. Most companies haven't formalized AI governance into engineering roles yet.",
+      "tags": [
+        "Responsible AI",
+        "Safety",
+        "Compliance"
+      ]
+    }
+  ]
+}
+DATA:END -->
+
+<!-- RENDERED:BEGIN -->
+<div class="section-heading reveal">
+  <div class="section-heading__top-row">
+    <span class="section-heading__numeral">III</span>
+    <span class="section-heading__label">Auxiliary Skills</span>
+  </div>
+  <h2 class="section-heading__title">What Else They Want From You</h2>
+  <p class="section-heading__desc">
+    This profile has the heaviest auxiliary load of almost any engineering role. Most postings expect you to operate across backend, cloud, and DevOps — not just the AI layer.
+  </p>
+</div>
+
+<div class="anno-bars">
+  <div class="anno-bars__list">
+
+    <div class="anno-bars__row reveal">
+      <div class="anno-bars__left">
+        <span class="anno-bars__name">Backend &amp; Data Layer</span>
+        <span class="anno-bars__pct">81.3%</span>
+      </div>
+      <div class="anno-bars__right">
+        <div class="anno-bars__bar"><div class="anno-bars__bar-fill" style="width:81.3%"></div></div>
+        <p class="anno-bars__desc">
+          Four out of five postings expect you to work with databases, messaging systems, or data pipelines. Stays above 78% at every seniority level — table stakes from day one.
+        </p>
+        <div class="anno-bars__tags">
+          <span class="tag tag--outline">Databases</span>
+          <span class="tag tag--outline">Messaging</span>
+          <span class="tag tag--outline">Pipelines</span>
+          <span class="tag tag--outline">Embeddings</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="anno-bars__row reveal">
+      <div class="anno-bars__left">
+        <span class="anno-bars__name">DevOps / CI/CD</span>
+        <span class="anno-bars__pct">63.2%</span>
+      </div>
+      <div class="anno-bars__right">
+        <div class="anno-bars__bar"><div class="anno-bars__bar-fill" style="width:63.2%"></div></div>
+        <p class="anno-bars__desc">
+          Almost two-thirds of postings expect this. The AI space moves fast — the ability to deploy, version, and monitor your own models and services is assumed. Climbs from 41.7% at entry to 70.4% at staff.
+        </p>
+        <div class="anno-bars__tags">
+          <span class="tag tag--outline">Git</span>
+          <span class="tag tag--outline">CI/CD</span>
+          <span class="tag tag--outline">Monitoring</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="anno-bars__row reveal">
+      <div class="anno-bars__left">
+        <span class="anno-bars__name">Cloud &amp; Containers</span>
+        <span class="anno-bars__pct">61.5%</span>
+      </div>
+      <div class="anno-bars__right">
+        <div class="anno-bars__bar"><div class="anno-bars__bar-fill" style="width:61.5%"></div></div>
+        <p class="anno-bars__desc">
+          Nearly identical in prevalence to DevOps, and they travel together. Jumps from 46.7% at entry to 89.5% at staff. Cloud is where the cost, scale, and deployment decisions live.
+        </p>
+        <div class="anno-bars__tags">
+          <span class="tag tag--outline">AWS</span>
+          <span class="tag tag--outline">Docker</span>
+          <span class="tag tag--outline">Kubernetes</span>
+          <span class="tag tag--outline">Terraform</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="anno-bars__row reveal">
+      <div class="anno-bars__left">
+        <span class="anno-bars__name">Frontend / UI</span>
+        <span class="anno-bars__pct">35.6%</span>
+      </div>
+      <div class="anno-bars__right">
+        <div class="anno-bars__bar"><div class="anno-bars__bar-fill" style="width:35.6%"></div></div>
+        <p class="anno-bars__desc">
+          Roles where you build the user-facing interface for AI features: chat UIs, dashboards, prompt playgrounds. Peaks at junior level (41.5%).
+        </p>
+        <div class="anno-bars__tags">
+          <span class="tag tag--outline">React</span>
+          <span class="tag tag--outline">Angular</span>
+          <span class="tag tag--outline">Next.js</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="anno-bars__row reveal">
+      <div class="anno-bars__left">
+        <span class="anno-bars__name">Enterprise AI Platforms</span>
+        <span class="anno-bars__pct">27.6%</span>
+      </div>
+      <div class="anno-bars__right">
+        <div class="anno-bars__bar"><div class="anno-bars__bar-fill" style="width:27.6%"></div></div>
+        <p class="anno-bars__desc">
+          Managed AI services. About 1 in 4 postings expect familiarity with enterprise-grade AI platform tooling. Highest at staff level (40.7%).
+        </p>
+        <div class="anno-bars__tags">
+          <span class="tag tag--outline">Amazon Bedrock</span>
+          <span class="tag tag--outline">Azure AI Foundry</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="anno-bars__row reveal">
+      <div class="anno-bars__left">
+        <span class="anno-bars__name">AI Governance &amp; Ethics</span>
+        <span class="anno-bars__pct">11.5%</span>
+      </div>
+      <div class="anno-bars__right">
+        <div class="anno-bars__bar"><div class="anno-bars__bar-fill" style="width:11.5%"></div></div>
+        <p class="anno-bars__desc">
+          The smallest auxiliary but a growing one. Barely 3.3% at entry level, but 14-15% at junior through staff. Most companies haven&#x27;t formalized AI governance into engineering roles yet.
+        </p>
+        <div class="anno-bars__tags">
+          <span class="tag tag--outline">Responsible AI</span>
+          <span class="tag tag--outline">Safety</span>
+          <span class="tag tag--outline">Compliance</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+<!-- RENDERED:END -->
+
+</div>
+</div>
+
+<footer class="site-footer">
+  <div class="deco-line"></div>
+  <p></p>
+  <p style="margin-top:0.5rem">ingrid.fyi</p>
+</footer>
+
+<script>
+  /* === SHELL JS === */
+  /* Scroll reveal */
+  (function(){
+    var obs=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});
+    },{threshold:0.1,rootMargin:'0px 0px -32px 0px'});
+    document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el);});
+  }());
+  /* Header shrink */
+  window.addEventListener('scroll',function(){
+    document.getElementById('siteHeader').classList.toggle('scrolled',window.scrollY>50);
+  });
+
+  /* === COMPONENT JS (auto-collected) === */
+
+</script>
+
+</body>
+</html>

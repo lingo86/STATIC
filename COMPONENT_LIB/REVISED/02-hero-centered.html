@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>02 · Hero Centered</title>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="design-tokens.css">
+  <link rel="stylesheet" href="atoms.css">
+  <style>
+    /* ============================================
+       02 · HERO CENTERED
+       Full-width centered introduction section.
+       Label + heading + description.
+       ============================================ */
+
+    .hero {
+      background: var(--parchment);
+      width: 100%;
+    }
+
+    .hero__inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: var(--space-4xl) var(--content-padding) var(--space-2xl);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .hero__label {
+      font-family: var(--font-system);
+      font-weight: 600;
+      font-size: var(--text-label);
+      line-height: 1.8;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--signal);
+    }
+
+    .hero__heading {
+      font-family: var(--font-prose);
+      font-weight: 700;
+      font-size: var(--text-hero);
+      line-height: var(--leading-tight);
+      color: var(--ink);
+      margin-top: var(--space-xl);
+    }
+
+    .hero__desc {
+      font-family: var(--font-prose);
+      font-weight: 300;
+      font-size: 1.15rem;
+      line-height: var(--leading-loose);
+      color: var(--ink-light);
+      max-width: 680px;
+      margin-top: var(--space-lg);
+    }
+
+    /* --- Responsive --- */
+    @media (max-width: 899px) {
+      .hero__inner { padding: var(--space-3xl) var(--space-xl) var(--space-xl); }
+    }
+
+    @media (max-width: 599px) {
+      .hero__inner { padding: var(--space-2xl) var(--space-md) var(--space-xl); }
+      .hero__heading { margin-top: var(--space-lg); }
+      .hero__desc { margin-top: var(--space-md); max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       HERO CENTERED — begin copy
+       ============================================================ -->
+  <section class="hero reveal" aria-labelledby="hero-heading">
+    <div class="hero__inner">
+      <p class="hero__label">Intelligentia Professionalis</p>
+      <h1 class="hero__heading" id="hero-heading">Lorem Ipsum Dolor</h1>
+      <p class="hero__desc">
+        Quisque porttitor arcu vel eros bibendum tincidunt. Suspendisse potenti cras dignissim eros at lorem molestie vel ultrices enim convallis nulla facilisi sed metus ac velit tempor.
+      </p>
+    </div>
+  </section>
+  <!-- ============================================================
+       HERO CENTERED — end copy
+       ============================================================ -->
+
+  <script>
+    (function () {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.reveal').forEach(function (el) { observer.observe(el); });
+    }());
+  </script>
+
+</body>
+</html>

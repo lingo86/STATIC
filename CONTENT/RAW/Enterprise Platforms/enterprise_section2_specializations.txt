@@ -1,0 +1,23 @@
+## Specializations Within Enterprise Platforms
+
+Six lanes, more evenly distributed than most profiles. No single platform dominates the way React dominates frontend or Java dominates backend — the enterprise world is genuinely fragmented.
+
+**SAP Developer — 24.6%**
+The largest lane. ABAP, SAP Fiori, S/4HANA, BTP, CDS views. SAP runs the core business processes (finance, supply chain, manufacturing) at thousands of large enterprises. Nearly absent at entry level — SAP doesn't hire freshers into platform roles easily. Peaks at mid (27.9%) and staff (29.5%). The career path is clear: you enter through an SAP implementation partner or a large enterprise's IT team, learn the ecosystem on the job, and build depth over years. India has one of the world's largest SAP talent pools, driven by IT services companies running SAP implementations globally.
+
+**Other ERP/CRM — 22.4%**
+Dynamics 365, Workday, Oracle NetSuite, Adobe Experience. The catch-all for every enterprise platform that isn't SAP, Salesforce, or ServiceNow. Largest at entry level (43.5%) — many of these platforms have lower barriers to entry and active campus hiring through implementation partners. Stays strong at senior (28.9%). The variety here means your career is defined by whichever specific platform you land on.
+
+**Enterprise Integration — 17.9%**
+MuleSoft, RPA (UiPath, Automation Anywhere), middleware, API-led integration. You connect enterprise systems to each other — making SAP talk to Salesforce, automating workflows between platforms, building the middleware layer. The "glue" specialization. Consistent across seniority (15-21%), suggesting steady demand at all levels. This is arguably the most transferable lane within enterprise platforms — integration skills apply across ecosystems.
+
+**Salesforce Developer — 15.6%**
+Apex, Lightning Web Components, SOQL, Sales/Service Cloud. Salesforce has a massive ecosystem and a highly structured certification path. Strong at entry (26.1%) — Salesforce actively cultivates new talent through Trailhead and partner programs, making it one of the more accessible entry points into enterprise platforms. Peaks again at staff (20.5%). The Salesforce market is large, well-organized, and relatively predictable.
+
+**Power Platform / Low-Code — 10.6%**
+Power Apps, Power Automate, SharePoint, Pega. The low-code/no-code lane. Building business applications using visual tools rather than traditional programming. Peaks at junior (15.4%), drops to 6.1% at staff. The seniority curve tells you something: low-code platforms are where less-experienced developers build business solutions, but the senior market for pure low-code specialists is thin. At the top, companies want people who can go beyond the visual builder.
+
+**ServiceNow Developer — 8.8%**
+ITSM, GlideScript, Flow Designer, CMDB. IT service management platform specialization. Consistent at 8-9% from junior through staff, absent at entry. ServiceNow is the default ITSM platform at large enterprises, and the demand is tied to IT operations teams. A stable, narrow niche.
+
+**The takeaway:** Enterprise Platforms is a fragmented market — your choice of platform matters more than anything else. For freshers, the accessible entry points are Salesforce (structured certification path, active ecosystem) and Other ERP/CRM (broad entry-level hiring). SAP and ServiceNow are harder to enter but have long, well-compensated careers. Integration is the most transferable lane. Low-code is easy to enter but hard to grow in. Whichever platform you choose, commit — depth is rewarded, breadth is not.

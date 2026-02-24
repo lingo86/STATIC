@@ -1,0 +1,18 @@
+{
+  "page_id": "fullstack",
+  "title": "Fullstack Development — Career Intelligence | Ingrid",
+  "breadcrumb": "",
+  "footer_stats": "",
+
+  "components_used": [
+    "prose-block",
+    "sticky-intro-stack",
+    "expandable-bar-list"
+  ],
+
+  "fragments": [
+    "../FRAGMENTS/04-fullstack-development-prose.html",
+    "../FRAGMENTS/05-fullstack-development-specializations-fragment.html",
+    "../FRAGMENTS/18-fullstack-development-auxiliary.html"
+  ]
+}

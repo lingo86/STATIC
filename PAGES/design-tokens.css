@@ -1,0 +1,206 @@
+/* ============================================
+   INGRID DESIGN TOKENS
+   Single source of truth for the entire component library.
+   All components link to this file.
+
+   Naming: Uses brand guideline names throughout.
+   ============================================ */
+
+
+/* ============================================
+   1. COLOR PALETTE
+   ============================================ */
+
+:root {
+  /* --- Surface Colors --- */
+  --parchment:     #f8f6f0;          /* Page background */
+  --white:         #fff;             /* Cards, elevated surfaces only */
+
+  /* --- Text Colors --- */
+  --ink:           #2a2419;          /* Primary text, headings */
+  --ink-light:     #5a524a;          /* Secondary text, descriptions */
+
+  /* --- Border / Decorative --- */
+  --sepia:         #d4c4a8;          /* Borders, dividers, decorative numerals */
+
+  /* --- Primary Accent --- */
+  --signal:        #1a6b6b;          /* CTAs, active states, interactive elements */
+  --signal-light:  rgba(26, 107, 107, 0.08);   /* Hover backgrounds, subtle highlights */
+  --signal-glow:   rgba(26, 107, 107, 0.25);   /* Focus states, shadows */
+
+  /* --- Secondary Accents (category differentiation, NOT actions) --- */
+  --moss:          #4a6741;          /* Category: Foundation, olive accent */
+  --sage:          #8a9a7e;          /* Category: Analytics, tertiary accent */
+  --rust:          #b5654a;          /* Category: Visualization, warm accent */
+  --gold:          #c9a961;          /* Sparse highlight, badges */
+
+
+  /* ============================================
+     2. TYPOGRAPHY
+     ============================================ */
+
+  /* --- Font Families --- */
+  --font-prose:    'Crimson Pro', serif;            /* All headings and body text */
+  --font-system:   'IBM Plex Mono', monospace;      /* Labels, tags, metadata, breadcrumbs */
+
+  /* --- Font Sizes — Headings --- */
+  --text-hero:     clamp(1.75rem, 5vw + 0.5rem, 3.5rem);   /* H1 — page title */
+  --text-h2:       clamp(1.5rem, 4vw, 2.5rem);              /* H2 — section heading */
+  --text-h3:       clamp(1.25rem, 3vw, 1.5rem);             /* H3 — card title, subsection */
+  --text-h4:       1.3rem;                                    /* H4 — sub-heading */
+  --text-h5:       1.1rem;                                    /* H5 — small heading */
+
+  /* --- Font Sizes — Body --- */
+  --text-body:     1.05rem;       /* Default body text */
+  --text-body-sm:  0.95rem;       /* Smaller body, descriptions */
+  --text-caption:  0.8rem;        /* Captions, annotations */
+
+  /* --- Font Sizes — System/Mono --- */
+  --text-label:    0.65rem;       /* Section labels, uppercase metadata */
+  --text-tag:      0.75rem;       /* Skill tags, badges */
+  --text-overline: 0.6rem;        /* Card overlines, tiny labels */
+  --text-micro:    0.56rem;       /* Footnotes, fine print */
+
+  /* --- Font Sizes — Display --- */
+  --text-stat:     2.5rem;        /* Large stat numbers */
+  --text-numeral:  3rem;          /* Decorative roman numerals */
+
+  /* --- Line Heights --- */
+  --leading-tight:   1.15;
+  --leading-heading: 1.2;
+  --leading-snug:    1.4;
+  --leading-body:    1.8;
+  --leading-loose:   1.85;
+
+
+  /* ============================================
+     3. SPACING SCALE
+     ============================================ */
+
+  --space-2xs:     0.25rem;    /* 4px  — micro gaps */
+  --space-xs:      0.5rem;     /* 8px  — tight gaps */
+  --space-sm:      0.75rem;    /* 12px — small gaps */
+  --space-md:      1rem;       /* 16px — default gap */
+  --space-lg:      1.5rem;     /* 24px — comfortable gap */
+  --space-xl:      2rem;       /* 32px — section internal spacing */
+  --space-2xl:     3rem;       /* 48px — section margin */
+  --space-3xl:     4rem;       /* 64px — major section breaks */
+  --space-4xl:     6rem;       /* 96px — page-level spacing */
+
+  /* --- Content Dimensions --- */
+  --max-width:        1400px;
+  --content-padding:  3rem;    /* Horizontal page padding, scales at breakpoints */
+  --narrow-max:       840px;   /* Narrow content column (prose, steps) */
+  --mid-max:          1000px;  /* Mid-width column (tables, medium layouts) */
+
+
+  /* ============================================
+     4. BORDERS
+     ============================================ */
+
+  --border-thin:     1px solid var(--sepia);
+  --border-medium:   2px solid var(--sepia);
+  --border-accent:   2px solid var(--signal);
+  --border-rust:     2px solid var(--rust);
+
+  /* --- Border Radii --- */
+  --radius-none:     0;
+  --radius-sm:       2px;      /* Tags, badges, small elements */
+  --radius-md:       4px;      /* Buttons, inputs */
+  --radius-lg:       8px;      /* Cards (used sparingly) */
+  --radius-xl:       16px;     /* Large rounded cards (anatomy cards) */
+  --radius-full:     9999px;   /* Pills, circles */
+
+
+  /* ============================================
+     5. SHADOWS
+     ============================================ */
+
+  --shadow-sm:       0 2px 8px rgba(42, 36, 25, 0.06);
+  --shadow-md:       0 4px 16px rgba(42, 36, 25, 0.08);
+  --shadow-lg:       0 12px 30px rgba(42, 36, 25, 0.10);
+  --shadow-header:   0 2px 12px rgba(42, 36, 25, 0.08);
+  --shadow-hover:    0 12px 30px rgba(42, 36, 25, 0.10);
+  --shadow-glow:     0 0 0 3px var(--signal-glow);
+
+
+  /* ============================================
+     6. TRANSITIONS
+     ============================================ */
+
+  --ease-default:    0.2s ease;
+  --ease-slow:       0.3s ease;
+  --ease-reveal:     0.55s ease;
+
+
+  /* ============================================
+     7. GRADIENTS
+     ============================================ */
+
+  --gradient-bar:    linear-gradient(to right, var(--signal), var(--moss));
+  --gradient-accent: linear-gradient(to right, var(--signal), var(--moss));
+  --gradient-deco:   linear-gradient(to right, transparent, var(--signal), transparent);
+}
+
+
+/* ============================================
+   GLOBAL RESET
+   (included here so every component preview
+   gets it automatically via the link)
+   ============================================ */
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-prose);
+  background: var(--parchment);
+  color: var(--ink);
+  font-weight: 300;
+  line-height: var(--leading-body);
+  font-size: var(--text-body);
+}
+
+
+/* ============================================
+   SCROLL REVEAL UTILITY
+   Applied to any element with class "reveal".
+   JS adds "visible" on intersection.
+   ============================================ */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity var(--ease-reveal), transform var(--ease-reveal);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Staggered delays for sibling elements */
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+.reveal-delay-5 { transition-delay: 0.5s; }
+
+
+/* ============================================
+   RESPONSIVE BREAKPOINTS
+   Components define their own responsive rules,
+   but these are the standard breakpoints.
+   ============================================ */
+
+/* Tablet: max-width: 899px */
+/* Mobile: max-width: 599px */
+
+
+/* ============================================
+   REDUCED MOTION
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  * { transition-duration: 0s !important; animation-duration: 0s !important; }
+}

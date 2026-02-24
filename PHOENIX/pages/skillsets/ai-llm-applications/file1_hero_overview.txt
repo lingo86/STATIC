@@ -1,0 +1,142 @@
+================================================================================
+AI & LLM APPLICATIONS — SKILLS DEEP DIVE
+================================================================================
+
+WHAT THIS PAGE IS
+
+This is where we crack open what the market actually wants from people working in
+AI & LLM Applications roles in India. Not the hype cycle version — the job-posting
+version.
+
+We analyzed hundreds of job postings tagged to this profile and broke down every
+skill, tool, framework, and knowledge area that employers mention. Then we sliced
+it two ways: by specialization (which flavor of AI work you're doing) and by
+seniority (what changes as you grow).
+
+If the Profile Overview told you what this role is and who hires for it, this page
+tells you what to actually learn.
+
+
+================================================================================
+THE FOUR SPECIALIZATIONS
+================================================================================
+
+AI & LLM Applications isn't one job. It's four distinct career paths that happen
+to share a common foundation. Every job posting in this profile maps to exactly
+one of these:
+
+LLM APPLICATION DEVELOPER                                         [DOMINANT share]
+The largest chunk of the market. You're building products powered by large
+language models — think RAG pipelines, agent systems, chatbot backends,
+retrieval-augmented workflows. Your core toolkit is LangChain/LangGraph, vector
+databases, LLM provider APIs, and prompt engineering. You're not training models.
+You're wiring them into products.
+
+AI-INTEGRATED SOFTWARE ENGINEER                                    [DOMINANT share]
+Nearly as large as LLM App Builder, and fundamentally different. You're a
+backend or fullstack engineer who happens to work on a product that uses AI.
+The AI is a feature, not your entire job. You still care about databases, cloud
+infrastructure, containers, and service architecture — you just happen to plug
+LLM capabilities into that stack. Think of it as "software engineer on an AI
+product team" rather than "AI engineer."
+
+ML/DL ENGINEER                                                       [MINOR share]
+A small but distinct slice. You work closer to the model layer — training,
+fine-tuning, optimizing neural networks. PyTorch and TensorFlow are your daily
+tools, not just names you've heard. You care about model architectures,
+experiment tracking, and ML infrastructure. This is the most technically deep
+variant and the hardest to break into.
+
+CONVERSATIONAL / VOICE AI                                         [NEGLIGIBLE share]
+The smallest specialization by far. You build chatbots, voice assistants, and
+speech processing systems. Dialogflow, Rasa, and speech-to-text pipelines are
+your world. Very few postings, very specialized skill set. If you're here, you
+already know it.
+
+    +-----------------------------------------------------------------+
+    | A note on the split: LLM App Builder and AI-Integrated SWE      |
+    | together make up the overwhelming majority of this profile.      |
+    | ML/DL Engineer is a narrow band. Conversational AI is a sliver.  |
+    | This doesn't mean the smaller variants are less valid — it means |
+    | fewer jobs, higher specialization, and less room for generalists.|
+    +-----------------------------------------------------------------+
+
+
+================================================================================
+THE SIX AUXILIARY SKILLSETS
+================================================================================
+
+On top of your specialization, job postings layer additional skill clusters.
+These are the "and also" expectations — the stuff beyond your core AI work that
+employers want you to bring.
+
+Think of auxiliary skillsets as add-on modules. A job might say "LLM Application
+Developer who also handles backend data systems and deploys via CI/CD." That's
+two auxiliary clusters stacked on the core.
+
+BACKEND & DATA LAYER                                       [ABSOLUTELY ESSENTIAL]
+Databases, data pipelines, messaging systems, Node.js backend work. The single
+most common auxiliary — the vast majority of AI roles expect you to touch data
+infrastructure. SQL, MongoDB, Kafka, and friends.
+
+DEVOPS / CI/CD                                                       [VERY HIGH]
+Version control, CI/CD pipelines, monitoring and observability. More than half
+of postings want you comfortable with Jenkins/GitHub Actions, Git workflows,
+and production monitoring. AI code still needs to ship reliably.
+
+CLOUD & CONTAINERS                                                   [VERY HIGH]
+AWS, Azure, GCP, Docker, Kubernetes, Terraform. Nearly as common as DevOps.
+If you can't deploy your model to a cloud environment and containerize it,
+you're missing what most employers expect.
+
+FRONTEND / UI                                                        [MODERATE]
+React, Angular, Vue — building the interfaces that sit on top of AI features.
+About a third of postings expect some frontend capability. More common in
+smaller teams where you're building end-to-end.
+
+ENTERPRISE AI PLATFORMS                                              [MODERATE]
+Amazon Bedrock, Azure AI Foundry, IBM watsonx, Microsoft Copilot integrations.
+About a quarter of postings. Signals that the company is buying platform-level
+AI rather than building from scratch.
+
+AI GOVERNANCE & ETHICS                                                    [LOW]
+Responsible AI, governance frameworks, GenAI ethics. The smallest auxiliary
+cluster. Emerging but not yet a widespread hard requirement.
+
+    +-----------------------------------------------------------------+
+    | Backend & Data is so common it's practically a baseline          |
+    | expectation, not an "extra." If you're building AI applications  |
+    | and can't talk to a database or structure a data pipeline,       |
+    | you'll struggle to clear most job screens.                       |
+    +-----------------------------------------------------------------+
+
+
+================================================================================
+SHARED BASELINE — WHAT CUTS ACROSS EVERYTHING
+================================================================================
+
+Regardless of which specialization or auxiliary mix you land in, certain skills
+and knowledge areas show up everywhere in this profile:
+
+Languages
+  Python is the undisputed primary language — ABSOLUTELY ESSENTIAL across all
+  variants. JavaScript/TypeScript, Java, C#, Go, and C/C++ appear at varying
+  levels depending on your specialization, but Python is the one non-negotiable.
+
+Frameworks & Tools
+  Java microservice frameworks (Spring Boot etc.) and Python web frameworks
+  (FastAPI, Django, Flask) appear consistently. Git is assumed. API gateways
+  and documentation tools round out the shared toolkit.
+
+Knowledge Baseline
+  AI/ML fundamentals sit at the top — ABSOLUTELY ESSENTIAL. Below that, LLM
+  practices (prompt engineering, RAG, agentic patterns) are VERY HIGH. Then a
+  tier of consistently expected knowledge: CS fundamentals, architecture styles,
+  MLOps, DevOps thinking, system design, CI/CD practices, REST APIs, NLP
+  techniques, and general programming craft (debugging, design patterns,
+  performance optimization).
+
+This shared baseline is large. It tells you something important: AI & LLM
+Applications roles expect software engineering fundamentals just as much as
+AI-specific knowledge. You can't substitute ML buzzwords for solid engineering
+skills.

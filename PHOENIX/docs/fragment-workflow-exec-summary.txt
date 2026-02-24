@@ -1,0 +1,184 @@
+================================================================
+  INGRID CAREER PROFILE PAGES — FRAGMENT GENERATION WORKFLOW
+  Executive Summary & Presentation Notes
+  Prepared: Feb 2026
+================================================================
+
+
+WHAT WE'RE BUILDING
+-------------------
+Each career profile (e.g. "Frontend Developer") is a long-scroll
+page assembled from reusable HTML fragments. Each fragment is
+rendered from a component template + a content block.
+
+The system separates DESIGN (components) from DATA (content),
+so we can scale to 40+ career profiles without touching layout
+code each time.
+
+
+OVERALL FLOW
+============
+
+  +-----------------+     +-----------------+
+  | Component HTML  |     | Content Block   |
+  | (design/layout) |     | (text/data)     |
+  +--------+--------+     +--------+--------+
+           |                        |
+           +----------+-------------+
+                      |
+                      v
+            +-------------------+
+            | Fragment Generator |
+            | (prompt-driven)   |
+            +-------------------+
+                      |
+                      v
+            +-------------------+
+            | Fragment HTML     |
+            | (pure inner div,  |
+            |  no style/script) |
+            +-------------------+
+                      |
+                      v
+         +-------------------------+
+         | Page Assembler          |
+         | Stitches fragments in   |
+         | order, adds shared CSS  |
+         | + scroll animation JS   |
+         +-------------------------+
+                      |
+                      v
+            +-------------------+
+            | Final Profile Page|
+            | (complete HTML)   |
+            +-------------------+
+
+
+COMPONENT LIBRARY (what we have so far)
+=======================================
+
+  04 — Prose Block
+       Plain long-form text with optional pullquote.
+       Used for: intro sections, narrative explanations.
+
+  05 — Sticky Intro Stack
+       Two-column layout: sticky left prose + scrolling
+       right card stack (anatomy cards with overline labels).
+       Used for: categorized breakdowns with data points.
+
+  (More components to follow — bar charts, tables, etc.)
+
+
+FRAGMENT SPEC — KEY RULES
+=========================
+
+  1. Single root <div> with:
+     class="fragment"  data-component="..."  id="..."
+
+  2. NO <style>, <script>, <html>, <head>, <body>
+     Fragments are pure inner HTML only.
+
+  3. Classes must come from the component file.
+     Never invent new class names.
+
+  4. Inner IDs prefixed with fragment ID to avoid collisions.
+
+  5. class="reveal" on section-level elements for scroll anim.
+
+  6. If content has no data for a component slot -> omit element.
+     No empty tags allowed.
+
+  7. If content has a field with no matching slot -> ignore it.
+
+  8. Inline style="" only for data-driven values (bar widths etc).
+
+
+PAGE ASSEMBLY SEQUENCE (Frontend Developer profile)
+====================================================
+
+  +-----------------------------------------------------+
+  |                                                     |
+  |  Fragment 1: PROSE BLOCK                            |
+  |  Section I — "What is Frontend Development?"        |
+  |  - Defines the role, its boundaries                 |
+  |  - Pullquote highlights the framework axis          |
+  |  - Clarifies what this profile is NOT               |
+  |  Component: 04-prose-block                          |
+  |                                                     |
+  +-----------------------------------------------------+
+                         |
+                         v
+  +-----------------------------------------------------+
+  |                                                     |
+  |  Fragment 2: STICKY INTRO STACK                     |
+  |  Section II — "Specializations"                     |
+  |  Left sticky: summary + takeaway note               |
+  |  Right cards (5 anatomy cards):                     |
+  |    - React Developer ........... 51.7%              |
+  |    - Multi-Framework ........... 23.7%              |
+  |    - Angular ................... 13.1%              |
+  |    - Framework-Agnostic ........ 10.0%              |
+  |    - Vue .......................  1.5%              |
+  |  Each card has: overline, heading, desc, tags       |
+  |  Component: 05-sticky-intro-stack                   |
+  |                                                     |
+  +-----------------------------------------------------+
+                         |
+                         v
+              [ Future fragments here ]
+              Sections III, IV, V ...
+              (skill deep-dives, salary data,
+               career ladders, etc.)
+
+
+DESIGN DECISIONS TO CALL OUT
+=============================
+
+- Overline color coding on cards maps to relative market
+  share (signal=dominant, moss=large, rust=mid, sage=niche,
+  gold=smallest). Consistent across all profile pages.
+
+- Tags inside anatomy cards are pulled from actual content
+  keywords — frameworks, tools, concepts. They use the
+  existing atom classes (tag--signal-fill, tag--outline, etc).
+
+- The sticky left column in component 05 holds the "so what"
+  — the editorial summary. The cards hold the data. This
+  separation keeps the page scannable even for long lists.
+
+- Pullquote in component 04 is used to elevate the single
+  most important insight from each prose section.
+
+
+WHAT THE TEAM NEEDS TO KNOW
+============================
+
+1. Content authors write plain text blocks. No HTML knowledge
+   needed. The fragment generator handles mapping.
+
+2. Adding a new career profile = writing ~6-8 content blocks
+   and running them through the generator. No new CSS.
+
+3. Adding a new component type = one new HTML template file.
+   All future profiles can then use it.
+
+4. Fragment IDs must be unique across the entire page.
+   Convention: kebab-case descriptive name.
+
+5. The shared design-tokens.css and atoms.css do ALL the
+   visual heavy lifting. Fragments never carry their own styles.
+
+
+NEXT STEPS
+==========
+
+- Build remaining components (bar charts, comparison tables,
+  salary grids, career ladder visualization)
+- Complete content blocks for Frontend Developer profile
+- Assemble full page and test scroll animations
+- Repeat for next profiles (Backend, DevOps, AI/ML, etc.)
+
+
+================================================================
+  END OF NOTES
+================================================================

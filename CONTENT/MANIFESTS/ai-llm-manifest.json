@@ -1,0 +1,18 @@
+{
+  "page_id": "ai-llm",
+  "title": "AI & LLM Applications — Career Intelligence | Ingrid",
+  "breadcrumb": "",
+  "footer_stats": "",
+
+  "components_used": [
+    "prose-block",
+    "sticky-intro-stack",
+    "annotated-bar-rows"
+  ],
+
+  "fragments": [
+    "../FRAGMENTS/04-ai-llm-applications-prose.html",
+    "../FRAGMENTS/05-ai-llm-applications-fragment.html",
+    "../FRAGMENTS/15-ai-llm-applications-auxiliary.html"
+  ]
+}

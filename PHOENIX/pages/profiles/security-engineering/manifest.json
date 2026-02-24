@@ -1,0 +1,18 @@
+{
+  "page_id": "security",
+  "title": "Security Engineering — Career Intelligence | Ingrid",
+  "breadcrumb": "",
+  "footer_stats": "",
+
+  "components_used": [
+    "prose-block",
+    "sticky-intro-stack",
+    "annotated-bar-rows"
+  ],
+
+  "fragments": [
+    "fragments/overview.html",
+    "fragments/specializations.html",
+    "fragments/auxiliary.html"
+  ]
+}

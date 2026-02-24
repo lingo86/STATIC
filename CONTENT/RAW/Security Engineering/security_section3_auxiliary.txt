@@ -1,0 +1,22 @@
+## Auxiliary Skillsets — What Else They Want From You
+
+Security engineering auxiliaries reflect a key truth about this profile: you need to understand the systems you're securing. The dominant auxiliary isn't a security skill — it's software development.
+
+**Application Development Overlap — 61.2%**
+The largest auxiliary by a wide margin. Java, React, Node.js, .NET. Six in ten security postings expect you to know application development. This isn't about building features — it's about understanding the codebase you're protecting. You can't do effective code review, threat modeling, or secure API design if you can't read and reason about production code. Absent at entry level (notably — the small entry sample doesn't register it), then jumps to 47.5% at junior and 64.7% at mid. By staff level, 67.4%. The message is unambiguous: security engineering is a layer on top of software engineering, not a replacement for it.
+
+**Security Monitoring & Observability — 33.6%**
+Log analysis, SIEM, security event monitoring. A third of postings expect you to watch for threats in real-time — analyzing logs, correlating events, detecting anomalies. Peaks at senior (38.3%), dips at staff (27.9%) as the focus shifts from monitoring to architecture. Present even at entry (20.0%), making it one of the more accessible auxiliary skills for newcomers.
+
+**Database Security — 30.7%**
+Database access control, encryption at rest. About 3 in 10 postings. Databases hold the sensitive data that attackers target — securing them is a natural concern. Low at junior (15.0%), then 30-35% from mid onward. The seniority curve suggests this becomes your concern when you're trusted with production data infrastructure.
+
+**Cryptography & Encryption — 22.1%**
+PKI, SSL/TLS, FIPS, OpenSSL, cryptographic protocols. About 1 in 5 postings. The "deep technical" auxiliary — understanding how encryption actually works, not just configuring it. Peaks at senior (25.3%), drops sharply at staff (9.3%). The staff-level drop is interesting: at the most senior levels, you're designing security architecture, not implementing crypto yourself.
+
+**Compliance & Standards — 21.8%**
+FIPS, PCI DSS, OWASP, data privacy regulations. Similar prevalence to cryptography. The "non-technical" auxiliary — understanding regulatory frameworks, audit requirements, and compliance standards. Highest at entry (40.0%) and junior (40.0%), drops to 11.6% at staff. The entry/junior spike is notable: compliance-focused roles are one of the more accessible entry points into security, especially in regulated industries like banking and healthcare. The work is less about writing code and more about understanding standards and ensuring systems meet them.
+
+---
+
+**The pattern:** Security engineering has a distinctive auxiliary profile: the top skill isn't a security skill at all — it's software development. This reinforces that security is an *applied* discipline. You need to know how software works before you can protect it. Beyond that, the entry-level story is interesting: compliance and monitoring are the accessible starting points (less code, more process and analysis). Cryptography and database security grow in the middle of the career. At staff level, the focus narrows to architecture and development understanding — the deep technical auxiliaries fade as you move into design and leadership.

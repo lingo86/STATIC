@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BarChart1</title>
+  <link rel="stylesheet" href="profiles/components/design-tokens.css">
+  <style>
+    /* ============================================
+       BARCHART1 COMPONENT
+       Horizontal bar chart with tab-based filtering.
+       Source: Figma node 0:382
+       ============================================ */
+
+    .barchart1 *,
+    .barchart1 *::before,
+    .barchart1 *::after {
+      box-sizing: border-box;
+    }
+
+    .barchart1 {
+      background: var(--color-bg-white);
+      border: 0.8px solid var(--color-border);
+      padding: 32px 40px 36px;
+    }
+
+    /* --- Title --- */
+    .barchart1__title {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 21.6px;
+      line-height: 38.88px;
+      color: var(--color-text-primary);
+      margin: 0 0 4px;
+    }
+
+    /* --- Subtitle --- */
+    .barchart1__subtitle {
+      font-family: var(--font-heading);
+      font-weight: 300;
+      font-size: 15.2px;
+      line-height: 25.84px;
+      color: var(--color-text-secondary);
+      margin: 0 0 24px;
+    }
+
+    /* --- Filter Tabs --- */
+    .barchart1__tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0;
+      margin-bottom: 28px;
+    }
+
+    .barchart1__tab {
+      font-family: var(--font-mono);
+      font-weight: 400;
+      font-size: 10.4px;
+      line-height: 18.72px;
+      letter-spacing: 0;
+      color: var(--color-text-secondary);
+      background: none;
+      border: 0.8px solid var(--color-border);
+      padding: 6px 12.8px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      margin-left: -0.8px;
+    }
+
+    .barchart1__tab:first-child {
+      margin-left: 0;
+    }
+
+    .barchart1__tab:hover {
+      color: var(--color-text-primary);
+    }
+
+    .barchart1__tab--active {
+      font-weight: 500;
+      color: var(--color-accent-teal);
+      background: rgba(26, 107, 107, 0.08);
+      border-color: var(--color-accent-teal);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* --- Bar Rows Container --- */
+    .barchart1__rows {
+      display: flex;
+      flex-direction: column;
+      gap: 9.6px;
+    }
+
+    /* --- Single Bar Row --- */
+    .barchart1__row {
+      display: flex;
+      align-items: center;
+      height: 24px;
+    }
+
+    /* Row label — right-aligned, fixed width */
+    .barchart1__label {
+      width: 150px;
+      flex-shrink: 0;
+      font-family: var(--font-mono);
+      font-weight: 500;
+      font-size: 10.88px;
+      line-height: 19.584px;
+      color: var(--color-text-primary);
+      text-align: right;
+      padding-right: 12px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Bar track — the full-width background trough */
+    .barchart1__track {
+      flex: 1;
+      height: 24px;
+      background: var(--color-bg);
+      border: 0.8px solid var(--color-border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Bar fill — the coloured portion */
+    .barchart1__fill {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      padding-left: 8px;
+      transition: width 0.4s ease;
+    }
+
+    /* Percentage text inside the bar */
+    .barchart1__value-inside {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 9.6px;
+      line-height: 17.28px;
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    /* Percentage text outside (for small bars) */
+    .barchart1__value-outside {
+      flex-shrink: 0;
+      width: 40px;
+      font-family: var(--font-mono);
+      font-weight: 500;
+      font-size: 9.6px;
+      line-height: 17.28px;
+      color: var(--color-text-secondary);
+      text-align: left;
+      padding-left: 8px;
+      white-space: nowrap;
+    }
+
+    /* Hide the outside value when inside is shown, and vice-versa.
+       Controlled via data attribute set by JS. */
+    .barchart1__row[data-label-pos="inside"] .barchart1__value-outside {
+      visibility: hidden;
+      width: 0;
+      padding: 0;
+    }
+    .barchart1__row[data-label-pos="outside"] .barchart1__value-inside {
+      visibility: hidden;
+    }
+
+    /* Zero-state: bar track gets a subtle dashed style */
+    .barchart1__row[data-value="0"] .barchart1__track {
+      border-style: dashed;
+    }
+
+    /* --- Responsive --- */
+    @media (max-width: 899px) {
+      .barchart1 {
+        padding: 24px 32px 28px;
+      }
+      .barchart1__label {
+        width: 110px;
+        font-size: 10px;
+      }
+    }
+
+    @media (max-width: 599px) {
+      .barchart1 {
+        padding: 20px;
+      }
+      .barchart1__label {
+        width: 80px;
+        font-size: 9px;
+        padding-right: 8px;
+      }
+      .barchart1__tab {
+        font-size: 9.6px;
+        padding: 5px 10px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .barchart1__fill {
+        transition: none;
+      }
+    }
+
+
+    /* ============================================
+       PREVIEW SCAFFOLD
+       ============================================ */
+    .preview-body {
+      font-family: var(--font-heading);
+      background: var(--color-bg);
+      color: var(--color-text-primary);
+      margin: 0;
+    }
+
+    .preview-content {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: var(--space-xl) var(--content-padding);
+    }
+
+    .preview-label {
+      font-family: var(--font-mono);
+      font-size: var(--text-label);
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--color-accent-teal);
+      margin-bottom: var(--space-sm);
+    }
+
+    .preview-heading {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: var(--text-h3);
+      color: var(--color-text-primary);
+      margin-bottom: var(--space-lg);
+    }
+  </style>
+</head>
+<body class="preview-body">
+
+  <main class="preview-content" aria-label="Component preview">
+    <p class="preview-label">Design System · Component</p>
+    <h1 class="preview-heading">BarChart1 — Filtered Horizontal Bar Chart</h1>
+
+    <!--
+      ============================================================
+      BARCHART1 COMPONENT — begin copy from here
+      ============================================================
+      Source: Figma node 0:382
+
+      Usage:
+      1. Edit the CHART_DATA object in the <script> to supply
+         your own tabs, rows, colours, and per-tab values.
+      2. The component auto-generates the full row set from
+         all unique row keys. Rows missing from a specific tab
+         render at 0%.
+      ============================================================
+    -->
+    <div class="barchart1" id="barchart1" data-node-id="0:382">
+      <h3 class="barchart1__title" data-node-id="0:384">Lorem Ipsum Distributio</h3>
+      <p class="barchart1__subtitle" data-node-id="0:387">Quisque porttitor arcu vel eros bibendum tincidunt.</p>
+      <div class="barchart1__tabs" data-node-id="0:389"></div>
+      <div class="barchart1__rows" data-node-id="0:408"></div>
+    </div>
+    <!-- ============================================================
+      BARCHART1 COMPONENT — end copy
+      ============================================================ -->
+
+  </main>
+
+  <script>
+    /* ===========================================================
+       BARCHART1 — DATA + RENDERER
+       ===========================================================
+       Edit CHART_DATA to repurpose the component.
+
+       Structure:
+         tabs   — ordered list of filter labels (first = default)
+         rows   — { key: { label, color } }  — the master row set
+         values — { tabLabel: { rowKey: percent, ... } }
+                  Omitted rowKeys render as 0%.
+       =========================================================== */
+    var CHART_DATA = {
+      tabs: ['Overview', 'Tier 1', 'Tier 2', 'Tier 3', 'Tier 4', 'Tier 5'],
+
+      rows: {
+        alpha:   { label: 'Alpha Ipsum',    color: '#1a6b6b' },
+        beta:    { label: 'Beta Dolor',     color: '#c9a961' },
+        gamma:   { label: 'Gamma Sitamet',  color: '#b5654a' },
+        delta:   { label: 'Delta Consec',   color: '#8a9a7e' },
+        epsilon: { label: 'Epsilon Adipis', color: '#4a6741' }
+      },
+
+      values: {
+        'Overview': { alpha: 48.3, beta: 24.8, gamma: 16,   delta: 9.4, epsilon: 1.5 },
+        'Tier 1':   { alpha: 52.1, beta: 18.3, gamma: 20.5, delta: 7.2, epsilon: 1.9 },
+        'Tier 2':   { alpha: 44.7, beta: 27.1, gamma: 12.8, delta: 11.6, epsilon: 3.8 },
+        'Tier 3':   { alpha: 39.2, beta: 30.5, gamma: 14.1, delta: 10.8, epsilon: 5.4 },
+        'Tier 4':   { alpha: 55.8, beta: 15.2, gamma: 18.7                             },
+        'Tier 5':   { alpha: 61.3,                           delta: 22.4, epsilon: 16.3 }
+      }
+    };
+
+    /* --- Threshold: bars below this % show the value outside --- */
+    var OUTSIDE_THRESHOLD = 12;
+
+    /* --- Renderer ------------------------------------------------ */
+    (function () {
+      var root     = document.getElementById('barchart1');
+      var tabsEl   = root.querySelector('.barchart1__tabs');
+      var rowsEl   = root.querySelector('.barchart1__rows');
+      var data     = CHART_DATA;
+      var rowKeys  = Object.keys(data.rows);
+      var activeTab = data.tabs[0];
+
+      /* Build tabs */
+      data.tabs.forEach(function (label) {
+        var btn = document.createElement('button');
+        btn.className = 'barchart1__tab';
+        btn.textContent = label;
+        btn.setAttribute('type', 'button');
+        btn.addEventListener('click', function () { setActive(label); });
+        tabsEl.appendChild(btn);
+      });
+
+      /* Build rows (once — then update fills on tab switch) */
+      var rowEls = {};
+      rowKeys.forEach(function (key) {
+        var meta = data.rows[key];
+
+        var row = document.createElement('div');
+        row.className = 'barchart1__row';
+
+        var label = document.createElement('span');
+        label.className = 'barchart1__label';
+        label.textContent = meta.label;
+
+        var track = document.createElement('div');
+        track.className = 'barchart1__track';
+
+        var fill = document.createElement('div');
+        fill.className = 'barchart1__fill';
+        fill.style.backgroundColor = meta.color;
+
+        var valInside = document.createElement('span');
+        valInside.className = 'barchart1__value-inside';
+
+        var valOutside = document.createElement('span');
+        valOutside.className = 'barchart1__value-outside';
+
+        fill.appendChild(valInside);
+        track.appendChild(fill);
+        row.appendChild(label);
+        row.appendChild(track);
+        row.appendChild(valOutside);
+        rowsEl.appendChild(row);
+
+        rowEls[key] = { row: row, fill: fill, valInside: valInside, valOutside: valOutside };
+      });
+
+      function setActive(tabLabel) {
+        activeTab = tabLabel;
+
+        /* Update tab buttons */
+        var btns = tabsEl.querySelectorAll('.barchart1__tab');
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].classList.toggle('barchart1__tab--active', btns[i].textContent === tabLabel);
+        }
+
+        /* Get values for this tab (default every row to 0) */
+        var vals = data.values[tabLabel] || {};
+
+        rowKeys.forEach(function (key) {
+          var pct  = vals[key] != null ? vals[key] : 0;
+          var els  = rowEls[key];
+          var text = pct > 0 ? pct + '%' : '0%';
+
+          els.fill.style.width = pct + '%';
+          els.valInside.textContent  = text;
+          els.valOutside.textContent = text;
+          els.row.setAttribute('data-value', pct);
+          els.row.setAttribute('data-label-pos', pct >= OUTSIDE_THRESHOLD ? 'inside' : 'outside');
+        });
+      }
+
+      /* Initial render */
+      setActive(activeTab);
+    }());
+  </script>
+
+</body>
+</html>

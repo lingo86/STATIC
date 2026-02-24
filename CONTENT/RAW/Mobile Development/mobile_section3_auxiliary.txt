@@ -1,0 +1,22 @@
+## Auxiliary Skillsets — What Else They Want From You
+
+Mobile development auxiliaries paint a consistent picture: you're expected to operate beyond just the client-side code, and the expectations are high even at entry level.
+
+**Backend & API Integration — 66.1%**
+The dominant auxiliary. REST APIs, databases, cloud services. Two-thirds of mobile postings expect backend familiarity. This is remarkably flat across seniority — 67.7% at entry, 70.4% at staff. The market expects mobile developers to understand the backend they're talking to from day one. You won't build the APIs, but you need to integrate with them, handle error states, manage offline/online sync, and sometimes prototype backend endpoints yourself.
+
+**Mobile CI/CD & DevOps — 54.7%**
+Fastlane, Bitrise, app store deployment pipelines. More than half of postings expect you to manage the build and release process. Climbs from 32.3% at entry to 62.6% at senior, then drops to 40.7% at staff. The senior peak makes sense — at that level, you own the release pipeline. Mobile CI/CD is its own beast: code signing, provisioning profiles, phased rollouts, beta distribution, crash monitoring — none of which exists in web development.
+
+**Mobile Testing & QA — 46.4%**
+Espresso, XCTest, Appium, UI automation. Nearly half of postings expect you to write and maintain tests for your own code. Entry level starts at 29.0%, peaks at senior (50.7%). Mobile testing is harder than web testing — device fragmentation, OS version differences, and flaky UI tests are constant challenges. The expectation grows with seniority because test infrastructure becomes your responsibility.
+
+**Web Frontend Overlap — 17.8%**
+React, Angular, web technologies. About 1 in 5 postings expect web frontend skills. Peaks at entry (29.0%) and senior (21.1%). The entry-level number reflects cross-platform roles (especially React Native) where web and mobile share a codebase and the company wants developers who can work both. At senior level, it's about architectural decisions across web and mobile platforms.
+
+**Fintech / Banking Domain — 17.5%**
+Payment systems, banking apps, UPI integrations. A domain-specific auxiliary that's notable for its size. Nearly 1 in 5 mobile postings are in fintech. India's mobile-first banking and payments ecosystem (UPI, neobanks, lending apps) drives significant mobile hiring. Grows from 9.7% at entry to 33.3% at staff — senior mobile engineers in fintech command a premium because they understand both the technical and regulatory complexity.
+
+---
+
+**The pattern:** Mobile development expects more cross-functional breadth than you might expect for a "client-side" role. Backend integration is expected from day one. CI/CD and testing grow into core responsibilities by mid-career. The fintech auxiliary is uniquely large for this profile — reflecting that some of the biggest mobile engineering teams in India are in payments and banking. If you're entering mobile, backend API skills are your most important auxiliary investment; CI/CD is your second.

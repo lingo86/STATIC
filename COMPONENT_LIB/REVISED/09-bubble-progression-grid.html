@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>09 · Bubble Progression Grid</title>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="design-tokens.css">
+  <link rel="stylesheet" href="atoms.css">
+  <style>
+    /* ============================================
+       09 · BUBBLE PROGRESSION GRID
+       4-col grid. Each card shows seniority-level
+       prevalence as teal/sepia bubbles connected
+       by arrows. Bubble size ∝ percentage value.
+
+       Responsive: when cards get wider (fewer columns),
+       bubbles scale proportionally larger. Arrow size
+       and spacing stay near-fixed.
+       ============================================ */
+
+    .bubble-grid {
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .bubble-grid__cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-lg);
+      width: 100%;
+    }
+
+    /* --- Card --- */
+    .bubble-grid__card {
+      background: var(--white);
+      border: 0.8px solid var(--sepia);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    /* --- Title --- */
+    .bubble-grid__title {
+      font-family: var(--font-prose);
+      font-weight: 700;
+      font-size: 1.15rem;
+      line-height: 1.8;
+      color: var(--ink);
+    }
+
+    /* --- Seniority label row --- */
+    .bubble-grid__levels {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .bubble-grid__level-label {
+      flex: 1 1 0;
+      font-family: var(--font-system);
+      font-weight: 400;
+      font-size: 0.55rem;
+      letter-spacing: 0.5px;
+      color: var(--ink-light);
+      text-align: center;
+      line-height: 1.8;
+    }
+
+    /* --- Bubble row --- */
+    .bubble-grid__bubbles {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Bubble — size driven by --bubble-size CSS var set via JS.
+       Base range: 28px (smallest) to 48px (largest).
+       Scaled up proportionally when card is wider. */
+    .bubble-grid__bubble {
+      width: var(--bubble-size, 40px);
+      height: var(--bubble-size, 40px);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: width 0.3s ease, height 0.3s ease;
+    }
+
+    /* Active — teal */
+    .bubble-grid__bubble--active {
+      background: var(--signal);
+    }
+
+    .bubble-grid__bubble--active .bubble-grid__bubble-text {
+      font-family: var(--font-system);
+      font-weight: 500;
+      font-size: 0.7rem;
+      line-height: 1.8;
+      color: var(--white);
+    }
+
+    /* Inactive — sepia */
+    .bubble-grid__bubble--inactive {
+      background: var(--sepia);
+      --bubble-size: 30px;
+    }
+
+    .bubble-grid__bubble--inactive .bubble-grid__bubble-text {
+      font-family: var(--font-system);
+      font-weight: 500;
+      font-size: 0.6rem;
+      line-height: 1.8;
+      color: var(--ink-light);
+    }
+
+    /* Arrow between bubbles — fixed size */
+    .bubble-grid__arrow {
+      font-family: var(--font-prose);
+      font-weight: 300;
+      font-size: 0.8rem;
+      line-height: 1.8;
+      color: var(--sepia);
+      text-align: center;
+      flex-shrink: 1;
+      min-width: 6px;
+      padding: 0 2px;
+    }
+
+    /* --- Description --- */
+    .bubble-grid__desc {
+      font-family: var(--font-prose);
+      font-weight: 300;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: var(--ink-light);
+      margin-top: var(--space-2xs);
+    }
+
+
+    /* --- Responsive grid columns --- */
+    @media (max-width: 1099px) {
+      .bubble-grid__cards { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 599px) {
+      .bubble-grid__cards { grid-template-columns: 1fr; gap: var(--space-md); }
+      .bubble-grid__card { padding: var(--space-md); }
+    }
+
+    /* --- Reduced motion --- */
+    @media (prefers-reduced-motion: reduce) {
+      .bubble-grid__bubble { transition: none; }
+    }
+
+
+    /* --- Preview scaffold --- */
+    .preview-wrap {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: var(--space-3xl) var(--content-padding);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="preview-wrap">
+
+    <div class="subsection-heading reveal">
+      <div class="subsection-heading__top-row">
+        <span class="subsection-heading__numeral">V.1</span>
+      </div>
+      <h3 class="subsection-heading__title">Progressio per Auctoritatem</h3>
+      <p class="subsection-heading__desc">
+        Quomodo singulae competentiae per gradus auctoritatis distribuntur. Magnitudo circuli proportionalis est ad praevalentiam.
+      </p>
+    </div>
+
+    <!-- ============================================================
+         BUBBLE PROGRESSION GRID — begin copy
+         ============================================================ -->
+    <div class="bubble-grid">
+      <div class="bubble-grid__cards" id="bubbleGridCards">
+
+        <!-- Card 1 -->
+        <div class="bubble-grid__card reveal">
+          <h3 class="bubble-grid__title">Lorem Alpha</h3>
+          <div class="bubble-grid__levels">
+            <span class="bubble-grid__level-label">Tiro</span>
+            <span class="bubble-grid__level-label">Iun</span>
+            <span class="bubble-grid__level-label">Med</span>
+            <span class="bubble-grid__level-label">Sen</span>
+            <span class="bubble-grid__level-label">Dux</span>
+          </div>
+          <div class="bubble-grid__bubbles">
+            <div class="bubble-grid__bubble bubble-grid__bubble--active" data-value="63"><span class="bubble-grid__bubble-text">63%</span></div>
+            <span class="bubble-grid__arrow" aria-hidden="true">&rarr;</span>
+            <div class="bubble-grid__bubble bubble-grid__bubble--active" data-value="12"><span class="bubble-grid__bubble-text">12%</span></div>
+            <span class="bubble-grid__arrow" aria-hidden="true">&rarr;</span>
+            <div class="bubble-grid__bubble bubble-grid__bubble--inactive"><span class="bubble-grid__bubble-text">&mdash;</span></div>
+            <span class="bubble-grid__arrow" aria-hidden="true">&rarr;</span>
+            <div class="bubble-grid__bubble bubble-grid__bubble--inactive"><span class="bubble-grid__bubble-text">&mdash;</span></div>
+            <span class="bubble-grid__arrow" aria-hidden="true">&rarr;</span>
+            <div class="bubble-grid__bubble bubble-grid__bubble--active" data-value="9"><span class="bubble-grid__bubble-text">9%</span></div>
+          </div>
+          <p class="bubble-grid__desc">
+            Incipit dominans ad introitum, constanter decrescit. Opus absorbetur in systemata et munia specialia.
+          </p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bubble-grid__card reveal">
+          <h3 class="bubble-grid__title">Ipsum Beta</h3>
+          <div class="bubble-grid__levels">
+            <span class="bubble-grid__level-label">Tiro</span>
+            <span class="bubble-grid__level-label">Iun</span>
+            <span class="bubble-grid__level-label">Med</span>
+            <span class="bubble-grid__level-label">Sen</span>
+            <span class="bubble-grid__level-label">Dux</span>
+          </div>
+          <div class="bubble-grid__bubbles">
+            <div class="bubble-grid__bubble bubble-grid__bubble--active" data-value="3"><span class="bubble-grid__bubble-text">3%</span></div>
+            <span class="bubble-grid__arrow" aria-hidden="true">&rarr;</span>
+            <div class="bubble-grid__bubble bubble-grid__bubble--active" data-value="17"><span class="bubble-grid__bubble-text">17%</span></div>
+            <span class="bubble-grid__arrow" aria-hidden="true">&rarr;</span>
+            <div class="bubble-grid__bubble bubble-grid__bubble--inactive"><span class="bubble-grid__bubble-text">&mdash;</span></div>
+            <span class="bubble-grid__arrow" aria-hidden="true">&rarr;</span>
+            <div class="bubble-grid__bubble bubble-grid__bubble--active" data-value="21"><span class="bubble-grid__bubble-text">21%</span></div>
+            <span class="bubble-grid__arrow" aria-hidden="true">&rarr;</span>
+            <div class="bubble-grid__bubble bubble-grid__bubble--inactive"><span class="bubble-grid__bubble-text">&mdash;</span></div>
+          </div>
+          <p class="bubble-grid__desc">
+            Crescit a 3% ad introitum usque ad 21% ad seniorem — munus maximum senioris. Via professionalis quae componit.
+          </p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bubble-grid__card reveal">
+          <h3 class="bubble-grid__title">Dolor Gamma</h3>
+          <div class="bubble-grid__levels">
+            <span class="bubble-grid__level-label">Tiro</span>
+            <span class="bubble-grid__level-label">Iun</span>
+            <span class="bubble-grid__level-label">Med</span>
+            <span class="bubble-grid__level-label">Sen</span>
+            <span class="bubble-grid__level-label">Dux</span>
+          </div>
+          <div class="bubble-grid__bubbles">
+            <div class="bubble-grid__bubble bubble-grid__bubble--active" data-value="3"><span class="bubble-grid__bubble-text">3%</span></div>
+            <span class="bubble-grid__arrow" aria-hidden="true">&rarr;</span>
+            <div class="bubble-grid__bubble bubble-grid__bubble--active" data-value="21"><span class="bubble-grid__bubble-text">21%</span></div>
+            <span class="bubble-grid__arrow" aria-hidden="true">&rarr;</span>
+            <div class="bubble-grid__bubble bubble-grid__bubble--inactive"><span class="bubble-grid__bubble-text">&mdash;</span></div>
+            <span class="bubble-grid__arrow" aria-hidden="true">&rarr;</span>
+            <div class="bubble-grid__bubble bubble-grid__bubble--active" data-value="17"><span class="bubble-grid__bubble-text">17%</span></div>
+            <span class="bubble-grid__arrow" aria-hidden="true">&rarr;</span>
+            <div class="bubble-grid__bubble bubble-grid__bubble--active" data-value="28"><span class="bubble-grid__bubble-text">28%</span></div>
+          </div>
+          <p class="bubble-grid__desc">
+            Curva crescentiae maxima omnium munerum. Ducatus ingeniorum platformae per hanc viam promovetur.
+          </p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="bubble-grid__card reveal">
+          <h3 class="bubble-grid__title">Amet Delta</h3>
+          <div class="bubble-grid__levels">
+            <span class="bubble-grid__level-label">Tiro</span>
+            <span class="bubble-grid__level-label">Iun</span>
+            <span class="bubble-grid__level-label">Med</span>
+            <span class="bubble-grid__level-label">Sen</span>
+            <span class="bubble-grid__level-label">Dux</span>
+          </div>
+          <div class="bubble-grid__bubbles">
+            <div class="bubble-grid__bubble bubble-grid__bubble--active" data-value="19"><span class="bubble-grid__bubble-text">19%</span></div>
+            <span class="bubble-grid__arrow" aria-hidden="true">&rarr;</span>
+            <div class="bubble-grid__bubble bubble-grid__bubble--active" data-value="12"><span class="bubble-grid__bubble-text">12%</span></div>
+            <span class="bubble-grid__arrow" aria-hidden="true">&rarr;</span>
+            <div class="bubble-grid__bubble bubble-grid__bubble--inactive"><span class="bubble-grid__bubble-text">&mdash;</span></div>
+            <span class="bubble-grid__arrow" aria-hidden="true">&rarr;</span>
+            <div class="bubble-grid__bubble bubble-grid__bubble--inactive"><span class="bubble-grid__bubble-text">&mdash;</span></div>
+            <span class="bubble-grid__arrow" aria-hidden="true">&rarr;</span>
+            <div class="bubble-grid__bubble bubble-grid__bubble--active" data-value="21"><span class="bubble-grid__bubble-text">21%</span></div>
+          </div>
+          <p class="bubble-grid__desc">
+            Stabilis per gradus, deinde insiliens ad ducem. Investitio perpetua quae in summo fructificat.
+          </p>
+        </div>
+
+      </div>
+    </div>
+    <!-- ============================================================
+         BUBBLE PROGRESSION GRID — end copy
+         ============================================================ -->
+
+  </div>
+
+  <script>
+    /* ============================================
+       BUBBLE SIZING
+       Uniform scale across ALL cards.
+       1. Collect every data-value from active bubbles
+       2. Find the global max
+       3. Map each value → size between minPx and maxPx
+       4. Scale minPx/maxPx proportionally when card is wider
+
+       Base reference:  card width ≈ 280px → min 28px, max 48px
+       Scale factor:    cardWidth / 280
+       Clamp factor:    1.0 – 2.0  (never shrink below base, cap at 2×)
+
+       Arrow size & spacing stay fixed (CSS handles that).
+       Inactive bubbles scale too (via CSS var fallback override).
+       ============================================ */
+    (function () {
+      var BASE_CARD_WIDTH = 280;
+      var BASE_MIN = 28;
+      var BASE_MAX = 48;
+      var BASE_INACTIVE = 30;
+      var MIN_SCALE = 1.0;
+      var MAX_SCALE = 2.0;
+
+      function sizeBubbles() {
+        var cards = document.querySelectorAll('.bubble-grid__card');
+        if (!cards.length) return;
+
+        /* Find global max across all cards */
+        var activeBubbles = document.querySelectorAll('.bubble-grid__bubble--active[data-value]');
+        var globalMax = 0;
+        activeBubbles.forEach(function (b) {
+          var v = parseFloat(b.getAttribute('data-value')) || 0;
+          if (v > globalMax) globalMax = v;
+        });
+        if (globalMax === 0) return;
+
+        cards.forEach(function (card) {
+          var cardWidth = card.offsetWidth;
+          var scaleFactor = Math.min(MAX_SCALE, Math.max(MIN_SCALE, cardWidth / BASE_CARD_WIDTH));
+
+          var minPx = Math.round(BASE_MIN * scaleFactor);
+          var maxPx = Math.round(BASE_MAX * scaleFactor);
+          var inactivePx = Math.round(BASE_INACTIVE * scaleFactor);
+
+          /* Size active bubbles */
+          var actives = card.querySelectorAll('.bubble-grid__bubble--active[data-value]');
+          actives.forEach(function (b) {
+            var v = parseFloat(b.getAttribute('data-value')) || 0;
+            var size = Math.round(minPx + (v / globalMax) * (maxPx - minPx));
+            b.style.setProperty('--bubble-size', size + 'px');
+          });
+
+          /* Size inactive bubbles */
+          var inactives = card.querySelectorAll('.bubble-grid__bubble--inactive');
+          inactives.forEach(function (b) {
+            b.style.setProperty('--bubble-size', inactivePx + 'px');
+          });
+        });
+      }
+
+      /* Run on load and resize */
+      sizeBubbles();
+
+      var resizeTimer;
+      window.addEventListener('resize', function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(sizeBubbles, 80);
+      });
+    }());
+
+    /* Scroll reveal */
+    (function () {
+      var obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+      }, { threshold: 0.1, rootMargin: '0px 0px -32px 0px' });
+      document.querySelectorAll('.reveal').forEach(function (el) { obs.observe(el); });
+    }());
+  </script>
+
+</body>
+</html>

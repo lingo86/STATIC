@@ -1,0 +1,11 @@
+## What is Data Engineering?
+
+Data engineering is the work of building and maintaining the infrastructure that moves, transforms, and stores data at scale. You're the person who makes sure data gets from where it's generated (apps, APIs, logs, third-party sources) to where it's useful (warehouses, dashboards, ML models) — reliably, on time, and in the right shape.
+
+The day-to-day is building pipelines. A pipeline takes raw data, cleans it, transforms it, and loads it into a destination — a data warehouse, a lakehouse, or an analytical database. You'll work with tools like Spark for processing, Airflow for orchestration, Kafka for streaming, and Snowflake/BigQuery/Redshift for storage. The entire stack runs on cloud infrastructure.
+
+This is an infrastructure role, not an analysis role. You don't build dashboards or train models — you build the plumbing that makes dashboards and models possible. The BI team and the data science team are your downstream consumers. If your pipeline breaks at 2 AM, their morning reports are wrong.
+
+**What this profile is *not*:** Data Analytics & BI (which consumes the data you provide), Data Science (which builds models on top of it), or Backend Development (which builds application logic). There's meaningful overlap with DevOps — both roles care about infrastructure, automation, and reliability — but data engineering is specifically about *data* infrastructure.
+
+One defining characteristic: this profile is heavily skewed toward mid-to-senior roles. The tooling is complex, the systems are high-stakes, and companies generally want people with experience. Entry-level data engineering roles exist, but they're a smaller slice than in frontend or backend.

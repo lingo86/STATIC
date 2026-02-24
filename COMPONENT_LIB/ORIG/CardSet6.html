@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CardSet6</title>
+<link rel="stylesheet" href="profiles/components/design-tokens.css">
+<style>
+  .skill-grid {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+  .skill-card {
+    background: var(--color-bg-white);
+    border: 0.8px solid var(--color-border);
+    overflow: hidden;
+    position: relative;
+    padding: 32px;
+  }
+  .skill-card__gradient {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(to right, #1a6b6b, #4a6741);
+  }
+  .skill-card__number {
+    position: absolute;
+    top: 32px;
+    right: 32px;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 32px;
+    line-height: 32px;
+    color: var(--color-border);
+  }
+  .skill-card__overline {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: 9.6px;
+    color: var(--color-accent-teal);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    line-height: 17.28px;
+    margin-bottom: 8px;
+    margin-top: 4px;
+  }
+  .skill-card__title {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 21.6px;
+    line-height: 28.08px;
+    color: var(--color-text-primary);
+    margin-bottom: 20px;
+  }
+  .skill-card__subcategory {
+    border-left: 1.6px solid var(--color-border);
+    padding-left: 25.6px;
+    margin-bottom: 20px;
+  }
+  .skill-card__subcategory:last-child {
+    margin-bottom: 0;
+  }
+  .skill-card__subheader {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .skill-card__subname {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 28.8px;
+    color: #4a6741;
+  }
+  .skill-card__badge {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: 8.8px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    line-height: 15.84px;
+    padding: 2px 7.2px;
+    border-radius: 2px;
+  }
+  .skill-card__badge--high {
+    background: rgba(74, 103, 65, 0.12);
+    color: #4a6741;
+  }
+  .skill-card__badge--mid {
+    background: rgba(201, 169, 97, 0.15);
+    color: #c9a961;
+  }
+  .skill-card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6.4px;
+  }
+  .skill-card__tag {
+    font-family: var(--font-mono);
+    font-weight: 400;
+    font-size: 11.2px;
+    line-height: 20.16px;
+    color: var(--color-accent-teal);
+    background: rgba(26, 107, 107, 0.08);
+    border: 0.8px solid rgba(26, 107, 107, 0.2);
+    padding: 6px 11.2px;
+  }
+</style>
+</head>
+<body>
+  <div class="skill-grid" data-node-id="0:141">
+
+    <!-- I. Programming Languages -->
+    <div class="skill-card" data-node-id="0:142">
+      <div class="skill-card__gradient"></div>
+      <div class="skill-card__number" data-node-id="0:146">I</div>
+      <div class="skill-card__overline" data-node-id="0:148">Skill Category</div>
+      <div class="skill-card__title" data-node-id="0:151">Programming Languages</div>
+      <div class="skill-card__subcategory" data-node-id="0:153">
+        <div class="skill-card__subheader">
+          <span class="skill-card__subname" data-node-id="0:156">Web Languages</span>
+          <span class="skill-card__badge skill-card__badge--high" data-node-id="0:159">HIGH</span>
+        </div>
+        <div class="skill-card__tags">
+          <span class="skill-card__tag" data-node-id="0:163">JavaScript</span>
+          <span class="skill-card__tag" data-node-id="0:166">TypeScript</span>
+        </div>
+      </div>
+      <div class="skill-card__subcategory" data-node-id="0:168">
+        <div class="skill-card__subheader">
+          <span class="skill-card__subname" data-node-id="0:171">JVM Languages</span>
+          <span class="skill-card__badge skill-card__badge--mid" data-node-id="0:174">MID</span>
+        </div>
+        <div class="skill-card__tags">
+          <span class="skill-card__tag" data-node-id="0:178">Java</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- II. React Ecosystem -->
+    <div class="skill-card" data-node-id="0:180">
+      <div class="skill-card__gradient"></div>
+      <div class="skill-card__number" data-node-id="0:184">II</div>
+      <div class="skill-card__overline" data-node-id="0:186">Skill Category</div>
+      <div class="skill-card__title" data-node-id="0:189">React Ecosystem</div>
+      <div class="skill-card__subcategory" data-node-id="0:191">
+        <div class="skill-card__subheader">
+          <span class="skill-card__subname" data-node-id="0:194">React Meta-Frameworks</span>
+          <span class="skill-card__badge skill-card__badge--mid" data-node-id="0:197">MID</span>
+        </div>
+        <div class="skill-card__tags">
+          <span class="skill-card__tag" data-node-id="0:201">Next.js</span>
+        </div>
+      </div>
+      <div class="skill-card__subcategory" data-node-id="0:203">
+        <div class="skill-card__subheader">
+          <span class="skill-card__subname" data-node-id="0:206">React State Management</span>
+          <span class="skill-card__badge skill-card__badge--mid" data-node-id="0:209">MID</span>
+        </div>
+        <div class="skill-card__tags">
+          <span class="skill-card__tag" data-node-id="0:213">Zustand</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- III. Frontend Frameworks & Libraries -->
+    <div class="skill-card" data-node-id="0:215">
+      <div class="skill-card__gradient"></div>
+      <div class="skill-card__number" data-node-id="0:219">III</div>
+      <div class="skill-card__overline" data-node-id="0:221">Skill Category</div>
+      <div class="skill-card__title" data-node-id="0:224">Frontend Frameworks &amp; Libraries</div>
+      <div class="skill-card__subcategory" data-node-id="0:226">
+        <div class="skill-card__subheader">
+          <span class="skill-card__subname" data-node-id="0:229">Web Fundamentals</span>
+          <span class="skill-card__badge skill-card__badge--high" data-node-id="0:232">HIGH</span>
+        </div>
+        <div class="skill-card__tags">
+          <span class="skill-card__tag" data-node-id="0:236">HTML/HTML5</span>
+          <span class="skill-card__tag" data-node-id="0:239">CSS/CSS3</span>
+        </div>
+      </div>
+      <div class="skill-card__subcategory" data-node-id="0:241">
+        <div class="skill-card__subheader">
+          <span class="skill-card__subname" data-node-id="0:244">UI Component Libraries</span>
+          <span class="skill-card__badge skill-card__badge--mid" data-node-id="0:247">MID</span>
+        </div>
+        <div class="skill-card__tags">
+          <span class="skill-card__tag" data-node-id="0:251">Bootstrap</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- IV. JavaScript & Node.js Ecosystem -->
+    <div class="skill-card" data-node-id="0:253">
+      <div class="skill-card__gradient"></div>
+      <div class="skill-card__number" data-node-id="0:257">IV</div>
+      <div class="skill-card__overline" data-node-id="0:259">Skill Category</div>
+      <div class="skill-card__title" data-node-id="0:262">JavaScript &amp; Node.js Ecosystem</div>
+      <div class="skill-card__subcategory" data-node-id="0:264">
+        <div class="skill-card__subheader">
+          <span class="skill-card__subname" data-node-id="0:267">JavaScript Runtimes</span>
+          <span class="skill-card__badge skill-card__badge--high" data-node-id="0:270">HIGH</span>
+        </div>
+        <div class="skill-card__tags">
+          <span class="skill-card__tag" data-node-id="0:274">Node.js</span>
+        </div>
+      </div>
+      <div class="skill-card__subcategory" data-node-id="0:276">
+        <div class="skill-card__subheader">
+          <span class="skill-card__subname" data-node-id="0:279">Node.js Frameworks</span>
+          <span class="skill-card__badge skill-card__badge--mid" data-node-id="0:282">MID</span>
+        </div>
+        <div class="skill-card__tags">
+          <span class="skill-card__tag" data-node-id="0:286">Express.js</span>
+        </div>
+      </div>
+      <div class="skill-card__subcategory" data-node-id="0:288">
+        <div class="skill-card__subheader">
+          <span class="skill-card__subname" data-node-id="0:291">JS Testing Frameworks</span>
+          <span class="skill-card__badge skill-card__badge--mid" data-node-id="0:294">MID</span>
+        </div>
+        <div class="skill-card__tags">
+          <span class="skill-card__tag" data-node-id="0:298">Jest</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- V. Project Management & Collaboration -->
+    <div class="skill-card" data-node-id="0:300">
+      <div class="skill-card__gradient"></div>
+      <div class="skill-card__number" data-node-id="0:304">V</div>
+      <div class="skill-card__overline" data-node-id="0:306">Skill Category</div>
+      <div class="skill-card__title" data-node-id="0:309">Project Management &amp; Collaboration</div>
+      <div class="skill-card__subcategory" data-node-id="0:311">
+        <div class="skill-card__subheader">
+          <span class="skill-card__subname" data-node-id="0:314">Design Tools</span>
+          <span class="skill-card__badge skill-card__badge--mid" data-node-id="0:317">MID</span>
+        </div>
+        <div class="skill-card__tags">
+          <span class="skill-card__tag" data-node-id="0:321">Framer</span>
+          <span class="skill-card__tag" data-node-id="0:324">Figma</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- VI. Databases -->
+    <div class="skill-card" data-node-id="0:326">
+      <div class="skill-card__gradient"></div>
+      <div class="skill-card__number" data-node-id="0:330">VI</div>
+      <div class="skill-card__overline" data-node-id="0:332">Skill Category</div>
+      <div class="skill-card__title" data-node-id="0:335">Databases</div>
+      <div class="skill-card__subcategory" data-node-id="0:337">
+        <div class="skill-card__subheader">
+          <span class="skill-card__subname" data-node-id="0:340">SQL Dialects</span>
+          <span class="skill-card__badge skill-card__badge--mid" data-node-id="0:343">MID</span>
+        </div>
+        <div class="skill-card__tags">
+          <span class="skill-card__tag" data-node-id="0:347">SQL</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- VII. Version Control -->
+    <div class="skill-card" data-node-id="0:349">
+      <div class="skill-card__gradient"></div>
+      <div class="skill-card__number" data-node-id="0:353">VII</div>
+      <div class="skill-card__overline" data-node-id="0:355">Skill Category</div>
+      <div class="skill-card__title" data-node-id="0:358">Version Control</div>
+      <div class="skill-card__subcategory" data-node-id="0:360">
+        <div class="skill-card__subheader">
+          <span class="skill-card__subname" data-node-id="0:363">Git Platforms &amp; Tools</span>
+          <span class="skill-card__badge skill-card__badge--mid" data-node-id="0:366">MID</span>
+        </div>
+        <div class="skill-card__tags">
+          <span class="skill-card__tag" data-node-id="0:370">Git</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>

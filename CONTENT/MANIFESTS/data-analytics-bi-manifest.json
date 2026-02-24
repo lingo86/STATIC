@@ -1,0 +1,18 @@
+{
+  "page_id": "data-analytics-bi",
+  "title": "Data Analytics & BI — Career Intelligence | Ingrid",
+  "breadcrumb": "",
+  "footer_stats": "",
+
+  "components_used": [
+    "prose-block",
+    "sticky-intro-stack",
+    "annotated-bar-rows"
+  ],
+
+  "fragments": [
+    "../FRAGMENTS/04-data-analytics-bi-prose.html",
+    "../FRAGMENTS/05-data-analytics-bi-specializations-fragment.html",
+    "../FRAGMENTS/15-data-analytics-bi-auxiliary.html"
+  ]
+}

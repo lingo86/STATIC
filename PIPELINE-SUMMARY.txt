@@ -1,0 +1,248 @@
+================================================================================
+  INGRID PAGE GENERATION PIPELINE — EXECUTIVE SUMMARY
+  For internal reference · Feb 2026
+================================================================================
+
+
+WHAT THIS IS
+============
+A system to generate branded, responsive HTML pages from free-form content
+using a library of 19 reusable UI components. An LLM renders content into
+HTML fragments; a Python script assembles fragments into final pages.
+No LLM needed for assembly.
+
+
+THE PROBLEM IT SOLVES
+=====================
+- Ingrid needs ~20+ profile pages, each with different layouts and data
+- Manual HTML authoring per page is slow and error-prone
+- We want brand consistency without rigid templates
+- Content authors should write plain text, not HTML
+
+
+OVERALL FLOW (ASCII)
+====================
+
+  AUTHOR                    LLM                        SCRIPT
+  ------                    ---                        ------
+
+  Write free-form      -->  Render fragment  ------+
+  content file               per section           |
+  (plain text,                                     |
+   section markers,     Component HTML file        |
+   component hints)     (visual reference)  -------+
+                                                   |
+                                                   v
+                                            HTML Fragment
+                                            (pure markup,
+                                             no CSS/JS)
+                                                   |
+                                                   |  one per section
+                                                   |  cached on disk
+                                                   v
+                                           +---------------+
+  Write page           -->                 |   Assembler    |  <-- component-
+  manifest                                 |   (Python)     |      registry.json
+  (JSON, 30 sec)                           +-------+-------+
+                                                   |
+                                                   v
+                                             Final HTML Page
+                                             (self-contained,
+                                              all CSS/JS inlined)
+
+
+DETAILED STEP-BY-STEP
+=====================
+
+STEP 1: AUTHOR CONTENT
+  Input:   Free-form .txt file
+  Format:  Sections separated by ======= lines
+           Each section has "Component hint: xxx" line
+           Content below is plain text / numbers / lists
+  Example:
+           ================
+           SECTION 3 — Skills
+           Component hint: expandable-bar-list
+           ================
+           Lorem Framework Alpha, 84%
+             Tags: Structura, Processus
+           Ipsum Beta, 72%
+             Description: Donec euismod velit...
+
+  Key:     NO structured JSON required. Missing fields are OK.
+           LLM adapts — omits elements when data is absent.
+
+
+STEP 2: RENDER FRAGMENTS (LLM)
+  Input:   Content section + Component HTML file + Fragment prompt
+  Output:  One .html fragment per section
+  Rules:
+    - Fragment = single <div class="fragment" data-component="xxx" id="xxx">
+    - NO <style>, <script>, <html>, <head>, <body> tags
+    - Class names copied from component file, never invented
+    - Missing fields = omit the element entirely
+    - IDs prefixed with fragment id for uniqueness
+  
+  Naming:  {page-slug}--{fragment-id}.html
+           e.g. anatomia--frag-hero-1.html
+
+  This is the ONLY step that uses an LLM.
+
+
+STEP 3: WRITE MANIFEST (manual, 30 seconds)
+  Input:   You already know the page structure
+  Output:  One .manifest.json per final page
+  Format:
+    {
+      "page_id": "anatomia-professionalis",
+      "title": "Page Title | Ingrid",
+      "breadcrumb": "Category / Page",
+      "footer_stats": "1,247 positiones · Feb 2026",
+      "components_used": ["hero-centered", "expandable-bar-list"],
+      "fragments": [
+        "fragments/anatomia--frag-hero-1.html",
+        "fragments/anatomia--frag-expand-skills.html"
+      ]
+    }
+
+  "components_used" tells assembler which CSS/JS to pull.
+  "fragments" is the display order on the page.
+
+
+STEP 4: ASSEMBLE (Python, no LLM)
+  Command: python assemble.py manifest.json output.html
+  What it does:
+    1. Reads manifest
+    2. Looks up CSS + JS for each component in component-registry.json
+    3. Reads each fragment HTML file in order
+    4. Injects CSS into page shell <style>
+    5. Injects JS into page shell <script>
+    6. Injects fragments into page shell <body>
+    7. Writes single self-contained HTML file
+  
+  Time: milliseconds. Deterministic. Same input = same output.
+
+
+FILE INVENTORY
+==============
+
+  Universal (build once, shared by all pages):
+
+    design-tokens.css          Brand colors, typography, spacing
+    atoms.css                  Tags, badges, headings, dividers
+    component-registry.json    CSS + JS for all 19 components
+    assemble.py                Page assembler script
+    FRAGMENT-SPEC.md           Rules fragments must follow
+    FRAGMENT-PROMPT.md         LLM system prompt for rendering
+
+  Per component (19 total, already built):
+
+    01-site-header.html        Reference HTML for LLM
+    02-hero-centered.html      "
+    ...                        "
+    19-tabbed-heatmap-matrix.html
+
+  Per page:
+
+    {page}.manifest.json       Fragment list + metadata
+    fragments/{page}--*.html   Rendered fragments (cached)
+    {page}.html                Final assembled output
+
+
+KEY DESIGN DECISIONS
+====================
+
+1. FRAGMENTS ARE PURE HTML
+   No CSS, no JS inside fragments. All styling and behavior come from
+   the registry via the assembler. This means:
+   - No CSS conflicts between components (BEM namespacing)
+   - No JS conflicts (class-based selectors, not hardcoded IDs)
+   - Fragments are small, cacheable, independently editable
+
+2. LLM DOES FUZZY MATCHING
+   Components are tolerant of missing fields. A card with no percentage
+   simply renders without the percentage element. The LLM reads the
+   component HTML to learn what's possible, then includes only what
+   the content provides. No rigid schema.
+
+3. EDIT ONE FRAGMENT, RE-ASSEMBLE
+   Change a word or directive? Re-render that one fragment (1 LLM call).
+   Re-run assembler (milliseconds). Everything else stays cached.
+
+4. BATCH BY COMPONENT TYPE
+   8 pages use expandable-bar-list? Render all 8 in one LLM call
+   (same component reference, focused context). Saves tokens, improves
+   consistency, enables caching.
+
+5. ASSEMBLER IS GENERIC
+   assemble.py knows nothing about individual components. It reads
+   manifest, looks up CSS/JS strings by name, concatenates fragments.
+   Same script for every page. Never needs updating unless the page
+   shell structure changes.
+
+6. JS STRATEGY FOR INTERACTIVE COMPONENTS
+   Tabs, filters, accordions: the fragment provides ALL HTML states
+   (multiple <tbody data-tab="...">, data attributes on rows/cards).
+   Registry JS just toggles visibility. No data lives in JavaScript.
+
+
+COMPONENT LIBRARY (19)
+======================
+
+  Chrome:    site-header
+  Page:      hero-centered, page-toc
+  Prose:     prose-block
+  Lists:     sticky-intro-stack, numbered-steps, grouped-rows,
+             foundation-categories
+  Grids:     bubble-progression-grid, numbered-section-grid,
+             ranked-card-grid, feature-card-grid, micro-card-grid
+  Data Viz:  filtered-bar-chart, annotated-bar-rows,
+             tabbed-range-table, filtered-taxonomy-browser,
+             expandable-bar-list, tabbed-heatmap-matrix
+
+  8 have interaction JS. 11 are pure static HTML.
+
+
+COST / TOKEN ANALYSIS
+=====================
+
+  Fragment render:   ~2K tokens input (prompt + component ref + content)
+                     ~500-2K tokens output per fragment
+                     ~$0.01-0.03 per fragment on Sonnet
+
+  Edit + re-render:  Same cost as above, but only 1 fragment
+
+  Assembly:          Zero LLM cost. Pure Python.
+
+  Full page (6 sections): ~$0.10-0.15 first render
+                           ~$0.02 per subsequent edit
+
+
+WHAT'S ALREADY BUILT
+====================
+
+  [x] 19 component HTML files (design-tokens compliant, responsive)
+  [x] design-tokens.css + atoms.css
+  [x] component-registry.json (all 19, clean CSS + interaction JS)
+  [x] assemble.py (tested, working)
+  [x] FRAGMENT-SPEC.md
+  [x] FRAGMENT-PROMPT.md
+  [x] COMPONENT-GUIDE.md
+  [x] COMPONENT-DESCRIPTIONS.md
+  [x] REGISTRY-GUIDE.md
+  [x] Sample content file + sample fragments + assembled test page
+
+
+NEXT STEPS
+==========
+
+  1. Author first real content file for one Ingrid profile page
+  2. Render fragments using LLM with FRAGMENT-PROMPT.md
+  3. Assemble and review output in browser
+  4. Iterate on any component tweaks needed
+  5. Scale to remaining pages
+
+
+================================================================================
+  END OF SUMMARY
+================================================================================

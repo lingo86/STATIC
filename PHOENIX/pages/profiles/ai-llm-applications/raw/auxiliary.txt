@@ -1,0 +1,25 @@
+## Auxiliary Skillsets — What Else They Want From You
+
+AI & LLM roles are *heavy* on auxiliary expectations. Unlike frontend where half the postings layer on testing, here the baseline cross-functional load is much higher. Most postings expect you to operate across backend, cloud, and DevOps — not just the AI layer.
+
+**Backend & Data Layer — 81.3%**
+The most common auxiliary by far, and it's not close. Four out of five AI/LLM postings expect you to work with databases, messaging systems, or data pipelines. This makes sense — LLM applications don't exist in a vacuum. You need to ingest data, store embeddings, manage context, and connect to existing data infrastructure. This stays above 78% at every seniority level. It's not an "eventually you'll need this" skill — it's table stakes from day one.
+
+**DevOps / CI/CD — 63.2%**
+Git, CI/CD pipelines, monitoring, observability. Almost two-thirds of postings expect this. The AI space moves fast and ships frequently — the ability to deploy, version, and monitor your own models and services is assumed. Climbs from 41.7% at entry to 70.4% at staff level, but even the entry-level number is significant.
+
+**Cloud & Containers — 61.5%**
+AWS, Azure, GCP, Docker, Kubernetes, Terraform. Nearly identical in prevalence to DevOps, and they travel together — if a posting wants CI/CD, it almost certainly wants cloud familiarity too. The seniority curve is interesting: jumps from 46.7% at entry to 89.5% at staff level. Cloud is where the cost, scale, and deployment decisions live, so ownership grows with seniority.
+
+**Frontend / UI — 35.6%**
+About a third of AI/LLM roles expect frontend skills — React, Angular, Next.js. These are the roles where you're building the user-facing interface for AI features: chat UIs, dashboards, prompt playgrounds. Peaks at junior level (41.5%), suggesting many junior AI roles are essentially "build the AI-powered app end-to-end" positions.
+
+**Enterprise AI Platforms — 27.6%**
+Amazon Bedrock, Azure AI Foundry, and similar managed AI services. Roughly 1 in 4 postings expect familiarity with enterprise-grade AI platform tooling. Highest at staff level (40.7%), where you're making architectural decisions about build-vs-buy for AI infrastructure.
+
+**AI Governance & Ethics — 11.5%**
+Responsible AI, safety, compliance, bias detection. The smallest auxiliary but a growing one. Barely 3.3% at entry level, but 14-15% at junior through staff. This is still an emerging expectation — most companies haven't formalized AI governance into engineering roles yet — but the trajectory is upward.
+
+---
+
+**The pattern:** This profile has the heaviest auxiliary load of almost any engineering role. Backend, cloud, and DevOps are expected of the *majority* of candidates even at entry level. The market is telling you something: an AI/LLM developer who can only prompt-engineer but can't deploy, can't work with databases, and can't set up a pipeline is not what companies are hiring. The AI part is necessary but not sufficient — you need to be a competent software engineer first.

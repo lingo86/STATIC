@@ -1,0 +1,11 @@
+## What is Data Analytics & BI?
+
+Data Analytics & BI is the work of turning raw business data into things people can actually look at and make decisions from — dashboards, reports, scheduled data pulls, and interactive visualizations.
+
+You sit between the data infrastructure (pipelines, warehouses, databases) and the business teams who need answers. A product manager wants to know which feature drives retention. A finance team needs a weekly P&L breakdown by region. A CXO wants a real-time dashboard they can glance at every morning. You're the person who writes the SQL, builds the report, and makes sure the numbers are right.
+
+This is *not* a software engineering role in the traditional sense. You'll write SQL daily, probably some Python or R for automation, and you'll spend significant time inside BI tools — Power BI, Tableau, Looker, or whatever the company runs. The skill ceiling here isn't about building systems; it's about data modeling, query performance, understanding what the business actually needs, and presenting it cleanly.
+
+**What this profile is *not*:** Data Engineering (which builds the pipelines and warehouses you query from), Data Science (which builds predictive models), or Backend Development (which builds application logic). BI analysts consume the infrastructure that data engineers build and produce the insights that business teams act on. You're the last mile between data and decisions.
+
+One thing to know upfront: this profile skews heavily toward mid and senior roles in the hiring data. Entry-level BI postings are rare. Most companies expect you to come in with SQL fluency and at least one BI platform under your belt.

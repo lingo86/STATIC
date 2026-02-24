@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Systems & Embedded Engineering — Career Intelligence | Ingrid</title>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="design-tokens.css">
+  <link rel="stylesheet" href="atoms.css">
+  <style>
+    /* === SHELL STYLES === */
+    .site-header {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.1rem var(--content-padding);
+      background: var(--white); border-bottom: 1px solid var(--ink);
+      box-shadow: var(--shadow-header);
+      transition: padding var(--ease-slow);
+    }
+    .site-header.scrolled { padding: 0.6rem var(--content-padding); }
+    .site-title { font-family: var(--font-prose); font-weight: 700; font-size: 1.5rem; color: var(--ink); }
+    .site-title .dot { color: var(--signal); }
+    .breadcrumb { font-family: var(--font-system); font-size: 0.7rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ink-light); }
+    .page-wrap { max-width: var(--max-width); margin: 0 auto; padding: 0 var(--content-padding) var(--space-3xl); }
+    .fragment { margin-bottom: var(--space-3xl); }
+    .fragment:last-child { margin-bottom: 0; }
+    .site-footer { max-width: var(--max-width); margin: 0 auto; padding: 0 var(--content-padding) var(--space-2xl); font-family: var(--font-system); font-size: 0.7rem; color: var(--ink-light); letter-spacing: 0.5px; text-align: center; }
+    .site-footer .deco-line { width: 100px; height: 2px; background: linear-gradient(to right, transparent, var(--signal), transparent); margin: 0 auto var(--space-xl); }
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity var(--ease-reveal), transform var(--ease-reveal); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      * { transition-duration: 0s !important; animation-duration: 0s !important; }
+    }
+    @media (max-width: 899px) {
+      .site-header { padding: 0.8rem var(--space-xl); }
+      .page-wrap { padding: 0 var(--space-xl) var(--space-2xl); }
+    }
+    @media (max-width: 599px) {
+      .site-header { padding: 0.6rem var(--space-md); }
+      .site-title { font-size: 1.3rem; }
+      .page-wrap { padding: 0 var(--space-md) var(--space-xl); }
+    }
+
+    /* === COMPONENT STYLES (auto-collected) === */
+    /* --- prose-block --- */
+    /* ============================================
+       04 · PROSE BLOCK
+       Long-form text with optional blockquotes.
+       No structural layout — just flowing prose.
+       Has optional section/subsection header.
+       ============================================ */
+
+    .prose-block {
+      max-width: var(--narrow-max);
+      margin: 0 auto;
+    }
+
+    .prose-block__body {
+      font-family: var(--font-prose);
+      font-weight: 300;
+      font-size: var(--text-body);
+      line-height: var(--leading-body);
+      color: var(--ink);
+    }
+
+    .prose-block__body p {
+      margin-bottom: var(--space-lg);
+    }
+
+    .prose-block__body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose-block__body strong {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .prose-block__body em {
+      font-style: italic;
+      color: var(--ink-light);
+    }
+
+    /* --- Blockquote --- */
+    .prose-block__pullquote {
+      margin: var(--space-2xl) 0;
+      padding: var(--space-lg) 0 var(--space-lg) var(--space-xl);
+      border-left: 3px solid var(--signal);
+    }
+
+    .prose-block__pullquote-text {
+      font-family: var(--font-prose);
+      font-weight: 400;
+      font-size: 1.35rem;
+      line-height: var(--leading-snug);
+      color: var(--ink);
+      font-style: italic;
+    }
+
+    .prose-block__pullquote-cite {
+      display: block;
+      margin-top: var(--space-sm);
+      font-family: var(--font-system);
+      font-weight: 400;
+      font-size: var(--text-tag);
+      letter-spacing: 1px;
+      color: var(--ink-light);
+      font-style: normal;
+    }
+
+    /* --- Responsive --- */
+    @media (max-width: 599px) {
+      .prose-block__pullquote { padding-left: var(--space-lg); margin: var(--space-xl) 0; }
+      .prose-block__pullquote-text { font-size: 1.15rem; }
+    }
+
+    /* --- sticky-intro-stack --- */
+    /* ============================================
+       05 · STICKY INTRO STACK
+       Two-column: sticky left prose column +
+       scrolling right card stack.
+       Cards use the "anatomy card" style — rounded
+       rect with overline label sitting on the border.
+       ============================================ */
+
+    .sticky-intro {
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .sticky-intro__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-3xl);
+      align-items: start;
+    }
+
+    /* --- Left column: sticky prose --- */
+    .sticky-intro__left {
+      position: sticky;
+      top: 120px;
+    }
+
+    .sticky-intro__tagline {
+      font-family: var(--font-prose);
+      font-weight: 300;
+      font-size: var(--text-body);
+      line-height: var(--leading-body);
+      color: var(--ink-light);
+      margin-bottom: var(--space-xl);
+    }
+
+    .sticky-intro__tagline strong {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .sticky-intro__note {
+      font-family: var(--font-system);
+      font-weight: 300;
+      font-size: var(--text-tag);
+      line-height: 1.7;
+      color: var(--ink-light);
+      border-left: 2px solid var(--sepia);
+      padding-left: var(--space-md);
+    }
+
+    /* --- Right column: scrolling card stack --- */
+    .sticky-intro__cards {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+    }
+
+    /* ============================================
+       ANATOMY CARD
+       Rounded rect with overline label sitting
+       on the top border. Matches original exactly.
+       ============================================ */
+
+    .anatomy-card {
+      position: relative;
+      background: var(--white);
+      border: 1.6px solid var(--sepia);
+      border-radius: var(--radius-xl);          /* 16px */
+      padding: var(--space-xl);                 /* 32px */
+    }
+
+    /* ---- Overline: sits ON the top border ---- */
+    .anatomy-card__overline {
+      position: absolute;
+      top: -9.6px;
+      left: 24px;
+      background: var(--parchment);             /* cuts through the border */
+      padding: 0 10px;
+      font-family: var(--font-system);
+      font-weight: 600;
+      font-size: var(--text-overline);          /* ~0.6rem / 9.6px */
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      line-height: 1.8;
+      white-space: nowrap;
+    }
+
+    /* Overline color variants */
+    .anatomy-card__overline--signal { color: var(--signal); }
+    .anatomy-card__overline--moss   { color: var(--moss); }
+    .anatomy-card__overline--sage   { color: var(--sage); }
+    .anatomy-card__overline--rust   { color: var(--rust); }
+    .anatomy-card__overline--gold   { color: var(--gold); }
+
+    /* ---- Card heading ---- */
+    .anatomy-card__heading {
+      font-family: var(--font-prose);
+      font-weight: 700;
+      font-size: var(--text-h3);
+      line-height: 1.3;
+      color: var(--ink);
+      margin-bottom: var(--space-sm);
+      padding-top: 6px;                         /* clear of overline */
+    }
+
+    /* ---- Card description ---- */
+    .anatomy-card__desc {
+      font-family: var(--font-prose);
+      font-weight: 300;
+      font-size: var(--text-body-sm);
+      line-height: var(--leading-body);
+      color: var(--ink-light);
+      margin-bottom: var(--space-lg);
+    }
+
+    /* ---- Tags inside card ---- */
+    .anatomy-card__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    /* --- Responsive --- */
+    @media (max-width: 899px) {
+      .sticky-intro__grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-xl);
+      }
+      .sticky-intro__left {
+        position: static;
+      }
+      .anatomy-card {
+        border-radius: 12px;
+      }
+      .anatomy-card__overline {
+        top: -8px;
+        left: 20px;
+        font-size: 0.55rem;
+      }
+    }
+
+    @media (max-width: 599px) {
+      .anatomy-card {
+        padding: var(--space-lg);
+        border-radius: 10px;
+      }
+      .anatomy-card__overline {
+        top: -7px;
+        left: 16px;
+      }
+    }
+
+    /* --- expandable-bar-list --- */
+    .expand-bars { max-width: var(--mid-max); margin: 0 auto; }
+    .expand-bars__list { display: flex; flex-direction: column; gap: 0; }
+
+    .expand-bar { border-bottom: var(--border-thin); }
+    .expand-bar:last-child { border-bottom: none; }
+
+    .expand-bar__header { display: grid; grid-template-columns: 180px 1fr 48px 24px; align-items: center; gap: var(--space-md); padding: var(--space-md) 0; cursor: pointer; transition: background var(--ease-default); }
+    .expand-bar__header:hover { background: var(--signal-light); }
+
+    .expand-bar__label { font-family: var(--font-prose); font-weight: 400; font-size: var(--text-body-sm); color: var(--ink); }
+    .expand-bar__track { width: 100%; height: 8px; background: var(--parchment); border-radius: var(--radius-full); overflow: hidden; border: 1px solid var(--sepia); }
+    .expand-bar__fill { height: 100%; background: var(--signal); border-radius: var(--radius-full); transition: width 0.4s ease; }
+    .expand-bar__value { font-family: var(--font-system); font-weight: 600; font-size: var(--text-tag); color: var(--signal); text-align: right; letter-spacing: 0.5px; }
+    .expand-bar__chevron { font-family: var(--font-system); font-size: var(--text-caption); color: var(--ink-light); transition: transform var(--ease-default); user-select: none; text-align: center; }
+    .expand-bar--open .expand-bar__chevron { transform: rotate(180deg); }
+
+    .expand-bar__body { max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.35s ease; padding: 0 0 0 180px; }
+    .expand-bar--open .expand-bar__body { max-height: 300px; padding-top: var(--space-xs); padding-bottom: var(--space-md); }
+
+    .expand-bar__tags { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-left: var(--space-md); }
+    .expand-bar__desc { font-family: var(--font-prose); font-weight: 300; font-size: var(--text-caption); line-height: var(--leading-body); color: var(--ink-light); margin-left: var(--space-md); margin-bottom: var(--space-sm); }
+
+    @media (max-width: 899px) {
+      .expand-bar__header { grid-template-columns: 140px 1fr 40px 20px; }
+      .expand-bar__body { padding-left: 0; }
+      .expand-bar__desc, .expand-bar__tags { margin-left: 0; }
+    }
+    @media (max-width: 599px) {
+      .expand-bar__header { grid-template-columns: 100px 1fr 36px 18px; gap: var(--space-sm); }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <span class="site-title">ingrid<span class="dot">.</span>fyi</span>
+  <span class="breadcrumb"></span>
+</header>
+
+<div class="page-wrap">
+<div class="fragment" data-component="prose-block" id="systems-embedded-engineering-intro">
+
+<!-- DATA:BEGIN
+{
+  "heading": {
+    "label": "What is",
+    "title": "Systems & Embedded Engineering"
+  },
+  "body": [
+    {
+      "type": "p",
+      "content": "Systems & Embedded Engineering is the work closest to hardware. You write code that talks directly to processors, memory, sensors, and network stacks — not through layers of abstraction, but right at the metal."
+    },
+    {
+      "type": "p",
+      "content": "The range is wide. You might be writing firmware for a microcontroller in a medical device. Or working on Linux kernel modules for a storage company. Or building the software layer inside a car's braking system. Or maintaining a mainframe that processes millions of banking transactions daily. What connects it all: you work at a level where you care about clock cycles, memory layouts, register configurations, and hardware constraints that most software engineers never think about."
+    },
+    {
+      "type": "p",
+      "content": "The primary language is C/C++. Not because it's trendy — because when you're writing code that runs on a 32KB microcontroller or inside an OS kernel, you need precise control over memory and performance that higher-level languages don't give you. Python shows up for tooling and test automation, but C/C++ is the backbone."
+    },
+    {
+      "type": "pullquote",
+      "content": "This profile is often tied to physical industries — automotive, telecom, semiconductor, industrial automation, consumer electronics. Your employer is as likely to be a hardware company or an automotive OEM as a software product company."
+    },
+    {
+      "type": "p",
+      "content": "<strong>What this profile is <em>not</em>:</strong> Backend Development (which builds application-layer server logic), DevOps (which manages cloud infrastructure and deployment), or Mobile Development (which builds user-facing apps). There's a specific overlap with Android — Android Platform/BSP engineering lives here because it's system-level kernel and HAL work, not app development."
+    }
+  ]
+}
+DATA:END -->
+
+<!-- RENDERED:BEGIN -->
+<div class="section-heading reveal">
+  <div class="section-heading__top-row">
+    <span class="section-heading__label">What is</span>
+  </div>
+  <h2 class="section-heading__title">Systems &amp; Embedded Engineering</h2>
+</div>
+
+<div class="prose-block reveal">
+  <div class="prose-block__body">
+    <p>
+      Systems & Embedded Engineering is the work closest to hardware. You write code that talks directly to processors, memory, sensors, and network stacks — not through layers of abstraction, but right at the metal.
+    </p>
+    <p>
+      The range is wide. You might be writing firmware for a microcontroller in a medical device. Or working on Linux kernel modules for a storage company. Or building the software layer inside a car's braking system. Or maintaining a mainframe that processes millions of banking transactions daily. What connects it all: you work at a level where you care about clock cycles, memory layouts, register configurations, and hardware constraints that most software engineers never think about.
+    </p>
+    <p>
+      The primary language is C/C++. Not because it's trendy — because when you're writing code that runs on a 32KB microcontroller or inside an OS kernel, you need precise control over memory and performance that higher-level languages don't give you. Python shows up for tooling and test automation, but C/C++ is the backbone.
+    </p>
+
+    <blockquote class="prose-block__pullquote">
+      <p class="prose-block__pullquote-text">
+        This profile is often tied to physical industries — automotive, telecom, semiconductor, industrial automation, consumer electronics. Your employer is as likely to be a hardware company or an automotive OEM as a software product company.
+      </p>
+    </blockquote>
+    <p>
+      <strong>What this profile is <em>not</em>:</strong> Backend Development (which builds application-layer server logic), DevOps (which manages cloud infrastructure and deployment), or Mobile Development (which builds user-facing apps). There's a specific overlap with Android — Android Platform/BSP engineering lives here because it's system-level kernel and HAL work, not app development.
+    </p>
+  </div>
+</div>
+<!-- RENDERED:END -->
+
+</div>
+
+<div class="fragment" data-component="sticky-intro-stack" id="systems-embedded-specializations">
+
+<!-- DATA:BEGIN
+{
+  "heading": {
+    "label": "Specializations",
+    "title": "Specializations Within Systems & Embedded Engineering",
+    "desc": "Seven lanes — the most fragmented of any profile. \"Systems engineering\" isn't one market; it's several distinct labor markets that share a language (C/C++) and a mindset (low-level, hardware-aware)."
+  },
+  "tagline": "<strong>The takeaway:</strong> Entry into this profile is through two doors: embedded/firmware and systems/kernel — together they're 86% of entry-level hiring. Every other lane either requires specialized domain knowledge (automotive, telecom, mainframe) or deep experience (chip design). If you're a fresher interested in systems engineering, start with strong C/C++ and either embedded (hardware-leaning) or kernel/OS (software-leaning) depending on your interest. The market will let you specialize from there.",
+  "cards": [
+    {
+      "overline_style": "signal",
+      "overline": "31.9% · Primary On-Ramp",
+      "heading": "Embedded / Firmware Engineer",
+      "description": "You write the software that runs directly on hardware — the code inside a smart thermostat, a drone's flight controller, or a factory sensor. Strongest at entry level (46.5%), making it the primary on-ramp. Companies hiring fresh embedded engineers want people who can write C, understand interrupts, and work with constrained hardware.",
+      "tags": [
+        {
+          "label": "C / C++",
+          "style": "signal-fill"
+        },
+        {
+          "label": "RTOS",
+          "style": "signal-fill"
+        },
+        {
+          "label": "ARM / RISC-V",
+          "style": "outline"
+        },
+        {
+          "label": "Device Drivers",
+          "style": "outline"
+        }
+      ]
+    },
+    {
+      "overline_style": "moss",
+      "overline": "30.2% · Big Systems",
+      "heading": "Systems / Kernel / OS Engineer",
+      "description": "Operating systems, file systems, virtualization, and infrastructure software. Second-highest at entry (39.5%) — together with embedded, these two lanes account for 86% of entry-level systems engineering hiring. Stays strong at staff level (27.8%) — deep systems work remains valuable throughout a career.",
+      "tags": [
+        {
+          "label": "Linux Kernel",
+          "style": "moss-fill"
+        },
+        {
+          "label": "OS Internals",
+          "style": "outline"
+        },
+        {
+          "label": "Compilers",
+          "style": "outline"
+        },
+        {
+          "label": "Performance Optimization",
+          "style": "outline"
+        }
+      ]
+    },
+    {
+      "overline_style": "sage",
+      "overline": "12.4% · Telecom",
+      "heading": "Network / Telecom Systems Engineer",
+      "description": "The telecom and networking lane. Grows from 4.7% at entry to 15.4% at senior. Most roles are at telecom companies (Ericsson, Nokia, Cisco) or cloud providers building network infrastructure. Requires specialized protocol knowledge that general CS programs don't typically cover.",
+      "tags": [
+        {
+          "label": "TCP/IP",
+          "style": "sage-fill"
+        },
+        {
+          "label": "SDN",
+          "style": "outline"
+        },
+        {
+          "label": "5G / LTE",
+          "style": "outline"
+        }
+      ]
+    },
+    {
+      "overline_style": "rust",
+      "overline": "8.1% · Isolated Market",
+      "heading": "Mainframe Engineer",
+      "description": "A completely isolated labor market. Mainframes still process core transactions for most large banks and insurance companies. A shrinking, aging workforce creates a peculiar dynamic: low supply and steady demand. Not a choice most freshers make deliberately, but the roles exist and pay competitively. Peaks at senior (9.1%), very small at entry (2.3%).",
+      "tags": [
+        {
+          "label": "COBOL",
+          "style": "rust-fill"
+        },
+        {
+          "label": "z/OS",
+          "style": "outline"
+        },
+        {
+          "label": "CICS",
+          "style": "outline"
+        },
+        {
+          "label": "DB2",
+          "style": "outline"
+        }
+      ]
+    },
+    {
+      "overline_style": "gold",
+      "overline": "7.1% · Hardware Design",
+      "heading": "HDL / Chip Design / FPGA",
+      "description": "Not software — hardware design described in code. You design the circuits that go into chips. India has a significant semiconductor design industry (Bangalore, Hyderabad). Small at entry (4.7%), grows to 16.2% at staff — deeply senior-skewed. Companies want experienced designers, not freshers.",
+      "tags": [
+        {
+          "label": "Verilog / SystemVerilog",
+          "style": "gold-fill"
+        },
+        {
+          "label": "FPGA",
+          "style": "outline"
+        },
+        {
+          "label": "ASIC Design",
+          "style": "outline"
+        },
+        {
+          "label": "EDA Tools",
+          "style": "outline"
+        }
+      ]
+    },
+    {
+      "overline_style": "moss",
+      "overline": "6.8% · Automotive Fork",
+      "heading": "Automotive Embedded",
+      "description": "A specialized fork of embedded engineering for the automotive industry. Specific safety standards, communication protocols, and development processes unique to vehicles. Peaks at junior level (14.8%) — reflecting the growth of automotive software centers in India (Bosch, Continental, OEMs) that hire and train at scale.",
+      "tags": [
+        {
+          "label": "AUTOSAR",
+          "style": "moss-fill"
+        },
+        {
+          "label": "CAN Bus",
+          "style": "outline"
+        },
+        {
+          "label": "ISO 26262",
+          "style": "outline"
+        },
+        {
+          "label": "ASPICE",
+          "style": "outline"
+        }
+      ]
+    },
+    {
+      "overline_style": "sage",
+      "overline": "3.4% · Device-Level Android",
+      "heading": "Android Platform / BSP Engineer",
+      "description": "System-level Android work — not building apps, but porting Android to new hardware, customizing the OS, and writing hardware abstraction layers. Small and steady across seniority (2–4.5%). Concentrated at companies that manufacture Android devices or build custom Android-based products.",
+      "tags": [
+        {
+          "label": "AOSP",
+          "style": "sage-fill"
+        },
+        {
+          "label": "BSP",
+          "style": "outline"
+        },
+        {
+          "label": "HAL",
+          "style": "outline"
+        },
+        {
+          "label": "Kernel Customization",
+          "style": "outline"
+        }
+      ]
+    }
+  ]
+}
+DATA:END -->
+
+<!-- RENDERED:BEGIN -->
+<div class="section-heading reveal">
+  <div class="section-heading__top-row">
+    <span class="section-heading__label">Specializations</span>
+  </div>
+  <h2 class="section-heading__title">Specializations Within Systems &amp; Embedded Engineering</h2>
+  <p class="section-heading__desc">
+    Seven lanes — the most fragmented of any profile. &quot;Systems engineering&quot; isn&#x27;t one market; it&#x27;s several distinct labor markets that share a language (C/C++) and a mindset (low-level, hardware-aware).
+  </p>
+</div>
+
+<div class="sticky-intro">
+  <div class="sticky-intro__grid">
+
+    <div class="sticky-intro__left reveal">
+      <p class="sticky-intro__tagline">
+        <strong>The takeaway:</strong> Entry into this profile is through two doors: embedded/firmware and systems/kernel — together they're 86% of entry-level hiring. Every other lane either requires specialized domain knowledge (automotive, telecom, mainframe) or deep experience (chip design). If you're a fresher interested in systems engineering, start with strong C/C++ and either embedded (hardware-leaning) or kernel/OS (software-leaning) depending on your interest. The market will let you specialize from there.
+      </p>
+    </div>
+
+    <div class="sticky-intro__cards">
+
+      <article class="anatomy-card reveal" role="listitem">
+        <span class="anatomy-card__overline anatomy-card__overline--signal">31.9% · Primary On-Ramp</span>
+        <h3 class="anatomy-card__heading">Embedded / Firmware Engineer</h3>
+        <p class="anatomy-card__desc">
+          You write the software that runs directly on hardware — the code inside a smart thermostat, a drone's flight controller, or a factory sensor. Strongest at entry level (46.5%), making it the primary on-ramp. Companies hiring fresh embedded engineers want people who can write C, understand interrupts, and work with constrained hardware.
+        </p>
+        <div class="anatomy-card__tags">
+          <span class="tag tag--signal-fill">C / C++</span>
+          <span class="tag tag--signal-fill">RTOS</span>
+          <span class="tag tag--outline">ARM / RISC-V</span>
+          <span class="tag tag--outline">Device Drivers</span>
+        </div>
+      </article>
+
+      <article class="anatomy-card reveal" role="listitem">
+        <span class="anatomy-card__overline anatomy-card__overline--moss">30.2% · Big Systems</span>
+        <h3 class="anatomy-card__heading">Systems / Kernel / OS Engineer</h3>
+        <p class="anatomy-card__desc">
+          Operating systems, file systems, virtualization, and infrastructure software. Second-highest at entry (39.5%) — together with embedded, these two lanes account for 86% of entry-level systems engineering hiring. Stays strong at staff level (27.8%) — deep systems work remains valuable throughout a career.
+        </p>
+        <div class="anatomy-card__tags">
+          <span class="tag tag--moss-fill">Linux Kernel</span>
+          <span class="tag tag--outline">OS Internals</span>
+          <span class="tag tag--outline">Compilers</span>
+          <span class="tag tag--outline">Performance Optimization</span>
+        </div>
+      </article>
+
+      <article class="anatomy-card reveal" role="listitem">
+        <span class="anatomy-card__overline anatomy-card__overline--sage">12.4% · Telecom</span>
+        <h3 class="anatomy-card__heading">Network / Telecom Systems Engineer</h3>
+        <p class="anatomy-card__desc">
+          The telecom and networking lane. Grows from 4.7% at entry to 15.4% at senior. Most roles are at telecom companies (Ericsson, Nokia, Cisco) or cloud providers building network infrastructure. Requires specialized protocol knowledge that general CS programs don't typically cover.
+        </p>
+        <div class="anatomy-card__tags">
+          <span class="tag tag--sage-fill">TCP/IP</span>
+          <span class="tag tag--outline">SDN</span>
+          <span class="tag tag--outline">5G / LTE</span>
+        </div>
+      </article>
+
+      <article class="anatomy-card reveal" role="listitem">
+        <span class="anatomy-card__overline anatomy-card__overline--rust">8.1% · Isolated Market</span>
+        <h3 class="anatomy-card__heading">Mainframe Engineer</h3>
+        <p class="anatomy-card__desc">
+          A completely isolated labor market. Mainframes still process core transactions for most large banks and insurance companies. A shrinking, aging workforce creates a peculiar dynamic: low supply and steady demand. Not a choice most freshers make deliberately, but the roles exist and pay competitively. Peaks at senior (9.1%), very small at entry (2.3%).
+        </p>
+        <div class="anatomy-card__tags">
+          <span class="tag tag--rust-fill">COBOL</span>
+          <span class="tag tag--outline">z/OS</span>
+          <span class="tag tag--outline">CICS</span>
+          <span class="tag tag--outline">DB2</span>
+        </div>
+      </article>
+
+      <article class="anatomy-card reveal" role="listitem">
+        <span class="anatomy-card__overline anatomy-card__overline--gold">7.1% · Hardware Design</span>
+        <h3 class="anatomy-card__heading">HDL / Chip Design / FPGA</h3>
+        <p class="anatomy-card__desc">
+          Not software — hardware design described in code. You design the circuits that go into chips. India has a significant semiconductor design industry (Bangalore, Hyderabad). Small at entry (4.7%), grows to 16.2% at staff — deeply senior-skewed. Companies want experienced designers, not freshers.
+        </p>
+        <div class="anatomy-card__tags">
+          <span class="tag tag--gold-fill">Verilog / SystemVerilog</span>
+          <span class="tag tag--outline">FPGA</span>
+          <span class="tag tag--outline">ASIC Design</span>
+          <span class="tag tag--outline">EDA Tools</span>
+        </div>
+      </article>
+
+      <article class="anatomy-card reveal" role="listitem">
+        <span class="anatomy-card__overline anatomy-card__overline--moss">6.8% · Automotive Fork</span>
+        <h3 class="anatomy-card__heading">Automotive Embedded</h3>
+        <p class="anatomy-card__desc">
+          A specialized fork of embedded engineering for the automotive industry. Specific safety standards, communication protocols, and development processes unique to vehicles. Peaks at junior level (14.8%) — reflecting the growth of automotive software centers in India (Bosch, Continental, OEMs) that hire and train at scale.
+        </p>
+        <div class="anatomy-card__tags">
+          <span class="tag tag--moss-fill">AUTOSAR</span>
+          <span class="tag tag--outline">CAN Bus</span>
+          <span class="tag tag--outline">ISO 26262</span>
+          <span class="tag tag--outline">ASPICE</span>
+        </div>
+      </article>
+
+      <article class="anatomy-card reveal" role="listitem">
+        <span class="anatomy-card__overline anatomy-card__overline--sage">3.4% · Device-Level Android</span>
+        <h3 class="anatomy-card__heading">Android Platform / BSP Engineer</h3>
+        <p class="anatomy-card__desc">
+          System-level Android work — not building apps, but porting Android to new hardware, customizing the OS, and writing hardware abstraction layers. Small and steady across seniority (2–4.5%). Concentrated at companies that manufacture Android devices or build custom Android-based products.
+        </p>
+        <div class="anatomy-card__tags">
+          <span class="tag tag--sage-fill">AOSP</span>
+          <span class="tag tag--outline">BSP</span>
+          <span class="tag tag--outline">HAL</span>
+          <span class="tag tag--outline">Kernel Customization</span>
+        </div>
+      </article>
+
+    </div>
+
+  </div>
+</div>
+<!-- RENDERED:END -->
+
+</div>
+
+<div class="fragment" data-component="expandable-bar-list" id="systems-embedded-auxiliary">
+
+<!-- DATA:BEGIN
+{
+  "heading": {
+    "numeral": "III",
+    "label": "Auxiliary Skills",
+    "title": "What Else They Want From You",
+    "desc": "A more contained auxiliary profile than web-facing roles. Testing and CI/CD dominate, with everything else being context-dependent."
+  },
+  "items": [
+    {
+      "name": "Testing & Validation",
+      "percentage": 48.7,
+      "description": "Starts high at entry (51.2%) and stays flat through staff (44.0%). When your code runs on hardware, bugs are expensive — testing is baked into the workflow at every level.",
+      "tags": [
+        "Test Automation",
+        "HIL Testing",
+        "Test Equipment"
+      ]
+    },
+    {
+      "name": "CI/CD & DevOps",
+      "percentage": 41.5,
+      "description": "The embedded world was historically slow to adopt modern DevOps, but that's changing — containerized build environments and CI pipelines for hardware targets are now standard.",
+      "tags": [
+        "Build Systems",
+        "CI/CD",
+        "Version Control"
+      ]
+    },
+    {
+      "name": "Cloud & Containers",
+      "percentage": 21.6,
+      "description": "The growing IoT and edge-to-cloud reality — embedded devices increasingly connect to cloud backends. Grows from 11.6% at entry to 27.8% at staff.",
+      "tags": [
+        "IoT",
+        "Edge-to-Cloud"
+      ]
+    },
+    {
+      "name": "CAD / Engineering Software",
+      "percentage": 13.2,
+      "description": "Concentrated in chip design and automotive roles. Low at entry (4.7%), peaks at staff (18.3%). Core for HDL/FPGA or automotive; irrelevant for everyone else.",
+      "tags": [
+        "EDA Tools",
+        "CAD",
+        "Simulation"
+      ]
+    },
+    {
+      "name": "Security / Cryptography",
+      "percentage": 12.7,
+      "description": "Embedded security is a growing concern — secure boot chains, encrypted communications, tamper resistance. Increasingly required in IoT, automotive, and medical devices.",
+      "tags": [
+        "Secure Boot",
+        "Encryption"
+      ]
+    },
+    {
+      "name": "ML / Edge AI",
+      "percentage": 5.2,
+      "description": "Highest at entry (16.3%) — freshers from ML + embedded programs. Production market is still small (4-7% at mid through staff), but a growth area.",
+      "tags": [
+        "Edge Inference",
+        "Model Optimization"
+      ]
+    },
+    {
+      "name": "Wireless / IoT Protocols",
+      "percentage": 4.8,
+      "description": "Specific to IoT and wireless embedded roles. Flat across seniority (4-7%). If you're building connected devices, you need this.",
+      "tags": [
+        "BLE",
+        "Zigbee",
+        "MQTT"
+      ]
+    }
+  ]
+}
+DATA:END -->
+
+<!-- RENDERED:BEGIN -->
+<div class="section-heading reveal">
+  <div class="section-heading__top-row">
+    <span class="section-heading__numeral">III</span>
+    <span class="section-heading__label">Auxiliary Skills</span>
+  </div>
+  <h2 class="section-heading__title">What Else They Want From You</h2>
+  <p class="section-heading__desc">
+    A more contained auxiliary profile than web-facing roles. Testing and CI/CD dominate, with everything else being context-dependent.
+  </p>
+</div>
+
+<div class="expand-bars">
+  <div class="expand-bars__list">
+
+    <div class="expand-bar reveal">
+      <div class="expand-bar__header">
+        <span class="expand-bar__label">Testing &amp; Validation</span>
+        <div class="expand-bar__track"><div class="expand-bar__fill" style="width:48.7%"></div></div>
+        <span class="expand-bar__value">48.7%</span>
+        <span class="expand-bar__chevron">&#9662;</span>
+      </div>
+      <div class="expand-bar__body">
+        <p class="expand-bar__desc">Starts high at entry (51.2%) and stays flat through staff (44.0%). When your code runs on hardware, bugs are expensive — testing is baked into the workflow at every level.</p>
+        <div class="expand-bar__tags">
+          <span class="tag tag--outline">Test Automation</span>
+          <span class="tag tag--outline">HIL Testing</span>
+          <span class="tag tag--outline">Test Equipment</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="expand-bar reveal">
+      <div class="expand-bar__header">
+        <span class="expand-bar__label">CI/CD &amp; DevOps</span>
+        <div class="expand-bar__track"><div class="expand-bar__fill" style="width:41.5%"></div></div>
+        <span class="expand-bar__value">41.5%</span>
+        <span class="expand-bar__chevron">&#9662;</span>
+      </div>
+      <div class="expand-bar__body">
+        <p class="expand-bar__desc">The embedded world was historically slow to adopt modern DevOps, but that&#x27;s changing — containerized build environments and CI pipelines for hardware targets are now standard.</p>
+        <div class="expand-bar__tags">
+          <span class="tag tag--outline">Build Systems</span>
+          <span class="tag tag--outline">CI/CD</span>
+          <span class="tag tag--outline">Version Control</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="expand-bar reveal">
+      <div class="expand-bar__header">
+        <span class="expand-bar__label">Cloud &amp; Containers</span>
+        <div class="expand-bar__track"><div class="expand-bar__fill" style="width:21.6%"></div></div>
+        <span class="expand-bar__value">21.6%</span>
+        <span class="expand-bar__chevron">&#9662;</span>
+      </div>
+      <div class="expand-bar__body">
+        <p class="expand-bar__desc">The growing IoT and edge-to-cloud reality — embedded devices increasingly connect to cloud backends. Grows from 11.6% at entry to 27.8% at staff.</p>
+        <div class="expand-bar__tags">
+          <span class="tag tag--outline">IoT</span>
+          <span class="tag tag--outline">Edge-to-Cloud</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="expand-bar reveal">
+      <div class="expand-bar__header">
+        <span class="expand-bar__label">CAD / Engineering Software</span>
+        <div class="expand-bar__track"><div class="expand-bar__fill" style="width:13.2%"></div></div>
+        <span class="expand-bar__value">13.2%</span>
+        <span class="expand-bar__chevron">&#9662;</span>
+      </div>
+      <div class="expand-bar__body">
+        <p class="expand-bar__desc">Concentrated in chip design and automotive roles. Low at entry (4.7%), peaks at staff (18.3%). Core for HDL/FPGA or automotive; irrelevant for everyone else.</p>
+        <div class="expand-bar__tags">
+          <span class="tag tag--outline">EDA Tools</span>
+          <span class="tag tag--outline">CAD</span>
+          <span class="tag tag--outline">Simulation</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="expand-bar reveal">
+      <div class="expand-bar__header">
+        <span class="expand-bar__label">Security / Cryptography</span>
+        <div class="expand-bar__track"><div class="expand-bar__fill" style="width:12.7%"></div></div>
+        <span class="expand-bar__value">12.7%</span>
+        <span class="expand-bar__chevron">&#9662;</span>
+      </div>
+      <div class="expand-bar__body">
+        <p class="expand-bar__desc">Embedded security is a growing concern — secure boot chains, encrypted communications, tamper resistance. Increasingly required in IoT, automotive, and medical devices.</p>
+        <div class="expand-bar__tags">
+          <span class="tag tag--outline">Secure Boot</span>
+          <span class="tag tag--outline">Encryption</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="expand-bar reveal">
+      <div class="expand-bar__header">
+        <span class="expand-bar__label">ML / Edge AI</span>
+        <div class="expand-bar__track"><div class="expand-bar__fill" style="width:5.2%"></div></div>
+        <span class="expand-bar__value">5.2%</span>
+        <span class="expand-bar__chevron">&#9662;</span>
+      </div>
+      <div class="expand-bar__body">
+        <p class="expand-bar__desc">Highest at entry (16.3%) — freshers from ML + embedded programs. Production market is still small (4-7% at mid through staff), but a growth area.</p>
+        <div class="expand-bar__tags">
+          <span class="tag tag--outline">Edge Inference</span>
+          <span class="tag tag--outline">Model Optimization</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="expand-bar reveal">
+      <div class="expand-bar__header">
+        <span class="expand-bar__label">Wireless / IoT Protocols</span>
+        <div class="expand-bar__track"><div class="expand-bar__fill" style="width:4.8%"></div></div>
+        <span class="expand-bar__value">4.8%</span>
+        <span class="expand-bar__chevron">&#9662;</span>
+      </div>
+      <div class="expand-bar__body">
+        <p class="expand-bar__desc">Specific to IoT and wireless embedded roles. Flat across seniority (4-7%). If you&#x27;re building connected devices, you need this.</p>
+        <div class="expand-bar__tags">
+          <span class="tag tag--outline">BLE</span>
+          <span class="tag tag--outline">Zigbee</span>
+          <span class="tag tag--outline">MQTT</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+<!-- RENDERED:END -->
+
+</div>
+</div>
+
+<footer class="site-footer">
+  <div class="deco-line"></div>
+  <p></p>
+  <p style="margin-top:0.5rem">ingrid.fyi</p>
+</footer>
+
+<script>
+  /* === SHELL JS === */
+  /* Scroll reveal */
+  (function(){
+    var obs=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});
+    },{threshold:0.1,rootMargin:'0px 0px -32px 0px'});
+    document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el);});
+  }());
+  /* Header shrink */
+  window.addEventListener('scroll',function(){
+    document.getElementById('siteHeader').classList.toggle('scrolled',window.scrollY>50);
+  });
+
+  /* === COMPONENT JS (auto-collected) === */
+  /* --- expandable-bar-list --- */
+  document.querySelectorAll('.expand-bars__list').forEach(function (list) {
+  list.addEventListener('click', function (e) {
+    var h = e.target.closest('.expand-bar__header');
+    if (!h || h.classList.contains('expand-bar__header--flat')) return;
+    h.parentElement.classList.toggle('expand-bar--open');
+  });
+});
+</script>
+
+</body>
+</html>

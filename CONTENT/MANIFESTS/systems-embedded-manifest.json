@@ -1,0 +1,18 @@
+{
+  "page_id": "systems-embedded",
+  "title": "Systems & Embedded Engineering — Career Intelligence | Ingrid",
+  "breadcrumb": "",
+  "footer_stats": "",
+
+  "components_used": [
+    "prose-block",
+    "sticky-intro-stack",
+    "expandable-bar-list"
+  ],
+
+  "fragments": [
+    "../FRAGMENTS/04-systems-embedded-engineering-prose.html",
+    "../FRAGMENTS/05-systems-embedded-specializations-fragment.html",
+    "../FRAGMENTS/18-systems-embedded-auxiliary.html"
+  ]
+}

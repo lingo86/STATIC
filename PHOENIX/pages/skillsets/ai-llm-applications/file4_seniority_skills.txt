@@ -1,0 +1,665 @@
+================================================================================
+AI & LLM APPLICATIONS — SKILLS BY SENIORITY (Tools, Frameworks, Platforms)
+================================================================================
+
+What the market expects you to know how to USE at each level. These are
+concrete tools — things you install, import, configure, and deploy.
+
+Bands are relative to each seniority level's postings.
+
+
+================================================================================
+ENTRY LEVEL
+================================================================================
+
+The Entry level skill set is surprisingly focused. Employers aren't asking you
+to know everything — they're asking for a sharp Python foundation, basic AI
+tooling, and just enough infrastructure to be useful.
+
+--- Programming Languages ---
+
+Python: [ABSOLUTELY ESSENTIAL]
+  Python. Full stop. This is the language of AI work.
+
+Web Languages: [HIGH]
+  TypeScript, JavaScript. Often needed for API layers or frontend integration.
+
+Systems Languages: [MODERATE]
+  C/C++, Rust. Shows up more than you'd expect — some AI teams work close
+  to hardware or performance-critical systems.
+
+JVM Languages: [MODERATE]
+  Java. Enterprise AI shops still run on Java backends.
+
+Shell & Scripting: [LOW]  Perl.
+Golang: [LOW]  Go.
+Microsoft Ecosystem: [QUITE LOW]  C#.
+
+--- LLM & AI Application Development ---
+
+LLM Application Frameworks: [HIGH]
+  LangChain, LangGraph, LlamaIndex, Guardrails AI, CrewAI, AutoGen.
+  Yes, even at entry level, employers want framework familiarity. The bar
+  is "can use" not "can architect," but you need hands-on experience.
+
+LLM Providers & APIs: [HIGH]
+  OpenAI GPT/API, Azure OpenAI, Anthropic Claude, Gemini, Groq.
+  Calling model APIs and understanding token economics.
+
+Vector Databases: [MODERATE]
+  Pinecone, ChromaDB, FAISS, Qdrant, Weaviate, Milvus.
+  RAG is common enough that vector store literacy starts early.
+
+LLM Serving & Inference: [LOW]
+  Ollama, Triton Inference Server. Running models locally.
+
+AI Coding Assistants: [LOW]
+  GitHub Copilot, Claude Code. Using AI tools to write code.
+
+Enterprise AI Platforms: [QUITE LOW]  Amazon Bedrock.
+Autonomous Agents: [QUITE LOW]  AutoGPT.
+
+--- Databases ---
+
+SQL Dialects: [MODERATE]  SQL.
+NoSQL Document DBs: [MODERATE]  MongoDB, DynamoDB.
+Relational DBs: [MODERATE]  PostgreSQL.
+NoSQL Key-Value: [LOW]  Redis.
+NoSQL Wide-Column: [LOW]  Cassandra.
+Cloud-Native Relational: [LOW]  Supabase.
+Search Engines: [QUITE LOW]  Elasticsearch, Solr.
+
+--- Python Ecosystem ---
+
+Data Science Libraries: [MODERATE]  Pandas, NumPy.
+Web Frameworks: [MODERATE]  FastAPI, Flask, Django.
+Interactive/Demo Frameworks: [MODERATE]  Streamlit, Gradio, Jupyter.
+ML Libraries: [QUITE LOW]  Scikit-learn.
+
+--- Deep Learning & ML Frameworks ---
+
+NLP Libraries: [MODERATE]  HuggingFace.
+Deep Learning Frameworks: [MODERATE]  PyTorch, TensorFlow.
+Computer Vision Libraries: [QUITE LOW]  OpenCV.
+
+--- Infrastructure & Tooling ---
+
+Version Control > Git Platforms: [HIGH]  Git, GitHub.
+Cloud > Jamstack Hosting: [LOW]  Vercel.
+Cloud > AWS Services: [LOW]  Lambda, S3.
+Cloud > Backend-as-a-Service: [QUITE LOW]  Twilio.
+Cloud > GCP Services: [QUITE LOW]  Cloud Functions.
+Containerization > Container Runtimes: [MODERATE]  Docker.
+Containerization > Kubernetes & Managed: [LOW]  Kubernetes, OpenShift.
+JS Ecosystem > JavaScript Runtimes: [MODERATE]  Node.js.
+JS Ecosystem > Node.js Frameworks: [QUITE LOW]  Express.js, NestJS.
+
+--- BI & Visualization ---
+
+Enterprise BI: [LOW]  Power BI, Tableau.
+Open Source BI: [LOW]  Metabase.
+Web & Product Analytics: [LOW]  Mixpanel, PostHog.
+
+    +-----------------------------------------------------------------+
+    | Entry level is deceptive. It looks lighter than other levels,    |
+    | but the AI-specific tooling expectation is already HIGH.        |
+    | LangChain and LLM APIs at entry is a signal: companies hiring   |
+    | freshers for AI roles want people who've built projects with    |
+    | these tools, not just taken a course on ML theory.              |
+    +-----------------------------------------------------------------+
+
+
+================================================================================
+JUNIOR LEVEL
+================================================================================
+
+The jump from Entry to Junior broadens the stack significantly. More database
+depth, cloud awareness, enterprise AI platforms, and the first appearance of
+serious MLOps tooling.
+
+--- Programming Languages ---
+
+Python: [ABSOLUTELY ESSENTIAL]  Python.
+Web Languages: [HIGH]  JavaScript, TypeScript, PHP.
+JVM Languages: [HIGH]  Java, Groovy.
+Systems Languages: [LOW]  C/C++.
+Golang: [LOW]  Go.
+Microsoft Ecosystem: [LOW]  C#.
+Shell & Scripting: [QUITE LOW]  Perl, Tcl, Bash.
+Statistical & Scientific: [QUITE LOW]  R.
+
+--- LLM & AI Application Development ---
+
+LLM Application Frameworks: [HIGH]
+  LangChain, LangGraph, LlamaIndex, AutoGen, Haystack, CrewAI, Guardrails
+  AI, Semantic Kernel. The framework list expands — Haystack and Semantic
+  Kernel appear here that weren't at Entry.
+
+LLM Providers & APIs: [HIGH]
+  OpenAI, Claude, Azure OpenAI, Cohere, Gemini, Mistral, Groq, Google AI.
+  Broader provider awareness. Multi-provider fluency starts mattering.
+
+Vector Databases: [MODERATE]
+  Pinecone, Weaviate, pgvector, FAISS, ChromaDB, Qdrant, Milvus.
+  pgvector appears — PostgreSQL-native vector search.
+
+Enterprise AI Platforms: [MODERATE]
+  Azure AI Foundry, Amazon Bedrock, Azure AI Services, Oracle Cloud AI,
+  Microsoft Copilot, Dataiku. First meaningful enterprise platform presence.
+
+LLM Protocols: [MODERATE]
+  Model Context Protocol (MCP), A2A. Emerging standards appear at Junior.
+
+AI Coding Assistants: [LOW]
+  Cursor, GitHub Copilot, Windsurf, Claude Code, Lovable.
+
+Autonomous Agents: [LOW]  Google ADK, AutoGPT.
+LLM Serving & Inference: [LOW]  vLLM, TGI, Triton, Ollama, TensorRT-LLM.
+Conversational AI Platforms: [QUITE LOW]  Dialogflow, Rasa, Alexa, Lex.
+Open Source LLMs: [QUITE LOW]  LLaMA, Mixtral, Gemma.
+LLM Observability: [QUITE LOW]  LangSmith.
+
+--- Databases ---
+
+SQL Dialects: [MODERATE]  SQL.
+Relational DBs: [MODERATE]  PostgreSQL, MySQL, Oracle, SQL Server.
+NoSQL Document DBs: [MODERATE]  MongoDB, Cosmos DB, DynamoDB.
+NoSQL Key-Value: [LOW]  Redis.
+Cloud-Native Relational: [LOW]  Supabase, Azure SQL, RDS, Aurora.
+Search Engines: [LOW]  OpenSearch, Elasticsearch, Solr, Azure AI Search.
+Analytical DBs: [QUITE LOW]  Athena, ClickHouse, Vertica.
+NoSQL Wide-Column: [QUITE LOW]  Cassandra.
+Graph DBs: [QUITE LOW]  Neo4j.
+
+--- Containerization & Orchestration ---
+
+Container Runtimes: [MODERATE]  Docker.
+Kubernetes & Managed: [MODERATE]  Kubernetes, EKS, OpenShift.
+Non-K8s Orchestration: [LOW]  ECS.
+Kubernetes Tooling: [LOW]  Helm, Kustomize.
+
+--- Cloud Platforms ---
+
+Jamstack Hosting: [LOW]  Vercel.
+AWS Services: [LOW]  S3, Lambda, EC2, Elastic Beanstalk.
+Azure Services: [QUITE LOW]  App Service, Functions, Storage.
+Backend-as-a-Service: [QUITE LOW]  Twilio.
+
+--- Version Control ---
+
+Git Platforms: [HIGH]  Git, GitHub, Bitbucket, GitLab.
+
+--- Deep Learning & ML Frameworks ---
+
+Deep Learning Frameworks: [MODERATE]  PyTorch, TensorFlow, JAX.
+NLP Libraries: [LOW]  HuggingFace, spaCy, Sentence Transformers.
+TPU Platforms: [QUITE LOW]  Google Cloud TPU.
+Computer Vision: [QUITE LOW]  OpenCV.
+
+--- Python Ecosystem ---
+
+Web Frameworks: [MODERATE]  FastAPI, Django, Flask, Falcon.
+Data Science Libraries: [LOW]  Pandas, NumPy.
+ML Libraries: [LOW]  Scikit-learn.
+WSGI/ASGI Servers: [QUITE LOW]  Uvicorn, Gunicorn.
+Visualization: [QUITE LOW]  Matplotlib, Seaborn.
+
+--- MLOps & ML Infrastructure ---
+
+Cloud ML Platforms: [MODERATE]  Vertex AI, SageMaker, Azure ML.
+Experiment Tracking: [QUITE LOW]  MLflow, W&B, WhyLabs.
+
+--- Other ---
+
+React > Meta-Frameworks: [MODERATE]  Next.js.
+JS Ecosystem > Runtimes: [MODERATE]  Node.js.
+JS Ecosystem > Frameworks: [LOW]  Express.js, NestJS.
+
+
+================================================================================
+MID LEVEL
+================================================================================
+
+Mid level is where the stack gets seriously wide. Languages diversify, the full
+database spectrum opens up, containerization becomes standard, and the AI
+tooling depth increases substantially.
+
+--- Programming Languages ---
+
+Python: [ABSOLUTELY ESSENTIAL]  Python.
+Web Languages: [HIGH]  JavaScript, TypeScript, ECMAScript, PHP.
+Microsoft Ecosystem: [MODERATE]  C#, VBA.
+JVM Languages: [MODERATE]  Java, Scala, Kotlin, Groovy, Clojure.
+Systems Languages: [MODERATE]  C/C++, Rust.
+Golang: [MODERATE]  Go.
+Shell & Scripting: [LOW]  Ruby, Bash, Perl, Tcl, Unix Shell.
+Mainframe & Legacy: [QUITE LOW]  COBOL.
+Statistical & Scientific: [QUITE LOW]  R, Julia.
+Functional: [QUITE LOW]  Elixir.
+
+    +-----------------------------------------------------------------+
+    | Go and Rust both hit MODERATE at Mid level — a signal that AI   |
+    | teams are building performance-critical infrastructure. If      |
+    | you're mid-level and only know Python, you're fine for now, but |
+    | picking up Go gives you an edge in infrastructure-heavy AI roles.|
+    +-----------------------------------------------------------------+
+
+--- LLM & AI Application Development ---
+
+LLM Application Frameworks: [MODERATE]
+  LangChain, LangGraph, LlamaIndex, CrewAI, AutoGen, Guardrails AI,
+  Semantic Kernel, Haystack, Pydantic AI, DSPy.
+  The full framework ecosystem. DSPy and Pydantic AI appear here first.
+
+LLM Providers & APIs: [MODERATE]
+  OpenAI, Claude, Gemini, Azure OpenAI, Mistral, Google AI, Cohere,
+  Perplexity AI. Broader provider landscape.
+
+Vector Databases: [LOW]
+  Pinecone, Weaviate, FAISS, Milvus, Qdrant, ChromaDB, pgvector.
+
+Enterprise AI Platforms: [LOW]
+  Bedrock, Copilot, Azure AI Services/Foundry, Oracle, watsonx, H2O.ai.
+
+AI Coding Assistants: [LOW]
+  Copilot, Cursor, Claude Code, Windsurf, CodeWhisperer, Lovable, Cline.
+
+LLM Protocols: [LOW]  MCP, A2A, FastMCP.
+Conversational AI Platforms: [LOW]  Alexa, Dialogflow, Lex, Rasa.
+Autonomous Agents: [QUITE LOW]  Google ADK, AutoGPT, Agno.
+Open Source LLMs: [QUITE LOW]  LLaMA, Mixtral, Gemma.
+LLM Serving & Inference: [QUITE LOW]  vLLM, Triton, Ollama, SGLang, TGI.
+LLM Observability: [QUITE LOW]  LangSmith, Langfuse.
+Open Source Foundation Models: [QUITE LOW]  T5, BERT.
+
+--- Databases ---
+
+SQL Dialects: [HIGH]  SQL, PL/SQL, T-SQL.
+Relational DBs: [LOW]  PostgreSQL, MySQL, SQL Server, Db2, Oracle, MariaDB.
+NoSQL Document DBs: [LOW]  MongoDB, DynamoDB, Cosmos DB.
+NoSQL Key-Value: [LOW]  Redis, Memcached, Aerospike.
+Search Engines: [LOW]  Elasticsearch, OpenSearch, Azure AI Search, Solr.
+Cloud-Native Relational: [QUITE LOW]  RDS, Aurora, Azure SQL, Supabase.
+NoSQL Wide-Column: [QUITE LOW]  Cassandra.
+Analytical DBs: [QUITE LOW]  Athena, Teradata, ClickHouse, Presto, Druid.
+Cloud-Native NoSQL: [QUITE LOW]  Firestore, ElastiCache.
+Graph DBs: [QUITE LOW]  Neo4j.
+
+--- Containerization & Orchestration ---
+
+Container Runtimes: [MODERATE]  Docker.
+Kubernetes & Managed: [MODERATE]
+  Kubernetes, EKS, GKE, AKS, OpenShift, VMware Tanzu.
+Non-K8s: [QUITE LOW]  ECS.
+K8s Tooling: [QUITE LOW]  Operators, CRDs, Helm, kubectl.
+Service Mesh: [QUITE LOW]  Istio, Linkerd.
+PaaS: [QUITE LOW]  Cloud Foundry, Docker Compose.
+
+--- Cloud Platforms ---
+
+AWS Services: [LOW]
+  S3, Lambda, EC2, IAM, VPC, Connect, CloudFront, Fargate, SES, ELB,
+  Route 53, EBS. The full AWS service catalog opens up.
+
+Azure Services: [LOW]
+  Functions, Cognitive Services, App Service, Blob Storage, Storage,
+  VMs, Data Lake Storage, DB for PostgreSQL.
+
+GCP Services: [QUITE LOW]  GCS, Cloud Functions, Compute Engine, Cloud Run.
+Backend-as-a-Service: [QUITE LOW]  Twilio, Firebase.
+
+--- Java Ecosystem ---
+
+Java Microservice Frameworks: [MODERATE]  Spring Boot, Quarkus.
+Spring Modules: [QUITE LOW]  Spring Core, Spring Data, Spring AOP, Cloud, Security.
+Testing: [QUITE LOW]  JUnit, TestNG.
+Build Tools: [QUITE LOW]  Maven, Gradle, Ant.
+ORM & Persistence: [QUITE LOW]  Hibernate, JPA, JDBC.
+Enterprise Specs: [QUITE LOW]  JEE/J2EE, JSP, Servlets.
+
+--- Deep Learning & ML Frameworks ---
+
+Deep Learning Frameworks: [LOW]  PyTorch, TensorFlow, Keras, JAX, Lightning.
+NLP Libraries: [LOW]  HuggingFace, spaCy, NLTK, Sentence Transformers.
+Model Optimization: [QUITE LOW]  TensorRT, ONNX.
+Distributed Training: [QUITE LOW]  Ray.
+GPU Computing: [QUITE LOW]  CUDA, NCCL.
+
+--- Python Ecosystem ---
+
+Web Frameworks: [LOW]  FastAPI, Django, Flask, DRF, Falcon.
+ML Libraries: [LOW]  Scikit-learn, XGBoost, LightGBM.
+Data Science: [LOW]  Pandas, NumPy, SciPy.
+Async: [QUITE LOW]  asyncio, concurrent.futures.
+Testing: [QUITE LOW]  pytest.
+Visualization: [QUITE LOW]  Matplotlib, Plotly, Seaborn.
+Interactive/Demo: [QUITE LOW]  Streamlit, Jupyter, Gradio.
+ORM: [QUITE LOW]  SQLAlchemy.
+Code Quality: [QUITE LOW]  mypy, Pylint, isort.
+Task Queues: [QUITE LOW]  Celery.
+
+--- Other ---
+
+Version Control > Git: [MODERATE]  Git, GitHub, Bitbucket, GitLab.
+.NET > Web Frameworks: [QUITE LOW]  ASP.NET Core, MVC, Web API.
+.NET > ORM: [QUITE LOW]  Entity Framework.
+CI/CD > Platforms: [MODERATE]  Jenkins, GitHub Actions, Azure DevOps, GitLab CI.
+JS Ecosystem > Runtimes: [MODERATE]  Node.js.
+JS Ecosystem > Frameworks: [LOW]  NestJS, Express.js, Fastify.
+JS Ecosystem > Testing: [QUITE LOW]  Jest, Jasmine, Mocha, Karma.
+React > Meta-Frameworks: [QUITE LOW]  Next.js.
+React > State Management: [QUITE LOW]  Redux, Zustand.
+MLOps > Cloud ML Platforms: [LOW]  SageMaker, Vertex AI, Azure ML.
+MLOps > Experiment Tracking: [QUITE LOW]  MLflow, W&B, DVC.
+
+
+================================================================================
+SENIOR LEVEL
+================================================================================
+
+Senior level deepens everything. Languages expand, the full cloud/container
+stack is expected, enterprise AI platforms hit meaningful prevalence, and
+advanced MLOps tooling becomes standard.
+
+--- Programming Languages ---
+
+Python: [ABSOLUTELY ESSENTIAL]  Python.
+Web Languages: [HIGH]  JavaScript, TypeScript, ECMAScript.
+JVM Languages: [HIGH]  Java, Scala, Kotlin, Groovy.
+Systems Languages: [MODERATE]  C/C++, Rust.
+Golang: [LOW]  Go.
+Microsoft Ecosystem: [LOW]  C#.
+Shell & Scripting: [LOW]  Ruby, Unix Shell, Bash, Korn Shell.
+Mainframe & Legacy: [LOW]  COBOL.
+Statistical & Scientific: [QUITE LOW]  R.
+
+--- LLM & AI Application Development ---
+
+LLM Application Frameworks: [HIGH]
+  LangChain, LangGraph, LlamaIndex, CrewAI, AutoGen, Semantic Kernel,
+  Guardrails AI, Haystack, Pydantic AI, DSPy. Full spectrum expected.
+
+LLM Providers & APIs: [MODERATE]
+  OpenAI, Azure OpenAI, Claude, Gemini, Mistral, Google AI, Perplexity,
+  Groq, Cohere. Multi-provider literacy is standard.
+
+Enterprise AI Platforms: [MODERATE]
+  Bedrock, Azure AI Services, Copilot, Azure AI Foundry, watsonx,
+  Oracle Cloud AI, Amazon Q, Dataiku. Enterprise integration is real work.
+
+Vector Databases: [MODERATE]
+  Pinecone, FAISS, Weaviate, pgvector, ChromaDB, Milvus, Qdrant.
+
+AI Coding Assistants: [LOW]
+  Copilot, Cursor, CodeWhisperer, Windsurf, Cline, Claude Code,
+  Continue, Aider, Codeium. The full AI dev tooling landscape.
+
+LLM Protocols: [LOW]  MCP, A2A, FastMCP.
+LLM Serving & Inference: [QUITE LOW]  vLLM, Triton, SGLang, TGI.
+LLM Observability: [QUITE LOW]  LangSmith, Langfuse, PromptLayer.
+Open Source LLMs: [QUITE LOW]  LLaMA, Mixtral.
+Conversational AI: [QUITE LOW]  Dialogflow, Lex, Alexa, Rasa.
+Autonomous Agents: [QUITE LOW]  Google ADK, AutoGPT.
+RAG Systems: [QUITE LOW]  RAGFlow, GraphRAG.
+Open Source Speech Models: [QUITE LOW]  Whisper, Wav2Vec2.
+Open Source Foundation Models: [QUITE LOW]  BERT.
+
+--- Containerization & Orchestration ---
+
+Kubernetes & Managed: [HIGH]
+  Kubernetes, EKS, OpenShift, AKS, GKE. Full orchestration expected.
+
+Container Runtimes: [MODERATE]  Docker, Podman.
+Non-K8s Orchestration: [LOW]  ECS, Mesos.
+K8s Tooling: [QUITE LOW]  Helm, Kustomize, CRDs.
+PaaS: [QUITE LOW]  Cloud Foundry.
+Service Mesh: [QUITE LOW]  Istio, Linkerd.
+
+--- Cloud Platforms ---
+
+AWS Services: [LOW]
+  S3, Lambda, EC2, IAM, VPC, Connect, CloudFront, Fargate, Route 53,
+  NAT Gateway, ALB, ELB, Application Integration.
+
+Azure Services: [LOW]
+  Functions, Cognitive Services, App Service, Storage, Data Lake,
+  Blob Storage, Virtual Network, Application Gateway.
+
+GCP Services: [QUITE LOW]  GCS, Cloud Run, Cloud Functions, Compute Engine.
+Backend-as-a-Service: [QUITE LOW]  Twilio, Heroku.
+Jamstack Hosting: [QUITE LOW]  Vercel.
+
+--- Databases ---
+
+Relational DBs: [MODERATE]  PostgreSQL, MySQL, Oracle, SQL Server, Db2, MariaDB.
+SQL Dialects: [LOW]  SQL.
+NoSQL Document DBs: [LOW]  MongoDB, DynamoDB, Cosmos DB, Couchbase, DocumentDB.
+Search Engines: [LOW]  Elasticsearch, OpenSearch, Azure AI Search, Solr, Lucene.
+NoSQL Key-Value: [LOW]  Redis, Memcached.
+Cloud-Native Relational: [QUITE LOW]  Aurora, RDS, Spanner.
+NoSQL Wide-Column: [QUITE LOW]  Cassandra, HBase.
+Graph DBs: [QUITE LOW]  Neo4j, ArangoDB.
+Cloud-Native NoSQL: [QUITE LOW]  ElastiCache, Firestore.
+Analytical: [QUITE LOW]  Azure Data Explorer, ClickHouse.
+Time Series: [QUITE LOW]  InfluxDB, TimescaleDB.
+
+--- Deep Learning & ML Frameworks ---
+
+Deep Learning Frameworks: [MODERATE]  PyTorch, TensorFlow, Keras, JAX.
+NLP Libraries: [MODERATE]  HuggingFace, spaCy, Sentence Transformers, Flair, NLTK.
+Model Interpretability: [QUITE LOW]  SHAP, InterpretML.
+Computer Vision: [QUITE LOW]  OpenCV.
+Distributed Training: [QUITE LOW]  Ray, torchrun.
+Model Optimization: [QUITE LOW]  TensorRT, ONNX Runtime, ONNX.
+GPU Computing: [QUITE LOW]  CUDA, NCCL, AMD RCCL.
+Reinforcement Learning: [QUITE LOW]  Stable Baselines.
+
+--- Java Ecosystem ---
+
+Microservice Frameworks: [MODERATE]  Spring Boot, Quarkus.
+Spring Modules: [QUITE LOW]  Core, Data, AOP, Cloud, Security.
+Testing: [QUITE LOW]  JUnit, TestNG.
+Build Tools: [QUITE LOW]  Maven, Gradle.
+ORM: [QUITE LOW]  Hibernate, JPA, JDBC.
+Enterprise Specs: [QUITE LOW]  JEE/J2EE.
+Concurrency & Reactive: [QUITE LOW]  Streams API.
+
+--- Python Ecosystem ---
+
+Web Frameworks: [MODERATE]  FastAPI, Flask, Django, DRF, Falcon, Pyramid.
+ML Libraries: [MODERATE]  Scikit-learn, XGBoost, LightGBM, Optuna.
+Data Science: [LOW]  Pandas, NumPy, Dask, SciPy.
+Visualization: [LOW]  Matplotlib, Plotly.
+Testing: [LOW]  pytest, unittest.
+Async: [LOW]  asyncio, concurrent.futures.
+Interactive/Demo: [QUITE LOW]  Streamlit, Jupyter.
+Code Quality: [QUITE LOW]  mypy, Pylint, isort.
+WSGI/ASGI: [QUITE LOW]  Uvicorn, Gunicorn.
+ORM: [QUITE LOW]  SQLAlchemy.
+Task Queues: [QUITE LOW]  Celery.
+
+--- CI/CD ---
+
+CI/CD Platforms: [MODERATE]
+  Jenkins, GitHub Actions, Azure DevOps, GitLab CI, CodePipeline,
+  Pipelines, CodeBuild, Tekton, CircleCI, TeamCity, Harness.
+
+GitOps: [QUITE LOW]  Argo CD, Flux CD.
+Feature Flags: [QUITE LOW]  LaunchDarkly.
+
+--- Other ---
+
+Version Control > Git: [MODERATE]  Git, GitHub, Bitbucket, GitLab, Gerrit.
+Version Control > Legacy: [QUITE LOW]  Subversion, TFVC.
+.NET > Web Frameworks: [QUITE LOW]  ASP.NET Core, MVC, Web API.
+.NET > ORM: [QUITE LOW]  Entity Framework.
+.NET > Testing: [QUITE LOW]  xUnit.
+React > Meta-Frameworks: [LOW]  Next.js.
+React > State Management: [QUITE LOW]  Zustand, Redux, Recoil.
+JS Ecosystem > Runtimes: [MODERATE]  Node.js.
+JS Ecosystem > Frameworks: [MODERATE]  NestJS, Express.js, Koa, Fastify.
+JS Ecosystem > Testing: [QUITE LOW]  Jest, Vitest, Mocha.
+JS Ecosystem > Build Tools: [QUITE LOW]  Vite, Webpack.
+MLOps > Cloud ML Platforms: [LOW]  SageMaker, Vertex AI, Azure ML.
+MLOps > Experiment Tracking: [LOW]  MLflow, W&B, DVC.
+MLOps > ML Workflow Orchestration: [LOW]  Kubeflow, TFX.
+Messaging > Event Streaming: [MODERATE]  Kafka, Pulsar.
+Messaging > Cloud: [LOW]  SNS, SQS, Kinesis, Event Hubs.
+Messaging > Brokers: [LOW]  RabbitMQ.
+Big Data > Batch Processing: [MODERATE]  Spark, Hadoop, Hive.
+Big Data > Stream Processing: [LOW]  Flink, Storm, Samza, Spark Streaming.
+IaC > Multi-Cloud: [MODERATE]  Terraform.
+IaC > AWS Provisioning: [MODERATE]  CloudFormation, CDK.
+IaC > Config Management: [LOW]  Ansible, Chef.
+Monitoring > Open Source: [LOW]  Grafana, Prometheus.
+Monitoring > Log Analytics: [LOW]  Splunk.
+Monitoring > APM: [LOW]  AppDynamics, Dynatrace.
+Monitoring > Cloud Native: [LOW]  CloudWatch.
+Monitoring > Tracing: [LOW]  OpenTelemetry.
+Systems & Infra > Unix: [LOW]  Linux, Unix.
+API Dev > Gateways: [MODERATE]  Azure API Management, Amazon API Gateway.
+
+
+================================================================================
+STAFF LEVEL
+================================================================================
+
+Staff level is the most senior tier in the data. The skill set narrows in some
+areas (less breadth in databases, fewer niche tools) but deepens in
+infrastructure, architecture tooling, and enterprise-grade AI platforms.
+
+--- Programming Languages ---
+
+Python: [ABSOLUTELY ESSENTIAL]  Python.
+JVM Languages: [HIGH]  Java, Scala, Kotlin, Groovy.
+Web Languages: [MODERATE]  TypeScript, JavaScript.
+Microsoft Ecosystem: [MODERATE]  C#.
+Golang: [LOW]  Go.
+Systems Languages: [LOW]  C/C++, Rust.
+Shell & Scripting: [LOW]  Unix Shell, Bash, Ruby.
+Statistical & Scientific: [QUITE LOW]  R.
+Apple Ecosystem: [QUITE LOW]  Objective-C, Swift.
+
+    +-----------------------------------------------------------------+
+    | JVM languages jump to HIGH at Staff. At this level, you're      |
+    | often architecting systems that span Python AI services and     |
+    | Java/Scala enterprise backends. Polyglot capability stops being |
+    | a nice-to-have and becomes a baseline expectation.              |
+    +-----------------------------------------------------------------+
+
+--- LLM & AI Application Development ---
+
+LLM Application Frameworks: [HIGH]
+  LangChain, Semantic Kernel, LangGraph, LlamaIndex, AutoGen, Guardrails
+  AI, CrewAI, Swarm AI, Pydantic AI. Swarm AI appears at Staff only.
+
+LLM Providers & APIs: [MODERATE]
+  Claude, OpenAI, Gemini, Azure OpenAI, IBM Granite. IBM Granite is a
+  Staff-level addition — enterprise model diversity.
+
+AI Coding Assistants: [MODERATE]
+  Copilot, Cline, Cursor, Continue, Aider, Windsurf, Codeium. AI-assisted
+  development is expected at Staff, not just tolerated.
+
+Enterprise AI Platforms: [MODERATE]
+  Azure AI Foundry, Bedrock, Azure AI Services, watsonx, Amazon Q,
+  Copilot, Dataiku. Full enterprise platform fluency.
+
+LLM Protocols: [MODERATE]  MCP, A2A. Protocol awareness at MODERATE.
+Vector Databases: [LOW]  Pinecone, FAISS, Milvus, Weaviate, pgvector, Qdrant.
+LLM Observability: [LOW]  Langfuse, LangSmith.
+Open Source LLMs: [LOW]  LLaMA.
+Autonomous Agents: [LOW]  AutoGPT, Google ADK.
+Conversational AI: [LOW]  Dialogflow, Lex, Rasa.
+
+--- Containerization & Orchestration ---
+
+Kubernetes & Managed: [HIGH]
+  Kubernetes, AKS, EKS, OpenShift. Orchestration is baseline at Staff.
+
+Container Runtimes: [HIGH]
+  Docker, Podman. Both runtimes expected.
+
+Non-K8s: [LOW]  ECS.
+K8s Tooling: [QUITE LOW]  Helm, Operators, CRDs.
+PaaS: [QUITE LOW]  Cloud Foundry.
+
+--- Cloud Platforms ---
+
+Azure Services: [MODERATE]
+  Functions, Cognitive Services, Blob Storage, Application Gateway,
+  Virtual Network, App Service. Azure is stronger at Staff than other levels.
+
+AWS Services: [LOW]
+  S3, Fargate, Lambda, Route 53, EC2, Connect, Transfer Family, ALB.
+
+Jamstack Hosting: [LOW]  Vercel.
+GCP Services: [QUITE LOW]  Cloud Run, GCS.
+Backend-as-a-Service: [QUITE LOW]  Firebase.
+
+--- Databases ---
+
+Relational DBs: [MODERATE]  PostgreSQL, Oracle, MySQL, SQL Server.
+NoSQL Document DBs: [MODERATE]  MongoDB, Cosmos DB, DynamoDB, DocumentDB.
+SQL Dialects: [MODERATE]  SQL.
+Search Engines: [LOW]  Elasticsearch, Azure AI Search, OpenSearch, Solr.
+Cloud-Native Relational: [LOW]  Aurora, Spanner, RDS.
+NoSQL Key-Value: [LOW]  Redis.
+Graph DBs: [QUITE LOW]  Neo4j.
+Analytical: [QUITE LOW]  Pinot, Athena, Teradata.
+NoSQL Wide-Column: [QUITE LOW]  Cassandra.
+In-Memory Data Grids: [QUITE LOW]  Hazelcast, Ignite, GridGain, Coherence.
+Time Series: [QUITE LOW]  InfluxDB.
+
+--- Java Ecosystem ---
+
+Microservice Frameworks: [MODERATE]  Spring Boot, Dropwizard, Vert.x.
+Spring Modules: [LOW]  Core, AOP, Security, Cloud.
+ORM: [LOW]  Hibernate, JPA, JDBC.
+Build Tools: [LOW]  Maven.
+Enterprise Specs: [LOW]  JEE/J2EE.
+App Servers: [QUITE LOW]  Tomcat, Jetty.
+Web Frameworks: [QUITE LOW]  Spring MVC, Struts.
+Testing: [QUITE LOW]  JUnit.
+
+--- Deep Learning & ML ---
+
+Deep Learning Frameworks: [MODERATE]  TensorFlow, PyTorch.
+NLP Libraries: [LOW]  HuggingFace, spaCy, NLTK.
+
+--- Data Infrastructure ---
+
+Messaging > Event Streaming: [MODERATE]  Kafka, Pulsar.
+Messaging > Cloud: [LOW]  SNS, SQS, Kinesis, Event Hubs.
+Messaging > Brokers: [LOW]  RabbitMQ.
+Big Data > Batch: [MODERATE]  Spark, Hadoop, Hive.
+Big Data > Stream: [LOW]  Flink, Storm, Samza, Spark Streaming.
+Data Warehouses: Not explicitly listed at Staff — absorbed into cloud/DB.
+
+--- Infrastructure & Tooling ---
+
+IaC > Terraform: [MODERATE]
+IaC > AWS: [MODERATE]  CloudFormation, CDK.
+IaC > Config Mgmt: [LOW]  Ansible, Chef.
+CI/CD > Platforms: [MODERATE]  GitHub Actions, Jenkins, Azure DevOps, TeamCity, GitLab CI.
+CI/CD > GitOps: [QUITE LOW]  Argo CD.
+Version Control > Git: [MODERATE]  Git, GitHub, GitLab, Bitbucket.
+Version Control > Legacy: [QUITE LOW]  Subversion.
+Monitoring > Open Source: [LOW]  Grafana, Prometheus.
+Monitoring > Log Analytics: [LOW]  Splunk, Observe.
+Monitoring > APM: [LOW]  AppDynamics, Dynatrace, Azure App Insights.
+Monitoring > Cloud Native: [LOW]  CloudWatch.
+Monitoring > Tracing: [LOW]  OpenTelemetry.
+Systems & Infra > Unix: [LOW]  Linux, Unix.
+.NET > Web Frameworks: [LOW]  ASP.NET Core, Web API, Blazor.
+.NET > Testing: [QUITE LOW]  NUnit, xUnit.
+React > Meta-Frameworks: [MODERATE]  Next.js.
+Python > Web Frameworks: [MODERATE]  FastAPI, Django, Flask, Falcon.
+Python > Data Science: [QUITE LOW]  Pandas, NumPy.
+Python > Testing: [QUITE LOW]  pytest.
+JS > Runtimes: [MODERATE]  Node.js.
+JS > Frameworks: [QUITE LOW]  Express.js, LoopBack.
+JS > Testing: [QUITE LOW]  Jest, Mocha.
+MLOps > Cloud ML: [LOW]  Vertex AI, SageMaker, Azure ML.
+MLOps > Experiment Tracking: [LOW]  MLflow, WhyLabs.
+API Dev > Gateways: [MODERATE]  Azure API Management, Amazon API Gateway.

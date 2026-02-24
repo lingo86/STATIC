@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skill Taxonomy — Frontend Development — Career Intelligence | Ingrid</title>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* BASE STYLES */
+    :root {
+      --parchment: #f8f6f0;
+      --ink: #2a2419;
+      --ink-light: #5a524a;
+      --sepia: #d4c4a8;
+      --signal: #1a6b6b;
+      --signal-light: rgba(26, 107, 107, 0.08);
+      --signal-glow: rgba(26, 107, 107, 0.25);
+      --moss: #4a6741;
+      --sage: #8a9a7e;
+      --rust: #b5654a;
+      --gold: #c9a961;
+      --white: #fff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Crimson Pro', serif;
+      background: var(--parchment);
+      color: var(--ink);
+      font-weight: 300;
+      line-height: 1.8;
+      font-size: 1.05rem;
+    }
+
+    /* --- HEADER --- */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 3rem;
+      background: var(--parchment);
+      transition: padding 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .site-header.scrolled {
+      padding: 0.8rem 3rem;
+      box-shadow: 0 2px 20px rgba(42, 36, 25, 0.08);
+    }
+
+    .site-title {
+      font-family: 'Crimson Pro', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.5px;
+    }
+
+    .site-title .dot {
+      color: var(--signal);
+    }
+
+    .breadcrumb {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--ink-light);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    /* --- PAGE STYLES --- */
+
+    /* --- Hero --- */
+    .taxonomy-hero {
+      padding: 8rem 3rem 4rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .taxonomy-hero-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--signal);
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+
+    .taxonomy-hero h1 {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: clamp(1.75rem, 5vw + 0.5rem, 3.5rem);
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 1.5rem;
+      max-width: 900px;
+    }
+
+    .taxonomy-hero-subtitle {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 300;
+      font-size: 1.15rem;
+      line-height: 1.8;
+      color: var(--ink-light);
+      max-width: 720px;
+    }
+
+    .taxonomy-hero-meta {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .taxonomy-hero-stat {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .taxonomy-hero-stat-value {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 2rem;
+      color: var(--signal);
+      line-height: 1.2;
+    }
+
+    .taxonomy-hero-stat-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--ink-light);
+      font-weight: 400;
+    }
+
+    .deco-line {
+      width: 100px;
+      height: 2px;
+      background: linear-gradient(to right, transparent, var(--signal), transparent);
+      margin: 3rem auto;
+    }
+
+    /* --- Layer Navigation --- */
+    .layer-nav {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 3rem 3rem;
+    }
+
+    .layer-nav-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--signal);
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .layer-nav-desc {
+      font-weight: 300;
+      color: var(--ink-light);
+      max-width: 720px;
+      margin-bottom: 2rem;
+      line-height: 1.8;
+    }
+
+    .layer-tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .layer-tab {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 0.6rem 1.2rem;
+      background: var(--white);
+      border: 1px solid var(--sepia);
+      color: var(--ink-light);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      letter-spacing: 0.5px;
+    }
+
+    .layer-tab:hover {
+      border-color: var(--signal);
+      color: var(--signal);
+    }
+
+    .layer-tab.active {
+      background: var(--signal);
+      border-color: var(--signal);
+      color: var(--white);
+    }
+
+    .layer-tab:active {
+      transform: scale(0.97);
+    }
+
+    /* --- Level Filter --- */
+    .level-filter-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .level-filter-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--ink-light);
+      font-weight: 500;
+    }
+
+    .level-pills {
+      display: flex;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .level-pill {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 400;
+      padding: 0.4rem 0.9rem;
+      background: transparent;
+      border: 1px solid var(--sepia);
+      color: var(--ink-light);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .level-pill:hover {
+      border-color: var(--signal);
+      color: var(--signal);
+    }
+
+    .level-pill.active {
+      background: var(--signal-light);
+      border-color: var(--signal);
+      color: var(--signal);
+      font-weight: 500;
+    }
+
+    .level-pill:active {
+      transform: scale(0.97);
+    }
+
+    /* --- Taxonomy Section --- */
+    .taxonomy-section {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 3rem 2rem;
+    }
+
+    /* --- Category Cards --- */
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .category-card {
+      background: var(--white);
+      border: 1px solid var(--sepia);
+      padding: 0;
+      position: relative;
+      overflow: hidden;
+      transition: box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .category-card:hover {
+      box-shadow: 0 12px 30px rgba(42, 36, 25, 0.1);
+      border-color: var(--signal);
+    }
+
+    .category-card-accent {
+      height: 4px;
+      background: linear-gradient(to right, var(--signal), var(--moss));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+
+    .category-card:hover .category-card-accent {
+      transform: scaleX(1);
+    }
+
+    .category-card-body {
+      padding: 2rem;
+    }
+
+    .category-card-rank {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 2rem;
+      color: var(--sepia);
+      line-height: 1;
+      float: right;
+      margin-left: 1rem;
+    }
+
+    .category-card-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .category-label-skill { color: var(--signal); }
+    .category-label-knowledge { color: var(--moss); }
+
+    .category-card h3 {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 1.35rem;
+      color: var(--ink);
+      margin-bottom: 1.25rem;
+      line-height: 1.3;
+    }
+
+    /* --- Subcategory Branches --- */
+    .subcategory-branch {
+      border-left: 2px solid var(--sepia);
+      padding-left: 1.5rem;
+      margin-bottom: 1.25rem;
+      position: relative;
+    }
+
+    .subcategory-branch:last-child {
+      margin-bottom: 0;
+    }
+
+    .subcategory-branch::before {
+      content: '';
+      position: absolute;
+      left: -5px;
+      top: 6px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--signal);
+    }
+
+    .subcategory-name {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--moss);
+      margin-bottom: 0.5rem;
+    }
+
+    .subcategory-skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .skill-tag {
+      background: var(--signal-light);
+      border: 1px solid rgba(26, 107, 107, 0.2);
+      color: var(--signal);
+      padding: 0.35rem 0.7rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 400;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+      cursor: default;
+    }
+
+    .skill-tag:hover {
+      background: var(--signal);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    .skill-tag.knowledge-tag {
+      background: rgba(74, 103, 65, 0.08);
+      border-color: rgba(74, 103, 65, 0.2);
+      color: var(--moss);
+    }
+
+    .skill-tag.knowledge-tag:hover {
+      background: var(--moss);
+      color: var(--white);
+    }
+
+    /* --- Empty State --- */
+    .taxonomy-empty {
+      text-align: center;
+      padding: 4rem 2rem;
+      color: var(--ink-light);
+      font-weight: 300;
+      font-size: 1.05rem;
+    }
+
+    .taxonomy-empty-icon {
+      font-family: 'Crimson Pro', serif;
+      font-size: 3rem;
+      color: var(--sepia);
+      margin-bottom: 1rem;
+    }
+
+    /* --- Level Legend Strip --- */
+    .level-legend {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 3rem 3rem;
+    }
+
+    .level-legend-card {
+      background: var(--white);
+      border: 1px solid var(--sepia);
+      padding: 2rem 2.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .level-legend-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .level-legend-title {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 600;
+      color: var(--signal);
+      margin-bottom: 0.3rem;
+    }
+
+    .level-legend-desc {
+      font-weight: 300;
+      font-size: 0.9rem;
+      color: var(--ink-light);
+      line-height: 1.6;
+    }
+
+    /* --- Heatmap Section --- */
+    .heatmap-section {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 3rem 4rem;
+    }
+
+    .heatmap-section-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--signal);
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    .heatmap-section h2 {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: clamp(1.5rem, 4vw, 2.5rem);
+      color: var(--ink);
+      margin-bottom: 1rem;
+    }
+
+    .heatmap-section-intro {
+      font-weight: 300;
+      color: var(--ink-light);
+      max-width: 720px;
+      margin-bottom: 2.5rem;
+      line-height: 1.8;
+    }
+
+    .heatmap-table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .heatmap-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 700px;
+    }
+
+    .heatmap-table th {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 600;
+      color: var(--ink-light);
+      padding: 0.75rem 1rem;
+      text-align: left;
+      border-bottom: 2px solid var(--sepia);
+      white-space: nowrap;
+    }
+
+    .heatmap-table th:first-child {
+      min-width: 220px;
+    }
+
+    .heatmap-table td {
+      padding: 0.6rem 1rem;
+      border-bottom: 1px solid var(--sepia);
+      font-size: 0.95rem;
+      font-weight: 300;
+      vertical-align: middle;
+    }
+
+    .heatmap-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .heatmap-table td:first-child {
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .heatmap-cell {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border-radius: 2px;
+      vertical-align: middle;
+    }
+
+    .heatmap-present { background: var(--signal); }
+    .heatmap-absent { background: var(--sepia); opacity: 0.3; }
+
+    .heatmap-legend {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 1.25rem;
+      align-items: center;
+    }
+
+    .heatmap-legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--ink-light);
+      letter-spacing: 1px;
+    }
+
+    /* --- Scroll Reveal --- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* --- FOOTER --- */
+    .site-footer {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 3rem 3rem 4rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--ink-light);
+      font-weight: 300;
+    }
+
+    /* --- RESPONSIVE --- */
+    @media (max-width: 899px) {
+      .taxonomy-hero { padding: 7rem 2rem 3rem; }
+      .taxonomy-section,
+      .layer-nav,
+      .level-legend,
+      .heatmap-section { padding-left: 2rem; padding-right: 2rem; }
+      .site-header { padding: 1.2rem 2rem; }
+      .site-header.scrolled { padding: 0.7rem 2rem; }
+      .site-footer { padding: 2rem; }
+      .category-grid { grid-template-columns: 1fr; }
+      .level-legend-card { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+    }
+
+    @media (max-width: 599px) {
+      .taxonomy-hero { padding: 6rem 1.25rem 2.5rem; }
+      .taxonomy-section,
+      .layer-nav,
+      .level-legend,
+      .heatmap-section { padding-left: 1.25rem; padding-right: 1.25rem; }
+      .site-header { padding: 1rem 1.25rem; }
+      .site-header.scrolled { padding: 0.6rem 1.25rem; }
+      .site-footer { padding: 1.5rem 1.25rem; }
+      .breadcrumb { display: none; }
+      .taxonomy-hero h1 { font-size: 1.75rem; }
+      .taxonomy-hero-stat-value { font-size: 1.6rem; }
+      .category-grid { grid-template-columns: 1fr; }
+      .layer-tabs { gap: 0.35rem; }
+      .layer-tab { padding: 0.5rem 0.8rem; font-size: 0.65rem; }
+      .level-pill { padding: 0.35rem 0.7rem; font-size: 0.62rem; }
+      .level-filter-row { gap: 0.6rem; }
+      .level-legend-card { grid-template-columns: 1fr 1fr; gap: 1rem; padding: 1.5rem; }
+      .heatmap-table th,
+      .heatmap-table td { padding: 0.5rem 0.6rem; font-size: 0.85rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      * { transition-duration: 0s !important; animation-duration: 0s !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header" id="siteHeader">
+    <span class="site-title">ingrid<span class="dot">.</span>fyi</span>
+    <span class="breadcrumb">
+      Roles / Frontend Development / Skills
+    </span>
+  </header>
+
+  <!-- HERO -->
+  <section class="taxonomy-hero">
+    <div class="reveal">
+      <span class="taxonomy-hero-label">Skill Taxonomy — Complete Anatomy</span>
+      <h1>Frontend Development: Skill Breakdown by Seniority</h1>
+      <p class="taxonomy-hero-subtitle">
+        Every tool, framework, language, and knowledge area demanded in frontend development — classified into categories, sorted by prevalence, and split across five seniority levels. The complete anatomy of the role.
+      </p>
+      <div class="taxonomy-hero-meta">
+        <div class="taxonomy-hero-stat">
+          <span class="taxonomy-hero-stat-value">522</span>
+          <span class="taxonomy-hero-stat-label">Postings Analysed</span>
+        </div>
+        <div class="taxonomy-hero-stat">
+          <span class="taxonomy-hero-stat-value">5</span>
+          <span class="taxonomy-hero-stat-label">Seniority Levels</span>
+        </div>
+        <div class="taxonomy-hero-stat">
+          <span class="taxonomy-hero-stat-value">2</span>
+          <span class="taxonomy-hero-stat-label">Taxonomy Layers</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="deco-line"></div>
+
+  <!-- LEVEL LEGEND -->
+  <section class="level-legend reveal">
+    <div class="level-legend-card">
+      <div class="level-legend-item">
+        <span class="level-legend-title">Entry</span>
+        <span class="level-legend-desc">0 years. Fresh graduates, first role.</span>
+      </div>
+      <div class="level-legend-item">
+        <span class="level-legend-title">Junior</span>
+        <span class="level-legend-desc">0–2 years. Early career, guided work.</span>
+      </div>
+      <div class="level-legend-item">
+        <span class="level-legend-title">Mid</span>
+        <span class="level-legend-desc">2–5 years. Independent contributor.</span>
+      </div>
+      <div class="level-legend-item">
+        <span class="level-legend-title">Senior</span>
+        <span class="level-legend-desc">5–8 years. Technical leadership.</span>
+      </div>
+      <div class="level-legend-item">
+        <span class="level-legend-title">Staff</span>
+        <span class="level-legend-desc">8+ years. Architecture & strategy.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- LAYER NAVIGATION -->
+  <section class="layer-nav" id="layerNav">
+    <div class="reveal">
+      <span class="layer-nav-label">Browse the Taxonomy</span>
+      <p class="layer-nav-desc">
+        Skills are classified into two layers: <strong>Skill categories</strong> cover tools, frameworks, languages, and platforms — the things you install, import, and deploy. <strong>Knowledge categories</strong> cover practices, patterns, concepts, and principles — the things you understand and apply. Select a layer and seniority level to explore.
+      </p>
+      <div class="layer-tabs" id="layerTabs">
+        <span class="layer-tab active" data-layer="skill">Skill Categories</span>
+        <span class="layer-tab" data-layer="knowledge">Knowledge Categories</span>
+      </div>
+      <div class="level-filter-row">
+        <span class="level-filter-label">Seniority</span>
+        <div class="level-pills" id="levelPills">
+          <span class="level-pill active" data-level="entry">Entry</span>
+          <span class="level-pill" data-level="junior">Junior</span>
+          <span class="level-pill" data-level="mid">Mid</span>
+          <span class="level-pill" data-level="senior">Senior</span>
+          <span class="level-pill" data-level="staff">Staff</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAXONOMY GRID -->
+  <section class="taxonomy-section">
+    <div id="categoryGrid" class="category-grid"></div>
+  </section>
+
+  <!-- HEATMAP: CATEGORY PRESENCE ACROSS LEVELS -->
+  <section class="heatmap-section" id="heatmapSection">
+    <div class="reveal">
+      <span class="heatmap-section-label">Cross-Level View</span>
+      <h2>Category Presence Across Seniority</h2>
+      <p class="heatmap-section-intro">
+        Which top-level categories appear at each seniority level. A filled cell means the category has at least one skill demanded at that level. Useful for seeing how the role's scope expands with experience.
+      </p>
+    </div>
+    <div class="reveal">
+      <div class="layer-tabs" id="heatmapLayerTabs" style="margin-bottom: 1.5rem;">
+        <span class="layer-tab active" data-layer="skill">Skill Categories</span>
+        <span class="layer-tab" data-layer="knowledge">Knowledge Categories</span>
+      </div>
+      <div class="heatmap-table-wrap">
+        <table class="heatmap-table" id="heatmapTable">
+          <thead><tr id="heatmapHead"></tr></thead>
+          <tbody id="heatmapBody"></tbody>
+        </table>
+      </div>
+      <div class="heatmap-legend">
+        <div class="heatmap-legend-item"><span class="heatmap-cell heatmap-present"></span> Present</div>
+        <div class="heatmap-legend-item"><span class="heatmap-cell heatmap-absent"></span> Absent</div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="deco-line" style="margin-bottom:2rem"></div>
+    <p>Data derived from 522 postings · Last updated January 2026</p>
+    <p style="margin-top:0.5rem">ingrid.fyi — Career intelligence through rigorous classification</p>
+  </footer>
+
+  <script>
+    /* === DATA === */
+
+    const LEVELS = ['entry','junior','mid','senior','staff'];
+    const LEVEL_LABELS = { entry:'Entry', junior:'Junior', mid:'Mid', senior:'Senior', staff:'Staff' };
+
+    /* Skill (non-knowledge) categories, parsed from file, prevalence-sorted per level */
+    const skillData = {
+      entry: [
+        { category: 'Frontend Frameworks & Libraries', subcategories: [
+          { name: 'Web Fundamentals', skills: ['HTML/HTML5','CSS/CSS3'] }
+        ]},
+        { category: 'Programming Languages', subcategories: [
+          { name: 'JVM Languages', skills: ['Java'] },
+          { name: 'Web Languages', skills: ['JavaScript','TypeScript'] }
+        ]},
+        { category: 'React Ecosystem', subcategories: [
+          { name: 'React Meta-Frameworks', skills: ['Next.js'] }
+        ]},
+        { category: 'Databases', subcategories: [
+          { name: 'SQL Dialects', skills: ['SQL'] }
+        ]},
+        { category: 'JavaScript & Node.js Ecosystem', subcategories: [
+          { name: 'JavaScript Runtimes', skills: ['Node.js'] },
+          { name: 'Node.js Frameworks', skills: ['Express.js'] }
+        ]},
+        { category: 'Version Control', subcategories: [
+          { name: 'Git Platforms & Tools', skills: ['Git'] }
+        ]},
+        { category: 'Project Management & Collaboration', subcategories: [
+          { name: 'Design Tools', skills: ['Framer'] }
+        ]}
+      ],
+      junior: [
+        { category: 'Programming Languages', subcategories: [
+          { name: 'Web Languages', skills: ['JavaScript','TypeScript','ECMAScript','PHP'] },
+          { name: 'JVM Languages', skills: ['Java'] },
+          { name: 'Systems Languages', skills: ['C/C++'] },
+          { name: 'Microsoft Ecosystem Languages', skills: ['C#'] },
+          { name: 'Python', skills: ['Python'] }
+        ]},
+        { category: 'React Ecosystem', subcategories: [
+          { name: 'React Meta-Frameworks', skills: ['Next.js'] },
+          { name: 'React Testing', skills: ['React Testing Library','Enzyme'] },
+          { name: 'React State Management', skills: ['Zustand','Redux/Redux Toolkit'] }
+        ]},
+        { category: 'Frontend Frameworks & Libraries', subcategories: [
+          { name: 'Web Fundamentals', skills: ['HTML/HTML5','CSS/CSS3','DOM','Flexbox','CSS Grid'] },
+          { name: 'UI Component Libraries', skills: ['Tailwind CSS'] },
+          { name: 'CSS Preprocessors', skills: ['Sass/SCSS'] },
+          { name: 'Legacy Frontend', skills: ['jQuery','Knockout.js'] },
+          { name: 'CSS-in-JS Solutions', skills: ['CSS-in-JS'] }
+        ]},
+        { category: 'Version Control', subcategories: [
+          { name: 'Git Platforms & Tools', skills: ['Git','GitHub','Bitbucket','GitLab'] }
+        ]},
+        { category: 'JavaScript & Node.js Ecosystem', subcategories: [
+          { name: 'JavaScript Runtimes', skills: ['Node.js','Bun'] },
+          { name: 'JavaScript Testing Frameworks', skills: ['Jest','Mocha','Vitest'] },
+          { name: 'JavaScript Build Tools', skills: ['Webpack','Vite','Babel'] },
+          { name: 'JavaScript Package Managers', skills: ['npm','pnpm','Yarn'] }
+        ]},
+        { category: 'Testing Frameworks & Tools', subcategories: [
+          { name: 'Web Performance Auditing', skills: ['Lighthouse/Google Lighthouse','WebPageTest'] },
+          { name: 'Web UI Automation - Open Source', skills: ['Cypress','Playwright'] }
+        ]},
+        { category: 'Cloud Platforms', subcategories: [
+          { name: 'AWS Platform Services', skills: ['AWS Lambda'] },
+          { name: 'Jamstack Hosting Platforms', skills: ['Vercel'] },
+          { name: 'Backend-as-a-Service', skills: ['Google Firebase'] }
+        ]},
+        { category: 'Mobile Development', subcategories: [
+          { name: 'Cross-Platform Mobile Frameworks', skills: ['React Native'] },
+          { name: 'Android Development Platforms', skills: ['Android/AOSP'] },
+          { name: 'iOS Development Platforms', skills: ['iOS'] },
+          { name: 'iOS Layout Tools', skills: ['Auto Layout'] }
+        ]},
+        { category: 'Project Management & Collaboration', subcategories: [
+          { name: 'Design Tools', skills: ['Figma'] },
+          { name: 'Issue Tracking', skills: ['Jira'] }
+        ]}
+      ],
+      mid: [
+        { category: 'Programming Languages', subcategories: [
+          { name: 'Web Languages', skills: ['JavaScript','TypeScript','ECMAScript','PHP'] },
+          { name: 'JVM Languages', skills: ['Java','Kotlin','Scala'] },
+          { name: 'Python', skills: ['Python'] },
+          { name: 'Microsoft Ecosystem Languages', skills: ['C#'] },
+          { name: 'Golang', skills: ['Go'] },
+          { name: 'Systems Languages', skills: ['C/C++'] },
+          { name: 'Shell & Scripting Languages', skills: ['Ruby','Unix Shell'] }
+        ]},
+        { category: 'React Ecosystem', subcategories: [
+          { name: 'React State Management', skills: ['Redux/Redux Toolkit','MobX','Zustand','Recoil'] },
+          { name: 'React Testing', skills: ['React Testing Library','Enzyme'] },
+          { name: 'React Meta-Frameworks', skills: ['Next.js'] },
+          { name: 'React Redux Middleware', skills: ['Redux Saga','Redux Thunk'] },
+          { name: 'React Data Fetching', skills: ['TanStack Query','Relay','RTK Query'] }
+        ]},
+        { category: 'Frontend Frameworks & Libraries', subcategories: [
+          { name: 'Web Fundamentals', skills: ['CSS/CSS3','HTML/HTML5','DOM','AJAX','Flexbox','CSS Grid','XHTML'] },
+          { name: 'UI Component Libraries', skills: ['Bootstrap','Tailwind CSS','MUI','Ant Design','shadcn/ui'] },
+          { name: 'CSS Preprocessors', skills: ['Sass/SCSS','Less'] },
+          { name: 'CSS-in-JS Solutions', skills: ['CSS-in-JS','Styled Components'] },
+          { name: 'Legacy Frontend', skills: ['jQuery','Ext JS','Backbone.js','Knockout.js'] },
+          { name: 'Other Frontend Frameworks', skills: ['Lit','Ember.js','SolidJS','Progress Kendo UI'] },
+          { name: 'Charting Libraries', skills: ['D3.js','Chart.js'] },
+          { name: 'Micro Frontend Tools', skills: ['Module Federation','single-spa'] },
+          { name: '3D & Graphics', skills: ['WebGL','Three.js'] },
+          { name: 'Animation Libraries', skills: ['Framer Motion'] }
+        ]},
+        { category: 'Version Control', subcategories: [
+          { name: 'Git Platforms & Tools', skills: ['Git','GitHub','Bitbucket','GitLab'] },
+          { name: 'Legacy VCS', skills: ['Apache Subversion','Mercurial'] }
+        ]},
+        { category: 'JavaScript & Node.js Ecosystem', subcategories: [
+          { name: 'JavaScript Testing Frameworks', skills: ['Jest','Mocha','Jasmine','Karma','Vitest'] },
+          { name: 'JavaScript Build Tools', skills: ['Webpack','Vite','Babel','Rollup','Parcel','Rspack'] },
+          { name: 'JavaScript Runtimes', skills: ['Node.js'] },
+          { name: 'JavaScript Package Managers', skills: ['npm','Yarn','pnpm'] },
+          { name: 'Node.js Frameworks', skills: ['Express.js','NestJS'] },
+          { name: 'JavaScript Task Runners', skills: ['Gulp','Grunt'] },
+          { name: 'JavaScript Test Utilities', skills: ['Chai'] },
+          { name: 'JavaScript Monorepo Tools', skills: ['Turborepo'] }
+        ]},
+        { category: 'Angular Ecosystem', subcategories: [
+          { name: 'Angular State Management', skills: ['NgRx'] }
+        ]},
+        { category: 'Testing Frameworks & Tools', subcategories: [
+          { name: 'Web UI Automation - Open Source', skills: ['Cypress','Playwright','Selenium','Puppeteer','Protractor'] },
+          { name: 'Web Performance Auditing', skills: ['Lighthouse/Google Lighthouse','WebPageTest'] },
+          { name: 'Web UI Automation - Commercial', skills: ['Micro Focus UFT'] },
+          { name: 'Cloud Testing Platforms', skills: ['BrowserStack'] },
+          { name: 'Code Quality - SonarSource', skills: ['SonarQube'] },
+          { name: 'Performance Testing - Commercial', skills: ['Micro Focus LoadRunner'] },
+          { name: 'BDD Frameworks', skills: ['Robot Framework'] }
+        ]},
+        { category: 'Cloud Platforms', subcategories: [
+          { name: 'AWS Platform Services', skills: ['AWS Lambda','Amazon S3','Amazon CloudFront','AWS IAM','Amazon Route 53'] },
+          { name: 'GCP Platform Services', skills: ['Google Compute Engine','Google App Engine'] },
+          { name: 'Jamstack Hosting Platforms', skills: ['Vercel'] },
+          { name: 'Backend-as-a-Service', skills: ['AWS Amplify'] },
+          { name: 'Azure Platform Services', skills: ['Azure App Service','Azure Functions','Azure Storage'] }
+        ]},
+        { category: 'Databases', subcategories: [
+          { name: 'SQL Dialects', skills: ['SQL'] },
+          { name: 'Relational Databases', skills: ['MySQL','Microsoft SQL Server','Oracle Database','PostgreSQL','SQLite'] },
+          { name: 'NoSQL Document Databases', skills: ['MongoDB/MongoDB Atlas','Amazon DynamoDB','Amazon DocumentDB','Azure Cosmos DB'] },
+          { name: 'Search Engines', skills: ['Elasticsearch','Amazon OpenSearch Service','Apache Solr'] },
+          { name: 'NoSQL Key-Value Stores', skills: ['Redis'] },
+          { name: 'Analytical Databases', skills: ['Teradata'] },
+          { name: 'NoSQL Wide-Column Stores', skills: ['Apache Cassandra','ScyllaDB'] },
+          { name: 'Cloud-Native Relational Databases', skills: ['Amazon RDS','Amazon Aurora','Azure SQL Database'] }
+        ]},
+        { category: 'Vue Ecosystem', subcategories: [
+          { name: 'Vue State Management', skills: ['Vuex','Pinia'] }
+        ]},
+        { category: 'CI/CD', subcategories: [
+          { name: 'CI/CD Platforms', skills: ['Jenkins','GitHub Actions','Azure DevOps','GitLab CI/CD','Azure Pipelines','Travis CI','CircleCI','JetBrains TeamCity','AWS CodePipeline','Bamboo','Harness'] },
+          { name: 'Deployment Tools', skills: ['Spinnaker'] },
+          { name: 'Feature Flags', skills: ['LaunchDarkly','Split'] }
+        ]},
+        { category: 'Containerization & Orchestration', subcategories: [
+          { name: 'Container Runtimes', skills: ['Docker'] },
+          { name: 'Kubernetes Distribution & Managed Services', skills: ['Kubernetes','Amazon EKS','Google Kubernetes Engine','Red Hat OpenShift','Azure Kubernetes Service'] },
+          { name: 'Container Orchestration - Non-K8s', skills: ['Amazon ECS','HashiCorp Nomad'] }
+        ]}
+      ],
+      senior: [
+        { category: 'Programming Languages', subcategories: [
+          { name: 'Web Languages', skills: ['JavaScript','TypeScript','ECMAScript','PHP'] },
+          { name: 'JVM Languages', skills: ['Java','Kotlin'] },
+          { name: 'Python', skills: ['Python'] },
+          { name: 'Microsoft Ecosystem Languages', skills: ['C#'] },
+          { name: 'Systems Languages', skills: ['C/C++'] },
+          { name: 'Shell & Scripting Languages', skills: ['Ruby'] },
+          { name: 'Golang', skills: ['Go'] },
+          { name: 'Domain-Specific Languages', skills: ['CAPL'] }
+        ]},
+        { category: 'React Ecosystem', subcategories: [
+          { name: 'React Meta-Frameworks', skills: ['Next.js'] },
+          { name: 'React State Management', skills: ['Redux/Redux Toolkit','Zustand','MobX','Recoil'] },
+          { name: 'React Testing', skills: ['React Testing Library','Enzyme'] },
+          { name: 'React Data Fetching', skills: ['TanStack Query'] },
+          { name: 'React Redux Middleware', skills: ['Redux Saga','Redux Thunk'] }
+        ]},
+        { category: 'Frontend Frameworks & Libraries', subcategories: [
+          { name: 'Web Fundamentals', skills: ['CSS/CSS3','HTML/HTML5','DOM','CSS Grid','Flexbox','AJAX'] },
+          { name: 'UI Component Libraries', skills: ['Tailwind CSS','Bootstrap','MUI','Ant Design'] },
+          { name: 'CSS Preprocessors', skills: ['Sass/SCSS','Less'] },
+          { name: 'Other Frontend Frameworks', skills: ['Lit','Progress Kendo UI','Svelte','Ember.js'] },
+          { name: 'Legacy Frontend', skills: ['jQuery','Backbone.js','RequireJS','Knockout.js'] },
+          { name: 'CSS-in-JS Solutions', skills: ['Styled Components','CSS-in-JS'] },
+          { name: 'Charting Libraries', skills: ['D3.js','Highcharts','Chart.js'] },
+          { name: 'Micro Frontend Tools', skills: ['Module Federation','single-spa'] },
+          { name: '3D & Graphics', skills: ['WebGL'] },
+          { name: 'Animation Libraries', skills: ['Framer Motion','GSAP'] },
+          { name: 'Template Engines', skills: ['Handlebars'] }
+        ]},
+        { category: 'JavaScript & Node.js Ecosystem', subcategories: [
+          { name: 'JavaScript Testing Frameworks', skills: ['Jest','Jasmine','Karma','Mocha','Vitest'] },
+          { name: 'JavaScript Build Tools', skills: ['Webpack','Vite','Babel','Rollup'] },
+          { name: 'JavaScript Runtimes', skills: ['Node.js'] },
+          { name: 'JavaScript Package Managers', skills: ['npm','Yarn','pnpm'] },
+          { name: 'Node.js Frameworks', skills: ['Express.js','NestJS'] },
+          { name: 'JavaScript Task Runners', skills: ['Gulp','Grunt'] },
+          { name: 'JavaScript ORMs', skills: ['TypeORM','Prisma','Mongoose'] },
+          { name: 'JavaScript Test Utilities', skills: ['Chai'] },
+          { name: 'JavaScript Monorepo Tools', skills: ['Turborepo'] }
+        ]},
+        { category: 'Version Control', subcategories: [
+          { name: 'Git Platforms & Tools', skills: ['Git','GitLab','Bitbucket','GitHub'] },
+          { name: 'Legacy VCS', skills: ['Apache Subversion','Mercurial','Perforce Helix Core'] }
+        ]},
+        { category: 'Angular Ecosystem', subcategories: [
+          { name: 'Angular State Management', skills: ['NgRx','Akita'] }
+        ]},
+        { category: 'Cloud Platforms', subcategories: [
+          { name: 'AWS Platform Services', skills: ['Amazon S3','AWS Lambda','Amazon EC2','Amazon CloudFront','AWS Fargate','AWS Elastic Beanstalk'] },
+          { name: 'Azure Platform Services', skills: ['Azure App Service','Azure Database for PostgreSQL','Azure Blob Storage','Azure Application Gateway','Azure Virtual Network','Azure Functions'] },
+          { name: 'Backend-as-a-Service', skills: ['Twilio'] },
+          { name: 'Jamstack Hosting Platforms', skills: ['Vercel','Netlify'] }
+        ]},
+        { category: 'Testing Frameworks & Tools', subcategories: [
+          { name: 'Web UI Automation - Open Source', skills: ['Cypress','Playwright','Selenium','Protractor','TestCafe','Puppeteer'] },
+          { name: 'Web Performance Auditing', skills: ['Lighthouse/Google Lighthouse','WebPageTest'] },
+          { name: 'BDD Frameworks', skills: ['Cucumber'] },
+          { name: 'Code Quality - SonarSource', skills: ['SonarQube'] },
+          { name: 'Accessibility Testing', skills: ['Deque Axe'] },
+          { name: 'Test Management Platforms', skills: ['Xray'] },
+          { name: 'Cloud Testing Platforms', skills: ['BrowserStack'] }
+        ]},
+        { category: 'CI/CD', subcategories: [
+          { name: 'CI/CD Platforms', skills: ['Jenkins','GitHub Actions','GitLab CI/CD','Azure DevOps','Azure Pipelines','CircleCI','Buildkite','Team Foundation Server','JetBrains TeamCity'] }
+        ]},
+        { category: 'Vue Ecosystem', subcategories: [
+          { name: 'Vue State Management', skills: ['Pinia','Vuex'] }
+        ]},
+        { category: 'Databases', subcategories: [
+          { name: 'NoSQL Document Databases', skills: ['MongoDB/MongoDB Atlas','Azure Cosmos DB','Amazon DynamoDB','Apache CouchDB'] },
+          { name: 'Relational Databases', skills: ['Oracle Database','PostgreSQL','MySQL','Microsoft SQL Server','SQLite'] },
+          { name: 'SQL Dialects', skills: ['SQL'] },
+          { name: 'Search Engines', skills: ['Elasticsearch','Apache Solr','Amazon OpenSearch Service'] },
+          { name: 'NoSQL Key-Value Stores', skills: ['Redis'] },
+          { name: 'Cloud-Native Relational Databases', skills: ['Amazon RDS','Azure SQL Database'] },
+          { name: 'NoSQL Wide-Column Stores', skills: ['Apache Cassandra','ScyllaDB'] }
+        ]},
+        { category: 'Containerization & Orchestration', subcategories: [
+          { name: 'Container Runtimes', skills: ['Docker'] },
+          { name: 'Kubernetes Distribution & Managed Services', skills: ['Kubernetes','Red Hat OpenShift','Amazon EKS','Azure Kubernetes Service'] }
+        ]},
+        { category: 'Project Management & Collaboration', subcategories: [
+          { name: 'Issue Tracking', skills: ['Jira','Trello'] },
+          { name: 'Design Tools', skills: ['Figma','Adobe XD','InVision','Sketch'] },
+          { name: 'IDEs & Code Editors', skills: ['Visual Studio Code','IntelliJ IDEA'] },
+          { name: 'Office & Productivity', skills: ['Microsoft 365/Office 365','Microsoft Excel'] }
+        ]}
+      ],
+      staff: [
+        { category: 'Programming Languages', subcategories: [
+          { name: 'Web Languages', skills: ['JavaScript','TypeScript','ECMAScript','PHP'] },
+          { name: 'JVM Languages', skills: ['Java'] },
+          { name: 'Python', skills: ['Python'] }
+        ]},
+        { category: 'Frontend Frameworks & Libraries', subcategories: [
+          { name: 'Web Fundamentals', skills: ['HTML/HTML5','CSS/CSS3'] },
+          { name: 'CSS Preprocessors', skills: ['Sass/SCSS'] },
+          { name: 'Micro Frontend Tools', skills: ['Module Federation'] },
+          { name: 'Legacy Frontend', skills: ['Ext JS'] }
+        ]},
+        { category: 'React Ecosystem', subcategories: [
+          { name: 'React Testing', skills: ['React Testing Library'] }
+        ]},
+        { category: 'Angular Ecosystem', subcategories: [
+          { name: 'Angular State Management', skills: ['NgRx'] }
+        ]},
+        { category: 'JavaScript & Node.js Ecosystem', subcategories: [
+          { name: 'JavaScript Runtimes', skills: ['Node.js'] },
+          { name: 'JavaScript Build Tools', skills: ['Webpack','Vite'] },
+          { name: 'JavaScript Testing Frameworks', skills: ['Jest','Jasmine','Mocha','Karma'] },
+          { name: 'JavaScript Test Utilities', skills: ['Chai'] }
+        ]},
+        { category: 'Cloud Platforms', subcategories: [
+          { name: 'AWS Platform Services', skills: ['Amazon S3','Amazon CloudFront'] }
+        ]},
+        { category: 'Version Control', subcategories: [
+          { name: 'Git Platforms & Tools', skills: ['Git'] }
+        ]},
+        { category: 'Databases', subcategories: [
+          { name: 'Relational Databases', skills: ['PostgreSQL'] },
+          { name: 'Search Engines', skills: ['Elasticsearch'] },
+          { name: 'SQL Dialects', skills: ['SQL'] }
+        ]},
+        { category: 'Containerization & Orchestration', subcategories: [
+          { name: 'Container Runtimes', skills: ['Docker'] },
+          { name: 'Kubernetes Distribution & Managed Services', skills: ['Kubernetes'] }
+        ]},
+        { category: 'LLM & AI Application Development', subcategories: [
+          { name: 'AI Coding Assistants', skills: ['Claude Code','Cursor'] }
+        ]},
+        { category: 'CI/CD', subcategories: [
+          { name: 'CI/CD Platforms', skills: ['Jenkins','Azure DevOps'] }
+        ]}
+      ]
+    };
+
+    /* Knowledge categories, parsed from file, prevalence-sorted per level */
+    const knowledgeData = {
+      entry: [
+        { category: 'Frontend Rendering Concepts', subcategories: [{ name: '', skills: ['Responsive Design','State Management'] }]},
+        { category: 'Development Process - Practices', subcategories: [{ name: '', skills: ['Code Reviews','Rapid Prototyping'] }]},
+        { category: 'CS Fundamentals', subcategories: [{ name: '', skills: ['Problem Solving'] }]},
+        { category: 'UI/UX Practices', subcategories: [{ name: '', skills: ['Component Architecture','UI Design','UX Design'] }]},
+        { category: 'Testing Levels', subcategories: [{ name: '', skills: ['Unit Testing','Integration Testing'] }]},
+        { category: 'DevOps General', subcategories: [{ name: '', skills: ['CI/CD'] }]},
+        { category: 'Frontend General', subcategories: [{ name: '', skills: ['Web Applications','Web Development'] }]},
+        { category: 'Infrastructure General', subcategories: [{ name: '', skills: ['SaaS'] }]},
+        { category: 'Programming General', subcategories: [{ name: '', skills: ['Performance Optimization'] }]},
+        { category: 'Frontend Performance & Rendering', subcategories: [{ name: '', skills: ['Frontend Performance'] }]}
+      ],
+      junior: [
+        { category: 'CS Fundamentals', subcategories: [{ name: '', skills: ['Problem Solving','Data Structures','Algorithms','Complexity Analysis'] }]},
+        { category: 'Programming General', subcategories: [{ name: '', skills: ['Debugging','Performance Optimization','Design Patterns','Exception Handling'] }]},
+        { category: 'Development Process - Practices', subcategories: [{ name: '', skills: ['Code Reviews','POC Development','TDD'] }]},
+        { category: 'Frontend Rendering Concepts', subcategories: [{ name: '', skills: ['Responsive Design','State Management'] }]},
+        { category: 'UI/UX Practices', subcategories: [{ name: '', skills: ['UX Design','UI Design','Component Architecture','Design Systems','Usability','Wireframes'] }]},
+        { category: 'Agile Methodologies', subcategories: [{ name: '', skills: ['Agile','Scrum','Kanban'] }]},
+        { category: 'Accessibility', subcategories: [{ name: '', skills: ['A11y Best Practices','WCAG'] }]},
+        { category: 'CI/CD Practices', subcategories: [{ name: '', skills: ['Continuous Deployment','Continuous Integration','Release Management','Merge Policies'] }]},
+        { category: 'REST API Practices', subcategories: [{ name: '', skills: ['REST','API Integration','REST API Design'] }]},
+        { category: 'Frontend Architecture Patterns', subcategories: [{ name: '', skills: ['Micro Frontends','SSR','Redux/Flux'] }]},
+        { category: 'API General', subcategories: [{ name: '', skills: ['APIs','Web APIs','API Development'] }]},
+        { category: 'Specialized Testing', subcategories: [{ name: '', skills: ['Cross-Browser Testing','Accessibility Testing'] }]},
+        { category: 'Frontend General', subcategories: [{ name: '', skills: ['Web Development','Web Applications'] }]},
+        { category: 'Testing Levels', subcategories: [{ name: '', skills: ['Unit Testing','Integration Testing'] }]},
+        { category: 'Architecture Styles', subcategories: [{ name: '', skills: ['Microservices','Cloud-Native Design','Serverless'] }]},
+        { category: 'Frontend Performance & Rendering', subcategories: [{ name: '', skills: ['Frontend Performance'] }]},
+        { category: 'Programming Paradigms', subcategories: [{ name: '', skills: ['Asynchronous Programming','Functional Programming','OOP'] }]},
+        { category: 'Development Process - Lifecycle', subcategories: [{ name: '', skills: ['SDLC'] }]},
+        { category: 'Non-REST API Protocols', subcategories: [{ name: '', skills: ['GraphQL','gRPC'] }]},
+        { category: 'AI / ML General', subcategories: [{ name: '', skills: ['AI','GenAI','Machine Learning'] }]},
+        { category: 'Architecture General', subcategories: [{ name: '', skills: ['Software Architecture','Full-Stack Development'] }]},
+        { category: 'System Design Practices', subcategories: [{ name: '', skills: ['OOAD','Distributed Systems','System Design'] }]}
+      ],
+      mid: [
+        { category: 'CS Fundamentals', subcategories: [{ name: '', skills: ['Problem Solving','Data Structures','Algorithms','Complexity Analysis'] }]},
+        { category: 'Frontend Rendering Concepts', subcategories: [{ name: '', skills: ['Responsive Design','State Management'] }]},
+        { category: 'Agile Methodologies', subcategories: [{ name: '', skills: ['Agile','Scrum','XP','SAFe','Kanban'] }]},
+        { category: 'Programming General', subcategories: [{ name: '', skills: ['Performance Optimization','Debugging','Design Patterns','Exception Handling'] }]},
+        { category: 'Development Process - Practices', subcategories: [{ name: '', skills: ['Code Reviews','TDD','Rapid Prototyping','POC Development','Design Thinking','BDD'] }]},
+        { category: 'UI/UX Practices', subcategories: [{ name: '', skills: ['UX Design','Component Architecture','UI Design','Design Systems','Wireframes','Usability','Material Design'] }]},
+        { category: 'API General', subcategories: [{ name: '', skills: ['APIs','Web APIs','Web Services','API Development'] }]},
+        { category: 'REST API Practices', subcategories: [{ name: '', skills: ['REST','API Integration','REST API Design'] }]},
+        { category: 'Specialized Testing', subcategories: [{ name: '', skills: ['Cross-Browser Testing','Accessibility Testing','Cross-Device Testing','Security Testing','SAST','DAST','API Testing'] }]},
+        { category: 'CI/CD Practices', subcategories: [{ name: '', skills: ['Continuous Integration','Continuous Deployment','Release Management','IaC','Git Flow'] }]},
+        { category: 'Frontend General', subcategories: [{ name: '', skills: ['Web Development','Web Applications'] }]},
+        { category: 'Testing Levels', subcategories: [{ name: '', skills: ['Unit Testing','Integration Testing','End-to-End Testing','Component Testing','System Testing'] }]},
+        { category: 'SRE Practices', subcategories: [{ name: '', skills: ['Troubleshooting','Incident Management','SRE','Root Cause Analysis','Problem Management','Live Ops'] }]},
+        { category: 'Frontend Performance & Rendering', subcategories: [{ name: '', skills: ['Frontend Performance','Core Web Vitals','PWA','SEO'] }]},
+        { category: 'Accessibility', subcategories: [{ name: '', skills: ['A11y Best Practices','WCAG'] }]},
+        { category: 'DevOps General', subcategories: [{ name: '', skills: ['CI/CD','Build Processes','Observability','DevOps','Source Control Management','Metrics','Operations','Workflows'] }]},
+        { category: 'Non-REST API Protocols', subcategories: [{ name: '', skills: ['GraphQL','WebSockets','Webhooks','GraphQL Design','SSE','SOAP'] }]},
+        { category: 'System Design Practices', subcategories: [{ name: '', skills: ['System Design','Distributed Systems','HLD','LLD','Distributed System Design','OOAD','Cloud Architecture','Data Architecture'] }]},
+        { category: 'Frontend Architecture Patterns', subcategories: [{ name: '', skills: ['Micro Frontends','SSR','Redux/Flux','SSG','CSR'] }]},
+        { category: 'Programming Paradigms', subcategories: [{ name: '', skills: ['OOP','Asynchronous Programming','Functional Programming','Reactive Programming'] }]},
+        { category: 'Architecture Styles', subcategories: [{ name: '', skills: ['Microservices','Modular','Cloud-Native Design','Layered (N-Tier)','Clean Architecture','API-First Design'] }]},
+        { category: 'AI / ML General', subcategories: [{ name: '', skills: ['AI','Machine Learning','AI Tools','LLMs','GenAI'] }]},
+        { category: 'Mobile Development Practices', subcategories: [{ name: '', skills: ['Cross-Platform Development','Mobile-First','Mobile App Development','App Store Deployment','Play Store Deployment','Offline-First'] }]},
+        { category: 'Testing Practices', subcategories: [{ name: '', skills: ['Test Automation','Code Coverage','Test Case Design','Benchmarking','Defect Tracking'] }]},
+        { category: 'Observability Practices', subcategories: [{ name: '', skills: ['Monitoring','Performance Analysis','Profiling','Logging','Instrumentation','Telemetry','Alerting','Log Analytics','Distributed Tracing'] }]},
+        { category: 'Resilience Patterns', subcategories: [{ name: '', skills: ['Scalability','Application Resiliency','Circuit Breaker'] }]},
+        { category: 'Architecture General', subcategories: [{ name: '', skills: ['Software Architecture','Full-Stack Development','Reliability','Architectural Design Patterns','ViewModel (MVVM)','Middleware','UML'] }]},
+        { category: 'Development Process - Lifecycle', subcategories: [{ name: '', skills: ['SDLC','Requirements Analysis','ALM','STLC','Impact Analysis','Change Management'] }]},
+        { category: 'Security Practices', subcategories: [{ name: '', skills: ['Secure Coding','Secure API Design','Threat Modeling'] }]}
+      ],
+      senior: [
+        { category: 'Agile Methodologies', subcategories: [{ name: '', skills: ['Agile','Scrum','XP','Kanban','SAFe','Lean'] }]},
+        { category: 'CS Fundamentals', subcategories: [{ name: '', skills: ['Problem Solving','Data Structures','Algorithms','Complexity Analysis'] }]},
+        { category: 'Programming General', subcategories: [{ name: '', skills: ['Debugging','Performance Optimization','Design Patterns','Exception Handling'] }]},
+        { category: 'CI/CD Practices', subcategories: [{ name: '', skills: ['Continuous Integration','Continuous Deployment','Release Management','Git Flow'] }]},
+        { category: 'Frontend Rendering Concepts', subcategories: [{ name: '', skills: ['Responsive Design','State Management'] }]},
+        { category: 'UI/UX Practices', subcategories: [{ name: '', skills: ['Component Architecture','Design Systems','UX Design','UI Design','Usability','Wireframes'] }]},
+        { category: 'Development Process - Practices', subcategories: [{ name: '', skills: ['Code Reviews','TDD','Rapid Prototyping','POC Development'] }]},
+        { category: 'REST API Practices', subcategories: [{ name: '', skills: ['REST','API Integration','REST API Design','Rate Limiting','API Documentation'] }]},
+        { category: 'Specialized Testing', subcategories: [{ name: '', skills: ['Cross-Browser Testing','Accessibility Testing','Cross-Device Testing','Security Testing'] }]},
+        { category: 'Frontend Performance & Rendering', subcategories: [{ name: '', skills: ['Frontend Performance','Core Web Vitals','SEO','PWA'] }]},
+        { category: 'Architecture General', subcategories: [{ name: '', skills: ['Software Architecture','Architectural Design Patterns','Full-Stack Development','Reliability','UML','Middleware'] }]},
+        { category: 'API General', subcategories: [{ name: '', skills: ['APIs','Web APIs','Web Services','API Development','SDKs'] }]},
+        { category: 'Testing Levels', subcategories: [{ name: '', skills: ['Unit Testing','Integration Testing','End-to-End Testing','System Testing'] }]},
+        { category: 'Accessibility', subcategories: [{ name: '', skills: ['A11y Best Practices','WCAG'] }]},
+        { category: 'System Design Practices', subcategories: [{ name: '', skills: ['System Design','HLD','LLD','OOAD','Distributed Systems','Distributed System Design','Cloud Architecture','Data Architecture'] }]},
+        { category: 'Architecture Styles', subcategories: [{ name: '', skills: ['Microservices','SOA','Modular','Cloud-Native Design','Clean Architecture','Serverless','API-First Design','Monolithic'] }]},
+        { category: 'Non-REST API Protocols', subcategories: [{ name: '', skills: ['GraphQL','WebSockets','GraphQL Design','gRPC'] }]},
+        { category: 'Programming Paradigms', subcategories: [{ name: '', skills: ['OOP','Asynchronous Programming','Reactive Programming'] }]},
+        { category: 'Frontend Architecture Patterns', subcategories: [{ name: '', skills: ['Micro Frontends','SSR','Redux/Flux','CSR','SSG'] }]},
+        { category: 'DevOps General', subcategories: [{ name: '', skills: ['CI/CD','DevOps','Observability','Source Control Management','Build Processes','Operations','Workflows'] }]},
+        { category: 'Testing Practices', subcategories: [{ name: '', skills: ['Test Automation','Test Case Design','Benchmarking','Code Coverage','Continuous Testing'] }]},
+        { category: 'SRE Practices', subcategories: [{ name: '', skills: ['Troubleshooting','Incident Management','Root Cause Analysis','SLOs','SRE','FinOps'] }]},
+        { category: 'Observability Practices', subcategories: [{ name: '', skills: ['Monitoring','Profiling','Performance Analysis','Logging','Instrumentation','Alerting','Telemetry','Distributed Tracing','Log Analytics'] }]},
+        { category: 'Frontend General', subcategories: [{ name: '', skills: ['Web Development','Web Applications'] }]},
+        { category: 'Resilience Patterns', subcategories: [{ name: '', skills: ['Scalability','Application Resiliency'] }]},
+        { category: 'Development Process - Lifecycle', subcategories: [{ name: '', skills: ['SDLC','STLC','Requirements Analysis','ALM'] }]},
+        { category: 'Security Practices', subcategories: [{ name: '', skills: ['Secure Coding','Secure API Design','Threat Modeling','Data Privacy'] }]},
+        { category: 'AI / ML General', subcategories: [{ name: '', skills: ['AI Tools','GenAI','AI','LLMs','CLI','Machine Learning'] }]},
+        { category: 'LLM Practices', subcategories: [{ name: '', skills: ['Agentic AI'] }]}
+      ],
+      staff: [
+        { category: 'Frontend Performance & Rendering', subcategories: [{ name: '', skills: ['Frontend Performance','Core Web Vitals'] }]},
+        { category: 'REST API Practices', subcategories: [{ name: '', skills: ['REST','REST API Design','API Integration'] }]},
+        { category: 'UI/UX Practices', subcategories: [{ name: '', skills: ['Design Systems','Component Architecture','UX Design','UI Design'] }]},
+        { category: 'CS Fundamentals', subcategories: [{ name: '', skills: ['Problem Solving','Algorithms','Data Structures'] }]},
+        { category: 'CI/CD Practices', subcategories: [{ name: '', skills: ['Continuous Integration','Continuous Deployment','Release Management'] }]},
+        { category: 'Development Process - Practices', subcategories: [{ name: '', skills: ['TDD','POC Development','Design Thinking'] }]},
+        { category: 'Frontend Architecture Patterns', subcategories: [{ name: '', skills: ['Micro Frontends','Redux/Flux'] }]},
+        { category: 'System Design Practices', subcategories: [{ name: '', skills: ['System Design','HLD','Distributed Systems','Distributed System Design','LLD'] }]},
+        { category: 'SRE Practices', subcategories: [{ name: '', skills: ['Troubleshooting','Root Cause Analysis','SRE'] }]},
+        { category: 'Non-REST API Protocols', subcategories: [{ name: '', skills: ['SOAP','GraphQL','WebSockets'] }]},
+        { category: 'Architecture Styles', subcategories: [{ name: '', skills: ['Microservices','SOA','API-First Design'] }]},
+        { category: 'Security Practices', subcategories: [{ name: '', skills: ['Secure Coding','Data Privacy'] }]},
+        { category: 'Specialized Testing', subcategories: [{ name: '', skills: ['Accessibility Testing','Cross-Browser Testing'] }]},
+        { category: 'Programming General', subcategories: [{ name: '', skills: ['Design Patterns','Debugging','Performance Optimization'] }]},
+        { category: 'Frontend General', subcategories: [{ name: '', skills: ['Web Development'] }]},
+        { category: 'Resilience & Availability', subcategories: [{ name: '', skills: ['High Availability','Fault Tolerance'] }]},
+        { category: 'Code Principles', subcategories: [{ name: '', skills: ['SOLID'] }]},
+        { category: 'Frontend Rendering Concepts', subcategories: [{ name: '', skills: ['State Management','Responsive Design'] }]},
+        { category: 'API General', subcategories: [{ name: '', skills: ['Web APIs','APIs'] }]},
+        { category: 'Testing Levels', subcategories: [{ name: '', skills: ['Unit Testing','Integration Testing','End-to-End Testing'] }]},
+        { category: 'Architecture General', subcategories: [{ name: '', skills: ['Reliability','Software Architecture'] }]},
+        { category: 'Resilience Patterns', subcategories: [{ name: '', skills: ['Scalability','Application Resiliency'] }]},
+        { category: 'Programming Paradigms', subcategories: [{ name: '', skills: ['Event-Driven Programming','OOP','Reactive Programming'] }]},
+        { category: 'Agile Methodologies', subcategories: [{ name: '', skills: ['Agile','Scrum'] }]},
+        { category: 'Observability Practices', subcategories: [{ name: '', skills: ['Monitoring','Profiling','Telemetry','Performance Analysis'] }]},
+        { category: 'Accessibility', subcategories: [{ name: '', skills: ['A11y Best Practices'] }]},
+        { category: 'LLM Practices', subcategories: [{ name: '', skills: ['Agentic AI'] }]},
+        { category: 'Testing Practices', subcategories: [{ name: '', skills: ['Test Automation'] }]},
+        { category: 'DevOps General', subcategories: [{ name: '', skills: ['CI/CD','Source Control Management'] }]}
+      ]
+    };
+
+    /* === STATE === */
+    let currentLayer = 'skill';
+    let currentLevel = 'entry';
+    let heatmapLayer = 'skill';
+
+    /* === RENDERERS === */
+
+    function getDataForLayerLevel(layer, level) {
+      return layer === 'skill' ? (skillData[level] || []) : (knowledgeData[level] || []);
+    }
+
+    function renderCategoryGrid() {
+      const grid = document.getElementById('categoryGrid');
+      const data = getDataForLayerLevel(currentLayer, currentLevel);
+      const isKnowledge = currentLayer === 'knowledge';
+
+      if (!data || data.length === 0) {
+        grid.innerHTML = `
+          <div class="taxonomy-empty" style="grid-column: 1 / -1;">
+            <div class="taxonomy-empty-icon">—</div>
+            <p>No data available for this combination.</p>
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = data.map((cat, i) => {
+        const labelClass = isKnowledge ? 'category-label-knowledge' : 'category-label-skill';
+        const labelText = isKnowledge ? 'Knowledge' : 'Skill';
+        const tagClass = isKnowledge ? 'skill-tag knowledge-tag' : 'skill-tag';
+
+        const subcatHTML = cat.subcategories.map(sub => {
+          const skillsHTML = sub.skills.map(s => `<span class="${tagClass}">${s}</span>`).join('');
+          if (sub.name && sub.name.length > 0) {
+            return `
+              <div class="subcategory-branch">
+                <div class="subcategory-name">${sub.name}</div>
+                <div class="subcategory-skills">${skillsHTML}</div>
+              </div>`;
+          } else {
+            return `
+              <div class="subcategory-branch">
+                <div class="subcategory-skills">${skillsHTML}</div>
+              </div>`;
+          }
+        }).join('');
+
+        return `
+          <div class="category-card reveal">
+            <div class="category-card-accent"></div>
+            <div class="category-card-body">
+              <span class="category-card-rank">${toRoman(i + 1)}</span>
+              <span class="category-card-label ${labelClass}">${labelText} Category</span>
+              <h3>${cat.category}</h3>
+              ${subcatHTML}
+            </div>
+          </div>`;
+      }).join('');
+
+      initReveal();
+    }
+
+    function toRoman(num) {
+      const vals = [10,9,5,4,1];
+      const syms = ['X','IX','V','IV','I'];
+      let result = '';
+      for (let i = 0; i < vals.length; i++) {
+        while (num >= vals[i]) { result += syms[i]; num -= vals[i]; }
+      }
+      return result;
+    }
+
+    function renderHeatmap() {
+      const head = document.getElementById('heatmapHead');
+      const body = document.getElementById('heatmapBody');
+      const data = heatmapLayer === 'skill' ? skillData : knowledgeData;
+
+      /* Collect all unique category names across levels */
+      const allCats = [];
+      const catSet = new Set();
+      LEVELS.forEach(level => {
+        (data[level] || []).forEach(cat => {
+          if (!catSet.has(cat.category)) {
+            catSet.add(cat.category);
+            allCats.push(cat.category);
+          }
+        });
+      });
+
+      /* Build presence map */
+      const presenceMap = {};
+      allCats.forEach(cat => {
+        presenceMap[cat] = {};
+        LEVELS.forEach(level => {
+          presenceMap[cat][level] = (data[level] || []).some(c => c.category === cat);
+        });
+      });
+
+      head.innerHTML = `
+        <th>Category</th>
+        ${LEVELS.map(l => `<th>${LEVEL_LABELS[l]}</th>`).join('')}
+      `;
+
+      body.innerHTML = allCats.map(cat => `
+        <tr>
+          <td>${cat}</td>
+          ${LEVELS.map(l => `
+            <td><span class="heatmap-cell ${presenceMap[cat][l] ? 'heatmap-present' : 'heatmap-absent'}"></span></td>
+          `).join('')}
+        </tr>
+      `).join('');
+    }
+
+    /* === EVENT HANDLERS === */
+
+    document.getElementById('layerTabs').addEventListener('click', function(e) {
+      const tab = e.target.closest('.layer-tab');
+      if (!tab) return;
+      this.querySelectorAll('.layer-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      currentLayer = tab.dataset.layer;
+      renderCategoryGrid();
+    });
+
+    document.getElementById('levelPills').addEventListener('click', function(e) {
+      const pill = e.target.closest('.level-pill');
+      if (!pill) return;
+      this.querySelectorAll('.level-pill').forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      currentLevel = pill.dataset.level;
+      renderCategoryGrid();
+    });
+
+    document.getElementById('heatmapLayerTabs').addEventListener('click', function(e) {
+      const tab = e.target.closest('.layer-tab');
+      if (!tab) return;
+      this.querySelectorAll('.layer-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      heatmapLayer = tab.dataset.layer;
+      renderHeatmap();
+    });
+
+    /* === SCROLL REVEAL === */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, index) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, index * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+
+    function initReveal() {
+      document.querySelectorAll('.reveal:not(.visible)').forEach(el => observer.observe(el));
+    }
+
+    /* === HEADER SHRINK === */
+    window.addEventListener('scroll', () => {
+      document.getElementById('siteHeader').classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    /* === INITIAL RENDER === */
+    renderCategoryGrid();
+    renderHeatmap();
+    initReveal();
+  </script>
+
+</body>
+</html>

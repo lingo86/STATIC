@@ -1,0 +1,20 @@
+## Specializations Within QA & Testing
+
+Five lanes, but this profile is more lopsided than almost any other — one lane owns more than two-thirds of the market.
+
+**Test Automation Engineer — 68.4%**
+The overwhelming majority. Selenium, Playwright, Cypress, REST Assured, Cucumber, BDD frameworks. You write code that automates testing — UI tests, API tests, integration tests, regression suites. This is 54.5% at entry level and climbs to 71.2% by junior. By staff level it's still 67.6%. The market has made its decision: QA *means* automation. The tools vary — Selenium is legacy but ubiquitous, Playwright is modern and gaining, Cypress dominates in JavaScript-heavy teams — but the expectation is the same. You write test code.
+
+**Manual / Functional QA — 16.3%**
+Test case design, exploratory testing, STLC, defect tracking. The traditional QA lane. Still 38.2% at entry level — making it a real entry point for freshers. But it drops to 18.3% at junior, 15.1% at senior, and collapses to 2.9% at staff. The trajectory is blunt: manual QA is an entry door, not a career destination. If you enter through this lane, the market expects you to pick up automation skills quickly. Staying purely manual limits your growth severely.
+
+**Performance Test Engineer — 8.4%**
+JMeter, Gatling, k6, LoadRunner. Load testing, stress testing, capacity planning. A small but specialized lane that grows with seniority — 1.8% at entry, 10.5% at senior, 16.2% at staff. Performance engineering requires understanding system architecture, bottleneck analysis, and production-scale thinking. Companies don't hire freshers for this; they grow into it from automation or backend backgrounds.
+
+**Mobile QA Engineer — 3.4%**
+Appium, Espresso, XCTest, device farms. Testing mobile applications across devices, OS versions, and screen sizes. Small and flat across seniority (3-4%). A niche that exists wherever there's a mobile development team. If you're in a company building mobile apps, someone does this work — but the standalone market is tiny.
+
+**Embedded / Systems QA — 3.4%**
+Embedded/IoT testing, safety-critical validation, hardware-adjacent testing. Same market share as mobile QA but with a different seniority profile — 5.5% at entry, growing to 8.8% at staff. This lane lives in automotive, medical devices, and industrial systems where testing is governed by strict safety standards (ISO 26262, IEC 62304). It's niche but deeply specialized, and the safety-critical nature means it's not going away.
+
+**The takeaway:** If you enter QA, you enter automation. Even if your first role is manual testing (38.2% chance at entry level), the market gives you a short window to transition — manual QA basically doesn't exist at staff level (2.9%). Performance engineering is the high-seniority specialization within QA, but it requires a foundation in automation first. Mobile and embedded QA are niches determined by your company's product, not by career choice.

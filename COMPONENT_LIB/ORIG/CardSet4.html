@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CardSet4</title>
+  <link rel="stylesheet" href="profiles/components/design-tokens.css">
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=IBM+Plex+Mono:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    /* Section Layout */
+    .compensation {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: var(--space-2xl) var(--space-xl);
+    }
+
+    .compensation__label {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: var(--text-label);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--color-accent-teal);
+      margin-bottom: var(--space-sm);
+    }
+
+    .compensation__heading {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: var(--text-h2);
+      line-height: 1.2;
+      color: var(--color-text-primary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .compensation__subtitle {
+      font-family: var(--font-heading);
+      font-weight: 300;
+      font-size: var(--text-body);
+      line-height: 1.85;
+      color: var(--color-text-secondary);
+      max-width: 720px;
+      margin-bottom: var(--space-xl);
+    }
+
+    /* City Cards Grid */
+    .city-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xl);
+    }
+
+    .city-card {
+      background: var(--color-bg-white);
+      border: var(--border-thin);
+      border-radius: var(--radius-sm);
+      padding: var(--space-lg) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .city-card--featured {
+      border-color: var(--color-accent-teal);
+      border-width: 1.6px;
+    }
+
+    .city-card__rank {
+      font-family: var(--font-mono);
+      font-weight: 300;
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--color-text-secondary);
+    }
+
+    .city-card__name {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: var(--text-h3);
+      line-height: 1.2;
+      color: var(--color-text-primary);
+    }
+
+    .city-card__salary {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 36px;
+      line-height: 1.1;
+      color: var(--color-accent-teal);
+    }
+
+    .city-card__label {
+      font-family: var(--font-mono);
+      font-weight: 300;
+      font-size: var(--text-label);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--color-text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .city-card__desc {
+      font-family: var(--font-heading);
+      font-weight: 300;
+      font-size: var(--text-body-sm);
+      line-height: 1.7;
+      color: var(--color-text-secondary);
+    }
+
+    .city-card__tag {
+      display: inline-flex;
+      align-self: flex-start;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--tag-teal-bg);
+      border: 0.8px solid var(--tag-teal-border);
+      font-family: var(--font-mono);
+      font-weight: 400;
+      font-size: var(--text-tag);
+      color: var(--color-accent-teal);
+    }
+
+    /* Note */
+    .compensation__note {
+      max-width: 800px;
+      background: var(--color-bg-white);
+      border-left: 2.4px solid var(--color-border);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .compensation__note-label {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: var(--text-label);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--color-amber);
+      margin-bottom: var(--space-xs);
+    }
+
+    .compensation__note-text {
+      font-family: var(--font-heading);
+      font-weight: 300;
+      font-size: var(--text-body-sm);
+      line-height: 1.8;
+      color: var(--color-text-secondary);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .compensation {
+        padding: var(--space-xl) var(--space-md);
+      }
+
+      .city-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .compensation__heading {
+        font-size: 32px;
+      }
+
+      .city-card__salary {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="compensation" aria-labelledby="compensation-heading">
+
+    <p class="compensation__label">Genus: Compensation Geography</p>
+    <h2 id="compensation-heading" class="compensation__heading">What They Pay</h2>
+    <p class="compensation__subtitle">
+      MAANG compensation varies sharply by city. Bangalore commands the highest median, but the gap narrows
+      at senior levels. These figures reflect blended CTC across all seniority bands.
+    </p>
+
+    <div class="city-grid">
+
+      <!-- Bangalore -->
+      <div class="city-card city-card--featured">
+        <span class="city-card__rank">Highest Volume</span>
+        <h3 class="city-card__name">Bangalore</h3>
+        <div class="city-card__salary">&#x20B9;65L</div>
+        <span class="city-card__label">Median CTC</span>
+        <span class="city-card__tag">~53% of postings</span>
+        <p class="city-card__desc">
+          The center of gravity. Over half of all MAANG India roles are here, with the highest
+          compensation floor and ceiling.
+        </p>
+      </div>
+
+      <!-- Hyderabad -->
+      <div class="city-card">
+        <span class="city-card__rank">Second Hub</span>
+        <h3 class="city-card__name">Hyderabad</h3>
+        <div class="city-card__salary">&#x20B9;58L</div>
+        <span class="city-card__label">Median CTC</span>
+        <span class="city-card__tag">~32% of postings</span>
+        <p class="city-card__desc">
+          The second major hub. Google and Amazon have significant Hyderabad operations with
+          competitive pay close to Bangalore levels.
+        </p>
+      </div>
+
+      <!-- Pune -->
+      <div class="city-card">
+        <span class="city-card__rank">Emerging Hub</span>
+        <h3 class="city-card__name">Pune</h3>
+        <div class="city-card__salary">&#x20B9;52L</div>
+        <span class="city-card__label">Median CTC</span>
+        <p class="city-card__desc">
+          Growing presence. A lower cost of living with compensation that still outpaces most
+          non-MAANG employers in the city.
+        </p>
+      </div>
+
+      <!-- Chennai -->
+      <div class="city-card">
+        <span class="city-card__rank">Selective Presence</span>
+        <h3 class="city-card__name">Chennai</h3>
+        <div class="city-card__salary">&#x20B9;48L</div>
+        <span class="city-card__label">Median CTC</span>
+        <p class="city-card__desc">
+          Smaller MAANG footprint, concentrated in specific teams. Apple and Amazon
+          maintain offices here.
+        </p>
+      </div>
+
+      <!-- Delhi NCR -->
+      <div class="city-card">
+        <span class="city-card__rank">Limited Footprint</span>
+        <h3 class="city-card__name">Delhi NCR</h3>
+        <div class="city-card__salary">&#x20B9;45L</div>
+        <span class="city-card__label">Median CTC</span>
+        <p class="city-card__desc">
+          The smallest MAANG presence among major metros. Roles here tend to be
+          support and operations-adjacent.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Note -->
+    <div class="compensation__note">
+      <p class="compensation__note-label">Methodology Note</p>
+      <p class="compensation__note-text">
+        Compensation figures are blended across seniority levels and reflect median CTC (Cost to Company),
+        not take-home pay. Actual offers vary significantly by seniority, team, and stock vesting schedule.
+        Senior and staff roles can command 2&ndash;3x the median figures shown above.
+      </p>
+    </div>
+
+  </section>
+
+</body>
+</html>

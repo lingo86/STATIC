@@ -1,0 +1,26 @@
+## Specializations Within Systems & Embedded Engineering
+
+Seven lanes — the most fragmented of any profile. This reflects the reality that "systems engineering" isn't one market; it's several distinct labor markets that share a language (C/C++) and a mindset (low-level, hardware-aware).
+
+**Embedded / Firmware Engineer — 31.9%**
+The largest lane. C/C++, RTOS, device drivers, firmware, microcontrollers, ARM, RISC-V. You write the software that runs directly on hardware — the code inside a smart thermostat, a drone's flight controller, or a factory sensor. Strongest at entry level (46.5%), making it the primary on-ramp for this profile. Companies hiring fresh embedded engineers want people who can write C, understand interrupts, and work with constrained hardware.
+
+**Systems / Kernel / OS Engineer — 30.2%**
+Nearly as large. Linux kernel, OS internals, storage systems, build systems, compilers, performance optimization. Where embedded focuses on small devices, this lane focuses on big systems — operating systems, file systems, virtualization, and infrastructure software. Second-highest at entry (39.5%), so together with embedded, these two lanes account for 86% of entry-level systems engineering hiring. At staff level, this lane stays strong (27.8%) — deep systems work remains valuable throughout a career.
+
+**Network / Telecom Systems Engineer — 12.4%**
+TCP/IP, routing, SDN, 5G/LTE, network stack programming. The telecom and networking lane. Grows from 4.7% at entry to 15.4% at senior. Most of these roles are at telecom companies (think Ericsson, Nokia, Cisco) or cloud providers building network infrastructure. Requires specialized protocol knowledge that general CS programs don't typically cover.
+
+**Mainframe Engineer — 8.1%**
+COBOL, JCL, z/OS, CICS, DB2, VSAM. A completely isolated labor market. Mainframes still process the core transactions for most large banks and insurance companies in India. The people who maintain them are a shrinking, aging workforce, which creates a peculiar dynamic: low supply and steady demand. Not a choice most freshers make deliberately, but the roles exist and pay competitively. Peaks at senior (9.1%), very small at entry (2.3%).
+
+**HDL / Chip Design / FPGA — 7.1%**
+Verilog, SystemVerilog, FPGA, ASIC design, EDA tools. This isn't software — it's hardware design described in code. You design the circuits that go into chips. India has a significant semiconductor design industry (Bangalore, Hyderabad), and this lane serves it. Small at entry (4.7%), but grows to 16.2% at staff — reflecting that chip design is deeply senior-skewed. Companies want experienced designers, not freshers.
+
+**Automotive Embedded — 6.8%**
+AUTOSAR, CAN bus, ISO 26262, ASPICE. A specialized fork of embedded engineering for the automotive industry. Specific safety standards, communication protocols, and development processes that are unique to vehicles. Peaks at junior level (14.8%) — likely reflecting the growth of automotive software centers in India (Bosch, Continental, OEMs) that hire and train at scale.
+
+**Android Platform / BSP Engineer — 3.4%**
+AOSP, Android Framework, BSP, HAL, kernel customization. System-level Android work — not building apps, but porting Android to new hardware, customizing the OS, and writing hardware abstraction layers. Small and steady across seniority (2-4.5%). Concentrated at companies that manufacture Android devices or build custom Android-based products.
+
+**The takeaway:** Entry into this profile is through two doors: embedded/firmware and systems/kernel — together they're 86% of entry-level hiring. Every other lane either requires specialized domain knowledge (automotive, telecom, mainframe) or deep experience (chip design). If you're a fresher interested in systems engineering, start with strong C/C++ and either embedded (hardware-leaning) or kernel/OS (software-leaning) depending on your interest. The market will let you specialize from there.

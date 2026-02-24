@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>16 · Tabbed Range Table</title>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="design-tokens.css">
+  <link rel="stylesheet" href="atoms.css">
+  <style>
+    .range-table { max-width: var(--mid-max); margin: 0 auto; }
+    .range-table__tabs { display: flex; gap: var(--space-2xs); margin-bottom: var(--space-xl); flex-wrap: wrap; }
+    .range-table__tab { font-family: var(--font-system); font-weight: 400; font-size: var(--text-tag); letter-spacing: 1px; color: var(--ink-light); padding: 0.4rem 0.9rem; border: var(--border-thin); border-radius: var(--radius-sm); background: transparent; cursor: pointer; transition: all var(--ease-default); }
+    .range-table__tab:hover { border-color: var(--signal); color: var(--signal); }
+    .range-table__tab--active { background: var(--signal); color: var(--white); border-color: var(--signal); font-weight: 600; }
+    .range-table__grid { width: 100%; border-collapse: collapse; }
+    .range-table__head th { font-family: var(--font-system); font-weight: 600; font-size: var(--text-overline); letter-spacing: 2px; text-transform: uppercase; color: var(--ink-light); padding: var(--space-xs) var(--space-sm); text-align: left; border-bottom: 2px solid var(--sepia); }
+    .range-table__head th:last-child { text-align: right; }
+    .range-table__body tr { border-bottom: var(--border-thin); }
+    .range-table__body td { padding: var(--space-sm); vertical-align: middle; }
+    .range-table__row-label { font-family: var(--font-prose); font-weight: 400; font-size: var(--text-body-sm); color: var(--ink); }
+    .range-table__range { position: relative; height: 20px; min-width: 200px; }
+    .range-table__range-track { position: absolute; top: 50%; left: 0; right: 0; height: 4px; background: var(--parchment); border: 1px solid var(--sepia); border-radius: var(--radius-full); transform: translateY(-50%); }
+    .range-table__range-bar { position: absolute; top: 50%; height: 8px; background: var(--signal); border-radius: var(--radius-full); transform: translateY(-50%); opacity: 0.35; }
+    .range-table__range-median { position: absolute; top: 50%; width: 12px; height: 12px; background: var(--signal); border-radius: var(--radius-full); border: 2px solid var(--white); transform: translate(-50%, -50%); box-shadow: var(--shadow-sm); }
+    .range-table__row-value { font-family: var(--font-system); font-weight: 600; font-size: var(--text-tag); color: var(--signal); text-align: right; letter-spacing: 0.5px; }
+    @media (max-width: 599px) { .range-table__range { min-width: 100px; } }
+    .preview-wrap { max-width: var(--max-width); margin: 0 auto; padding: var(--space-3xl) var(--content-padding); }
+  </style>
+</head>
+<body>
+  <div class="preview-wrap">
+    <div class="section-heading reveal">
+      <div class="section-heading__top-row">
+        <span class="section-heading__numeral">X</span>
+        <span class="section-heading__label">Compensatio</span>
+      </div>
+      <h2 class="section-heading__title">Intervalla Remunerationis</h2>
+    </div>
+    <div class="range-table">
+      <div class="range-table__tabs" id="rangeTableTabs">
+        <span class="range-table__tab range-table__tab--active" data-tab="all">Omnes</span>
+        <span class="range-table__tab" data-tab="junior">Iunior</span>
+        <span class="range-table__tab" data-tab="senior">Senior</span>
+      </div>
+      <table class="range-table__grid">
+        <thead class="range-table__head"><tr><th>Regio</th><th>Intervallum</th><th>Medianum</th></tr></thead>
+        <tbody class="range-table__body" id="rangeTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+  <script>
+    var RANGE_DATA = {
+      all: [
+        { label: 'Urbs Alpha', min: 12, max: 65, median: 28 },
+        { label: 'Urbs Beta', min: 10, max: 55, median: 24 },
+        { label: 'Urbs Gamma', min: 8, max: 48, median: 20 },
+        { label: 'Urbs Delta', min: 6, max: 38, median: 16 },
+      ],
+      junior: [
+        { label: 'Urbs Alpha', min: 8, max: 22, median: 14 },
+        { label: 'Urbs Beta', min: 6, max: 18, median: 11 },
+        { label: 'Urbs Gamma', min: 5, max: 15, median: 9 },
+      ],
+      senior: [
+        { label: 'Urbs Alpha', min: 35, max: 65, median: 48 },
+        { label: 'Urbs Beta', min: 28, max: 55, median: 40 },
+        { label: 'Urbs Gamma', min: 22, max: 48, median: 34 },
+      ],
+    };
+    var SCALE_MAX = 70;
+    function renderRange(filter) {
+      var tbody = document.getElementById('rangeTableBody');
+      var data = RANGE_DATA[filter] || RANGE_DATA.all;
+      tbody.innerHTML = '';
+      data.forEach(function (d) {
+        var minPct = (d.min / SCALE_MAX * 100).toFixed(1);
+        var maxPct = (d.max / SCALE_MAX * 100).toFixed(1);
+        var medPct = (d.median / SCALE_MAX * 100).toFixed(1);
+        var width = ((d.max - d.min) / SCALE_MAX * 100).toFixed(1);
+        var tr = document.createElement('tr');
+        tr.innerHTML =
+          '<td class="range-table__row-label">' + d.label + '</td>' +
+          '<td><div class="range-table__range">' +
+            '<div class="range-table__range-track"></div>' +
+            '<div class="range-table__range-bar" style="left:' + minPct + '%;width:' + width + '%"></div>' +
+            '<div class="range-table__range-median" style="left:' + medPct + '%"></div>' +
+          '</div></td>' +
+          '<td class="range-table__row-value">' + d.median + 'L</td>';
+        tbody.appendChild(tr);
+      });
+    }
+    document.getElementById('rangeTableTabs').addEventListener('click', function (e) {
+      var tab = e.target.closest('.range-table__tab');
+      if (!tab) return;
+      document.querySelectorAll('.range-table__tab').forEach(function (t) { t.classList.remove('range-table__tab--active'); });
+      tab.classList.add('range-table__tab--active');
+      renderRange(tab.getAttribute('data-tab'));
+    });
+    renderRange('all');
+    (function () {
+      var obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.reveal').forEach(function (el) { obs.observe(el); });
+    }());
+  </script>
+</body>
+</html>

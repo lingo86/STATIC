@@ -1,0 +1,14 @@
+## Specializations Within Mobile Development
+
+Three lanes. Clean split, but with a seniority story that flips the aggregate on its head.
+
+**Cross-Platform — 45.8%**
+The largest lane overall. React Native, Flutter, Kotlin Multiplatform, Xamarin/.NET MAUI. One codebase, both platforms. Dominates at entry level (58.1%) and mid level (49.4%) — companies hiring freshers for mobile strongly prefer cross-platform because it's cost-efficient. But the share inverts at the top: by staff level, cross-platform drops to 29.6%. Why? Senior mobile roles increasingly require deep platform-specific expertise that cross-platform abstractions can't provide. Cross-platform gets you in the door; native expertise is what the senior market values.
+
+**Android Native — 37.0%**
+Kotlin, Android SDK, Jetpack Compose, Room, Hilt. The larger of the two native lanes — reflecting Android's market share in India. Relatively stable from entry (32.3%) through senior (38.8%), then jumps to 44.4% at staff. The staff-level dominance tells you where the deep expertise premium lives. Android native skills become more valuable, not less, as you grow — because the hardest mobile problems (performance, OS-level integrations, complex state management) require native knowledge.
+
+**iOS Native — 17.1%**
+Swift, Objective-C, Xcode, SwiftUI, UIKit. The smallest lane, consistent with India's Android-heavy device market. Only 9.7% at entry — very few companies hire freshers specifically for iOS in India. But it climbs to 22.0% at senior and 25.9% at staff. The pattern mirrors Android: native expertise commands a premium at the top. iOS is a narrower market but with less competition for senior roles.
+
+**The takeaway:** The entry-level strategy and the senior-level reality point in opposite directions. Cross-platform (especially Flutter and React Native) is the easiest way into mobile development — nearly 6 in 10 entry-level roles. But the career ceiling is higher in native. The market is telling you: enter through cross-platform, build native skills alongside, and specialize as you grow. If you're choosing between Android and iOS native in India, Android has roughly double the market at every level — but iOS has less competition per role.

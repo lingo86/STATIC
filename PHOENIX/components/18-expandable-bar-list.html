@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>18 · Expandable Bar List</title>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="design-tokens.css">
+  <link rel="stylesheet" href="atoms.css">
+  <style>
+    .expand-bars { max-width: var(--mid-max); margin: 0 auto; }
+    .expand-bars__list { display: flex; flex-direction: column; gap: 0; }
+
+    .expand-bar { border-bottom: var(--border-thin); }
+    .expand-bar:last-child { border-bottom: none; }
+
+    .expand-bar__header { display: grid; grid-template-columns: 180px 1fr 48px 24px; align-items: center; gap: var(--space-md); padding: var(--space-md) 0; cursor: pointer; transition: background var(--ease-default); }
+    .expand-bar__header:hover { background: var(--signal-light); }
+
+    .expand-bar__label { font-family: var(--font-prose); font-weight: 400; font-size: var(--text-body-sm); color: var(--ink); }
+    .expand-bar__track { width: 100%; height: 8px; background: var(--parchment); border-radius: var(--radius-full); overflow: hidden; border: 1px solid var(--sepia); }
+    .expand-bar__fill { height: 100%; background: var(--signal); border-radius: var(--radius-full); transition: width 0.4s ease; }
+    .expand-bar__value { font-family: var(--font-system); font-weight: 600; font-size: var(--text-tag); color: var(--signal); text-align: right; letter-spacing: 0.5px; }
+    .expand-bar__chevron { font-family: var(--font-system); font-size: var(--text-caption); color: var(--ink-light); transition: transform var(--ease-default); user-select: none; text-align: center; }
+    .expand-bar--open .expand-bar__chevron { transform: rotate(180deg); }
+
+    .expand-bar__body { max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.35s ease; padding: 0 0 0 180px; }
+    .expand-bar--open .expand-bar__body { max-height: 300px; padding-top: var(--space-xs); padding-bottom: var(--space-md); }
+
+    .expand-bar__tags { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-left: var(--space-md); }
+    .expand-bar__desc { font-family: var(--font-prose); font-weight: 300; font-size: var(--text-caption); line-height: var(--leading-body); color: var(--ink-light); margin-left: var(--space-md); margin-bottom: var(--space-sm); }
+
+    @media (max-width: 899px) {
+      .expand-bar__header { grid-template-columns: 140px 1fr 40px 20px; }
+      .expand-bar__body { padding-left: 0; }
+      .expand-bar__desc, .expand-bar__tags { margin-left: 0; }
+    }
+    @media (max-width: 599px) {
+      .expand-bar__header { grid-template-columns: 100px 1fr 36px 18px; gap: var(--space-sm); }
+    }
+
+    .preview-wrap { max-width: var(--max-width); margin: 0 auto; padding: var(--space-3xl) var(--content-padding); }
+  </style>
+</head>
+<body>
+  <div class="preview-wrap">
+    <div class="subsection-heading reveal">
+      <div class="subsection-heading__top-row"><span class="subsection-heading__numeral">XI.1</span></div>
+      <h3 class="subsection-heading__title">Detailium Expandens</h3>
+      <p class="subsection-heading__desc">Preme singulam lineam ad videndum decompositionem in sub-elementa.</p>
+    </div>
+
+    <div class="expand-bars">
+      <div class="expand-bars__list" id="expandBarsList"></div>
+    </div>
+  </div>
+
+  <script>
+    var EXPAND_DATA = [
+      { label: 'Lorem Primum', pct: 84, desc: 'Praesent lacinia tortor nec magna varius at ultricies felis.', tags: ['Structura', 'Processus', 'Routatio'] },
+      { label: 'Ipsum Secundum', pct: 72, desc: 'Donec euismod velit vel libero pretium nec fermentum ipsum.', tags: ['Status', 'Effectus'] },
+      { label: 'Dolor Tertium', pct: 58, desc: 'Etiam convallis mauris id justo facilisis vel varius arcu.', tags: ['Pipeline', 'Aggregatio', 'Validatio'] },
+      { label: 'Amet Quartum', pct: 41, desc: 'Vestibulum ante ipsum primis faucibus orci luctus posuere.', tags: ['Modeli'] },
+      { label: 'Consectetur Quintum', pct: 29, desc: 'Curabitur porttitor ante vel eros bibendum tincidunt.', tags: ['Securitas', 'Retia'] },
+      { label: 'Adipiscing Sextum', pct: 18, desc: 'Suspendisse potenti cras dignissim eros at lorem molestie.', tags: ['Emergens'] },
+    ];
+
+    (function () {
+      var container = document.getElementById('expandBarsList');
+      EXPAND_DATA.forEach(function (d, i) {
+        var el = document.createElement('div');
+        el.className = 'expand-bar reveal';
+        el.innerHTML =
+          '<div class="expand-bar__header" data-idx="' + i + '">' +
+            '<span class="expand-bar__label">' + d.label + '</span>' +
+            '<div class="expand-bar__track"><div class="expand-bar__fill" style="width:' + d.pct + '%"></div></div>' +
+            '<span class="expand-bar__value">' + d.pct + '%</span>' +
+            '<span class="expand-bar__chevron">&#9662;</span>' +
+          '</div>' +
+          '<div class="expand-bar__body">' +
+            '<p class="expand-bar__desc">' + d.desc + '</p>' +
+            '<div class="expand-bar__tags">' + d.tags.map(function (t) { return '<span class="tag tag--outline">' + t + '</span>'; }).join('') + '</div>' +
+          '</div>';
+        container.appendChild(el);
+      });
+
+      container.addEventListener('click', function (e) {
+        var header = e.target.closest('.expand-bar__header');
+        if (!header) return;
+        header.parentElement.classList.toggle('expand-bar--open');
+      });
+    }());
+
+    (function () {
+      var obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+      }, { threshold: 0.1, rootMargin: '0px 0px -32px 0px' });
+      document.querySelectorAll('.reveal').forEach(function (el) { obs.observe(el); });
+    }());
+  </script>
+</body>
+</html>

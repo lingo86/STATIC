@@ -1,0 +1,25 @@
+## Auxiliary Skillsets — What Else They Want From You
+
+Domain-specific roles have an auxiliary profile that looks a lot like general backend/fullstack engineering — because that's what most of these roles fundamentally are.
+
+**DevOps / CI/CD — 57.1%**
+The top auxiliary (just barely). Git, CI/CD pipelines, monitoring. Standard software engineering hygiene. Steep seniority climb: 14.3% at entry to 75.0% at staff. Domain companies aren't different from other companies here — they expect the same DevOps maturity.
+
+**Enterprise Systems — 56.4%**
+ERP/CRM integration. Nearly as common as DevOps, and the most domain-characteristic auxiliary. More than half of postings expect you to work with enterprise platforms — integrating with SAP, Salesforce, or custom enterprise systems. High even at entry (47.6%) and grows to 59-61% at mid through staff. This reflects the reality that domain companies — especially in fintech, healthcare, and content — run on enterprise software stacks that you'll need to integrate with. It's not glamorous work, but it's constant.
+
+**Cloud & Containers — 42.0%**
+AWS, Azure, GCP, Docker, Kubernetes. About 4 in 10 postings. Low at entry (14.3%), skyrockets to 76.0% at staff. The curve is one of the steepest across any profile — domain companies give freshers a pass on cloud but expect total fluency at the top.
+
+**Frontend / UI — 27.1%**
+React, Angular, Vue. About 1 in 4 postings. These are the "fullstack-leaning" domain roles where you build the user-facing layer along with backend services. Relatively flat across seniority (20-28%), suggesting it's role-dependent rather than experience-dependent.
+
+**Messaging & Events — 15.7%**
+Kafka, event streaming. About 1 in 6 postings. Most common in fintech (real-time payment processing, event-driven architectures) and at senior/staff levels (21-31%). If you're in fintech, this is essential. In other domains, it's situational.
+
+**Mobile Development — 7.2%**
+Mobile apps, primarily in fintech/banking. Small and consistent (4-9%), peaking slightly at entry (9.5%). Reflects the occasional domain company that wants mobile alongside backend work — especially banking and payments apps.
+
+---
+
+**The pattern:** The auxiliary profile for domain-specific development is almost identical to what you'd see for general backend/fullstack engineering — DevOps, cloud, enterprise integration, some frontend. The one standout is enterprise systems at 56.4%, which is unusually high and reflects the integration-heavy nature of domain work. You're not just building greenfield services; you're connecting them to existing enterprise infrastructure. The messaging auxiliary is the domain-specific signal — when it appears, it's almost always in fintech or payments contexts.

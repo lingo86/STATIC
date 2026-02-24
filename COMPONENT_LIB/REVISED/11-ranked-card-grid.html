@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>11 · Ranked Card Grid</title>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="design-tokens.css">
+  <link rel="stylesheet" href="atoms.css">
+  <style>
+    /* ============================================
+       11 · RANKED CARD GRID
+       3-col grid of ranked cards.
+       Each card: large % stat, progress bar,
+       item list, optional "notable absences" section.
+       ============================================ */
+
+    .ranked-grid {
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .ranked-grid__cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: var(--space-xl);
+    }
+
+    /* --- Card --- */
+    .ranked-card {
+      background: var(--white);
+      border: var(--border-thin);
+      padding: var(--space-xl);
+      transition: box-shadow var(--ease-slow), border-color var(--ease-slow);
+    }
+
+    .ranked-card:hover { box-shadow: var(--shadow-hover); border-color: var(--signal); }
+
+    .ranked-card__header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: var(--space-xs);
+    }
+
+    .ranked-card__title {
+      font-family: var(--font-prose);
+      font-weight: 700;
+      font-size: var(--text-h4);
+      line-height: var(--leading-heading);
+      color: var(--ink);
+    }
+
+    .ranked-card__pct {
+      font-family: var(--font-prose);
+      font-weight: 700;
+      font-size: 1.8rem;
+      line-height: 1;
+      color: var(--signal);
+    }
+
+    /* --- Progress bar --- */
+    .ranked-card__bar {
+      width: 100%;
+      height: 6px;
+      background: var(--parchment);
+      border-radius: var(--radius-full);
+      margin-bottom: var(--space-lg);
+      overflow: hidden;
+    }
+
+    .ranked-card__bar-fill {
+      height: 100%;
+      background: var(--gradient-accent);
+      border-radius: var(--radius-full);
+      transition: width var(--ease-slow);
+    }
+
+    /* --- Item list --- */
+    .ranked-card__items {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-lg);
+    }
+
+    .ranked-card__item {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+      font-family: var(--font-prose);
+      font-weight: 300;
+      font-size: var(--text-body-sm);
+      color: var(--ink);
+    }
+
+    .ranked-card__item-bullet {
+      width: 6px;
+      height: 6px;
+      border-radius: var(--radius-full);
+      background: var(--signal);
+      flex-shrink: 0;
+      margin-top: 0.5em;
+    }
+
+    /* --- Notable absences --- */
+    .ranked-card__absences {
+      padding-top: var(--space-md);
+      border-top: var(--border-thin);
+    }
+
+    .ranked-card__absences-label {
+      font-family: var(--font-system);
+      font-weight: 600;
+      font-size: var(--text-overline);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--rust);
+      margin-bottom: var(--space-xs);
+    }
+
+    .ranked-card__absences-text {
+      font-family: var(--font-prose);
+      font-weight: 300;
+      font-size: var(--text-caption);
+      line-height: var(--leading-body);
+      color: var(--ink-light);
+    }
+
+
+    /* --- Responsive --- */
+    @media (max-width: 599px) {
+      .ranked-grid__cards { grid-template-columns: 1fr; }
+    }
+
+
+    /* --- Preview scaffold --- */
+    .preview-wrap {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: var(--space-3xl) var(--content-padding);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="preview-wrap">
+
+    <div class="section-heading reveal">
+      <div class="section-heading__top-row">
+        <span class="section-heading__numeral">VII</span>
+        <span class="section-heading__label">Classificatio</span>
+      </div>
+      <h2 class="section-heading__title">Praevalentia per Categoriam</h2>
+    </div>
+
+    <!-- ============================================================
+         RANKED CARD GRID — begin copy
+         ============================================================ -->
+    <div class="ranked-grid">
+      <div class="ranked-grid__cards">
+
+        <div class="ranked-card reveal">
+          <div class="ranked-card__header">
+            <h3 class="ranked-card__title">Categoria Alpha</h3>
+            <span class="ranked-card__pct">78%</span>
+          </div>
+          <div class="ranked-card__bar"><div class="ranked-card__bar-fill" style="width: 78%"></div></div>
+          <div class="ranked-card__items">
+            <div class="ranked-card__item">
+              <span class="ranked-card__item-bullet"></span>
+              <span>Lorem instrumentum primum ubique praesens</span>
+            </div>
+            <div class="ranked-card__item">
+              <span class="ranked-card__item-bullet"></span>
+              <span>Ipsum biblioteca secunda frequenter citata</span>
+            </div>
+            <div class="ranked-card__item">
+              <span class="ranked-card__item-bullet"></span>
+              <span>Dolor framework tertium emergens</span>
+            </div>
+          </div>
+          <div class="ranked-card__absences">
+            <p class="ranked-card__absences-label">Absentia Notabilis</p>
+            <p class="ranked-card__absences-text">Amet quartum et consectetur quintum rarissime apparent in hac categoria, quamquam in aliis frequenter citentur.</p>
+          </div>
+        </div>
+
+        <div class="ranked-card reveal">
+          <div class="ranked-card__header">
+            <h3 class="ranked-card__title">Categoria Beta</h3>
+            <span class="ranked-card__pct">52%</span>
+          </div>
+          <div class="ranked-card__bar"><div class="ranked-card__bar-fill" style="width: 52%"></div></div>
+          <div class="ranked-card__items">
+            <div class="ranked-card__item">
+              <span class="ranked-card__item-bullet"></span>
+              <span>Adipiscing sextum fundamentale</span>
+            </div>
+            <div class="ranked-card__item">
+              <span class="ranked-card__item-bullet"></span>
+              <span>Elit septimum auxiliare</span>
+            </div>
+          </div>
+          <div class="ranked-card__absences">
+            <p class="ranked-card__absences-label">Absentia Notabilis</p>
+            <p class="ranked-card__absences-text">Fusce octavum omnino deest ex analysi datarum.</p>
+          </div>
+        </div>
+
+        <div class="ranked-card reveal">
+          <div class="ranked-card__header">
+            <h3 class="ranked-card__title">Categoria Gamma</h3>
+            <span class="ranked-card__pct">34%</span>
+          </div>
+          <div class="ranked-card__bar"><div class="ranked-card__bar-fill" style="width: 34%"></div></div>
+          <div class="ranked-card__items">
+            <div class="ranked-card__item">
+              <span class="ranked-card__item-bullet"></span>
+              <span>Bibendum nonum specialisatum</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <!-- ============================================================
+         RANKED CARD GRID — end copy
+         ============================================================ -->
+
+  </div>
+
+  <script>
+    (function () {
+      var obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+      }, { threshold: 0.1, rootMargin: '0px 0px -32px 0px' });
+      document.querySelectorAll('.reveal').forEach(function (el) { obs.observe(el); });
+    }());
+  </script>
+
+</body>
+</html>

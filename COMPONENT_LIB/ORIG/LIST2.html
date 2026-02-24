@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LIST2</title>
+  <link rel="stylesheet" href="profiles/components/design-tokens.css">
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* Entry Strategy Section */
+    .entry-strategy {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: var(--space-2xl) var(--space-xl);
+    }
+
+    .entry-strategy__label {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: var(--text-label);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--color-accent-teal);
+      line-height: 18.72px;
+      margin-bottom: var(--space-sm);
+    }
+
+    .entry-strategy__heading {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: var(--text-h2);
+      line-height: 1.2;
+      color: var(--color-text-primary);
+      margin-bottom: var(--space-sm);
+    }
+
+    .entry-strategy__subtitle {
+      font-family: var(--font-heading);
+      font-weight: 300;
+      font-size: var(--text-body);
+      line-height: 1.85;
+      color: var(--color-text-secondary);
+      margin-bottom: var(--space-xl);
+    }
+
+    /* Strategy Items */
+    .strategy-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .strategy-item {
+      display: flex;
+      gap: var(--space-md);
+      align-items: flex-start;
+    }
+
+    .strategy-item__number {
+      flex-shrink: 0;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--color-accent-teal), var(--color-olive));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: var(--text-h5);
+      color: #ffffff;
+      line-height: 1;
+    }
+
+    .strategy-item__content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .strategy-item__title {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: var(--text-h4);
+      line-height: 1.4;
+      color: var(--color-text-primary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .strategy-item__description {
+      font-family: var(--font-heading);
+      font-weight: 300;
+      font-size: var(--text-body-sm);
+      line-height: 1.8;
+      color: var(--color-text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .strategy-item__tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 5.6px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(26, 107, 107, 0.08);
+      border: 0.8px solid rgba(26, 107, 107, 0.15);
+      font-family: var(--font-mono);
+      font-weight: 500;
+      font-size: 11.52px;
+      color: var(--color-accent-teal);
+      line-height: 1.6;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .entry-strategy {
+        padding: var(--space-xl) var(--space-md);
+      }
+
+      .entry-strategy__heading {
+        font-size: 32px;
+      }
+
+      .strategy-item {
+        flex-direction: column;
+        gap: var(--space-sm);
+      }
+
+      .strategy-item__tag {
+        white-space: normal;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .entry-strategy {
+        padding: var(--space-lg) var(--space-sm);
+      }
+
+      .entry-strategy__heading {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="entry-strategy" aria-labelledby="entry-strategy-heading">
+    <p class="entry-strategy__label">Species: Entry Strategy</p>
+    <h2 id="entry-strategy-heading" class="entry-strategy__heading">Breaking In</h2>
+    <p class="entry-strategy__subtitle">
+      Fresher and early-career strategy &mdash; seven data-backed approaches to enter MAANG.
+    </p>
+
+    <div class="strategy-list">
+
+      <!-- I. MAANG Is a Mid-Level Play -->
+      <article class="strategy-item">
+        <div class="strategy-item__number" aria-hidden="true">I</div>
+        <div class="strategy-item__content">
+          <h3 class="strategy-item__title">MAANG Is a Mid-Level Play</h3>
+          <p class="strategy-item__description">
+            ~70% of all hiring is at mid-level. Entry-level is ~3%, and those slots are dominated
+            by campus hires from top-tier institutions. If you're from a tier 2/3 college, the
+            realistic strategy is: build 2&ndash;4 years of strong experience elsewhere, then target
+            MAANG at mid-level where the volume actually is. This is not a consolation path &mdash;
+            it's literally how most MAANG engineers got in.
+          </p>
+          <span class="strategy-item__tag">Build 2&ndash;4 years elsewhere, enter at mid-level</span>
+        </div>
+      </article>
+
+      <!-- II. DevOps Is the Underrated Entry Vector -->
+      <article class="strategy-item">
+        <div class="strategy-item__number" aria-hidden="true">II</div>
+        <div class="strategy-item__content">
+          <h3 class="strategy-item__title">DevOps Is the Underrated Entry Vector</h3>
+          <p class="strategy-item__description">
+            At junior level, DevOps is the single largest MAANG role at ~21% &mdash; bigger than
+            backend. It's also the role with the steepest growth to staff level (~28%). If you build
+            strong Linux, cloud (AWS/GCP), Kubernetes, and CI/CD skills in your first 2&ndash;3
+            years at another company, you'll be targeting the fattest part of MAANG's junior and
+            mid-level hiring.
+          </p>
+          <span class="strategy-item__tag">Linux, AWS/GCP, Kubernetes, CI/CD</span>
+        </div>
+      </article>
+
+      <!-- III. Systems & Embedded Is the Deep Career Track -->
+      <article class="strategy-item">
+        <div class="strategy-item__number" aria-hidden="true">III</div>
+        <div class="strategy-item__content">
+          <h3 class="strategy-item__title">Systems &amp; Embedded Is the Deep Career Track</h3>
+          <p class="strategy-item__description">
+            It grows from ~3% at entry to ~21% at senior &mdash; the single largest senior role. If
+            you have an ECE, EEE, or instrumentation background, this is the one company class where
+            that background converts directly into a long, well-compensated career. The work is chip
+            design, firmware, networking infrastructure, and OS-level engineering.
+          </p>
+          <span class="strategy-item__tag">ECE/EEE backgrounds: this is your career track</span>
+        </div>
+      </article>
+
+      <!-- IV. Avoid Fullstack, QA, Enterprise, Frontend -->
+      <article class="strategy-item">
+        <div class="strategy-item__number" aria-hidden="true">IV</div>
+        <div class="strategy-item__content">
+          <h3 class="strategy-item__title">Avoid Fullstack, QA, Enterprise, Frontend</h3>
+          <p class="strategy-item__description">
+            Combined, these four profiles account for under 12% of MAANG roles. The market inside
+            MAANG is backend, systems, AI, and DevOps. If your strength is fullstack or QA, you'll
+            find far more opportunities and a better fit at soonicorns, established SMEs, or Indian
+            product companies.
+          </p>
+          <span class="strategy-item__tag">Under 12% combined</span>
+        </div>
+      </article>
+
+      <!-- V. AI/LLM Is Real but Not an Entry Path -->
+      <article class="strategy-item">
+        <div class="strategy-item__number" aria-hidden="true">V</div>
+        <div class="strategy-item__content">
+          <h3 class="strategy-item__title">AI/LLM Is Real but Not an Entry Path</h3>
+          <p class="strategy-item__description">
+            At ~13% of all roles and ~21% at staff, AI is deeply embedded in MAANG &mdash; but it
+            requires maturity. At junior level, AI/LLM is only ~12% and demands strong fundamentals
+            in systems programming and distributed computing alongside ML knowledge. Build your
+            backend and systems foundation first.
+          </p>
+          <span class="strategy-item__tag">Build systems foundation first, AI roles wait at mid and staff</span>
+        </div>
+      </article>
+
+      <!-- VI. Target Bangalore or Hyderabad -->
+      <article class="strategy-item">
+        <div class="strategy-item__number" aria-hidden="true">VI</div>
+        <div class="strategy-item__content">
+          <h3 class="strategy-item__title">Target Bangalore or Hyderabad</h3>
+          <p class="strategy-item__description">
+            Together they hold ~85% of all MAANG postings. Bangalore has the volume edge and the
+            highest median; Hyderabad has a larger-than-expected share (~32%) with comparable
+            compensation. Chennai, Pune, and Delhi NCR have MAANG offices but the hiring volume is
+            too thin to build a strategy around.
+          </p>
+          <span class="strategy-item__tag">85% of all postings in two cities</span>
+        </div>
+      </article>
+
+      <!-- VII. Calibrate Compensation Expectations -->
+      <article class="strategy-item">
+        <div class="strategy-item__number" aria-hidden="true">VII</div>
+        <div class="strategy-item__content">
+          <h3 class="strategy-item__title">Calibrate Compensation Expectations</h3>
+          <p class="strategy-item__description">
+            MAANG Bangalore median (~&#x20B9;65L) is blended across 70% mid-level roles. A junior
+            hire should expect &#x20B9;25&ndash;40L, which is still excellent but not the
+            &#x20B9;65L headline number. The premium compounds at mid and senior levels &mdash;
+            which is another reason to focus on getting in at mid rather than obsessing over the
+            entry-level door.
+          </p>
+          <span class="strategy-item__tag">Junior: &#x20B9;25&ndash;40L &middot; Mid+: where the premium compounds</span>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+</body>
+</html>

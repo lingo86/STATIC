@@ -1,0 +1,17 @@
+## Specializations Within Generalist / Software Engineer
+
+"Specializations" is a generous word here. These are leanings — faint signals in otherwise unspecialized postings. Four variants, none of which constitute a real technology commitment.
+
+**Process & Knowledge-Centric — 45.7%**
+The largest variant, and the most genuinely "generalist." SDLC, system design, debugging, testing methodology — no specific tech stack at all, pure process and methodology focus. These postings are about engineering discipline, not tool expertise. Dominant at every seniority level (35-48%). At entry level it's 34.9%, meaning about a third of entry-level generalist roles care about how you think about software, not what you code in.
+
+**App-Development-Leaning — 21.5%**
+Some .NET, Java, React, or Angular signal — but too shallow for the posting to qualify as Backend, Frontend, or Fullstack. Think "knows Java" rather than "Java/Spring ecosystem engineer." Highest at entry (33.3%) and senior (26.5%). These roles will likely become more specific once you're on the job — the posting is vague, but the actual work will lean toward a real stack.
+
+**Infrastructure-Leaning — 19.0%**
+Some cloud, systems, database, or networking signal — but not enough to qualify as DevOps or Backend. Peaks at mid level (22.3%). Similar to app-development-leaning: the posting hints at infrastructure work but doesn't commit. You might end up doing DevOps-adjacent work, DBA work, or cloud ops.
+
+**Mobile-Leaning — 10.8%**
+Generic mobile mentions without platform depth. The interesting part: this variant has distinctive NLP and accessibility testing signals, suggesting it often appears in companies building consumer products with mobile and voice interfaces. Peaks at junior (14.7%) and staff (15.2%).
+
+**The takeaway:** These aren't real specializations — they're shadows of specializations. The profile is defined by what it *lacks* (stack commitment) more than what it *has*. If you land in a generalist role, pay close attention to what you actually work on in the first 6 months. That's your real specialization forming, regardless of what the job title says. Push to get assigned to a specific stack or team rather than floating across projects — that's how generalist turns into a real career trajectory.

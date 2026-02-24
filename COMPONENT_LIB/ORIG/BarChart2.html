@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BarChart2</title>
+  <link rel="stylesheet" href="profiles/components/design-tokens.css">
+  <style>
+    /* ============================================
+       BARCHART2 COMPONENT
+       Three-column horizontal bar chart:
+       Label | Gradient Bar | Description + Tags
+       Source: Figma node 13:233
+       ============================================ */
+
+    .barchart2 *,
+    .barchart2 *::before,
+    .barchart2 *::after {
+      box-sizing: border-box;
+    }
+
+    .barchart2 {
+      display: flex;
+      flex-direction: column;
+      gap: 9.6px;
+      align-items: center;
+      width: 100%;
+    }
+
+    /* --- Row --- */
+    .barchart2__row {
+      display: flex;
+      align-items: flex-start;
+      width: 100%;
+      gap: 24px;
+    }
+
+    /* --- Label Column --- */
+    .barchart2__label {
+      width: 90px;
+      flex-shrink: 0;
+      font-family: var(--font-mono);
+      font-weight: 500;
+      font-size: 11.2px;
+      line-height: 20.16px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--color-text-secondary);
+      text-align: right;
+      padding-top: 10px;
+    }
+
+    /* --- Bar Column --- */
+    .barchart2__bar-col {
+      width: 262px;
+      flex-shrink: 0;
+      padding-top: 3px;
+    }
+
+    /* Bar track */
+    .barchart2__track {
+      width: 100%;
+      height: 42px;
+      background: rgba(26, 107, 107, 0.08);
+      border: 0.8px solid rgba(26, 107, 107, 0.12);
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Gradient fill */
+    .barchart2__fill {
+      height: 100%;
+      background: linear-gradient(to right, #1a6b6b, #4a6741);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 16px;
+      transition: width 0.5s ease;
+      position: relative;
+    }
+
+    /* Percentage — inside the bar (white, bold) */
+    .barchart2__pct-inside {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 17.6px;
+      line-height: 31.68px;
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    /* Percentage — outside the bar (teal, bold) — for small bars */
+    .barchart2__pct-outside {
+      position: absolute;
+      left: calc(100% + 8px);
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 17.6px;
+      line-height: 31.68px;
+      color: var(--color-accent-teal);
+      white-space: nowrap;
+    }
+
+    /* Show/hide via data attribute set by JS */
+    .barchart2__row[data-label-pos="inside"] .barchart2__pct-outside {
+      display: none;
+    }
+    .barchart2__row[data-label-pos="outside"] .barchart2__pct-inside {
+      display: none;
+    }
+
+    /* --- Description Column --- */
+    .barchart2__info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .barchart2__desc {
+      font-family: var(--font-heading);
+      font-weight: 300;
+      font-size: 14.08px;
+      line-height: 21.12px;
+      color: var(--color-text-secondary);
+      margin: 0 0 8px;
+    }
+
+    /* --- Breakdown Tags --- */
+    .barchart2__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5.6px;
+    }
+
+    .barchart2__tag {
+      background: rgba(26, 107, 107, 0.08);
+      border: 0.8px solid rgba(26, 107, 107, 0.15);
+      padding: 2.2px 8px;
+      font-family: var(--font-mono);
+      font-weight: 400;
+      font-size: 9.92px;
+      line-height: 14.88px;
+      color: var(--color-accent-teal);
+      white-space: nowrap;
+    }
+
+    /* --- Responsive --- */
+    @media (max-width: 899px) {
+      .barchart2__row {
+        gap: 16px;
+      }
+      .barchart2__label {
+        width: 70px;
+        font-size: 10px;
+        letter-spacing: 1px;
+      }
+      .barchart2__bar-col {
+        width: 200px;
+      }
+    }
+
+    @media (max-width: 599px) {
+      .barchart2__row {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .barchart2__label {
+        width: 100%;
+        text-align: left;
+        padding-top: 0;
+      }
+      .barchart2__bar-col {
+        width: 100%;
+      }
+      .barchart2__info {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .barchart2__fill {
+        transition: none;
+      }
+    }
+
+
+    /* ============================================
+       PREVIEW SCAFFOLD
+       ============================================ */
+    .preview-body {
+      font-family: var(--font-heading);
+      background: var(--color-bg);
+      color: var(--color-text-primary);
+      margin: 0;
+    }
+
+    .preview-content {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--content-padding);
+    }
+
+    .preview-label {
+      font-family: var(--font-mono);
+      font-size: var(--text-label);
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--color-accent-teal);
+      margin-bottom: var(--space-sm);
+    }
+
+    .preview-heading {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: var(--text-h3);
+      color: var(--color-text-primary);
+      margin-bottom: var(--space-lg);
+    }
+  </style>
+</head>
+<body class="preview-body">
+
+  <main class="preview-content" aria-label="Component preview">
+    <p class="preview-label">Design System · Component</p>
+    <h1 class="preview-heading">BarChart2 — Annotated Horizontal Bars</h1>
+
+    <!--
+      ============================================================
+      BARCHART2 COMPONENT — begin copy from here
+      ============================================================
+      Source: Figma node 13:233
+
+      Usage:
+      1. Edit BARCHART2_DATA in the <script> to supply rows.
+      2. Each row: label, percent, description, and optional
+         breakdown tags.
+      3. Bars render with a teal→olive gradient fill proportional
+         to the percentage. Small bars show % outside; large bars
+         show it inside.
+      ============================================================
+    -->
+    <div class="barchart2" id="barchart2" data-node-id="13:233"></div>
+    <!-- ============================================================
+      BARCHART2 COMPONENT — end copy
+      ============================================================ -->
+
+  </main>
+
+  <script>
+    /* ===========================================================
+       BARCHART2 — DATA + RENDERER
+       ===========================================================
+       Edit BARCHART2_DATA to repurpose the component.
+
+       Structure:
+         rows — ordered list of row objects, each with:
+           label       — left-side label (uppercase mono)
+           percent     — numeric value (0–100)
+           description — right-side body text
+           tags        — [ "Label XX%" ] breakdown tag strings
+       =========================================================== */
+    var BARCHART2_DATA = {
+      rows: [
+        {
+          label: 'Gradus I',
+          percent: 3,
+          description: 'Fragmentum tenue. Plerumque Alpha (~63%) cum aliquo Beta (~19%). Extrema contentio.',
+          tags: ['Alpha 63%', 'Beta 19%']
+        },
+        {
+          label: 'Gradus II',
+          percent: 10,
+          description: 'Fenestra realis ingressus. Gamma et Delta sunt duo munera summa.',
+          tags: ['Gamma 21%', 'Delta 17%', 'Alpha 12%', 'Beta 12%']
+        },
+        {
+          label: 'Gradus III',
+          percent: 70,
+          description: 'Septem ex decem muneribus. Haec est machina conductionis primaria.',
+          tags: []
+        },
+        {
+          label: 'Gradus IV',
+          percent: 13,
+          description: 'Selectivum. Delta munus dominans fit hoc gradu.',
+          tags: ['Delta 21%', 'Gamma 17%']
+        },
+        {
+          label: 'Gradus V',
+          percent: 5,
+          description: 'Rarum. Gamma et Beta hoc gradu dominantur.',
+          tags: ['Gamma 28%', 'Beta 21%']
+        }
+      ]
+    };
+
+    /* Threshold: bars at or above this % show value inside */
+    var INSIDE_THRESHOLD = 15;
+
+    /* --- Renderer ------------------------------------------------ */
+    (function () {
+      var root = document.getElementById('barchart2');
+      var rows = BARCHART2_DATA.rows;
+
+      rows.forEach(function (rowData) {
+        var row = document.createElement('div');
+        row.className = 'barchart2__row';
+        var pos = rowData.percent >= INSIDE_THRESHOLD ? 'inside' : 'outside';
+        row.setAttribute('data-label-pos', pos);
+
+        /* Label */
+        var label = document.createElement('div');
+        label.className = 'barchart2__label';
+        label.textContent = rowData.label;
+
+        /* Bar column */
+        var barCol = document.createElement('div');
+        barCol.className = 'barchart2__bar-col';
+
+        var track = document.createElement('div');
+        track.className = 'barchart2__track';
+
+        var fill = document.createElement('div');
+        fill.className = 'barchart2__fill';
+        /* Clamp width: ensure at least a sliver for non-zero values */
+        var widthPct = rowData.percent > 0 ? Math.max(rowData.percent, 4) : 0;
+        fill.style.width = widthPct + '%';
+
+        var pctInside = document.createElement('span');
+        pctInside.className = 'barchart2__pct-inside';
+        pctInside.textContent = rowData.percent + '%';
+
+        var pctOutside = document.createElement('span');
+        pctOutside.className = 'barchart2__pct-outside';
+        pctOutside.textContent = rowData.percent + '%';
+
+        fill.appendChild(pctInside);
+        fill.appendChild(pctOutside);
+        track.appendChild(fill);
+        barCol.appendChild(track);
+
+        /* Info column */
+        var info = document.createElement('div');
+        info.className = 'barchart2__info';
+
+        var desc = document.createElement('p');
+        desc.className = 'barchart2__desc';
+        desc.textContent = rowData.description;
+        info.appendChild(desc);
+
+        if (rowData.tags && rowData.tags.length > 0) {
+          var tagsWrap = document.createElement('div');
+          tagsWrap.className = 'barchart2__tags';
+
+          rowData.tags.forEach(function (tagText) {
+            var tag = document.createElement('span');
+            tag.className = 'barchart2__tag';
+            tag.textContent = tagText;
+            tagsWrap.appendChild(tag);
+          });
+
+          info.appendChild(tagsWrap);
+        }
+
+        row.appendChild(label);
+        row.appendChild(barCol);
+        row.appendChild(info);
+        root.appendChild(row);
+      });
+    }());
+  </script>
+
+</body>
+</html>

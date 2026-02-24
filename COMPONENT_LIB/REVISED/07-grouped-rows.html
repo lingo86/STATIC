@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>07 · Grouped Rows</title>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="design-tokens.css">
+  <link rel="stylesheet" href="atoms.css">
+  <style>
+    /* ============================================
+       07 · GROUPED ROWS
+       Groups with bordered item rows.
+       Each row: title + percentage + tags.
+       Simple two-level hierarchy.
+       ============================================ */
+
+    .grouped-rows {
+      max-width: var(--mid-max);
+      margin: 0 auto;
+    }
+
+    /* --- Group --- */
+    .grouped-rows__group {
+      margin-bottom: var(--space-2xl);
+    }
+
+    .grouped-rows__group-header {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: 2px solid var(--sepia);
+      margin-bottom: var(--space-lg);
+    }
+
+    .grouped-rows__group-title {
+      font-family: var(--font-prose);
+      font-weight: 700;
+      font-size: var(--text-h4);
+      color: var(--ink);
+    }
+
+    .grouped-rows__group-count {
+      font-family: var(--font-system);
+      font-weight: 400;
+      font-size: var(--text-tag);
+      color: var(--ink-light);
+      letter-spacing: 0.5px;
+    }
+
+    /* --- Item rows --- */
+    .grouped-rows__items {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .grouped-rows__row {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      align-items: center;
+      gap: var(--space-lg);
+      padding: var(--space-sm) 0;
+      border-bottom: var(--border-thin);
+    }
+
+    .grouped-rows__row:last-child {
+      border-bottom: none;
+    }
+
+    .grouped-rows__row-title {
+      font-family: var(--font-prose);
+      font-weight: 400;
+      font-size: var(--text-body);
+      color: var(--ink);
+    }
+
+    .grouped-rows__row-pct {
+      font-family: var(--font-system);
+      font-weight: 600;
+      font-size: var(--text-tag);
+      color: var(--signal);
+      letter-spacing: 0.5px;
+      min-width: 3rem;
+      text-align: right;
+    }
+
+    .grouped-rows__row-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2xs);
+      justify-content: flex-end;
+    }
+
+
+    /* --- Responsive --- */
+    @media (max-width: 599px) {
+      .grouped-rows__row {
+        grid-template-columns: 1fr auto;
+        gap: var(--space-sm);
+      }
+      .grouped-rows__row-tags { display: none; }
+    }
+
+
+    /* --- Preview scaffold --- */
+    .preview-wrap {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: var(--space-3xl) var(--content-padding);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="preview-wrap">
+
+    <div class="section-heading reveal">
+      <div class="section-heading__top-row">
+        <span class="section-heading__numeral">IV</span>
+        <span class="section-heading__label">Taxonomia</span>
+      </div>
+      <h2 class="section-heading__title">Distributio Competentiarum</h2>
+    </div>
+
+    <!-- ============================================================
+         GROUPED ROWS — begin copy
+         ============================================================ -->
+    <div class="grouped-rows">
+
+      <div class="grouped-rows__group reveal">
+        <div class="grouped-rows__group-header">
+          <h3 class="grouped-rows__group-title">Lingua Programmandi</h3>
+          <span class="grouped-rows__group-count">4 elementa</span>
+        </div>
+        <div class="grouped-rows__items">
+          <div class="grouped-rows__row">
+            <span class="grouped-rows__row-title">Lorem Framework Alpha</span>
+            <span class="grouped-rows__row-pct">72%</span>
+            <div class="grouped-rows__row-tags">
+              <span class="tag tag--signal">Primarius</span>
+            </div>
+          </div>
+          <div class="grouped-rows__row">
+            <span class="grouped-rows__row-title">Ipsum Biblioteca Beta</span>
+            <span class="grouped-rows__row-pct">58%</span>
+            <div class="grouped-rows__row-tags">
+              <span class="tag tag--outline">Secundarius</span>
+            </div>
+          </div>
+          <div class="grouped-rows__row">
+            <span class="grouped-rows__row-title">Dolor Instrumentum Gamma</span>
+            <span class="grouped-rows__row-pct">34%</span>
+            <div class="grouped-rows__row-tags">
+              <span class="tag tag--outline">Emergens</span>
+            </div>
+          </div>
+          <div class="grouped-rows__row">
+            <span class="grouped-rows__row-title">Amet Utilitas Delta</span>
+            <span class="grouped-rows__row-pct">12%</span>
+            <div class="grouped-rows__row-tags">
+              <span class="tag tag--rust">Rarum</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grouped-rows__group reveal">
+        <div class="grouped-rows__group-header">
+          <h3 class="grouped-rows__group-title">Infrastructura</h3>
+          <span class="grouped-rows__group-count">3 elementa</span>
+        </div>
+        <div class="grouped-rows__items">
+          <div class="grouped-rows__row">
+            <span class="grouped-rows__row-title">Consectetur Servitium Epsilon</span>
+            <span class="grouped-rows__row-pct">61%</span>
+            <div class="grouped-rows__row-tags">
+              <span class="tag tag--signal">Primarius</span>
+            </div>
+          </div>
+          <div class="grouped-rows__row">
+            <span class="grouped-rows__row-title">Adipiscing Nubem Zeta</span>
+            <span class="grouped-rows__row-pct">45%</span>
+            <div class="grouped-rows__row-tags">
+              <span class="tag tag--outline">Secundarius</span>
+            </div>
+          </div>
+          <div class="grouped-rows__row">
+            <span class="grouped-rows__row-title">Elit Containerum Eta</span>
+            <span class="grouped-rows__row-pct">28%</span>
+            <div class="grouped-rows__row-tags">
+              <span class="tag tag--outline">Emergens</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <!-- ============================================================
+         GROUPED ROWS — end copy
+         ============================================================ -->
+
+  </div>
+
+  <script>
+    (function () {
+      var obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+      }, { threshold: 0.1, rootMargin: '0px 0px -32px 0px' });
+      document.querySelectorAll('.reveal').forEach(function (el) { obs.observe(el); });
+    }());
+  </script>
+
+</body>
+</html>

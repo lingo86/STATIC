@@ -1,0 +1,31 @@
+## Auxiliary Skillsets — What Else They Want From You
+
+Backend roles carry heavy cross-functional expectations. The top three auxiliaries each appear in more than half of all postings — the market expects backend devs to operate well beyond just writing application code.
+
+**Cloud & Containers — 67.5%**
+The most common auxiliary. AWS, Azure, GCP, Docker, Kubernetes, Terraform. Two-thirds of backend postings expect you to know where and how your code runs in production. The seniority curve is steep: 30.6% at entry, 75.2% at senior, 76.7% at staff. As a fresher, you can get away without deep cloud knowledge. By mid-level, it's majority-expected.
+
+**API Design & Integration — 62.6%**
+REST, GraphQL, gRPC, API gateways, Swagger/OpenAPI. Backend development *is* API development in most contexts, so this being at 62.6% means the remaining ~37% simply don't list it explicitly — not that they don't care. Already 45.9% at entry level and 65-66% from junior onward. If you're a backend dev, API design isn't an auxiliary skill — it's the job. It shows up here because it's a distinct, measurable competency.
+
+**DevOps / CI/CD — 54.3%**
+Jenkins, GitHub Actions, Prometheus, Grafana. More than half of postings expect you to participate in build, deploy, and monitoring workflows. This is the "you ship it, you own it" expectation — backend devs are increasingly responsible for the operational health of their services, not just writing them. Climbs from 14.1% at entry to 63.1% at staff.
+
+**Messaging & Event-Driven — 35.9%**
+Kafka, RabbitMQ, SQS. About a third of backend roles involve asynchronous, event-driven architectures. This is where microservices talk to each other without direct API calls — order events, notification pipelines, data streaming. Low at entry (11.8%), but hits 53.7% at staff level. This is a clear seniority-gated skill: the market doesn't expect freshers to design event-driven systems, but senior/staff engineers are expected to own them.
+
+**Auth & Security — 25.3%**
+OAuth, JWT, SSO, encryption. One in four postings explicitly calls this out. Authentication and authorization are core backend concerns, but most roles bundle them into general expectations rather than listing them separately. Where it *is* called out, it tends to be in fintech, enterprise, or security-sensitive domains. Grows steadily from 7.1% at entry to 33.3% at staff.
+
+**Frontend Overlap — 19.6%**
+React, Angular, Vue. About 1 in 5 backend postings expect some frontend capability. These are the "backend-heavy fullstack" roles — you own the server side but occasionally touch the UI layer. Relatively flat across seniority (13-27%), suggesting this is company-dependent rather than experience-dependent.
+
+**AI / LLM Integration — 13.0%**
+A newer auxiliary. 13% of backend postings now expect some familiarity with integrating LLM capabilities — embedding AI features into backend services. Still small, but growing. Even at entry level it's 4.7%, and it's consistent across seniority rather than concentrated at the top.
+
+**Big Data — 9.1%**
+Spark, Hadoop. The smallest auxiliary. Shows up mostly in data-heavy companies where backend services feed into or consume from big data pipelines. Peaks at staff level (19.8%), nearly invisible at entry (3.5%). A niche crossover, not a mainstream expectation.
+
+---
+
+**The pattern:** Cloud, APIs, and DevOps are the backend trifecta — expect all three by mid-career. Messaging and security grow into serious expectations at senior/staff level. Frontend overlap is a company-by-company thing. AI integration is the new entrant — small today, likely bigger tomorrow.

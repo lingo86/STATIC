@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LIST3</title>
+  <link rel="stylesheet" href="profiles/components/design-tokens.css">
+  <style>
+    /* ============================================
+       AUXILIARY TECHNOLOGIES COMPONENT
+       Section: Capability Expansion
+       ============================================ */
+
+    .aux-section {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: var(--space-2xl) 60px;
+    }
+
+    /* ---- Section Header ---- */
+    .aux-section__label {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: var(--text-label);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--color-accent-teal);
+      margin-bottom: 20px;
+    }
+
+    .aux-section__heading {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: var(--text-h2);
+      line-height: 1.2;
+      color: var(--color-text-primary);
+      margin-bottom: 24px;
+      max-width: 720px;
+    }
+
+    .aux-section__description {
+      font-family: var(--font-heading);
+      font-weight: 300;
+      font-size: var(--text-body);
+      line-height: 1.85;
+      color: var(--color-text-secondary);
+      max-width: 820px;
+      margin-bottom: var(--space-2xl);
+    }
+
+    /* ---- Divider ---- */
+    .aux-divider {
+      width: 100px;
+      height: 1px;
+      background: var(--color-border);
+      margin-bottom: var(--space-2xl);
+    }
+
+    /* ---- Sub-sections ---- */
+    .aux-subsection {
+      margin-bottom: var(--space-xl);
+    }
+
+    .aux-subsection__header {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--border-thin);
+    }
+
+    .aux-subsection__title {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: var(--text-h4);
+      color: var(--color-text-primary);
+    }
+
+    .aux-subsection__pct {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: var(--text-label);
+      color: var(--color-accent-teal);
+      letter-spacing: 1px;
+    }
+
+    /* ---- Bordered Rows Stack ---- */
+    .aux-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .aux-row {
+      background: var(--color-bg-white);
+      border-left: 2.4px solid var(--color-terra-cotta);
+      padding: 19.2px 22px;
+    }
+
+    .aux-row__header {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .aux-row__title {
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--color-text-primary);
+    }
+
+    .aux-row__pct {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 11.2px;
+      color: var(--color-terra-cotta);
+      letter-spacing: 0.5px;
+    }
+
+    .aux-row__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .aux-row__tags .tag {
+      font-size: 10px;
+      padding: 4px 10px;
+    }
+
+    /* ---- Responsive ---- */
+    @media (max-width: 1024px) {
+      .aux-section {
+        padding: var(--space-xl) 40px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .aux-section {
+        padding: var(--space-lg) 24px;
+      }
+
+      .aux-section__heading {
+        font-size: 30px;
+      }
+
+      .aux-subsection__header {
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================================================
+       AUXILIARY TECHNOLOGIES SECTION
+       ================================================ -->
+  <section class="aux-section" aria-labelledby="aux-heading">
+
+    <p class="aux-section__label">Auxiliary Technologies — Capability Expansion</p>
+
+    <h2 class="aux-section__heading" id="aux-heading">
+      Skills That Multiply Your Value
+    </h2>
+
+    <p class="aux-section__description">
+      Frontend development rarely stops at the browser. Employers increasingly value engineers who can navigate adjacent terrain — a backend route, a cloud pipeline, a mobile screen, or a deployment script. These auxiliary skills are not primary requirements, but their presence elevates a candidate from specialist to collaborator. Across the dataset, backend exposure, cloud and DevOps fluency, styling ecosystem knowledge, and mobile awareness each appear in a meaningful share of postings, signalling that breadth — even shallow breadth — is a differentiator in a crowded market.
+    </p>
+
+    <div class="aux-divider" aria-hidden="true"></div>
+
+    <!-- ---- Backend Exposure ---- -->
+    <div class="aux-subsection" aria-labelledby="backend-heading">
+      <div class="aux-subsection__header">
+        <h3 class="aux-subsection__title" id="backend-heading">Backend Exposure</h3>
+        <span class="aux-subsection__pct">48% of postings</span>
+      </div>
+      <div class="aux-rows">
+
+        <article class="aux-row" aria-label="Backend Languages and Frameworks">
+          <div class="aux-row__header">
+            <span class="aux-row__title">Backend Languages &amp; Frameworks</span>
+            <span class="aux-row__pct">48%</span>
+          </div>
+          <div class="aux-row__tags" role="list" aria-label="Technologies">
+            <span class="tag tag--terra" role="listitem">Node.js</span>
+            <span class="tag tag--terra" role="listitem">Python</span>
+            <span class="tag tag--terra" role="listitem">Java</span>
+            <span class="tag tag--terra" role="listitem">Express.js</span>
+            <span class="tag tag--terra" role="listitem">PHP</span>
+            <span class="tag tag--terra" role="listitem">Spring Boot</span>
+            <span class="tag tag--terra" role="listitem">.NET</span>
+            <span class="tag tag--terra" role="listitem">Go</span>
+            <span class="tag tag--terra" role="listitem">Ruby</span>
+          </div>
+        </article>
+
+        <article class="aux-row" aria-label="Databases">
+          <div class="aux-row__header">
+            <span class="aux-row__title">Databases</span>
+            <span class="aux-row__pct">24%</span>
+          </div>
+          <div class="aux-row__tags" role="list" aria-label="Technologies">
+            <span class="tag tag--terra" role="listitem">MongoDB</span>
+            <span class="tag tag--terra" role="listitem">SQL</span>
+            <span class="tag tag--terra" role="listitem">PostgreSQL</span>
+            <span class="tag tag--terra" role="listitem">MySQL</span>
+            <span class="tag tag--terra" role="listitem">Redis</span>
+            <span class="tag tag--terra" role="listitem">NoSQL</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- ---- Styling & UI Libraries ---- -->
+    <div class="aux-subsection" aria-labelledby="styling-heading">
+      <div class="aux-subsection__header">
+        <h3 class="aux-subsection__title" id="styling-heading">Styling &amp; UI Libraries</h3>
+        <span class="aux-subsection__pct">51% of postings</span>
+      </div>
+      <div class="aux-rows">
+
+        <article class="aux-row" aria-label="CSS Preprocessors and Frameworks">
+          <div class="aux-row__header">
+            <span class="aux-row__title">CSS Preprocessors &amp; Frameworks</span>
+            <span class="aux-row__pct">41%</span>
+          </div>
+          <div class="aux-row__tags" role="list" aria-label="Technologies">
+            <span class="tag tag--terra" role="listitem">Sass/SCSS</span>
+            <span class="tag tag--terra" role="listitem">Tailwind CSS</span>
+            <span class="tag tag--terra" role="listitem">Bootstrap</span>
+            <span class="tag tag--terra" role="listitem">Material-UI</span>
+            <span class="tag tag--terra" role="listitem">Less</span>
+            <span class="tag tag--terra" role="listitem">Styled Components</span>
+            <span class="tag tag--terra" role="listitem">CSS Modules</span>
+          </div>
+        </article>
+
+        <article class="aux-row" aria-label="UI Component Libraries">
+          <div class="aux-row__header">
+            <span class="aux-row__title">UI Component Libraries</span>
+            <span class="aux-row__pct">18%</span>
+          </div>
+          <div class="aux-row__tags" role="list" aria-label="Technologies">
+            <span class="tag tag--terra" role="listitem">Material-UI</span>
+            <span class="tag tag--terra" role="listitem">Ant Design</span>
+            <span class="tag tag--terra" role="listitem">Chakra UI</span>
+            <span class="tag tag--terra" role="listitem">Semantic UI</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- ---- Cloud & DevOps ---- -->
+    <div class="aux-subsection" aria-labelledby="cloud-heading">
+      <div class="aux-subsection__header">
+        <h3 class="aux-subsection__title" id="cloud-heading">Cloud &amp; DevOps</h3>
+        <span class="aux-subsection__pct">50% of postings</span>
+      </div>
+      <div class="aux-rows">
+
+        <article class="aux-row" aria-label="Cloud Platforms">
+          <div class="aux-row__header">
+            <span class="aux-row__title">Cloud Platforms</span>
+            <span class="aux-row__pct">36%</span>
+          </div>
+          <div class="aux-row__tags" role="list" aria-label="Technologies">
+            <span class="tag tag--terra" role="listitem">AWS</span>
+            <span class="tag tag--terra" role="listitem">Azure</span>
+            <span class="tag tag--terra" role="listitem">GCP</span>
+          </div>
+        </article>
+
+        <article class="aux-row" aria-label="Containerization">
+          <div class="aux-row__header">
+            <span class="aux-row__title">Containerization</span>
+            <span class="aux-row__pct">19%</span>
+          </div>
+          <div class="aux-row__tags" role="list" aria-label="Technologies">
+            <span class="tag tag--terra" role="listitem">Docker</span>
+            <span class="tag tag--terra" role="listitem">Kubernetes</span>
+          </div>
+        </article>
+
+        <article class="aux-row" aria-label="CI/CD Tools">
+          <div class="aux-row__header">
+            <span class="aux-row__title">CI/CD Tools</span>
+            <span class="aux-row__pct">16%</span>
+          </div>
+          <div class="aux-row__tags" role="list" aria-label="Technologies">
+            <span class="tag tag--terra" role="listitem">Jenkins</span>
+            <span class="tag tag--terra" role="listitem">GitHub Actions</span>
+            <span class="tag tag--terra" role="listitem">GitLab CI</span>
+            <span class="tag tag--terra" role="listitem">CircleCI</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- ---- Mobile & Cross-Platform ---- -->
+    <div class="aux-subsection" aria-labelledby="mobile-heading">
+      <div class="aux-subsection__header">
+        <h3 class="aux-subsection__title" id="mobile-heading">Mobile &amp; Cross-Platform</h3>
+        <span class="aux-subsection__pct">32% of postings</span>
+      </div>
+      <div class="aux-rows">
+
+        <article class="aux-row" aria-label="Mobile Development">
+          <div class="aux-row__header">
+            <span class="aux-row__title">Mobile Development</span>
+            <span class="aux-row__pct">30%</span>
+          </div>
+          <div class="aux-row__tags" role="list" aria-label="Technologies">
+            <span class="tag tag--terra" role="listitem">React Native</span>
+            <span class="tag tag--terra" role="listitem">Flutter</span>
+            <span class="tag tag--terra" role="listitem">Ionic</span>
+            <span class="tag tag--terra" role="listitem">Cordova</span>
+            <span class="tag tag--terra" role="listitem">Xamarin</span>
+          </div>
+        </article>
+
+        <article class="aux-row" aria-label="Native Platform Awareness">
+          <div class="aux-row__header">
+            <span class="aux-row__title">Native Awareness</span>
+            <span class="aux-row__pct">25%</span>
+          </div>
+          <div class="aux-row__tags" role="list" aria-label="Technologies">
+            <span class="tag tag--terra" role="listitem">iOS</span>
+            <span class="tag tag--terra" role="listitem">Android</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+  </section>
+
+</body>
+</html>

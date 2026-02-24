@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PlainText1</title>
+  <link rel="stylesheet" href="profiles/components/design-tokens.css">
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=IBM+Plex+Mono:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    /* Classification Section */
+    .classification {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: var(--space-2xl) 60px;
+    }
+
+    .classification__label {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: var(--text-label);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--color-accent-teal);
+      line-height: 18.72px;
+      margin-bottom: var(--space-md);
+    }
+
+    .classification__heading {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: var(--text-h2);
+      line-height: 1.8;
+      color: var(--color-text-primary);
+      margin-bottom: var(--space-lg);
+    }
+
+    .classification__content {
+      max-width: 800px;
+    }
+
+    .classification__paragraph {
+      font-family: var(--font-heading);
+      font-weight: 300;
+      font-size: var(--text-body);
+      line-height: 30.24px;
+      color: var(--color-text-primary);
+      margin-bottom: var(--space-md);
+    }
+
+    .classification__blockquote {
+      font-family: var(--font-heading);
+      font-weight: 300;
+      font-size: var(--text-body);
+      line-height: 30.24px;
+      color: var(--color-text-primary);
+      font-style: italic;
+      border-left: 2.4px solid var(--color-accent-teal);
+      padding-left: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .classification {
+        padding: var(--space-xl) var(--space-md);
+      }
+
+      .classification__heading {
+        font-size: 32px;
+        line-height: 1.4;
+      }
+
+      .classification__content {
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .classification {
+        padding: var(--space-lg) var(--space-sm);
+      }
+
+      .classification__heading {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="classification" aria-labelledby="classification-heading">
+    <p class="classification__label">Kingdom: Company Classification</p>
+    <h2 id="classification-heading" class="classification__heading">Company Class Positioning</h2>
+
+    <div class="classification__content">
+      <p class="classification__paragraph">
+        MAANG is infrastructure engineering at scale. The role mix here looks nothing like the broader
+        Indian tech market &mdash; backend, systems &amp; embedded, AI/LLM, and DevOps together account
+        for roughly six in ten roles. Fullstack, QA, enterprise platforms, and frontend &mdash; the
+        profiles that dominate hiring nationally &mdash; are marginal here. If the rest of the market
+        builds products, MAANG builds the platforms those products run on.
+      </p>
+
+      <blockquote class="classification__blockquote">
+        This is a mid-level-heavy hiring machine. Roughly seven in ten MAANG postings target engineers
+        with 3&ndash;5 years of experience. Entry-level roles exist but are a sliver &mdash; around 3%
+        of postings. The realistic path into MAANG for most engineers is not through campus placement or
+        as a fresher &mdash; it's after building 2&ndash;4 years of depth elsewhere and entering at
+        mid-level, where the vast majority of hiring happens.
+      </blockquote>
+
+      <p class="classification__paragraph">
+        Hiring volume is steady and has been robust in recent weeks, with no signs of contraction. The
+        weekly role mix is remarkably stable: backend and systems &amp; embedded consistently lead,
+        AI/LLM maintains a steady 10&ndash;18% share, and DevOps remains a consistent presence. This is
+        not a company class that hires in bursts &mdash; it's a sustained pipeline.
+      </p>
+
+      <p class="classification__paragraph">
+        Geographically, MAANG is a two-city story: Bangalore and Hyderabad together account for roughly
+        85% of all postings. Everything else is a rounding error.
+      </p>
+    </div>
+  </section>
+
+</body>
+</html>

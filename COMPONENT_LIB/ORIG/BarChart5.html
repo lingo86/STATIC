@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BarChart5 — Filterable Taxonomy Browser</title>
+  <link rel="stylesheet" href="profiles/components/design-tokens.css">
+  <style>
+    /* ============================================
+       BARCHART5 COMPONENT
+       Filterable taxonomy browser with two filter
+       dimensions (Layer + Seniority) and a 2-col
+       grid of category cards with subcategories,
+       prevalence badges, and skill tag pills.
+       Source: Figma node 40:2
+       ============================================ */
+
+    .barchart5 *,
+    .barchart5 *::before,
+    .barchart5 *::after {
+      box-sizing: border-box;
+    }
+
+    .barchart5 {
+      width: 100%;
+    }
+
+    /* --- Header --- */
+    .barchart5__header {
+      margin-bottom: 24px;
+    }
+
+    .barchart5__section-label {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 10.4px;
+      line-height: 18.72px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--color-accent-teal);
+      margin-bottom: 8px;
+    }
+
+    .barchart5__intro {
+      font-family: var(--font-heading);
+      font-weight: 300;
+      font-size: 16.8px;
+      line-height: 30.24px;
+      color: var(--color-text-secondary);
+      max-width: 707px;
+      margin: 0;
+    }
+
+    .barchart5__intro strong {
+      font-weight: 400;
+    }
+
+    /* --- Filters Row --- */
+    .barchart5__filters {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 32px;
+      margin-bottom: 24px;
+    }
+
+    .barchart5__filter-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .barchart5__filter-label {
+      font-family: var(--font-mono);
+      font-weight: 500;
+      font-size: 9.92px;
+      line-height: 17.856px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--color-text-secondary);
+      flex-shrink: 0;
+    }
+
+    .barchart5__filter-options {
+      display: flex;
+      gap: 0;
+    }
+
+    .barchart5__filter-btn {
+      font-family: var(--font-mono);
+      font-weight: 400;
+      font-size: 10.88px;
+      line-height: 19.584px;
+      color: var(--color-text-secondary);
+      background: none;
+      border: 0.8px solid var(--color-border);
+      padding: 6.6px 16px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      margin-left: -0.8px;
+    }
+
+    .barchart5__filter-btn:first-child {
+      margin-left: 0;
+    }
+
+    .barchart5__filter-btn:hover {
+      color: var(--color-text-primary);
+    }
+
+    .barchart5__filter-btn--active {
+      font-weight: 500;
+      color: #fff;
+      background: var(--color-accent-teal);
+      border-color: var(--color-accent-teal);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* --- Card Grid --- */
+    .barchart5__grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px;
+      width: 100%;
+    }
+
+    /* --- Card --- */
+    .barchart5__card {
+      background: var(--color-bg-white);
+      border: 0.8px solid var(--color-border);
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Top gradient accent */
+    .barchart5__card-accent {
+      height: 4px;
+      background: linear-gradient(to right, #1a6b6b, #4a6741);
+    }
+
+    .barchart5__card-body {
+      padding: 32px;
+      position: relative;
+    }
+
+    /* Roman numeral — top right */
+    .barchart5__numeral {
+      position: absolute;
+      top: 32px;
+      right: 32px;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 32px;
+      line-height: 32px;
+      color: var(--color-border);
+      user-select: none;
+    }
+
+    /* Card overline */
+    .barchart5__card-label {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 9.6px;
+      line-height: 17.28px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--color-accent-teal);
+      margin-bottom: 8px;
+    }
+
+    /* Card heading */
+    .barchart5__card-heading {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 21.6px;
+      line-height: 28.08px;
+      color: var(--color-text-primary);
+      margin: 0 0 20px;
+      padding-right: 48px;
+    }
+
+    /* --- Subcategory Block --- */
+    .barchart5__subcategories {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .barchart5__subcat {
+      border-left: 1.6px solid var(--color-border);
+      padding-left: 25.6px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Subcategory header: name + badge */
+    .barchart5__subcat-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .barchart5__subcat-name {
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 16px;
+      line-height: 28.8px;
+      color: #4a6741;
+    }
+
+    /* Prevalence badge */
+    .barchart5__badge {
+      display: inline-block;
+      padding: 1.5px 7.2px;
+      border-radius: 2px;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 8.8px;
+      line-height: 15.84px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .barchart5__badge--very-high {
+      background: rgba(26, 107, 107, 0.12);
+      color: var(--color-accent-teal);
+    }
+
+    .barchart5__badge--high {
+      background: rgba(74, 103, 65, 0.12);
+      color: #4a6741;
+    }
+
+    .barchart5__badge--mid {
+      background: rgba(201, 169, 97, 0.15);
+      color: #c9a961;
+    }
+
+    .barchart5__badge--low {
+      background: rgba(181, 101, 74, 0.12);
+      color: var(--color-terra-cotta);
+    }
+
+    .barchart5__badge--very-low {
+      background: rgba(90, 82, 74, 0.08);
+      color: var(--color-text-secondary);
+    }
+
+    /* Skill tag pills */
+    .barchart5__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6.4px;
+    }
+
+    .barchart5__tag {
+      background: rgba(26, 107, 107, 0.08);
+      border: 0.8px solid rgba(26, 107, 107, 0.2);
+      padding: 6px 11.2px;
+      font-family: var(--font-mono);
+      font-weight: 400;
+      font-size: 11.2px;
+      line-height: 20.16px;
+      color: var(--color-accent-teal);
+      white-space: nowrap;
+    }
+
+    /* --- Responsive --- */
+    @media (max-width: 1099px) {
+      .barchart5__grid {
+        gap: 24px;
+      }
+      .barchart5__card-body {
+        padding: 24px;
+      }
+    }
+
+    @media (max-width: 899px) {
+      .barchart5__grid {
+        grid-template-columns: 1fr;
+      }
+      .barchart5__filters {
+        gap: 16px;
+      }
+    }
+
+    @media (max-width: 599px) {
+      .barchart5__filter-group {
+        flex-wrap: wrap;
+      }
+      .barchart5__filter-btn {
+        font-size: 9.6px;
+        padding: 5px 12px;
+      }
+      .barchart5__card-body {
+        padding: 20px;
+      }
+      .barchart5__card-heading {
+        font-size: 19px;
+        line-height: 26px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .barchart5__filter-btn {
+        transition: none;
+      }
+    }
+
+
+    /* ============================================
+       PREVIEW SCAFFOLD
+       ============================================ */
+    .preview-body {
+      font-family: var(--font-heading);
+      background: var(--color-bg);
+      color: var(--color-text-primary);
+      margin: 0;
+    }
+
+    .preview-content {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: var(--space-xl) var(--content-padding);
+    }
+
+    .preview-label {
+      font-family: var(--font-mono);
+      font-size: var(--text-label);
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--color-accent-teal);
+      margin-bottom: var(--space-sm);
+    }
+
+    .preview-heading {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: var(--text-h3);
+      color: var(--color-text-primary);
+      margin-bottom: var(--space-lg);
+    }
+  </style>
+</head>
+<body class="preview-body">
+
+  <main class="preview-content" aria-label="Component preview">
+    <p class="preview-label">Design System · Component</p>
+    <h1 class="preview-heading">BarChart5 — Filterable Taxonomy Browser</h1>
+
+    <!--
+      ============================================================
+      BARCHART5 COMPONENT — begin copy from here
+      ============================================================
+      Source: Figma node 40:2
+
+      Usage:
+      1. Edit BARCHART5_DATA in the <script> to supply filters
+         and category cards.
+      2. Two filter dimensions: "layer" and "seniority".
+         Each combination maps to a set of category cards.
+      3. Each card has subcategories with prevalence badges
+         (very-high, high, mid, low, very-low) and skill tags.
+      4. Cards render in a 2-column grid.
+      ============================================================
+    -->
+    <div class="barchart5" id="barchart5" data-node-id="40:2">
+      <div class="barchart5__header">
+        <p class="barchart5__section-label">Explora Taxonomiam</p>
+        <p class="barchart5__intro">
+          <strong>Categoriae primae</strong> instrumenta, structuras, linguas, et plateas tegunt.
+          <strong>Categoriae secundae</strong> praxes, exemplaria, et principia tegunt.
+          Quaeque subcategoria fasciam praevalentiae fert indicans quam frequenter in gradu
+          senioritatis selecto apparet.
+        </p>
+      </div>
+
+      <div class="barchart5__filters">
+        <div class="barchart5__filter-group" data-filter="layer">
+          <span class="barchart5__filter-label">Stratum</span>
+          <div class="barchart5__filter-options"></div>
+        </div>
+        <div class="barchart5__filter-group" data-filter="seniority">
+          <span class="barchart5__filter-label">Gradus</span>
+          <div class="barchart5__filter-options"></div>
+        </div>
+      </div>
+
+      <div class="barchart5__grid"></div>
+    </div>
+    <!-- ============================================================
+      BARCHART5 COMPONENT — end copy
+      ============================================================ -->
+
+  </main>
+
+  <script>
+    /* ===========================================================
+       BARCHART5 — DATA + RENDERER
+       ===========================================================
+       Edit BARCHART5_DATA to repurpose the component.
+
+       Structure:
+         layers     — [ "Label A", "Label B" ]
+         seniorities — [ "Level 1", "Level 2", ... ]
+         cardLabel  — overline text shown on each card
+         values     — {
+           "Layer|Seniority": [
+             {
+               numeral: "I",
+               heading: "Card Title",
+               subcategories: [
+                 {
+                   name: "Sub Name",
+                   band: "high",           // very-high|high|mid|low|very-low
+                   tags: ["Tag A", "Tag B"]
+                 }
+               ]
+             }
+           ]
+         }
+
+       The key format is "LayerLabel|SeniorityLabel".
+       =========================================================== */
+    var BARCHART5_DATA = {
+      layers: ['Categoriae Primae', 'Categoriae Secundae'],
+      seniorities: ['Ingressus', 'Iunior', 'Medius', 'Senior', 'Praefectus'],
+      cardLabel: 'Categoria',
+
+      values: {
+        /* ====== Categoriae Primae × Ingressus ====== */
+        'Categoriae Primae|Ingressus': [
+          {
+            numeral: 'I',
+            heading: 'Linguae Programmationis',
+            subcategories: [
+              { name: 'Linguae Interretiales', band: 'high', tags: ['Lorem', 'Ipsum'] },
+              { name: 'Linguae Machinarum', band: 'mid', tags: ['Dolor'] }
+            ]
+          },
+          {
+            numeral: 'II',
+            heading: 'Ecosystema Alpha',
+            subcategories: [
+              { name: 'Meta-Structurae Alpha', band: 'mid', tags: ['Sit Amet'] },
+              { name: 'Status Administratio', band: 'mid', tags: ['Consectetur'] }
+            ]
+          },
+          {
+            numeral: 'III',
+            heading: 'Structurae et Bibliothecae',
+            subcategories: [
+              { name: 'Fundamenta Interretialia', band: 'high', tags: ['Adipiscing', 'Elit Sed'] },
+              { name: 'Bibliothecae Componentium', band: 'mid', tags: ['Eiusmod'] }
+            ]
+          },
+          {
+            numeral: 'IV',
+            heading: 'Ecosystema Nodus',
+            subcategories: [
+              { name: 'Tempora Executionis', band: 'high', tags: ['Tempor'] },
+              { name: 'Structurae Nodi', band: 'mid', tags: ['Incididunt'] },
+              { name: 'Probationes Structurae', band: 'mid', tags: ['Labore'] }
+            ]
+          },
+          {
+            numeral: 'V',
+            heading: 'Administratio et Collaboratio',
+            subcategories: [
+              { name: 'Instrumenta Designi', band: 'mid', tags: ['Dolore', 'Magna'] }
+            ]
+          },
+          {
+            numeral: 'VI',
+            heading: 'Bases Datorum',
+            subcategories: [
+              { name: 'Dialecti Structurati', band: 'mid', tags: ['Aliqua'] }
+            ]
+          },
+          {
+            numeral: 'VII',
+            heading: 'Moderatio Versionum',
+            subcategories: [
+              { name: 'Plateae et Instrumenta', band: 'mid', tags: ['Veniam'] }
+            ]
+          }
+        ],
+
+        /* ====== Categoriae Primae × Iunior ====== */
+        'Categoriae Primae|Iunior': [
+          {
+            numeral: 'I',
+            heading: 'Linguae Programmationis',
+            subcategories: [
+              { name: 'Linguae Interretiales', band: 'very-high', tags: ['Lorem', 'Ipsum', 'Dolor'] },
+              { name: 'Linguae Machinarum', band: 'high', tags: ['Sit', 'Amet'] }
+            ]
+          },
+          {
+            numeral: 'II',
+            heading: 'Ecosystema Alpha',
+            subcategories: [
+              { name: 'Meta-Structurae Alpha', band: 'high', tags: ['Consectetur', 'Adipiscing'] },
+              { name: 'Status Administratio', band: 'high', tags: ['Elit'] }
+            ]
+          },
+          {
+            numeral: 'III',
+            heading: 'Structurae et Bibliothecae',
+            subcategories: [
+              { name: 'Fundamenta Interretialia', band: 'very-high', tags: ['Sed', 'Eiusmod'] },
+              { name: 'Bibliothecae Componentium', band: 'high', tags: ['Tempor', 'Incididunt'] }
+            ]
+          },
+          {
+            numeral: 'IV',
+            heading: 'Ecosystema Nodus',
+            subcategories: [
+              { name: 'Tempora Executionis', band: 'very-high', tags: ['Labore', 'Dolore'] },
+              { name: 'Structurae Nodi', band: 'high', tags: ['Magna'] }
+            ]
+          },
+          {
+            numeral: 'V',
+            heading: 'Administratio et Collaboratio',
+            subcategories: [
+              { name: 'Instrumenta Designi', band: 'high', tags: ['Aliqua', 'Veniam'] }
+            ]
+          }
+        ],
+
+        /* ====== Categoriae Primae × Medius ====== */
+        'Categoriae Primae|Medius': [
+          {
+            numeral: 'I',
+            heading: 'Linguae Programmationis',
+            subcategories: [
+              { name: 'Linguae Interretiales', band: 'very-high', tags: ['Lorem', 'Ipsum', 'Dolor'] },
+              { name: 'Linguae Machinarum', band: 'high', tags: ['Sit', 'Amet', 'Consectetur'] },
+              { name: 'Linguae Scriptorum', band: 'mid', tags: ['Adipiscing'] }
+            ]
+          },
+          {
+            numeral: 'II',
+            heading: 'Ecosystema Alpha',
+            subcategories: [
+              { name: 'Meta-Structurae Alpha', band: 'very-high', tags: ['Elit', 'Sed', 'Eiusmod'] },
+              { name: 'Status Administratio', band: 'high', tags: ['Tempor', 'Incididunt'] }
+            ]
+          },
+          {
+            numeral: 'III',
+            heading: 'Structurae et Bibliothecae',
+            subcategories: [
+              { name: 'Fundamenta Interretialia', band: 'very-high', tags: ['Labore', 'Dolore', 'Magna'] },
+              { name: 'Bibliothecae Componentium', band: 'high', tags: ['Aliqua', 'Veniam'] },
+              { name: 'Animatio et Motus', band: 'mid', tags: ['Quis'] }
+            ]
+          },
+          {
+            numeral: 'IV',
+            heading: 'Ecosystema Nodus',
+            subcategories: [
+              { name: 'Tempora Executionis', band: 'very-high', tags: ['Nostrud', 'Exercitation'] },
+              { name: 'Structurae Nodi', band: 'high', tags: ['Ullamco', 'Laboris'] },
+              { name: 'Probationes Structurae', band: 'high', tags: ['Nisi', 'Aliquip'] }
+            ]
+          },
+          {
+            numeral: 'V',
+            heading: 'Bases Datorum',
+            subcategories: [
+              { name: 'Dialecti Structurati', band: 'high', tags: ['Duis', 'Aute'] },
+              { name: 'Bases Non-Relationales', band: 'mid', tags: ['Irure'] }
+            ]
+          }
+        ],
+
+        /* ====== Categoriae Primae × Senior ====== */
+        'Categoriae Primae|Senior': [
+          {
+            numeral: 'I',
+            heading: 'Linguae Programmationis',
+            subcategories: [
+              { name: 'Linguae Interretiales', band: 'very-high', tags: ['Lorem', 'Ipsum', 'Dolor', 'Sit'] },
+              { name: 'Linguae Machinarum', band: 'very-high', tags: ['Amet', 'Consectetur', 'Adipiscing'] },
+              { name: 'Linguae Scriptorum', band: 'high', tags: ['Elit', 'Sed'] }
+            ]
+          },
+          {
+            numeral: 'II',
+            heading: 'Ecosystema Alpha',
+            subcategories: [
+              { name: 'Meta-Structurae Alpha', band: 'very-high', tags: ['Eiusmod', 'Tempor', 'Incididunt'] },
+              { name: 'Status Administratio', band: 'very-high', tags: ['Labore', 'Dolore'] },
+              { name: 'Probationes Integratae', band: 'high', tags: ['Magna', 'Aliqua'] }
+            ]
+          },
+          {
+            numeral: 'III',
+            heading: 'Infrastructura et DevOps',
+            subcategories: [
+              { name: 'Containerizatio', band: 'high', tags: ['Veniam', 'Quis'] },
+              { name: 'Orchestratio', band: 'mid', tags: ['Nostrud'] }
+            ]
+          },
+          {
+            numeral: 'IV',
+            heading: 'Architectura Systematum',
+            subcategories: [
+              { name: 'Exemplaria Designi', band: 'very-high', tags: ['Exercitation', 'Ullamco', 'Laboris'] },
+              { name: 'Microservitia', band: 'high', tags: ['Nisi', 'Aliquip'] }
+            ]
+          }
+        ],
+
+        /* ====== Categoriae Primae × Praefectus ====== */
+        'Categoriae Primae|Praefectus': [
+          {
+            numeral: 'I',
+            heading: 'Architectura Systematum',
+            subcategories: [
+              { name: 'Exemplaria Distributionis', band: 'very-high', tags: ['Lorem', 'Ipsum', 'Dolor', 'Sit', 'Amet'] },
+              { name: 'Scalabilitas', band: 'very-high', tags: ['Consectetur', 'Adipiscing', 'Elit'] }
+            ]
+          },
+          {
+            numeral: 'II',
+            heading: 'Infrastructura Nubis',
+            subcategories: [
+              { name: 'Orchestratio Avanzata', band: 'very-high', tags: ['Sed', 'Eiusmod', 'Tempor'] },
+              { name: 'Securitas Nubis', band: 'high', tags: ['Incididunt', 'Labore'] }
+            ]
+          },
+          {
+            numeral: 'III',
+            heading: 'Ducatus Technicus',
+            subcategories: [
+              { name: 'Mentoratus', band: 'very-high', tags: ['Dolore', 'Magna'] },
+              { name: 'Decisiones Architecturales', band: 'very-high', tags: ['Aliqua', 'Veniam', 'Quis'] }
+            ]
+          }
+        ],
+
+        /* ====== Categoriae Secundae × Ingressus ====== */
+        'Categoriae Secundae|Ingressus': [
+          {
+            numeral: 'I',
+            heading: 'Fundamenta Cogitationis',
+            subcategories: [
+              { name: 'Algorithmi Basici', band: 'high', tags: ['Nostrud', 'Exercitation'] },
+              { name: 'Structurae Datorum', band: 'high', tags: ['Ullamco'] }
+            ]
+          },
+          {
+            numeral: 'II',
+            heading: 'Praxes Cooperationis',
+            subcategories: [
+              { name: 'Recensio Codicis', band: 'mid', tags: ['Laboris'] },
+              { name: 'Methodologia Agilis', band: 'mid', tags: ['Nisi'] }
+            ]
+          },
+          {
+            numeral: 'III',
+            heading: 'Communicatio Technica',
+            subcategories: [
+              { name: 'Documentatio', band: 'mid', tags: ['Aliquip', 'Commodo'] }
+            ]
+          }
+        ],
+
+        /* ====== Categoriae Secundae × Iunior ====== */
+        'Categoriae Secundae|Iunior': [
+          {
+            numeral: 'I',
+            heading: 'Fundamenta Cogitationis',
+            subcategories: [
+              { name: 'Algorithmi Avanzati', band: 'high', tags: ['Consequat', 'Duis', 'Aute'] },
+              { name: 'Complexitas Computatoria', band: 'mid', tags: ['Irure'] }
+            ]
+          },
+          {
+            numeral: 'II',
+            heading: 'Praxes Cooperationis',
+            subcategories: [
+              { name: 'Recensio Codicis', band: 'high', tags: ['Reprehenderit', 'Voluptate'] },
+              { name: 'Methodologia Agilis', band: 'high', tags: ['Velit', 'Esse'] }
+            ]
+          },
+          {
+            numeral: 'III',
+            heading: 'Designum Programmatis',
+            subcategories: [
+              { name: 'Principia SOLID', band: 'mid', tags: ['Cillum'] },
+              { name: 'Exemplaria Designi', band: 'low', tags: ['Fugiat'] }
+            ]
+          },
+          {
+            numeral: 'IV',
+            heading: 'Securitas Basica',
+            subcategories: [
+              { name: 'OWASP Fundamenta', band: 'mid', tags: ['Nulla', 'Pariatur'] }
+            ]
+          }
+        ],
+
+        /* ====== Categoriae Secundae × Medius ====== */
+        'Categoriae Secundae|Medius': [
+          {
+            numeral: 'I',
+            heading: 'Designum Programmatis',
+            subcategories: [
+              { name: 'Principia SOLID', band: 'very-high', tags: ['Excepteur', 'Sint', 'Occaecat'] },
+              { name: 'Exemplaria Designi', band: 'high', tags: ['Cupidatat', 'Non'] }
+            ]
+          },
+          {
+            numeral: 'II',
+            heading: 'Architectura Software',
+            subcategories: [
+              { name: 'Separatio Stratorum', band: 'high', tags: ['Proident', 'Sunt'] },
+              { name: 'Interfaces Definitae', band: 'mid', tags: ['Culpa'] }
+            ]
+          },
+          {
+            numeral: 'III',
+            heading: 'Qualitas et Probatio',
+            subcategories: [
+              { name: 'Probatio Unitaria', band: 'very-high', tags: ['Qui', 'Officia', 'Deserunt'] },
+              { name: 'Probatio Integrationis', band: 'high', tags: ['Mollit', 'Anim'] }
+            ]
+          },
+          {
+            numeral: 'IV',
+            heading: 'Securitas Applicata',
+            subcategories: [
+              { name: 'OWASP Avanzata', band: 'high', tags: ['Laborum', 'Dolor'] },
+              { name: 'Authentificatio', band: 'mid', tags: ['Amet'] }
+            ]
+          }
+        ],
+
+        /* ====== Categoriae Secundae × Senior ====== */
+        'Categoriae Secundae|Senior': [
+          {
+            numeral: 'I',
+            heading: 'Architectura Software',
+            subcategories: [
+              { name: 'Microservitia', band: 'very-high', tags: ['Lorem', 'Ipsum', 'Dolor', 'Sit'] },
+              { name: 'Eventuum Architectura', band: 'high', tags: ['Amet', 'Consectetur'] }
+            ]
+          },
+          {
+            numeral: 'II',
+            heading: 'Ducatus Technicus',
+            subcategories: [
+              { name: 'Mentoratus Iuniorum', band: 'high', tags: ['Adipiscing', 'Elit'] },
+              { name: 'Decisiones Technicae', band: 'very-high', tags: ['Sed', 'Eiusmod', 'Tempor'] }
+            ]
+          },
+          {
+            numeral: 'III',
+            heading: 'Optimizatio Perficiendi',
+            subcategories: [
+              { name: 'Profilatio et Diagnostica', band: 'high', tags: ['Incididunt', 'Labore'] },
+              { name: 'Scalabilitas', band: 'high', tags: ['Dolore', 'Magna'] }
+            ]
+          },
+          {
+            numeral: 'IV',
+            heading: 'Securitas Avanzata',
+            subcategories: [
+              { name: 'Modelatio Minaciarum', band: 'high', tags: ['Aliqua', 'Veniam'] },
+              { name: 'Cryptographia Applicata', band: 'mid', tags: ['Quis'] }
+            ]
+          }
+        ],
+
+        /* ====== Categoriae Secundae × Praefectus ====== */
+        'Categoriae Secundae|Praefectus': [
+          {
+            numeral: 'I',
+            heading: 'Strategia Technica',
+            subcategories: [
+              { name: 'Visio Architecturalis', band: 'very-high', tags: ['Nostrud', 'Exercitation', 'Ullamco'] },
+              { name: 'Evaluatio Technologiarum', band: 'very-high', tags: ['Laboris', 'Nisi'] }
+            ]
+          },
+          {
+            numeral: 'II',
+            heading: 'Ducatus Organizationis',
+            subcategories: [
+              { name: 'Cultura Ingeniaria', band: 'very-high', tags: ['Aliquip', 'Commodo', 'Consequat'] },
+              { name: 'Processus Optimizatio', band: 'high', tags: ['Duis', 'Aute'] }
+            ]
+          },
+          {
+            numeral: 'III',
+            heading: 'Innovatio et Investigatio',
+            subcategories: [
+              { name: 'Prototipizatio Rapida', band: 'high', tags: ['Irure', 'Reprehenderit'] },
+              { name: 'Technologiae Emergentes', band: 'mid', tags: ['Voluptate', 'Velit'] }
+            ]
+          }
+        ]
+      }
+    };
+
+    /* --- Renderer ------------------------------------------------ */
+    (function () {
+      var root      = document.getElementById('barchart5');
+      var grid      = root.querySelector('.barchart5__grid');
+      var data      = BARCHART5_DATA;
+
+      var activeLayer     = data.layers[0];
+      var activeSeniority = data.seniorities[0];
+
+      /* --- Build filter buttons --- */
+      var layerGroup     = root.querySelector('[data-filter="layer"] .barchart5__filter-options');
+      var seniorityGroup = root.querySelector('[data-filter="seniority"] .barchart5__filter-options');
+
+      data.layers.forEach(function (label) {
+        var btn = document.createElement('button');
+        btn.className = 'barchart5__filter-btn';
+        btn.textContent = label;
+        btn.setAttribute('type', 'button');
+        btn.addEventListener('click', function () {
+          activeLayer = label;
+          render();
+        });
+        layerGroup.appendChild(btn);
+      });
+
+      data.seniorities.forEach(function (label) {
+        var btn = document.createElement('button');
+        btn.className = 'barchart5__filter-btn';
+        btn.textContent = label;
+        btn.setAttribute('type', 'button');
+        btn.addEventListener('click', function () {
+          activeSeniority = label;
+          render();
+        });
+        seniorityGroup.appendChild(btn);
+      });
+
+      /* --- Render cards for current filter state --- */
+      function render() {
+        /* Update active button states */
+        updateButtons(layerGroup, activeLayer);
+        updateButtons(seniorityGroup, activeSeniority);
+
+        /* Get cards for current combo */
+        var key   = activeLayer + '|' + activeSeniority;
+        var cards = data.values[key] || [];
+
+        /* Clear grid */
+        grid.innerHTML = '';
+
+        cards.forEach(function (card) {
+          var el = document.createElement('div');
+          el.className = 'barchart5__card';
+
+          /* Accent bar */
+          var accent = document.createElement('div');
+          accent.className = 'barchart5__card-accent';
+
+          /* Card body */
+          var body = document.createElement('div');
+          body.className = 'barchart5__card-body';
+
+          /* Numeral */
+          var numeral = document.createElement('div');
+          numeral.className = 'barchart5__numeral';
+          numeral.textContent = card.numeral;
+
+          /* Card label */
+          var label = document.createElement('p');
+          label.className = 'barchart5__card-label';
+          label.textContent = data.cardLabel;
+
+          /* Heading */
+          var heading = document.createElement('h3');
+          heading.className = 'barchart5__card-heading';
+          heading.textContent = card.heading;
+
+          /* Subcategories */
+          var subcats = document.createElement('div');
+          subcats.className = 'barchart5__subcategories';
+
+          card.subcategories.forEach(function (sub) {
+            var subEl = document.createElement('div');
+            subEl.className = 'barchart5__subcat';
+
+            /* Header: name + badge */
+            var header = document.createElement('div');
+            header.className = 'barchart5__subcat-header';
+
+            var name = document.createElement('span');
+            name.className = 'barchart5__subcat-name';
+            name.textContent = sub.name;
+
+            var badge = document.createElement('span');
+            badge.className = 'barchart5__badge barchart5__badge--' + sub.band;
+            badge.textContent = bandLabel(sub.band);
+
+            header.appendChild(name);
+            header.appendChild(badge);
+
+            /* Tags */
+            var tagsWrap = document.createElement('div');
+            tagsWrap.className = 'barchart5__tags';
+
+            sub.tags.forEach(function (tagText) {
+              var tag = document.createElement('span');
+              tag.className = 'barchart5__tag';
+              tag.textContent = tagText;
+              tagsWrap.appendChild(tag);
+            });
+
+            subEl.appendChild(header);
+            subEl.appendChild(tagsWrap);
+            subcats.appendChild(subEl);
+          });
+
+          body.appendChild(numeral);
+          body.appendChild(label);
+          body.appendChild(heading);
+          body.appendChild(subcats);
+
+          el.appendChild(accent);
+          el.appendChild(body);
+          grid.appendChild(el);
+        });
+      }
+
+      function updateButtons(container, activeLabel) {
+        var btns = container.querySelectorAll('.barchart5__filter-btn');
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].classList.toggle('barchart5__filter-btn--active', btns[i].textContent === activeLabel);
+        }
+      }
+
+      function bandLabel(band) {
+        var map = {
+          'very-high': 'VERY HIGH',
+          'high':      'HIGH',
+          'mid':       'MID',
+          'low':       'LOW',
+          'very-low':  'VERY LOW'
+        };
+        return map[band] || band.toUpperCase();
+      }
+
+      /* Initial render */
+      render();
+    }());
+  </script>
+
+</body>
+</html>

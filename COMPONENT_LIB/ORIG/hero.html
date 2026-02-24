@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hero</title>
+  <link rel="stylesheet" href="profiles/components/design-tokens.css">
+  <style>
+    /* ============================================
+       HERO SECTION COMPONENT
+       Figma spec: Frontend Development - Career Intelligence
+       ============================================ */
+
+    /* Scoped to this component only; base reset comes from design-tokens.css */
+
+    .hero {
+      background-color: var(--color-bg);
+      width: 100%;
+    }
+
+    /* Inner container: centred, max-width 1400px, 60px side padding,
+       95px top / 50px bottom vertical padding */
+    .hero__inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 95px 60px 50px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    /* ---- Label ---- */
+    .hero__label {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: var(--text-label);   /* 10.4px */
+      line-height: 18.72px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--color-accent-teal);
+    }
+
+    /* ---- Heading ---- */
+    .hero__heading {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: var(--text-hero);    /* 56px */
+      line-height: 64.4px;
+      color: var(--color-text-primary);
+      margin-top: 35px;
+    }
+
+    /* ---- Description ---- */
+    .hero__description {
+      font-family: var(--font-heading);
+      font-weight: 300;
+      font-size: 18.4px;
+      line-height: 34px;
+      color: var(--color-text-secondary);
+      max-width: 680px;
+      margin-top: 25px;
+    }
+
+    /* ============================================
+       RESPONSIVE BREAKPOINTS
+       ============================================ */
+
+    /* Tablet — reduce side padding and scale type down slightly */
+    @media (max-width: 1024px) {
+      .hero__inner {
+        padding: 72px 40px 40px;
+      }
+
+      .hero__heading {
+        font-size: 44px;
+        line-height: 52px;
+      }
+
+      .hero__description {
+        font-size: 17.6px;
+        line-height: 32px;
+      }
+    }
+
+    /* Mobile — single-column, tighter spacing */
+    @media (max-width: 640px) {
+      .hero__inner {
+        padding: 56px 24px 36px;
+      }
+
+      .hero__heading {
+        font-size: 34px;
+        line-height: 42px;
+        margin-top: 24px;
+      }
+
+      .hero__description {
+        font-size: 16.8px;
+        line-height: 30px;
+        margin-top: 20px;
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================================================
+       HERO SECTION
+       ================================================ -->
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="hero__inner">
+
+      <!-- Profile Intelligence label -->
+      <p class="hero__label" aria-label="Section: Profile Intelligence">
+        Profile Intelligence
+      </p>
+
+      <!-- Main heading -->
+      <h1 class="hero__heading" id="hero-heading">
+        Frontend Development
+      </h1>
+
+      <!-- Description -->
+      <p class="hero__description">
+        A data-driven field guide to the Frontend Development career path in
+        India. Derived from the systematic classification of job postings across
+        seniority levels, cities, and company types.
+      </p>
+
+    </div>
+  </section>
+
+</body>
+</html>

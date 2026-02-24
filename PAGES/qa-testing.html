@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QA & Testing � Career Intelligence | Ingrid</title>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="design-tokens.css">
+  <link rel="stylesheet" href="atoms.css">
+  <style>
+    /* === SHELL STYLES === */
+    .site-header {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.1rem var(--content-padding);
+      background: var(--white); border-bottom: 1px solid var(--ink);
+      box-shadow: var(--shadow-header);
+      transition: padding var(--ease-slow);
+    }
+    .site-header.scrolled { padding: 0.6rem var(--content-padding); }
+    .site-title { font-family: var(--font-prose); font-weight: 700; font-size: 1.5rem; color: var(--ink); }
+    .site-title .dot { color: var(--signal); }
+    .breadcrumb { font-family: var(--font-system); font-size: 0.7rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ink-light); }
+    .page-wrap { max-width: var(--max-width); margin: 0 auto; padding: 0 var(--content-padding) var(--space-3xl); }
+    .fragment { margin-bottom: var(--space-3xl); }
+    .fragment:last-child { margin-bottom: 0; }
+    .site-footer { max-width: var(--max-width); margin: 0 auto; padding: 0 var(--content-padding) var(--space-2xl); font-family: var(--font-system); font-size: 0.7rem; color: var(--ink-light); letter-spacing: 0.5px; text-align: center; }
+    .site-footer .deco-line { width: 100px; height: 2px; background: linear-gradient(to right, transparent, var(--signal), transparent); margin: 0 auto var(--space-xl); }
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity var(--ease-reveal), transform var(--ease-reveal); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      * { transition-duration: 0s !important; animation-duration: 0s !important; }
+    }
+    @media (max-width: 899px) {
+      .site-header { padding: 0.8rem var(--space-xl); }
+      .page-wrap { padding: 0 var(--space-xl) var(--space-2xl); }
+    }
+    @media (max-width: 599px) {
+      .site-header { padding: 0.6rem var(--space-md); }
+      .site-title { font-size: 1.3rem; }
+      .page-wrap { padding: 0 var(--space-md) var(--space-xl); }
+    }
+
+    /* === COMPONENT STYLES (auto-collected) === */
+    /* --- prose-block --- */
+    /* ============================================
+       04 � PROSE BLOCK
+       Long-form text with optional blockquotes.
+       No structural layout � just flowing prose.
+       Has optional section/subsection header.
+       ============================================ */
+
+    .prose-block {
+      max-width: var(--narrow-max);
+      margin: 0 auto;
+    }
+
+    .prose-block__body {
+      font-family: var(--font-prose);
+      font-weight: 300;
+      font-size: var(--text-body);
+      line-height: var(--leading-body);
+      color: var(--ink);
+    }
+
+    .prose-block__body p {
+      margin-bottom: var(--space-lg);
+    }
+
+    .prose-block__body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose-block__body strong {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .prose-block__body em {
+      font-style: italic;
+      color: var(--ink-light);
+    }
+
+    /* --- Blockquote --- */
+    .prose-block__pullquote {
+      margin: var(--space-2xl) 0;
+      padding: var(--space-lg) 0 var(--space-lg) var(--space-xl);
+      border-left: 3px solid var(--signal);
+    }
+
+    .prose-block__pullquote-text {
+      font-family: var(--font-prose);
+      font-weight: 400;
+      font-size: 1.35rem;
+      line-height: var(--leading-snug);
+      color: var(--ink);
+      font-style: italic;
+    }
+
+    .prose-block__pullquote-cite {
+      display: block;
+      margin-top: var(--space-sm);
+      font-family: var(--font-system);
+      font-weight: 400;
+      font-size: var(--text-tag);
+      letter-spacing: 1px;
+      color: var(--ink-light);
+      font-style: normal;
+    }
+
+    /* --- Responsive --- */
+    @media (max-width: 599px) {
+      .prose-block__pullquote { padding-left: var(--space-lg); margin: var(--space-xl) 0; }
+      .prose-block__pullquote-text { font-size: 1.15rem; }
+    }
+
+    /* --- sticky-intro-stack --- */
+    /* ============================================
+       05 � STICKY INTRO STACK
+       Two-column: sticky left prose column +
+       scrolling right card stack.
+       Cards use the "anatomy card" style � rounded
+       rect with overline label sitting on the border.
+       ============================================ */
+
+    .sticky-intro {
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .sticky-intro__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-3xl);
+      align-items: start;
+    }
+
+    /* --- Left column: sticky prose --- */
+    .sticky-intro__left {
+      position: sticky;
+      top: 120px;
+    }
+
+    .sticky-intro__tagline {
+      font-family: var(--font-prose);
+      font-weight: 300;
+      font-size: var(--text-body);
+      line-height: var(--leading-body);
+      color: var(--ink-light);
+      margin-bottom: var(--space-xl);
+    }
+
+    .sticky-intro__tagline strong {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .sticky-intro__note {
+      font-family: var(--font-system);
+      font-weight: 300;
+      font-size: var(--text-tag);
+      line-height: 1.7;
+      color: var(--ink-light);
+      border-left: 2px solid var(--sepia);
+      padding-left: var(--space-md);
+    }
+
+    /* --- Right column: scrolling card stack --- */
+    .sticky-intro__cards {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+    }
+
+    /* ============================================
+       ANATOMY CARD
+       Rounded rect with overline label sitting
+       on the top border. Matches original exactly.
+       ============================================ */
+
+    .anatomy-card {
+      position: relative;
+      background: var(--white);
+      border: 1.6px solid var(--sepia);
+      border-radius: var(--radius-xl);          /* 16px */
+      padding: var(--space-xl);                 /* 32px */
+    }
+
+    /* ---- Overline: sits ON the top border ---- */
+    .anatomy-card__overline {
+      position: absolute;
+      top: -9.6px;
+      left: 24px;
+      background: var(--parchment);             /* cuts through the border */
+      padding: 0 10px;
+      font-family: var(--font-system);
+      font-weight: 600;
+      font-size: var(--text-overline);          /* ~0.6rem / 9.6px */
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      line-height: 1.8;
+      white-space: nowrap;
+    }
+
+    /* Overline color variants */
+    .anatomy-card__overline--signal { color: var(--signal); }
+    .anatomy-card__overline--moss   { color: var(--moss); }
+    .anatomy-card__overline--sage   { color: var(--sage); }
+    .anatomy-card__overline--rust   { color: var(--rust); }
+    .anatomy-card__overline--gold   { color: var(--gold); }
+
+    /* ---- Card heading ---- */
+    .anatomy-card__heading {
+      font-family: var(--font-prose);
+      font-weight: 700;
+      font-size: var(--text-h3);
+      line-height: 1.3;
+      color: var(--ink);
+      margin-bottom: var(--space-sm);
+      padding-top: 6px;                         /* clear of overline */
+    }
+
+    /* ---- Card description ---- */
+    .anatomy-card__desc {
+      font-family: var(--font-prose);
+      font-weight: 300;
+      font-size: var(--text-body-sm);
+      line-height: var(--leading-body);
+      color: var(--ink-light);
+      margin-bottom: var(--space-lg);
+    }
+
+    /* ---- Tags inside card ---- */
+    .anatomy-card__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    /* --- Responsive --- */
+    @media (max-width: 899px) {
+      .sticky-intro__grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-xl);
+      }
+      .sticky-intro__left {
+        position: static;
+      }
+      .anatomy-card {
+        border-radius: 12px;
+      }
+      .anatomy-card__overline {
+        top: -8px;
+        left: 20px;
+        font-size: 0.55rem;
+      }
+    }
+
+    @media (max-width: 599px) {
+      .anatomy-card {
+        padding: var(--space-lg);
+        border-radius: 10px;
+      }
+      .anatomy-card__overline {
+        top: -7px;
+        left: 16px;
+      }
+    }
+
+    /* --- annotated-bar-rows --- */
+    /* ============================================
+       15 � ANNOTATED BAR ROWS
+       Rows with label | gradient bar | description.
+       Optional breakdown tags per row.
+       (Merged from BarChart2 + BarChart3)
+       ============================================ */
+
+    .anno-bars {
+      max-width: var(--mid-max);
+      margin: 0 auto;
+    }
+
+    .anno-bars__list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    /* --- Row --- */
+    .anno-bars__row {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: var(--space-xl);
+      padding: var(--space-lg) 0;
+      border-bottom: var(--border-thin);
+      align-items: start;
+    }
+
+    .anno-bars__row:last-child { border-bottom: none; }
+
+    /* Left column: label + pct */
+    .anno-bars__left {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2xs);
+    }
+
+    .anno-bars__name {
+      font-family: var(--font-prose);
+      font-weight: 700;
+      font-size: var(--text-body);
+      color: var(--ink);
+      line-height: var(--leading-snug);
+    }
+
+    .anno-bars__pct {
+      font-family: var(--font-system);
+      font-weight: 600;
+      font-size: var(--text-tag);
+      color: var(--signal);
+      letter-spacing: 0.5px;
+    }
+
+    /* Right column: bar + description + tags */
+    .anno-bars__right {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .anno-bars__bar {
+      width: 100%;
+      height: 8px;
+      background: var(--parchment);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+      border: 1px solid var(--sepia);
+    }
+
+    .anno-bars__bar-fill {
+      height: 100%;
+      background: linear-gradient(to right, var(--signal), var(--moss));
+      border-radius: var(--radius-full);
+    }
+
+    .anno-bars__desc {
+      font-family: var(--font-prose);
+      font-weight: 300;
+      font-size: var(--text-body-sm);
+      line-height: var(--leading-body);
+      color: var(--ink-light);
+    }
+
+    /* Optional breakdown tags */
+    .anno-bars__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2xs);
+    }
+
+    /* --- Responsive --- */
+    @media (max-width: 899px) {
+      .anno-bars__row { grid-template-columns: 140px 1fr; gap: var(--space-md); }
+    }
+    @media (max-width: 599px) {
+      .anno-bars__row { grid-template-columns: 1fr; gap: var(--space-sm); }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <span class="site-title">ingrid<span class="dot">.</span>fyi</span>
+  <span class="breadcrumb"></span>
+</header>
+
+<div class="page-wrap">
+<div class="fragment" data-component="prose-block" id="qa-testing-intro">
+
+  <div class="section-heading reveal">
+    <div class="section-heading__top-row">
+      <span class="section-heading__label">What is</span>
+    </div>
+    <h2 class="section-heading__title">QA & Testing</h2>
+  </div>
+
+  <div class="prose-block reveal">
+    <div class="prose-block__body">
+      <p>
+        QA & Testing is the work of making sure software actually works before (and after) it reaches users. You design test strategies, write automated test suites, catch bugs, validate performance under load, and build the quality infrastructure that development teams rely on.
+      </p>
+      <p>
+        This isn't just "clicking through the app." The profile has shifted heavily toward automation — writing code that tests other people's code. You'll write test scripts in Java or Python, build automation frameworks, integrate tests into CI/CD pipelines, and maintain test infrastructure. The manual testing lane still exists but it's shrinking fast.
+      </p>
+      <p>
+        Your position in the team is downstream of development but increasingly embedded within it. In mature organizations, QA engineers participate in design reviews, define acceptance criteria, and own the test pipeline end-to-end. In less mature setups, you're the last gate before release.
+      </p>
+
+      <blockquote class="prose-block__pullquote">
+        <p class="prose-block__pullquote-text">
+          This profile's career trajectory is a subject of real debate in the industry. Automation has raised the technical bar significantly, and the gap between a strong SDET and a manual tester is enormous — in both skills and compensation.
+        </p>
+      </blockquote>
+
+      <p>
+        <strong>What this profile is <em>not</em>:</strong> Software development (you test it, not build it — though the line blurs in automation-heavy roles), DevOps (which owns deployment and infrastructure), or Security Engineering (which focuses specifically on vulnerabilities and attack vectors). There's a security testing niche within QA, but it's small.
+      </p>
+    </div>
+  </div>
+
+</div>
+
+<div class="fragment" data-component="sticky-intro-stack" id="qa-testing-specializations">
+
+  <div class="section-heading reveal">
+    <div class="section-heading__top-row">
+      <span class="section-heading__label">Specializations</span>
+    </div>
+    <h2 class="section-heading__title">Specializations Within QA &amp; Testing</h2>
+    <p class="section-heading__desc">
+      Five lanes, but this profile is more lopsided than almost any other — one lane owns more than two-thirds of the market.
+    </p>
+  </div>
+
+  <div class="sticky-intro">
+    <div class="sticky-intro__grid">
+
+      <div class="sticky-intro__left reveal">
+        <p class="sticky-intro__tagline">
+          <strong>The takeaway:</strong> If you enter QA, you enter automation. Even if your first role is manual testing (38.2% chance at entry level), the market gives you a short window to transition — manual QA basically doesn't exist at staff level (2.9%). Performance engineering is the high-seniority specialization within QA, but it requires a foundation in automation first. Mobile and embedded QA are niches determined by your company's product, not by career choice.
+        </p>
+      </div>
+
+      <div class="sticky-intro__cards">
+
+        <article class="anatomy-card reveal" role="listitem">
+          <span class="anatomy-card__overline anatomy-card__overline--signal">68.4% · Overwhelming Majority</span>
+          <h3 class="anatomy-card__heading">Test Automation Engineer</h3>
+          <p class="anatomy-card__desc">
+            You write code that automates testing — UI tests, API tests, integration tests, regression suites. 54.5% at entry level, climbs to 71.2% by junior, still 67.6% at staff. The market has made its decision: QA means automation. Selenium is legacy but ubiquitous, Playwright is modern and gaining, Cypress dominates in JavaScript-heavy teams.
+          </p>
+          <div class="anatomy-card__tags">
+            <span class="tag tag--signal-fill">Selenium</span>
+            <span class="tag tag--signal-fill">Playwright</span>
+            <span class="tag tag--outline">Cypress</span>
+            <span class="tag tag--outline">REST Assured</span>
+          </div>
+        </article>
+
+        <article class="anatomy-card reveal" role="listitem">
+          <span class="anatomy-card__overline anatomy-card__overline--moss">16.3% · Entry Door Only</span>
+          <h3 class="anatomy-card__heading">Manual / Functional QA</h3>
+          <p class="anatomy-card__desc">
+            Test case design, exploratory testing, STLC, defect tracking. Still 38.2% at entry level — a real entry point for freshers. But drops to 18.3% at junior, 15.1% at senior, and collapses to 2.9% at staff. The trajectory is blunt: manual QA is an entry door, not a career destination. The market expects you to pick up automation skills quickly.
+          </p>
+          <div class="anatomy-card__tags">
+            <span class="tag tag--moss-fill">Test Case Design</span>
+            <span class="tag tag--outline">Exploratory Testing</span>
+            <span class="tag tag--outline">STLC</span>
+          </div>
+        </article>
+
+        <article class="anatomy-card reveal" role="listitem">
+          <span class="anatomy-card__overline anatomy-card__overline--sage">8.4% · Senior Specialization</span>
+          <h3 class="anatomy-card__heading">Performance Test Engineer</h3>
+          <p class="anatomy-card__desc">
+            Load testing, stress testing, capacity planning. A small but specialized lane that grows with seniority — 1.8% at entry, 10.5% at senior, 16.2% at staff. Requires understanding system architecture, bottleneck analysis, and production-scale thinking. Companies don't hire freshers for this; they grow into it from automation or backend backgrounds.
+          </p>
+          <div class="anatomy-card__tags">
+            <span class="tag tag--sage-fill">JMeter</span>
+            <span class="tag tag--outline">Gatling</span>
+            <span class="tag tag--outline">k6</span>
+            <span class="tag tag--outline">LoadRunner</span>
+          </div>
+        </article>
+
+        <article class="anatomy-card reveal" role="listitem">
+          <span class="anatomy-card__overline anatomy-card__overline--rust">3.4% · Product-Driven Niche</span>
+          <h3 class="anatomy-card__heading">Mobile QA Engineer</h3>
+          <p class="anatomy-card__desc">
+            Testing mobile applications across devices, OS versions, and screen sizes. Small and flat across seniority (3–4%). A niche that exists wherever there's a mobile development team — but the standalone market is tiny.
+          </p>
+          <div class="anatomy-card__tags">
+            <span class="tag tag--rust-fill">Appium</span>
+            <span class="tag tag--outline">Espresso</span>
+            <span class="tag tag--outline">XCTest</span>
+          </div>
+        </article>
+
+        <article class="anatomy-card reveal" role="listitem">
+          <span class="anatomy-card__overline anatomy-card__overline--gold">3.4% · Safety-Critical</span>
+          <h3 class="anatomy-card__heading">Embedded / Systems QA</h3>
+          <p class="anatomy-card__desc">
+            Embedded/IoT testing, safety-critical validation, hardware-adjacent testing. 5.5% at entry, growing to 8.8% at staff. Lives in automotive, medical devices, and industrial systems where testing is governed by strict safety standards (ISO 26262, IEC 62304). Niche but deeply specialized, and the safety-critical nature means it's not going away.
+          </p>
+          <div class="anatomy-card__tags">
+            <span class="tag tag--gold-fill">Embedded / IoT</span>
+            <span class="tag tag--outline">ISO 26262</span>
+            <span class="tag tag--outline">IEC 62304</span>
+          </div>
+        </article>
+
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<div class="fragment" data-component="annotated-bar-rows" id="qa-testing-auxiliary">
+
+  <div class="section-heading reveal">
+    <div class="section-heading__top-row">
+      <span class="section-heading__numeral">III</span>
+      <span class="section-heading__label">Auxiliary Skills</span>
+    </div>
+    <h2 class="section-heading__title">What Else They Want From You</h2>
+    <p class="section-heading__desc">
+      QA auxiliaries follow a clear progression: CI/CD is the dominant expectation, and everything else layers on with seniority.
+    </p>
+  </div>
+
+  <div class="anno-bars">
+    <div class="anno-bars__list">
+
+      <div class="anno-bars__row reveal">
+        <div class="anno-bars__left">
+          <span class="anno-bars__name">CI/CD Integration</span>
+          <span class="anno-bars__pct">58.3%</span>
+        </div>
+        <div class="anno-bars__right">
+          <div class="anno-bars__bar"><div class="anno-bars__bar-fill" style="width:58.3%"></div></div>
+          <p class="anno-bars__desc">
+            Running your tests inside deployment pipelines, not as standalone scripts. Dramatic seniority curve: 9.1% at entry, 57.9% at junior, 76.5% at staff.
+          </p>
+          <div class="anno-bars__tags">
+            <span class="tag tag--outline">Jenkins</span>
+            <span class="tag tag--outline">GitHub Actions</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="anno-bars__row reveal">
+        <div class="anno-bars__left">
+          <span class="anno-bars__name">Database Testing</span>
+          <span class="anno-bars__pct">33.6%</span>
+        </div>
+        <div class="anno-bars__right">
+          <div class="anno-bars__bar"><div class="anno-bars__bar-fill" style="width:33.6%"></div></div>
+          <p class="anno-bars__desc">
+            Validate data at the database layer — not just what the UI shows, but what actually got written. Domain-dependent: fintech, e-commerce, analytics.
+          </p>
+          <div class="anno-bars__tags">
+            <span class="tag tag--outline">SQL</span>
+            <span class="tag tag--outline">Data Validation</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="anno-bars__row reveal">
+        <div class="anno-bars__left">
+          <span class="anno-bars__name">Cloud &amp; Containers</span>
+          <span class="anno-bars__pct">27.7%</span>
+        </div>
+        <div class="anno-bars__right">
+          <div class="anno-bars__bar"><div class="anno-bars__bar-fill" style="width:27.7%"></div></div>
+          <p class="anno-bars__desc">
+            Running test infrastructure in the cloud — spinning up environments, containerized test execution, cloud-based device farms. Grows to 51.5% at staff.
+          </p>
+          <div class="anno-bars__tags">
+            <span class="tag tag--outline">AWS</span>
+            <span class="tag tag--outline">Docker</span>
+            <span class="tag tag--outline">Device Farms</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="anno-bars__row reveal">
+        <div class="anno-bars__left">
+          <span class="anno-bars__name">Monitoring &amp; Observability</span>
+          <span class="anno-bars__pct">14.8%</span>
+        </div>
+        <div class="anno-bars__right">
+          <div class="anno-bars__bar"><div class="anno-bars__bar-fill" style="width:14.8%"></div></div>
+          <p class="anno-bars__desc">
+            Monitoring application health post-deployment. Reflects the shift toward continuous quality: senior QA engineers care about what happens after deployment, not just before.
+          </p>
+          <div class="anno-bars__tags">
+            <span class="tag tag--outline">Grafana</span>
+            <span class="tag tag--outline">APM</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="anno-bars__row reveal">
+        <div class="anno-bars__left">
+          <span class="anno-bars__name">Security Testing</span>
+          <span class="anno-bars__pct">9.8%</span>
+        </div>
+        <div class="anno-bars__right">
+          <div class="anno-bars__bar"><div class="anno-bars__bar-fill" style="width:9.8%"></div></div>
+          <p class="anno-bars__desc">
+            The overlap between QA and security engineering. Consistent at 9-10% from junior through senior, jumps to 19.1% at staff. The expectation to run security scans is growing.
+          </p>
+          <div class="anno-bars__tags">
+            <span class="tag tag--outline">Pen Testing</span>
+            <span class="tag tag--outline">Vulnerability Scanning</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="anno-bars__row reveal">
+        <div class="anno-bars__left">
+          <span class="anno-bars__name">Healthcare / Regulated</span>
+          <span class="anno-bars__pct">1.2%</span>
+        </div>
+        <div class="anno-bars__right">
+          <div class="anno-bars__bar"><div class="anno-bars__bar-fill" style="width:1.2%"></div></div>
+          <p class="anno-bars__desc">
+            Compliance-driven QA in regulated industries. Stricter documentation, validation protocols, and audit trails. QA looks fundamentally different from standard product companies.
+          </p>
+          <div class="anno-bars__tags">
+            <span class="tag tag--outline">Compliance</span>
+            <span class="tag tag--outline">Audit</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+</div>
+
+<footer class="site-footer">
+  <div class="deco-line"></div>
+  <p></p>
+  <p style="margin-top:0.5rem">ingrid.fyi</p>
+</footer>
+
+<script>
+  /* === SHELL JS === */
+  /* Scroll reveal */
+  (function(){
+    var obs=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});
+    },{threshold:0.1,rootMargin:'0px 0px -32px 0px'});
+    document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el);});
+  }());
+  /* Header shrink */
+  window.addEventListener('scroll',function(){
+    document.getElementById('siteHeader').classList.toggle('scrolled',window.scrollY>50);
+  });
+
+  /* === COMPONENT JS (auto-collected) === */
+
+</script>
+
+</body>
+</html>

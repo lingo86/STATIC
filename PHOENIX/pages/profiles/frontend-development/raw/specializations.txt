@@ -1,0 +1,13 @@
+2. Specializations Within Frontend Development
+Every frontend job posting maps to one of five specializations, defined by framework requirement. Here's how the market splits:
+React Developer — 51.7%
+The default. Majority share at every seniority level, from entry (48.3%) to senior (55.5%). The ecosystem includes Redux/Zustand for state management, Next.js for SSR/routing, and React Testing Library. If you pick one framework and go deep, this is the statistically safest bet.
+Multi-Framework — 23.7%
+Roles expecting 2+ frameworks. Typically React + Angular, sometimes Vue as well. Common in service companies and consulting where you get staffed across different client stacks. 99.5% of these still expect React, 90.1% expect Angular, 53.8% expect Vue.
+Angular — 13.1%
+Enterprise-heavy. Banks, large internal platforms, mature organizations. Angular's share increases at senior (15.4%) and staff (17.6%) levels — the companies using Angular tend to have long tenure tracks and stable codebases. Smaller market, but deeper roots where it exists.
+Framework-Agnostic — 10.0%
+No specific framework required. Emphasis on core JS, HTML/CSS, browser fundamentals, accessibility. Here's the interesting bit: this is 27.6% of entry-level postings — meaning roughly 1 in 4 fresher-friendly frontend jobs don't require framework expertise yet. But it drops to 6.6% at senior level. The market gives you a grace period, then expects you to specialize.
+Vue — 1.5%
+Loyal community, tiny hiring footprint in India. Peaks at 4.2% for junior roles, near-zero elsewhere. You can build a career here, but your job search radius will be narrow.
+The takeaway: React is the volume play. Angular is the enterprise play. Framework-agnostic is your entry window if you haven't picked a lane yet — but that window closes fast.

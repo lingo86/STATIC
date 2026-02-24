@@ -1,0 +1,18 @@
+{
+  "page_id": "generalist",
+  "title": "Generalist Software Engineer — Career Intelligence | Ingrid",
+  "breadcrumb": "",
+  "footer_stats": "",
+
+  "components_used": [
+    "prose-block",
+    "sticky-intro-stack",
+    "annotated-bar-rows"
+  ],
+
+  "fragments": [
+    "../FRAGMENTS/04-generalist-software-engineer-prose.html",
+    "../FRAGMENTS/05-generalist-swe-specializations-fragment.html",
+    "../FRAGMENTS/15-generalist-swe-auxiliary.html"
+  ]
+}

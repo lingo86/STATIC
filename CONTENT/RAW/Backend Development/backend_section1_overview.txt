@@ -1,0 +1,9 @@
+## What is Backend Development?
+
+Backend development is everything that happens on the server side. When a user taps a button on an app and data appears, your code is what received that request, figured out what to do with it, talked to the database, applied business logic, and sent back a response. None of it is visible to the user. All of it is critical.
+
+You build and maintain APIs, services, data models, and the infrastructure that connects them. In practice, most backend work in India's tech market means building microservices — small, independently deployable services that talk to each other over APIs, messaging queues, or event streams.
+
+The defining axis of this profile is **language ecosystem**. Java/Spring dominates the Indian market by a wide margin, but .NET, Node.js, Python, and Go each carve out meaningful niches. Your language choice doesn't just determine syntax — it determines the companies you can target, the architecture patterns you'll use, and the ecosystem of tools you'll live in.
+
+**What this profile is *not*:** Fullstack (which owns the frontend too), DevOps (which owns infrastructure and deployment pipelines), or Data Engineering (which owns data pipelines and warehousing). Backend overlaps with all three — and many postings blur the lines — but the core of this role is: build and own the server-side application logic.

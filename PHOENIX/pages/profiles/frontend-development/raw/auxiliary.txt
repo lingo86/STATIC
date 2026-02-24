@@ -1,0 +1,17 @@
+Auxiliary Skillsets — What Else They Want From You
+Beyond your framework specialization, frontend postings frequently ask for skills that bleed into adjacent territories. These are auxiliary skillsets — think of them as "and also..." tags on a job posting. A role might say "React Developer" but also expect you to write tests, set up CI pipelines, or know your way around AWS.
+These aren't separate roles. They're cross-functional expectations layered on top of your core frontend work. Here's how often they show up:
+Frontend Testing — 50.6%
+The most common auxiliary ask, appearing in half of all frontend postings. Mostly means JavaScript testing frameworks (Jest, React Testing Library) and browser automation tools (Cypress, Playwright, Selenium). At entry level this drops to 17.2%, but by senior level 60.2% of postings expect it. Translation: you can get your first job without testing chops, but you can't grow without them.
+CI/CD & DevOps — 40.3%
+Jenkins, GitHub Actions, Docker, sometimes Kubernetes. The expectation isn't that you'll run infrastructure — it's that you can build, containerize, and deploy your own code without hand-holding from the DevOps team. Follows a steep seniority curve: 10.3% at entry, 50.5% at senior.
+Cloud Infrastructure — 23.5%
+Mostly means "know which AWS/Azure/GCP services your frontend touches." S3 for hosting, CloudFront for CDN, maybe Lambda for edge functions. 91.1% of these are just general cloud platform familiarity, not deep infra expertise. Rare at entry level (3.4%), more common as you grow into ownership of deployment and delivery.
+Node.js Backend — 21.1%
+About 1 in 5 frontend roles expect you to be comfortable writing backend code in Node.js/Express. This is the "fullstack-lite" expectation — you won't own the backend, but you should be able to build a simple API or fix a server-side rendering issue. Consistent across seniority levels (~13-26%), not just a senior expectation.
+Database — 15.8%
+SQL and MongoDB basics, mostly. Shows up when frontend devs are expected to query data directly or work closely with the data layer. Flat across seniority (~13-16%), suggesting this is company-dependent rather than experience-dependent.
+Mobile / Cross-Platform — 8.3%
+Primarily React Native. A small slice of frontend roles expect you to occasionally ship mobile alongside web. Cross-platform frameworks make up 60.6% of this auxiliary's defining skills. It's a nice-to-have, not a market-wide expectation.
+
+The pattern: Testing and CI/CD are the two auxiliaries that go from "optional" at entry level to "basically expected" at senior level. If you're a fresher, nobody will quiz you on Docker. If you're a 5-year frontend dev who can't write a test or push a deployment pipeline, that's a red flag. Cloud and Node.js backend grow steadily but stay secondary. Mobile and database remain niche add-ons.

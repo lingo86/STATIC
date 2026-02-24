@@ -1,0 +1,276 @@
+<div class="fragment" data-component="tabbed-heatmap-matrix" id="skillset-fullstack-distribution">
+
+<!-- DATA:BEGIN
+{
+  "heading": {
+    "numeral": "III",
+    "label": "Distribution",
+    "title": "Framework & Auxiliary Skill Distribution",
+    "desc": "Percentage of job postings requiring each framework or skill cluster, broken down by seniority level."
+  },
+  "tabs": [
+    {
+      "key": "frameworks",
+      "label": "Core Frameworks"
+    },
+    {
+      "key": "auxiliary",
+      "label": "Auxiliary Skills"
+    }
+  ],
+  "legend": [
+    {
+      "color": "#1a6b6b",
+      "label": "Very High (80%+)"
+    },
+    {
+      "color": "#4a6741",
+      "label": "High (60–79%)"
+    },
+    {
+      "color": "#c9a961",
+      "label": "Mid (40–59%)"
+    },
+    {
+      "color": "#b5654a",
+      "label": "Low (20–39%)"
+    },
+    {
+      "color": "#d4c4a8",
+      "label": "Very Low (1–19%)"
+    },
+    {
+      "color": "background:var(--white);border:1px solid var(--sepia)",
+      "label": "Absent (0%)"
+    }
+  ],
+  "data": {
+    "frameworks": {
+      "columns": [
+        "Entry",
+        "Junior",
+        "Mid",
+        "Senior",
+        "Staff"
+      ],
+      "rows": [
+        {
+          "label": "React",
+          "values": [
+            50.0,
+            52.7,
+            44.9,
+            53.0,
+            52.9
+          ]
+        },
+        {
+          "label": "Multi-Framework",
+          "values": [
+            10.0,
+            25.5,
+            26.2,
+            23.7,
+            11.8
+          ]
+        },
+        {
+          "label": "Angular",
+          "values": [
+            0,
+            12.7,
+            16.0,
+            16.8,
+            23.5
+          ]
+        },
+        {
+          "label": "Framework Agnostic",
+          "values": [
+            30.0,
+            7.3,
+            11.3,
+            5.2,
+            11.8
+          ]
+        },
+        {
+          "label": "Vue",
+          "values": [
+            0,
+            1.8,
+            1.6,
+            1.3,
+            0
+          ]
+        }
+      ]
+    },
+    "auxiliary": {
+      "columns": [
+        "Entry",
+        "Junior",
+        "Mid",
+        "Senior",
+        "Staff"
+      ],
+      "rows": [
+        {
+          "label": "Testing",
+          "values": [
+            30.0,
+            43.6,
+            48.4,
+            55.6,
+            41.2
+          ]
+        },
+        {
+          "label": "CI/CD & DevOps",
+          "values": [
+            30.0,
+            23.6,
+            40.5,
+            48.7,
+            35.3
+          ]
+        },
+        {
+          "label": "Cloud",
+          "values": [
+            10.0,
+            20.0,
+            23.4,
+            32.8,
+            29.4
+          ]
+        },
+        {
+          "label": "Node.js Backend",
+          "values": [
+            30.0,
+            18.2,
+            18.3,
+            23.3,
+            29.4
+          ]
+        },
+        {
+          "label": "Database",
+          "values": [
+            20.0,
+            14.5,
+            19.4,
+            18.5,
+            17.6
+          ]
+        },
+        {
+          "label": "Mobile",
+          "values": [
+            0,
+            10.9,
+            7.9,
+            8.2,
+            5.9
+          ]
+        }
+      ]
+    }
+  }
+}
+DATA:END -->
+
+<!-- RENDERED:BEGIN -->
+<div class="section-heading reveal">
+  <div class="section-heading__top-row">
+    <span class="section-heading__numeral">III</span>
+    <span class="section-heading__label">Distribution</span>
+  </div>
+  <h2 class="section-heading__title">Framework &amp; Auxiliary Skill Distribution</h2>
+  <p class="section-heading__desc">
+    Percentage of job postings requiring each framework or skill cluster, broken down by seniority level.
+  </p>
+</div>
+
+<div class="heatmap">
+  <div class="heatmap__tabs" id="heatmapTabs">
+    <span class="heatmap__tab heatmap__tab--active" data-view="frameworks">Core Frameworks</span>
+    <span class="heatmap__tab" data-view="auxiliary">Auxiliary Skills</span>
+  </div>
+
+  <table class="heatmap__matrix">
+    <thead id="heatmapHead"></thead>
+    <tbody id="heatmapBody"></tbody>
+  </table>
+
+  <div class="heatmap__legend reveal">
+    <div class="heatmap__legend-item">
+      <div class="heatmap__legend-swatch" style="background:#1a6b6b"></div>
+      <span class="heatmap__legend-text">Very High (80%+)</span>
+    </div>
+    <div class="heatmap__legend-item">
+      <div class="heatmap__legend-swatch" style="background:#4a6741"></div>
+      <span class="heatmap__legend-text">High (60–79%)</span>
+    </div>
+    <div class="heatmap__legend-item">
+      <div class="heatmap__legend-swatch" style="background:#c9a961"></div>
+      <span class="heatmap__legend-text">Mid (40–59%)</span>
+    </div>
+    <div class="heatmap__legend-item">
+      <div class="heatmap__legend-swatch" style="background:#b5654a"></div>
+      <span class="heatmap__legend-text">Low (20–39%)</span>
+    </div>
+    <div class="heatmap__legend-item">
+      <div class="heatmap__legend-swatch" style="background:#d4c4a8"></div>
+      <span class="heatmap__legend-text">Very Low (1–19%)</span>
+    </div>
+    <div class="heatmap__legend-item">
+      <div class="heatmap__legend-swatch" style="background:var(--white);border:1px solid var(--sepia)"></div>
+      <span class="heatmap__legend-text">Absent (0%)</span>
+    </div>
+  </div>
+</div>
+
+<script>
+var HEATMAP_DATA = {"frameworks": {"columns": ["Entry", "Junior", "Mid", "Senior", "Staff"], "rows": [{"label": "React", "values": [50.0, 52.7, 44.9, 53.0, 52.9]}, {"label": "Multi-Framework", "values": [10.0, 25.5, 26.2, 23.7, 11.8]}, {"label": "Angular", "values": [0, 12.7, 16.0, 16.8, 23.5]}, {"label": "Framework Agnostic", "values": [30.0, 7.3, 11.3, 5.2, 11.8]}, {"label": "Vue", "values": [0, 1.8, 1.6, 1.3, 0]}]}, "auxiliary": {"columns": ["Entry", "Junior", "Mid", "Senior", "Staff"], "rows": [{"label": "Testing", "values": [30.0, 43.6, 48.4, 55.6, 41.2]}, {"label": "CI/CD & DevOps", "values": [30.0, 23.6, 40.5, 48.7, 35.3]}, {"label": "Cloud", "values": [10.0, 20.0, 23.4, 32.8, 29.4]}, {"label": "Node.js Backend", "values": [30.0, 18.2, 18.3, 23.3, 29.4]}, {"label": "Database", "values": [20.0, 14.5, 19.4, 18.5, 17.6]}, {"label": "Mobile", "values": [0, 10.9, 7.9, 8.2, 5.9]}]}};
+
+function chipClass(v) {
+  if (v === 0 || v === null) return 'absent';
+  if (v < 20) return 'very-low';
+  if (v < 40) return 'low';
+  if (v < 60) return 'mid';
+  if (v < 80) return 'high';
+  return 'very-high';
+}
+function renderHeatmap(viewKey) {
+  var data = HEATMAP_DATA[viewKey];
+  if (!data) return;
+  document.getElementById('heatmapHead').innerHTML =
+    '<tr><th>Competentia</th>' +
+    data.columns.map(function (c) { return '<th>' + c + '</th>'; }).join('') +
+    '</tr>';
+  var tbody = document.getElementById('heatmapBody');
+  tbody.innerHTML = '';
+  data.rows.forEach(function (row) {
+    var tr = document.createElement('tr');
+    var cells = '<td>' + row.label + '</td>';
+    row.values.forEach(function (v) {
+      cells += '<td><span class="hm-chip hm-chip--' + chipClass(v) + '"></span></td>';
+    });
+    tr.innerHTML = cells;
+    tbody.appendChild(tr);
+  });
+}
+document.getElementById('heatmapTabs').addEventListener('click', function (e) {
+  var tab = e.target.closest('.heatmap__tab');
+  if (!tab) return;
+  document.querySelectorAll('.heatmap__tab').forEach(function (t) { t.classList.remove('heatmap__tab--active'); });
+  tab.classList.add('heatmap__tab--active');
+  renderHeatmap(tab.getAttribute('data-view'));
+});
+renderHeatmap('frameworks');
+</script>
+<!-- RENDERED:END -->
+
+</div>

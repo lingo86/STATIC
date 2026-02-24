@@ -1,0 +1,18 @@
+{
+  "page_id": "fe",
+  "title": "FE — Career Intelligence | Ingrid",
+  "breadcrumb": "",
+  "footer_stats": "",
+
+  "components_used": [
+    "prose-block",
+    "sticky-intro-stack",
+    "annotated-bar-rows"
+  ],
+
+  "fragments": [
+    "../FRAGMENTS/04-frontend-dev-intro-fragment.html",
+    "../FRAGMENTS/05-frontend-specializations-fragment.html",
+    "../FRAGMENTS/15-frontend-dev-auxiliary.html"
+  ]
+}

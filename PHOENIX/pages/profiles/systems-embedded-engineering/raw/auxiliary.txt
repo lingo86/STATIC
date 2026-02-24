@@ -1,0 +1,28 @@
+## Auxiliary Skillsets — What Else They Want From You
+
+Systems & Embedded has a more contained auxiliary profile than web-facing engineering roles. The expectations are fewer but more consistent — testing and CI/CD dominate, with everything else being context-dependent.
+
+**Testing & Validation — 48.7%**
+The top auxiliary. Test automation, test equipment, hardware-in-the-loop testing. Nearly half of postings expect it — and unlike most profiles, this starts high at entry (51.2%) and stays flat through staff (44.0%). In embedded and systems work, testing isn't a "nice to have you'll learn later" — it's fundamental from day one. When your code runs on hardware, bugs are expensive. You can't just push a hotfix and redeploy. Testing is baked into the workflow at every level.
+
+**CI/CD & DevOps — 41.5%**
+Build systems, CI/CD pipelines, version control. Four in ten postings expect it. Lower at entry (27.9%), climbing to 43.1% at mid. The embedded world was historically slow to adopt modern DevOps practices, but that's changing — containerized build environments, automated firmware flashing, and CI pipelines for hardware targets are now standard at mature organizations.
+
+**Cloud & Containers — 21.6%**
+About 1 in 5. This reflects the growing IoT and edge-to-cloud reality — embedded devices increasingly connect to cloud backends, and systems engineers need to understand that interface. Grows from 11.6% at entry to 27.8% at staff. Still a minority expectation, but the trajectory is upward as more "things" get connected.
+
+**CAD / Engineering Software — 13.2%**
+EDA tools, CAD, simulation. Concentrated in chip design and automotive roles. Low at entry (4.7%), peaks at staff (18.3%). If you're in the HDL/FPGA or automotive lane, this is core. For everyone else, it's irrelevant.
+
+**Security / Cryptography — 12.7%**
+Embedded security, encryption, secure boot. About 1 in 8 postings. Peaks at junior (14.4%) and senior (14.5%). Embedded security is a growing concern — connected devices need secure boot chains, encrypted communications, and tamper resistance. Not yet a mainstream expectation, but increasingly required in IoT, automotive, and medical device contexts.
+
+**ML / Edge AI — 5.2%**
+Deep learning on device, model optimization, inference at the edge. A small but notable auxiliary. Highest at entry level (16.3%) — which is unusual and likely reflects freshers coming out of programs with ML + embedded projects. The production market for edge AI is still small (4-7% at mid through staff), but this is a growth area as more ML workloads move from cloud to device.
+
+**Wireless / IoT Protocols — 4.8%**
+BLE, Zigbee, WiFi, LoRa, MQTT. The smallest auxiliary. Specific to IoT and wireless embedded roles. Flat across seniority (4-7%). If you're building connected devices, you need this. Otherwise, it won't appear on your radar.
+
+---
+
+**The pattern:** Systems & Embedded is the most hardware-adjacent software profile, and its auxiliaries reflect that. Testing is non-negotiable from day one — not "write unit tests," but "validate that this code works correctly on physical hardware." CI/CD is catching up as the embedded world modernizes its tooling. Cloud and security are growing as devices get connected. The truly niche auxiliaries (CAD, wireless protocols) map directly to specific lanes — they're not general expectations but lane-specific requirements. Edge AI is the emerging wildcard, currently overpresent at entry level (students with ML projects) and underpresent in actual production roles.

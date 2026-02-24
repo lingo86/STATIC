@@ -1,0 +1,237 @@
+================================================================================
+AI & LLM APPLICATIONS — OBSERVATIONS
+================================================================================
+
+What the data says when you read across both axes — seniority and specialization
+— and what it means for someone planning their career in this space.
+
+
+================================================================================
+THE TWO-TRACK REALITY
+================================================================================
+
+The most important structural insight: AI & LLM Applications is really two
+markets stitched together under one label.
+
+Track 1 is the LLM App Builder — someone who lives in the orchestration layer.
+LangChain, vector databases, prompt engineering, RAG pipelines, agent systems.
+Your job is to make models useful in products.
+
+Track 2 is the AI-Integrated SWE — someone who builds software that happens to
+use AI. Databases, cloud infrastructure, containers, APIs. The AI is a feature,
+not the job description.
+
+These two tracks share about the same slice of the market, but their defining
+skill sets barely overlap. An LLM App Builder's defining tools are LangChain
+and Pinecone. An AI-Integrated SWE's defining tools are PostgreSQL and Docker.
+If you're early in your career, pick a track. Straddling both without depth in
+either is the worst position to be in.
+
+ML/DL Engineer and Conversational AI exist as distinct paths but represent a
+small fraction of postings. ML/DL is the deepest technically — PyTorch,
+TensorFlow, model architectures, experiment tracking. Conversational AI is the
+narrowest — Dialogflow, Rasa, speech processing. Both are valid careers, but
+the job volume is thin compared to the two dominant tracks.
+
+
+================================================================================
+PYTHON IS THE LANGUAGE. EVERYTHING ELSE IS CONTEXT.
+================================================================================
+
+Python sits at ABSOLUTELY ESSENTIAL across every seniority level. No other
+language comes close. JavaScript/TypeScript are HIGH at some levels, Java
+grows with seniority, and Go/Rust appear at Mid and above — but Python is
+the universal constant.
+
+What changes with seniority isn't Python's dominance but the polyglot
+expectation. At Entry, Python plus maybe JavaScript is enough. By Staff,
+JVM languages hit HIGH, and you're expected to work across Python AI services
+and Java/Scala enterprise backends. The shift is from "Python developer who
+does AI" to "AI architect who moves between language ecosystems."
+
+
+================================================================================
+THE LLM TOOLING EXPECTATION IS ALREADY HIGH AT ENTRY
+================================================================================
+
+This is the most surprising data point: LLM Application Frameworks and LLM
+Provider APIs are both HIGH at Entry level. LangChain, LangGraph, LlamaIndex,
+OpenAI API, Claude API — employers expect freshers to have hands-on experience
+with these tools.
+
+This is not typical. Most engineering profiles ramp tooling expectations
+gradually. AI & LLM Applications front-loads them. The signal is clear:
+companies hiring freshers for AI roles want people who've built projects with
+LLM frameworks, not just taken a course on machine learning theory.
+
+Vector databases hit MODERATE at Entry. Prompt engineering and RAG are HIGH
+in knowledge. The bar for "AI fresher" in 2026 is materially different from
+what it was even a year ago.
+
+
+================================================================================
+BACKEND & DATA IS TABLE STAKES, NOT A BONUS
+================================================================================
+
+The Backend & Data auxiliary cluster appears in the vast majority of AI
+postings. It's the single most common auxiliary skillset — more common than
+DevOps or Cloud.
+
+This makes sense: AI work is data work. You can't build a RAG pipeline without
+a vector store. You can't deploy an AI feature without understanding how your
+application talks to its database. You can't process training data without
+pipeline infrastructure.
+
+If you're an AI engineer who can't write SQL, can't explain the difference
+between a relational and document database, or has never touched a message
+queue — you're going to hit a wall in most job interviews. Backend & Data
+isn't an optional add-on. It's the floor.
+
+
+================================================================================
+SENIORITY SHIFTS: FROM TOOLS TO DECISIONS
+================================================================================
+
+The progression from Entry to Staff reveals a clear pattern:
+
+Entry/Junior: Tool proficiency dominates. Can you use LangChain? Can you call
+the OpenAI API? Can you write Python? The interview tests whether you can
+operate the machinery.
+
+Mid: Breadth explodes. The number of categories, subcategories, and tools at
+Mid level is the largest of any tier. You're expected to work across multiple
+areas — databases, cloud, containers, CI/CD, monitoring — alongside your AI
+core. This is the "full-stack AI engineer" level.
+
+Senior: Depth and ownership replace breadth. Architecture styles, system
+design, and SRE practices all jump to HIGH. You're not just using tools —
+you're designing the systems that other engineers build on. MLOps hits HIGH.
+Security becomes MODERATE. You own production reliability.
+
+Staff: Strategy and governance. LLM Practices returns to ABSOLUTELY ESSENTIAL
+(after dropping to HIGH at Senior) — because at Staff, you're setting the LLM
+strategy, not just implementing it. AI Governance reaches MODERATE. Architecture
+is HIGH. The shift from Senior to Staff isn't about knowing more tools. It's
+about owning more decisions.
+
+
+================================================================================
+DEVOPS, CLOUD, AND CONTAINERS ARE NON-OPTIONAL
+================================================================================
+
+DevOps/CI/CD and Cloud/Containers are each expected in well over half of
+postings. Together with Backend & Data, they form a trio of auxiliary skillsets
+that are so common they're essentially baseline expectations.
+
+The seniority progression is stark:
+- At Entry, DevOps and Cloud knowledge is LOW to MODERATE.
+- By Mid, CI/CD platforms and container runtimes are MODERATE.
+- At Senior, Kubernetes hits HIGH. IaC (Terraform) is MODERATE.
+- At Staff, containerization is HIGH across the board.
+
+If you're planning a career in AI, learning Docker, understanding CI/CD
+pipelines, and getting comfortable with at least one cloud provider isn't
+optional enrichment — it's career infrastructure.
+
+
+================================================================================
+AI GOVERNANCE IS SMALL BUT GROWING
+================================================================================
+
+AI Governance appears as an auxiliary cluster in about one in ten postings. In
+knowledge data, it sits at MODERATE for Junior, LOW for Mid and Senior, and
+returns to MODERATE at Staff.
+
+The pattern is telling: early in your career, awareness is expected (you should
+know responsible AI principles exist). In the middle years, it fades — you're
+heads-down building. At Staff, it returns because governance is a leadership
+responsibility.
+
+The absolute numbers are still small. But regulatory pressure is building, and
+companies that today list governance as a "nice to have" will likely make it
+mandatory. If you're early in your career, building a basic understanding of
+responsible AI, bias mitigation, and evaluation frameworks is a low-effort,
+high-optionality investment.
+
+
+================================================================================
+THE FRAMEWORK ECOSYSTEM IS VOLATILE — AND THAT'S OKAY
+================================================================================
+
+The LLM Application Frameworks list shifts between seniority levels. DSPy and
+Pydantic AI appear at Mid and above. Swarm AI only at Staff. Semantic Kernel
+grows with seniority. New frameworks like Haystack appear at Junior but not
+Entry.
+
+This isn't noise — it reflects the reality of a fast-moving ecosystem. The
+specific framework that matters next year might not exist today. What matters
+is the pattern: orchestration frameworks are the core tooling for LLM App
+Builders, and you need to be comfortable learning new ones.
+
+Don't optimize for memorizing one framework's API. Optimize for understanding
+the abstractions — chains, agents, tools, retrieval, memory — that all
+frameworks implement. The abstraction layer is stable even when the tools churn.
+
+
+================================================================================
+ENTERPRISE AI PLATFORMS ARE A PARALLEL TRACK
+================================================================================
+
+Amazon Bedrock, Azure AI Foundry, IBM watsonx, Microsoft Copilot — these
+enterprise AI platforms show up in about a quarter of postings. They represent
+a distinct way of doing AI work: buying platform capabilities rather than
+building from scratch.
+
+Enterprise AI Platform roles tend to cluster in larger companies — banks,
+consulting firms, established IT services. The work is less about cutting-edge
+ML and more about integration: wiring Bedrock into existing enterprise
+workflows, configuring Azure AI services for business use cases, deploying
+Copilot customizations.
+
+This isn't less valid than building from scratch. It's a different career shape.
+If you enjoy enterprise architecture and integration work, this is a natural
+and well-paying lane.
+
+
+================================================================================
+ML/DL ENGINEER: HIGH BARRIER, REAL DIFFERENTIATION
+================================================================================
+
+The ML/DL Engineer variant shows the sharpest skill differentiation of any
+secondary profile. PyTorch and TensorFlow are ABSOLUTELY ESSENTIAL within this
+variant. Python ML libraries (Scikit-learn, XGBoost) are NOTABLE. Statistical
+and mathematical foundations matter in ways they don't for the other tracks.
+
+This is the only variant where DL architectures, ML paradigms, and computer
+vision appear as defining knowledge. It's also the hardest to break into
+without a strong academic foundation in ML.
+
+The tradeoff is real: fewer jobs but genuine technical depth that's harder
+to commoditize. While LLM App Builder roles risk becoming "LangChain
+operators" as frameworks simplify, ML/DL Engineers who understand model
+internals have more durable career positioning.
+
+
+================================================================================
+WHAT'S MISSING FROM THE DATA
+================================================================================
+
+A few gaps worth noting:
+
+The data captures what job postings ask for, not what the job actually involves
+day-to-day. Postings tend to overstate requirements (especially at junior
+levels) and understate the amount of time spent on meetings, debugging, and
+documentation.
+
+AI coding assistants (Copilot, Cursor, Claude Code) appear at LOW to MODERATE
+across levels but are almost certainly more widely used than postings suggest.
+Companies are slow to list "uses AI tools to code" as a formal requirement,
+even when everyone on the team is using them.
+
+Soft skills — communication, stakeholder management, technical writing — don't
+appear in this taxonomy at all. They matter more with each level. By Staff,
+they might be the primary differentiator between good engineers and great ones.
+
+The market is moving fast. This data reflects a January 2026 snapshot. Some
+tools in the LOW band today will be HIGH in six months. Some that are HIGH
+today will be replaced. Use this as a directional compass, not a fixed map.

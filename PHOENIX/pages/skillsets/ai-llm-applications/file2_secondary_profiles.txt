@@ -1,0 +1,380 @@
+================================================================================
+AI & LLM APPLICATIONS — SECONDARY PROFILES DEEP DIVE
+================================================================================
+
+This file breaks down what makes each specialization distinct. The skills and
+knowledge listed here are DEFINING — meaning they appear significantly more in
+this variant than in the others. These are the tools that separate an LLM App
+Builder from an AI-Integrated SWE, not the stuff they share.
+
+Bands here are CONTEXT-RELATIVE: tagged by prevalence within that specific
+variant's postings. A skill tagged HIGH in Conversational AI means it's common
+among Conversational AI jobs — even if Conversational AI itself is a tiny slice
+of the overall profile.
+
+
+================================================================================
+1. LLM APPLICATION DEVELOPER
+================================================================================
+
+Share of profile: DOMINANT (roughly half of all postings)
+
+This is the builder role. You take large language models — which someone else
+trained — and turn them into working products. RAG systems, agent pipelines,
+chatbot backends, retrieval workflows, AI-powered features. Your job is
+orchestration, integration, and making these models useful in production.
+
+--- Defining Skill Categories ---
+
+LLM & AI Application Development                          [ABSOLUTELY ESSENTIAL]
+  This is the heart of the role. The category itself shows up in the vast
+  majority of LLM App Builder postings.
+
+  LLM Application Frameworks: [DOMINANT]
+    LangChain, LangGraph, LlamaIndex, Guardrails AI, CrewAI, AutoGen
+    These are the orchestration tools — how you chain prompts, manage agents,
+    build retrieval pipelines. LangChain is the current market leader.
+
+  General LLM Development: [DOMINANT]
+    Broad LLM application development skills — understanding how to architect
+    systems that use language models effectively.
+
+  LLM Providers & APIs: [STRONG]
+    OpenAI GPT/API, Azure OpenAI, Anthropic Claude, Gemini, Groq
+    You need to know how to call these APIs, manage tokens, handle rate limits,
+    and switch between providers. Vendor lock-in is real, so multi-provider
+    awareness helps.
+
+  Vector Databases: [NOTABLE]
+    Pinecone, ChromaDB, FAISS, Qdrant, Weaviate, Milvus
+    If you're doing RAG (and you probably are), you need a vector store. This
+    is where your embeddings live and get searched.
+
+  LLM Protocols: [MODERATE]
+    Model Context Protocol (MCP), A2A
+    Emerging standards for how LLM applications communicate. Still early but
+    showing up in forward-looking postings.
+
+  Autonomous Agents: [LOW]
+    AutoGPT and similar. The "let the AI plan its own actions" paradigm.
+    Mentioned but not widespread in production roles yet.
+
+  Open Source LLMs: [LOW]
+    LLaMA and similar. Signals that the company runs models locally rather
+    than relying purely on API providers.
+
+  LLM Observability: [LOW]
+    LangSmith, Langfuse. Tracking what your LLM pipeline is actually doing
+    in production. Small but growing.
+
+Deep Learning & ML Frameworks                                        [MODERATE]
+  You're not training models, but you need enough ML literacy to work with them.
+
+  Deep Learning Frameworks: [NOTABLE]
+    PyTorch, TensorFlow — at a usage level, not a research level.
+
+  NLP Libraries: [NOTABLE]
+    HuggingFace is the big one. You'll use it to load models, tokenizers,
+    and embeddings even if you never train anything yourself.
+
+MLOps & ML Infrastructure                                            [MODERATE]
+
+  Cloud ML Platforms: [MODERATE]
+    Vertex AI, SageMaker, Azure ML — managed platforms for deploying and
+    monitoring models. More common in enterprise settings.
+
+  Experiment Tracking: [LOW]
+    MLflow, W&B — tracking your model experiments and pipeline versions.
+
+  ML Workflow Orchestration: [QUITE LOW]
+    Kubeflow, TFX. Rare in LLM App Builder roles specifically.
+
+Workflow Orchestration                                                    [LOW]
+  Data Pipeline Orchestration (Airflow etc.), Workflow Engines (Temporal etc.)
+  Shows up when the LLM pipeline plugs into larger data workflows.
+
+--- Defining Knowledge ---
+
+LLM Practices                                              [ABSOLUTELY ESSENTIAL]
+  Prompt engineering, RAG, agentic AI, embeddings, fine-tuning, LLM APIs,
+  agent orchestration, multi-agent architectures, context engineering,
+  evaluation frameworks, function calling, LLMOps.
+
+  This is the single most defining knowledge category for this variant.
+  If you're an LLM App Builder, this IS your expertise domain.
+
+    +-----------------------------------------------------------------+
+    | The gap between LLM App Builder and AI-Integrated SWE comes     |
+    | down to depth here. Both may use LLMs, but the App Builder      |
+    | lives in the orchestration layer — prompt chains, retrieval      |
+    | strategies, agent architectures. The SWE integrates a model     |
+    | into a broader system. Different skill centers entirely.         |
+    +-----------------------------------------------------------------+
+
+
+================================================================================
+2. AI-INTEGRATED SOFTWARE ENGINEER
+================================================================================
+
+Share of profile: DOMINANT (nearly as large as LLM App Builder)
+
+You're a software engineer first. You happen to work on products that have AI
+capabilities, but your day-to-day is databases, APIs, cloud infrastructure,
+containers, and service architecture. The AI is a feature in your system, not
+the system itself.
+
+This is the variant that looks most like a traditional backend or fullstack
+engineering role, with AI sprinkled on top.
+
+--- Defining Skill Categories ---
+
+Databases                                                            [STRONG]
+  The biggest differentiator from LLM App Builder. You work with real data
+  infrastructure.
+
+  General Database Skills: [NOTABLE]
+    Broad database knowledge expected.
+
+  SQL Dialects: [NOTABLE]
+    SQL, PL/SQL. You write queries, you optimize them.
+
+  Relational Databases: [MODERATE]
+    PostgreSQL, MySQL, SQL Server, Oracle.
+
+  NoSQL Document DBs: [MODERATE]
+    MongoDB, DynamoDB, DocumentDB.
+
+  Cloud-Native Relational: [LOW]
+    Aurora, Spanner, RDS — managed cloud database services.
+
+  Search Engines: [LOW]
+    Elasticsearch, OpenSearch — for search features in your product.
+
+  NoSQL Key-Value: [LOW]
+    Redis — caching and fast lookups.
+
+  NoSQL Wide-Column: [QUITE LOW]
+    Cassandra, ScyllaDB — high-throughput data stores.
+
+  Analytical / Graph DBs: [QUITE LOW]
+    Athena, Neo4j — niche but present.
+
+Cloud Platforms                                                      [STRONG]
+  General cloud platform skills: [STRONG]
+    AWS, Azure, GCP at a working level. Not just "I've heard of S3" but
+    actually deploying, configuring, and managing cloud services.
+
+  AWS Platform Services: [LOW]
+    Lambda, S3, EC2, VPC, IAM — specific AWS services.
+
+  Azure / GCP: [QUITE LOW]
+    Present but less common than AWS.
+
+Containerization & Orchestration                                     [NOTABLE]
+  Container Runtimes: [NOTABLE]
+    Docker. You containerize your services.
+
+  Kubernetes & Managed: [MODERATE]
+    Kubernetes, EKS, GKE, OpenShift. Orchestrating those containers.
+
+  General Container Knowledge: [MODERATE]
+    Broader containerization concepts and practices.
+
+JavaScript & Node.js Ecosystem                                       [NOTABLE]
+  JavaScript Runtimes: [NOTABLE]
+    Node.js. Many AI-integrated products have Node.js in the stack,
+    especially for API layers and microservices.
+
+.NET Ecosystem                                                       [NOTABLE]
+  .NET general: [NOTABLE]
+    ASP.NET, C# backend work. Signals enterprise/Microsoft-stack companies.
+
+    +-----------------------------------------------------------------+
+    | Notice what's NOT defining here: LLM frameworks, vector DBs,    |
+    | prompt engineering tools. Those live in the shared baseline or   |
+    | in the LLM App Builder variant. The AI-Integrated SWE is        |
+    | defined by traditional software engineering infrastructure.     |
+    | If a posting lists Docker, Kubernetes, PostgreSQL, Node.js AND  |
+    | mentions "AI features" — that's this role.                      |
+    +-----------------------------------------------------------------+
+
+LLM & AI Application Development                                        [LOW]
+  LLM Application Frameworks: [QUITE LOW]
+    LangChain etc. appear, but at much lower rates than in LLM App Builder.
+    You might use these tools, but they don't define your work.
+
+  Vector Databases: [NEGLIGIBLE]
+    Barely present. Further confirms this isn't an LLM-first role.
+
+--- Defining Knowledge ---
+
+Testing Levels: [MODERATE]
+  Unit testing, integration testing. Standard engineering practice that's
+  more explicitly expected here than in the AI-focused variants.
+
+Concurrency Concepts: [LOW]
+  Multi-threading, parallelism. You're building systems that handle load.
+
+Deployment Strategies: [LOW]
+  Deployment patterns, blue-green, canary. You own the deployment pipeline.
+
+
+================================================================================
+3. ML/DL ENGINEER
+================================================================================
+
+Share of profile: MINOR (small but distinct)
+
+This is the deepest technical variant. You work at the model layer — training,
+fine-tuning, optimizing neural networks, running experiments. While LLM App
+Builders orchestrate models, you make them better. This is research-adjacent
+engineering.
+
+    +-----------------------------------------------------------------+
+    | ML/DL Engineer is a MINOR share of AI & LLM Applications        |
+    | postings. That means fewer jobs, but also less competition from  |
+    | generalists. The barrier to entry is higher: you need real ML    |
+    | depth, not just API-calling skills. If you're coming from a     |
+    | CS/math background with strong fundamentals, this is where that |
+    | investment pays off.                                            |
+    +-----------------------------------------------------------------+
+
+--- Defining Skill Categories ---
+
+Deep Learning & ML Frameworks                              [ABSOLUTELY ESSENTIAL]
+
+  Deep Learning Frameworks: [ABSOLUTELY ESSENTIAL]
+    PyTorch, TensorFlow. These aren't optional — they're the equivalent of
+    "JavaScript for frontend." You can't do this job without them.
+
+  NLP Libraries: [MODERATE]
+    HuggingFace, spaCy. Loading, fine-tuning, and evaluating models.
+
+  General ML/DL: [MODERATE]
+    Broader framework knowledge — understanding the ecosystem.
+
+  Model Optimization & Inference: [LOW]
+    TensorRT, ONNX — making models faster and deployable.
+
+  GPU & Accelerator Computing: [LOW]
+    CUDA, NCCL — working with GPU hardware directly.
+
+  Distributed Training: [LOW]
+    Ray — training across multiple machines.
+
+Python Ecosystem                                                     [NOTABLE]
+
+  Python ML Libraries: [NOTABLE]
+    Scikit-learn, XGBoost, LightGBM — classical ML tools. Yes, even in the
+    LLM era. Not everything is a transformer.
+
+  Python Data Science Libraries: [MODERATE]
+    Pandas, NumPy, SciPy — data manipulation fundamentals.
+
+  Python Visualization: [MODERATE]
+    Matplotlib, Seaborn, Plotly — you visualize results, loss curves,
+    data distributions.
+
+MLOps & ML Infrastructure                                            [NOTABLE]
+
+  Cloud ML Platforms: [NOTABLE]
+    SageMaker, Vertex AI, Azure ML — where you train and deploy models
+    at scale.
+
+  Experiment Tracking: [LOW]
+    MLflow, W&B, DVC — tracking your experiments systematically.
+
+  ML Workflow Orchestration: [LOW]
+    Kubeflow, TFX — automating your training pipelines.
+
+LLM & AI Application Development                                    [NOTABLE]
+  LLM Providers & APIs: [MODERATE]
+    You interact with model APIs, but from the model side — evaluating,
+    benchmarking, integrating.
+
+  LLM Serving & Inference: [LOW]
+    vLLM, Triton — actually serving models in production. This is where
+    ML/DL Engineer overlaps with infrastructure work.
+
+--- Defining Knowledge ---
+
+ML Paradigms: [NOTABLE]
+  Reinforcement learning, supervised/unsupervised learning, active learning.
+  You need to know WHEN to use which approach, not just how.
+
+ML Techniques: [MODERATE]
+  Classification, clustering, regression, feature engineering. Classical ML
+  is alive and well alongside deep learning.
+
+Data Analysis Practices: [MODERATE]
+  Data mining, exploratory analysis. You spend real time understanding your
+  data before throwing models at it.
+
+DL Architectures: [MODERATE]
+  Transformers, attention mechanisms, neural network architectures. You need
+  to understand what's under the hood, not just call an API.
+
+Statistical & Mathematical Foundations: [MODERATE]
+  Statistics, linear algebra, probability, optimization. The math matters
+  here more than in any other variant.
+
+Computer Vision Techniques: [MODERATE]
+  Computer vision, image processing. Some ML/DL roles span beyond NLP
+  into vision tasks.
+
+
+================================================================================
+4. CONVERSATIONAL / VOICE AI
+================================================================================
+
+Share of profile: NEGLIGIBLE (very few postings)
+
+You build chatbots, voice assistants, and speech processing systems. This is
+the most specialized variant — narrow focus, specific tools, distinct knowledge
+requirements.
+
+    +-----------------------------------------------------------------+
+    | Conversational AI represents a very small slice of this profile. |
+    | But if you're targeting this lane, the skills below aren't       |
+    | optional — they're the tools that define the work. The low       |
+    | overall numbers don't mean low importance. They mean fewer jobs, |
+    | higher specialization, and employers who know exactly what they  |
+    | want.                                                           |
+    +-----------------------------------------------------------------+
+
+--- Defining Skill Categories ---
+
+LLM & AI Application Development                          [ABSOLUTELY ESSENTIAL]
+  Conversational AI Platforms: [ABSOLUTELY ESSENTIAL]
+    Google Dialogflow, Rasa, Amazon Lex, Alexa. These are the core platforms.
+    Within this variant, knowing at least one of these isn't a nice-to-have —
+    it's the entire point of the role.
+
+Networking & Telecom                                                 [MODERATE]
+  Voice & Contact Center: [MODERATE]
+    Telephony integration, contact center systems. Shows up when the role
+    involves voice AI for customer service or call centers.
+
+Enterprise Systems                                                   [MODERATE]
+  General enterprise systems knowledge. Conversational AI often plugs into
+  CRM, ticketing, and enterprise workflow systems.
+
+--- Defining Knowledge ---
+
+Speech & Audio Processing                                  [ABSOLUTELY ESSENTIAL]
+  Speech processing, spoken conversational AI, signal processing.
+  Within this variant, speech/audio knowledge is the core differentiator.
+  If the job says "voice AI," this is what they mean.
+
+NLP Techniques                                                       [STRONG]
+  NLP, NLU, tokenization, semantic understanding. Deeper NLP knowledge
+  than the other variants require — you need to understand language
+  processing at a more fundamental level, not just prompt an LLM.
+
+    +-----------------------------------------------------------------+
+    | The Conversational AI variant is the one most likely to require  |
+    | classical NLP skills alongside modern LLM knowledge. Intent      |
+    | detection, entity extraction, dialogue management — these aren't |
+    | replaced by ChatGPT. They're the engineering that makes a real   |
+    | voice assistant work reliably.                                   |
+    +-----------------------------------------------------------------+

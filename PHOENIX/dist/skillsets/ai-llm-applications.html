@@ -1,0 +1,2186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI & LLM Applications Skills — Career Intelligence | Ingrid</title>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="design-tokens.css">
+  <link rel="stylesheet" href="atoms.css">
+  <style>
+    /* === SHELL STYLES === */
+    .site-header {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.1rem var(--content-padding);
+      background: var(--white); border-bottom: 1px solid var(--ink);
+      box-shadow: var(--shadow-header);
+      transition: padding var(--ease-slow);
+    }
+    .site-header.scrolled { padding: 0.6rem var(--content-padding); }
+    .site-title { font-family: var(--font-prose); font-weight: 700; font-size: 1.5rem; color: var(--ink); }
+    .site-title .dot { color: var(--signal); }
+    .breadcrumb { font-family: var(--font-system); font-size: 0.7rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ink-light); }
+    .page-wrap { max-width: var(--max-width); margin: 0 auto; padding: 0 var(--content-padding) var(--space-3xl); }
+    .fragment { margin-bottom: var(--space-3xl); }
+    .fragment:last-child { margin-bottom: 0; }
+    .site-footer { max-width: var(--max-width); margin: 0 auto; padding: 0 var(--content-padding) var(--space-2xl); font-family: var(--font-system); font-size: 0.7rem; color: var(--ink-light); letter-spacing: 0.5px; text-align: center; }
+    .site-footer .deco-line { width: 100px; height: 2px; background: linear-gradient(to right, transparent, var(--signal), transparent); margin: 0 auto var(--space-xl); }
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity var(--ease-reveal), transform var(--ease-reveal); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      * { transition-duration: 0s !important; animation-duration: 0s !important; }
+    }
+    @media (max-width: 899px) {
+      .site-header { padding: 0.8rem var(--space-xl); }
+      .page-wrap { padding: 0 var(--space-xl) var(--space-2xl); }
+    }
+    @media (max-width: 599px) {
+      .site-header { padding: 0.6rem var(--space-md); }
+      .site-title { font-size: 1.3rem; }
+      .page-wrap { padding: 0 var(--space-md) var(--space-xl); }
+    }
+
+    /* === COMPONENT STYLES (auto-collected) === */
+    /* --- hero-centered --- */
+    /* ============================================
+       02 · HERO CENTERED
+       Full-width centered introduction section.
+       Label + heading + description.
+       ============================================ */
+
+    .hero {
+      background: var(--parchment);
+      width: 100%;
+    }
+
+    .hero__inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: var(--space-4xl) var(--content-padding) var(--space-2xl);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .hero__label {
+      font-family: var(--font-system);
+      font-weight: 600;
+      font-size: var(--text-label);
+      line-height: 1.8;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--signal);
+    }
+
+    .hero__heading {
+      font-family: var(--font-prose);
+      font-weight: 700;
+      font-size: var(--text-hero);
+      line-height: var(--leading-tight);
+      color: var(--ink);
+      margin-top: var(--space-xl);
+    }
+
+    .hero__desc {
+      font-family: var(--font-prose);
+      font-weight: 300;
+      font-size: 1.15rem;
+      line-height: var(--leading-loose);
+      color: var(--ink-light);
+      max-width: 680px;
+      margin-top: var(--space-lg);
+    }
+
+    /* --- Responsive --- */
+    @media (max-width: 899px) {
+      .hero__inner { padding: var(--space-3xl) var(--space-xl) var(--space-xl); }
+    }
+
+    @media (max-width: 599px) {
+      .hero__inner { padding: var(--space-2xl) var(--space-md) var(--space-xl); }
+      .hero__heading { margin-top: var(--space-lg); }
+      .hero__desc { margin-top: var(--space-md); max-width: 100%; }
+    }
+
+    /* --- filtered-taxonomy-browser --- */
+    /* ============================================
+       17 · FILTERED TAXONOMY BROWSER
+       Two-dimension filter bar (layer × level) +
+       fully JS-rendered 2-col card grid.
+       Each filter combo produces a new data state.
+       ============================================ */
+
+    .taxo-browser { max-width: var(--max-width); margin: 0 auto; }
+
+    /* --- Filters --- */
+    .taxo-browser__filters { display: flex; gap: var(--space-xl); margin-bottom: var(--space-xl); flex-wrap: wrap; align-items: flex-end; }
+    .taxo-browser__filter-group { display: flex; flex-direction: column; gap: var(--space-xs); }
+    .taxo-browser__filter-label { font-family: var(--font-system); font-weight: 600; font-size: var(--text-overline); letter-spacing: 2px; text-transform: uppercase; color: var(--ink-light); }
+    .taxo-browser__filter-options { display: flex; gap: var(--space-2xs); flex-wrap: wrap; }
+    .taxo-browser__option { font-family: var(--font-system); font-weight: 400; font-size: var(--text-tag); letter-spacing: 0.5px; color: var(--ink-light); padding: 0.35rem 0.75rem; border: 1px solid var(--sepia); border-radius: var(--radius-sm); background: transparent; cursor: pointer; transition: all var(--ease-default); }
+    .taxo-browser__option:hover { border-color: var(--signal); color: var(--signal); }
+    .taxo-browser__option--active { background: var(--signal); color: var(--white); border-color: var(--signal); font-weight: 600; }
+
+    /* --- Card grid --- */
+    .taxo-browser__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)); gap: var(--space-lg); }
+
+    /* --- Empty state --- */
+    .taxo-browser__empty { grid-column: 1 / -1; font-family: var(--font-system); font-size: var(--text-caption); color: var(--ink-light); letter-spacing: 1px; text-align: center; padding: var(--space-2xl) 0; }
+
+    /* --- Card --- */
+    .taxo-card { background: var(--white); border: 1px solid var(--sepia); padding: var(--space-xl); position: relative; overflow: hidden; transition: box-shadow var(--ease-slow), border-color var(--ease-slow); }
+    .taxo-card:hover { box-shadow: var(--shadow-hover); border-color: var(--signal); }
+
+    .taxo-card__accent { position: absolute; top: 0; left: 0; width: 4px; height: 100%; }
+    .taxo-card__header { margin-bottom: var(--space-md); padding-left: var(--space-md); }
+    .taxo-card__overline { font-family: var(--font-system); font-weight: 600; font-size: var(--text-overline); letter-spacing: 2.5px; text-transform: uppercase; color: var(--signal); margin-bottom: var(--space-2xs); }
+    .taxo-card__title { font-family: var(--font-prose); font-weight: 700; font-size: var(--text-h4); line-height: var(--leading-heading); color: var(--ink); }
+
+    .taxo-card__subs { display: flex; flex-direction: column; gap: var(--space-sm); padding-left: var(--space-md); }
+    .taxo-card__sub { display: flex; align-items: center; gap: var(--space-sm); padding: var(--space-xs) 0; border-bottom: 1px solid var(--sepia); }
+    .taxo-card__sub:last-child { border-bottom: none; }
+    .taxo-card__sub-name { font-family: var(--font-prose); font-weight: 400; font-size: var(--text-body-sm); color: var(--ink); flex: 1; }
+    .taxo-card__sub-tags { display: flex; gap: var(--space-2xs); flex-wrap: wrap; }
+
+    @media (max-width: 899px) { .taxo-browser__grid { grid-template-columns: 1fr; } }
+    @media (max-width: 599px) { .taxo-browser__filters { gap: var(--space-md); } }
+
+    /* --- tabbed-heatmap-matrix --- */
+    .heatmap { max-width: var(--mid-max); margin: 0 auto; }
+
+    /* --- Tabs --- */
+    .heatmap__tabs { display: flex; gap: var(--space-2xs); margin-bottom: var(--space-xl); flex-wrap: wrap; }
+    .heatmap__tab { font-family: var(--font-system); font-weight: 400; font-size: var(--text-tag); letter-spacing: 1px; color: var(--ink-light); padding: 0.4rem 0.9rem; border: 1px solid var(--sepia); border-radius: var(--radius-sm); background: transparent; cursor: pointer; transition: all var(--ease-default); }
+    .heatmap__tab:hover { border-color: var(--signal); color: var(--signal); }
+    .heatmap__tab--active { background: var(--signal); color: var(--white); border-color: var(--signal); font-weight: 600; }
+
+    /* --- Table --- */
+    .heatmap__matrix { width: 100%; border-collapse: collapse; margin-bottom: var(--space-lg); }
+    .heatmap__matrix th { font-family: var(--font-system); font-weight: 600; font-size: var(--text-overline); letter-spacing: 2px; text-transform: uppercase; color: var(--ink-light); padding: var(--space-xs) var(--space-sm); text-align: center; border-bottom: 2px solid var(--sepia); }
+    .heatmap__matrix th:first-child { text-align: left; }
+    .heatmap__matrix td { padding: var(--space-xs) var(--space-sm); text-align: center; border-bottom: 1px solid var(--sepia); }
+    .heatmap__matrix td:first-child { text-align: left; font-family: var(--font-prose); font-weight: 400; font-size: var(--text-body-sm); color: var(--ink); }
+
+    /* Color-only chips — no text, just solid color blocks */
+    .hm-chip {
+      display: inline-block;
+      width: 32px;
+      height: 18px;
+      border-radius: var(--radius-sm);
+    }
+    .hm-chip--very-high { background: #1a6b6b; }
+    .hm-chip--high      { background: #4a6741; }
+    .hm-chip--mid       { background: #c9a961; }
+    .hm-chip--low        { background: #b5654a; }
+    .hm-chip--very-low  { background: #d4c4a8; }
+    .hm-chip--absent    { background: var(--white); border: 1px solid var(--sepia); }
+
+    /* Legend */
+    .heatmap__legend { display: flex; align-items: center; gap: var(--space-lg); flex-wrap: wrap; }
+    .heatmap__legend-item { display: flex; align-items: center; gap: var(--space-xs); }
+    .heatmap__legend-swatch { width: 20px; height: 12px; border-radius: var(--radius-sm); }
+    .heatmap__legend-text { font-family: var(--font-system); font-size: var(--text-overline); color: var(--ink-light); letter-spacing: 1px; }
+
+    @media (max-width: 599px) { .hm-chip { width: 24px; height: 14px; } }
+
+    /* --- keyed-insight-list --- */
+    /* ============================================
+       20 · KEYED INSIGHT LIST
+       Vertical stack of analytical observations.
+       Each insight has a prominent key phrase,
+       a body paragraph, and an accent bar.
+       ============================================ */
+
+    .insight-list {
+      max-width: var(--narrow-max);
+      margin: 0 auto;
+    }
+
+    .insight-list__items {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2xl);
+    }
+
+    .insight-list__item {
+      display: grid;
+      grid-template-columns: 4px 1fr;
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+
+    .insight-list__accent {
+      border-radius: var(--radius-full);
+    }
+    .insight-list__accent--signal { background: var(--signal); }
+    .insight-list__accent--moss   { background: var(--moss); }
+    .insight-list__accent--rust   { background: var(--rust); }
+    .insight-list__accent--gold   { background: var(--gold); }
+    .insight-list__accent--sage   { background: var(--sage); }
+
+    .insight-list__body {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .insight-list__key {
+      font-family: var(--font-prose);
+      font-weight: 700;
+      font-size: var(--text-h4);
+      line-height: var(--leading-heading);
+      color: var(--ink);
+    }
+
+    .insight-list__text {
+      font-family: var(--font-prose);
+      font-weight: 300;
+      font-size: var(--text-body);
+      line-height: var(--leading-body);
+      color: var(--ink-light);
+    }
+
+    .insight-list__text strong {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .insight-list__text em {
+      font-style: italic;
+    }
+
+    @media (max-width: 599px) {
+      .insight-list__item {
+        gap: var(--space-md);
+      }
+      .insight-list__key {
+        font-size: 1.15rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <span class="site-title">ingrid<span class="dot">.</span>fyi</span>
+  <span class="breadcrumb"></span>
+</header>
+
+<div class="page-wrap">
+<div class="fragment" data-component="hero-centered" id="skillset-ai-llm-overview">
+
+<!-- DATA:BEGIN
+{
+  "label": "Skillset Analysis",
+  "heading": "AI & LLM Applications",
+  "description": "This is where we crack open what the market actually wants from people working in AI & LLM Applications roles in India. Not the hype cycle version — the job-posting version. We analyzed hundreds of job postings tagged to this profile and broke down every skill, tool, framework, and knowledge area that employers mention. Then we sliced it two ways: by specialization (which flavor of AI work you're doing) and by seniority (what changes as you grow). If the Profile Overview told you what this role is and who hires for it, this page tells you what to actually learn."
+}
+DATA:END -->
+
+<!-- RENDERED:BEGIN -->
+<section class="hero reveal" aria-labelledby="hero-heading">
+  <div class="hero__inner">
+    <p class="hero__label">Skillset Analysis</p>
+    <h1 class="hero__heading" id="hero-heading">AI &amp; LLM Applications</h1>
+    <p class="hero__desc">
+      This is where we crack open what the market actually wants from people working in AI &amp; LLM Applications roles in India. Not the hype cycle version — the job-posting version. We analyzed hundreds of job postings tagged to this profile and broke down every skill, tool, framework, and knowledge area that employers mention. Then we sliced it two ways: by specialization (which flavor of AI work you&#x27;re doing) and by seniority (what changes as you grow). If the Profile Overview told you what this role is and who hires for it, this page tells you what to actually learn.
+    </p>
+  </div>
+</section>
+<!-- RENDERED:END -->
+
+</div>
+
+<div class="fragment" data-component="filtered-taxonomy-browser" id="skillset-ai-llm-taxonomy">
+
+<!-- DATA:BEGIN
+{
+  "heading": {
+    "numeral": "II",
+    "label": "Taxonomy",
+    "title": "Specializations & Auxiliary Skillsets",
+    "desc": "Deep-dive into the defining skills and knowledge for each specialization and auxiliary cluster. Filter by type and specific area to focus your view."
+  },
+  "filters": [
+    {
+      "label": "Type",
+      "id": "taxoLayerFilters",
+      "attr": "data-layer",
+      "options": [
+        {
+          "key": "all",
+          "label": "All"
+        },
+        {
+          "key": "specializations",
+          "label": "Specializations"
+        },
+        {
+          "key": "auxiliaries",
+          "label": "Auxiliaries"
+        }
+      ]
+    },
+    {
+      "label": "Focus",
+      "id": "taxoLevelFilters",
+      "attr": "data-level",
+      "options": [
+        {
+          "key": "all",
+          "label": "All"
+        },
+        {
+          "key": "llm-application-developer",
+          "label": "LLM APPLICATION DEVELOPER"
+        },
+        {
+          "key": "ai-integrated-software-engineer",
+          "label": "AI-INTEGRATED SOFTWARE ENGINEER"
+        },
+        {
+          "key": "ml-dl-engineer",
+          "label": "ML/DL ENGINEER"
+        },
+        {
+          "key": "conversational-voice-ai",
+          "label": "CONVERSATIONAL / VOICE AI"
+        },
+        {
+          "key": "backend-data-layer",
+          "label": "BACKEND & DATA LAYER"
+        },
+        {
+          "key": "devops-ci-cd",
+          "label": "DEVOPS / CI/CD"
+        },
+        {
+          "key": "cloud-containers",
+          "label": "CLOUD & CONTAINERS"
+        },
+        {
+          "key": "frontend-ui",
+          "label": "FRONTEND / UI"
+        },
+        {
+          "key": "enterprise-ai-platforms",
+          "label": "ENTERPRISE AI PLATFORMS"
+        },
+        {
+          "key": "ai-governance-ethics",
+          "label": "AI GOVERNANCE & ETHICS"
+        }
+      ]
+    }
+  ],
+  "data": {
+    "all|all": [
+      {
+        "accent": "linear-gradient(to bottom, #1a6b6b, #4a6741)",
+        "overline": "Specialization · DOMINANT share",
+        "title": "LLM APPLICATION DEVELOPER",
+        "subs": [
+          {
+            "name": "LLM & AI Application Development",
+            "percentage": 95,
+            "badge": "very-high",
+            "tag": "LangChain, LangGraph, LlamaIndex, Guardrails AI, CrewAI, AutoGen, LLM Development, OpenAI GPT/API, Azure OpenAI, Anthropic Claude, Gemini, Groq, Pinecone, ChromaDB, FAISS, Qdrant, Weaviate, Milvus, MCP, Model Context Protocol, A2A, AutoGPT and similar, LLaMA and similar, LangSmith, Langfuse"
+          },
+          {
+            "name": "Deep Learning & ML Frameworks",
+            "percentage": 45,
+            "badge": "mid",
+            "tag": "PyTorch, TensorFlow"
+          },
+          {
+            "name": "MLOps & ML Infrastructure",
+            "percentage": 45,
+            "badge": "mid",
+            "tag": "Vertex AI, SageMaker, Azure ML, MLflow, W&B, Kubeflow, TFX"
+          },
+          {
+            "name": "Workflow Orchestration",
+            "percentage": 25,
+            "badge": "low",
+            "tag": "Airflow, Data Pipeline Orchestration, Temporal, Workflow Engines"
+          },
+          {
+            "name": "LLM Practices (Knowledge)",
+            "percentage": 95,
+            "badge": "very-high",
+            "tag": "Prompt engineering, RAG, agentic AI, embeddings, fine-tuning, LLM APIs, agent orchestration, multi-agent architectures, context engineering, evaluation frameworks, LLMOps"
+          }
+        ]
+      },
+      {
+        "accent": "linear-gradient(to bottom, #4a6741, #c9a961)",
+        "overline": "Specialization · DOMINANT share",
+        "title": "AI-INTEGRATED SOFTWARE ENGINEER",
+        "subs": [
+          {
+            "name": "Databases",
+            "percentage": 75,
+            "badge": "high",
+            "tag": "Database Skills, SQL, PL/SQL, PostgreSQL, MySQL, SQL Server, Oracle, MongoDB, DynamoDB, DocumentDB, Aurora, Spanner, RDS, Elasticsearch, OpenSearch, Cassandra, ScyllaDB, Athena, Neo4j"
+          },
+          {
+            "name": "Cloud Platforms",
+            "percentage": 75,
+            "badge": "high",
+            "tag": "cloud platform skills, AWS, Azure, Lambda, S3, EC2, VPC, IAM"
+          },
+          {
+            "name": "Containerization & Orchestration",
+            "percentage": 60,
+            "badge": "high",
+            "tag": "Docker, Kubernetes, EKS, GKE, OpenShift, Container Knowledge"
+          },
+          {
+            "name": "JavaScript & Node.js Ecosystem",
+            "percentage": 60,
+            "badge": "high",
+            "tag": "Node.js"
+          },
+          {
+            "name": ".NET Ecosystem",
+            "percentage": 60,
+            "badge": "high",
+            "tag": "ASP.NET"
+          },
+          {
+            "name": "LLM & AI Application Development",
+            "percentage": 25,
+            "badge": "low",
+            "tag": "Barely present"
+          },
+          {
+            "name": "Testing Levels (Knowledge)",
+            "percentage": 45,
+            "badge": "mid",
+            "tag": "Unit testing, integration testing"
+          },
+          {
+            "name": "Concurrency Concepts (Knowledge)",
+            "percentage": 25,
+            "badge": "low",
+            "tag": "Multi-threading, parallelism"
+          },
+          {
+            "name": "Deployment Strategies (Knowledge)",
+            "percentage": 25,
+            "badge": "low",
+            "tag": "Deployment patterns, blue-green, canary"
+          }
+        ]
+      },
+      {
+        "accent": "linear-gradient(to bottom, #b5654a, #c9a961)",
+        "overline": "Specialization · MINOR share",
+        "title": "ML/DL ENGINEER",
+        "subs": [
+          {
+            "name": "Deep Learning & ML Frameworks",
+            "percentage": 95,
+            "badge": "very-high",
+            "tag": "PyTorch, TensorFlow, HuggingFace, spaCy, ML/DL, TensorRT, ONNX, CUDA, NCCL"
+          },
+          {
+            "name": "Python Ecosystem",
+            "percentage": 60,
+            "badge": "high",
+            "tag": "Scikit-learn, XGBoost, LightGBM, LLM era, Pandas, NumPy, SciPy, Matplotlib, Seaborn, Plotly"
+          },
+          {
+            "name": "MLOps & ML Infrastructure",
+            "percentage": 60,
+            "badge": "high",
+            "tag": "SageMaker, Vertex AI, Azure ML, MLflow, W&B, DVC, Kubeflow, TFX"
+          },
+          {
+            "name": "LLM & AI Application Development",
+            "percentage": 60,
+            "badge": "high",
+            "tag": "benchmarking, integrating, vLLM, Triton"
+          },
+          {
+            "name": "ML Paradigms (Knowledge)",
+            "percentage": 60,
+            "badge": "high",
+            "tag": "Reinforcement learning, supervised/unsupervised learning, active learning"
+          },
+          {
+            "name": "ML Techniques (Knowledge)",
+            "percentage": 45,
+            "badge": "mid",
+            "tag": "Classification, clustering, regression, feature engineering"
+          },
+          {
+            "name": "Data Analysis Practices (Knowledge)",
+            "percentage": 45,
+            "badge": "mid",
+            "tag": "Data mining, exploratory analysis"
+          },
+          {
+            "name": "DL Architectures (Knowledge)",
+            "percentage": 45,
+            "badge": "mid",
+            "tag": "Transformers, attention mechanisms, neural network architectures"
+          },
+          {
+            "name": "Statistical & Mathematical Foundations (Knowledge)",
+            "percentage": 45,
+            "badge": "mid",
+            "tag": "Statistics, linear algebra, probability, optimization"
+          },
+          {
+            "name": "Computer Vision Techniques (Knowledge)",
+            "percentage": 45,
+            "badge": "mid",
+            "tag": "Computer vision, image processing"
+          }
+        ]
+      },
+      {
+        "accent": "linear-gradient(to bottom, #8b9a7b, #4a6741)",
+        "overline": "Specialization · NEGLIGIBLE share",
+        "title": "CONVERSATIONAL / VOICE AI",
+        "subs": [
+          {
+            "name": "LLM & AI Application Development",
+            "percentage": 95,
+            "badge": "very-high",
+            "tag": "Google Dialogflow, Rasa, Amazon Lex, Alexa"
+          },
+          {
+            "name": "Networking & Telecom",
+            "percentage": 45,
+            "badge": "mid",
+            "tag": "Telephony integration, contact center systems"
+          },
+          {
+            "name": "Enterprise Systems",
+            "percentage": 45,
+            "badge": "mid",
+            "tag": "CRM, ticketing, enterprise workflow systems"
+          },
+          {
+            "name": "Speech & Audio Processing (Knowledge)",
+            "percentage": 95,
+            "badge": "very-high",
+            "tag": "Speech processing, spoken conversational AI, signal processing"
+          },
+          {
+            "name": "NLP Techniques (Knowledge)",
+            "percentage": 75,
+            "badge": "high",
+            "tag": "NLP, NLU, tokenization"
+          }
+        ]
+      },
+      {
+        "accent": "linear-gradient(to bottom, #1a6b6b, #b5654a)",
+        "overline": "Auxiliary · ABSOLUTELY ESSENTIAL",
+        "title": "BACKEND & DATA LAYER",
+        "subs": [
+          {
+            "name": "Databases",
+            "percentage": 95,
+            "badge": "very-high",
+            "tag": "SQL, Database Skills, PostgreSQL, MySQL, Oracle, SQL Server, MongoDB, DynamoDB, Cosmos DB, Redis, Memcached, Elasticsearch, OpenSearch, Aurora, Spanner, RDS, Cassandra, ClickHouse, Neo4j, InfluxDB"
+          },
+          {
+            "name": "JavaScript & Node.js Ecosystem",
+            "percentage": 60,
+            "badge": "high",
+            "tag": "Node.js"
+          },
+          {
+            "name": "Messaging & Event Streaming",
+            "percentage": 45,
+            "badge": "mid",
+            "tag": "Apache Kafka, Pulsar, SNS, SQS, Kinesis, Azure Event Hubs, RabbitMQ"
+          },
+          {
+            "name": "Big Data Processing",
+            "percentage": 45,
+            "badge": "mid",
+            "tag": "Big Data, Spark, Hadoop, Hive, Flink, Storm"
+          },
+          {
+            "name": "Data Warehouses & Lakehouse",
+            "percentage": 25,
+            "badge": "low",
+            "tag": "Snowflake, BigQuery, Redshift, Delta Lake, Iceberg, Apache Hudi"
+          }
+        ]
+      },
+      {
+        "accent": "linear-gradient(to bottom, #c9a961, #1a6b6b)",
+        "overline": "Auxiliary · VERY HIGH",
+        "title": "DEVOPS / CI/CD",
+        "subs": [
+          {
+            "name": "Version Control",
+            "percentage": 75,
+            "badge": "high",
+            "tag": "Git, GitHub, GitLab, Bitbucket, VCS, Subversion"
+          },
+          {
+            "name": "CI/CD",
+            "percentage": 60,
+            "badge": "high",
+            "tag": "Jenkins, GitHub Actions, Azure DevOps, GitLab CI/CD, CircleCI, TeamCity, Argo CD, Flux, LaunchDarkly"
+          },
+          {
+            "name": "Monitoring & Observability",
+            "percentage": 45,
+            "badge": "mid",
+            "tag": "Grafana, Prometheus, OpenTelemetry, CloudWatch, Azure Monitor, Splunk, ELK, AppDynamics, Dynatrace, New Relic, Datadog, Wavefront"
+          }
+        ]
+      },
+      {
+        "accent": "linear-gradient(to bottom, #4a6741, #8b9a7b)",
+        "overline": "Auxiliary · VERY HIGH",
+        "title": "CLOUD & CONTAINERS",
+        "subs": [
+          {
+            "name": "Cloud Platforms",
+            "percentage": 95,
+            "badge": "very-high",
+            "tag": "Cloud, S3, Lambda, EC2, VPC, IAM, CloudFront, Functions, Cognitive Services, Blob Storage, App Service, Cloud Run, GCS, Cloud Functions"
+          },
+          {
+            "name": "Containerization & Orchestration",
+            "percentage": 75,
+            "badge": "high",
+            "tag": "Docker, Kubernetes, EKS, GKE, AKS, OpenShift, Container Knowledge, ECS, Mesos, Helm, Kustomize, Operators, CRDs, Istio, Linkerd, Cloud Foundry"
+          },
+          {
+            "name": "Infrastructure as Code",
+            "percentage": 45,
+            "badge": "mid",
+            "tag": "Terraform, CloudFormation, CDK, Ansible, Chef, ARM templates"
+          }
+        ]
+      },
+      {
+        "accent": "linear-gradient(to bottom, #b5654a, #1a6b6b)",
+        "overline": "Auxiliary · MODERATE",
+        "title": "FRONTEND / UI",
+        "subs": [
+          {
+            "name": "React Ecosystem",
+            "percentage": 95,
+            "badge": "very-high",
+            "tag": "React, Next.js, Redux, Zustand, TanStack Query, React Testing Library"
+          },
+          {
+            "name": "Angular Ecosystem",
+            "percentage": 75,
+            "badge": "high",
+            "tag": "Angular"
+          },
+          {
+            "name": "Vue Ecosystem",
+            "percentage": 60,
+            "badge": "high",
+            "tag": "Vue"
+          },
+          {
+            "name": "Frontend Frameworks & Libraries",
+            "percentage": 45,
+            "badge": "mid",
+            "tag": "HTML, CSS, Tailwind, MUI, Ant Design, jQuery, Sass"
+          }
+        ]
+      },
+      {
+        "accent": "linear-gradient(to bottom, #1a6b6b, #4a6741)",
+        "overline": "Auxiliary · MODERATE",
+        "title": "ENTERPRISE AI PLATFORMS",
+        "subs": [
+          {
+            "name": "LLM & AI Application Development",
+            "percentage": 75,
+            "badge": "high",
+            "tag": "Amazon Bedrock, Azure AI Foundry, Azure AI Services, IBM watsonx, Microsoft Copilot, Oracle Cloud AI, Amazon Q, Dataiku"
+          }
+        ]
+      },
+      {
+        "accent": "linear-gradient(to bottom, #4a6741, #c9a961)",
+        "overline": "Auxiliary · LOW",
+        "title": "AI GOVERNANCE & ETHICS",
+        "subs": [
+          {
+            "name": "AI Governance",
+            "percentage": 95,
+            "badge": "very-high",
+            "tag": "Responsible AI, AI Governance frameworks, GenAI Ethics"
+          }
+        ]
+      }
+    ],
+    "specializations|all": [
+      {
+        "accent": "linear-gradient(to bottom, #1a6b6b, #4a6741)",
+        "overline": "Specialization · DOMINANT share",
+        "title": "LLM APPLICATION DEVELOPER",
+        "subs": [
+          {
+            "name": "LLM & AI Application Development",
+            "percentage": 95,
+            "badge": "very-high",
+            "tag": "LangChain, LangGraph, LlamaIndex, Guardrails AI, CrewAI, AutoGen, LLM Development, OpenAI GPT/API, Azure OpenAI, Anthropic Claude, Gemini, Groq, Pinecone, ChromaDB, FAISS, Qdrant, Weaviate, Milvus, MCP, Model Context Protocol, A2A, AutoGPT and similar, LLaMA and similar, LangSmith, Langfuse"
+          },
+          {
+            "name": "Deep Learning & ML Frameworks",
+            "percentage": 45,
+            "badge": "mid",
+            "tag": "PyTorch, TensorFlow"
+          },
+          {
+            "name": "MLOps & ML Infrastructure",
+            "percentage": 45,
+            "badge": "mid",
+            "tag": "Vertex AI, SageMaker, Azure ML, MLflow, W&B, Kubeflow, TFX"
+          },
+          {
+            "name": "Workflow Orchestration",
+            "percentage": 25,
+            "badge": "low",
+            "tag": "Airflow, Data Pipeline Orchestration, Temporal, Workflow Engines"
+          },
+          {
+            "name": "LLM Practices (Knowledge)",
+            "percentage": 95,
+            "badge": "very-high",
+            "tag": "Prompt engineering, RAG, agentic AI, embeddings, fine-tuning, LLM APIs, agent orchestration, multi-agent architectures, context engineering, evaluation frameworks, LLMOps"
+          }
+        ]
+      },
+      {
+        "accent": "linear-gradient(to bottom, #4a6741, #c9a961)",
+        "overline": "Specialization · DOMINANT share",
+        "title": "AI-INTEGRATED SOFTWARE ENGINEER",
+        "subs": [
+          {
+            "name": "Databases",
+            "percentage": 75,
+            "badge": "high",
+            "tag": "Database Skills, SQL, PL/SQL, PostgreSQL, MySQL, SQL Server, Oracle, MongoDB, DynamoDB, DocumentDB, Aurora, Spanner, RDS, Elasticsearch, OpenSearch, Cassandra, ScyllaDB, Athena, Neo4j"
+          },
+          {
+            "name": "Cloud Platforms",
+            "percentage": 75,
+            "badge": "high",
+            "tag": "cloud platform skills, AWS, Azure, Lambda, S3, EC2, VPC, IAM"
+          },
+          {
+            "name": "Containerization & Orchestration",
+            "percentage": 60,
+            "badge": "high",
+            "tag": "Docker, Kubernetes, EKS, GKE, OpenShift, Container Knowledge"
+          },
+          {
+            "name": "JavaScript & Node.js Ecosystem",
+            "percentage": 60,
+            "badge": "high",
+            "tag": "Node.js"
+          },
+          {
+            "name": ".NET Ecosystem",
+            "percentage": 60,
+            "badge": "high",
+            "tag": "ASP.NET"
+          },
+          {
+            "name": "LLM & AI Application Development",
+            "percentage": 25,
+            "badge": "low",
+            "tag": "Barely present"
+          },
+          {
+            "name": "Testing Levels (Knowledge)",
+            "percentage": 45,
+            "badge": "mid",
+            "tag": "Unit testing, integration testing"
+          },
+          {
+            "name": "Concurrency Concepts (Knowledge)",
+            "percentage": 25,
+            "badge": "low",
+            "tag": "Multi-threading, parallelism"
+          },
+          {
+            "name": "Deployment Strategies (Knowledge)",
+            "percentage": 25,
+            "badge": "low",
+            "tag": "Deployment patterns, blue-green, canary"
+          }
+        ]
+      },
+      {
+        "accent": "linear-gradient(to bottom, #b5654a, #c9a961)",
+        "overline": "Specialization · MINOR share",
+        "title": "ML/DL ENGINEER",
+        "subs": [
+          {
+            "name": "Deep Learning & ML Frameworks",
+            "percentage": 95,
+            "badge": "very-high",
+            "tag": "PyTorch, TensorFlow, HuggingFace, spaCy, ML/DL, TensorRT, ONNX, CUDA, NCCL"
+          },
+          {
+            "name": "Python Ecosystem",
+            "percentage": 60,
+            "badge": "high",
+            "tag": "Scikit-learn, XGBoost, LightGBM, LLM era, Pandas, NumPy, SciPy, Matplotlib, Seaborn, Plotly"
+          },
+          {
+            "name": "MLOps & ML Infrastructure",
+            "percentage": 60,
+            "badge": "high",
+            "tag": "SageMaker, Vertex AI, Azure ML, MLflow, W&B, DVC, Kubeflow, TFX"
+          },
+          {
+            "name": "LLM & AI Application Development",
+            "percentage": 60,
+            "badge": "high",
+            "tag": "benchmarking, integrating, vLLM, Triton"
+          },
+          {
+            "name": "ML Paradigms (Knowledge)",
+            "percentage": 60,
+            "badge": "high",
+            "tag": "Reinforcement learning, supervised/unsupervised learning, active learning"
+          },
+          {
+            "name": "ML Techniques (Knowledge)",
+            "percentage": 45,
+            "badge": "mid",
+            "tag": "Classification, clustering, regression, feature engineering"
+          },
+          {
+            "name": "Data Analysis Practices (Knowledge)",
+            "percentage": 45,
+            "badge": "mid",
+            "tag": "Data mining, exploratory analysis"
+          },
+          {
+            "name": "DL Architectures (Knowledge)",
+            "percentage": 45,
+            "badge": "mid",
+            "tag": "Transformers, attention mechanisms, neural network architectures"
+          },
+          {
+            "name": "Statistical & Mathematical Foundations (Knowledge)",
+            "percentage": 45,
+            "badge": "mid",
+            "tag": "Statistics, linear algebra, probability, optimization"
+          },
+          {
+            "name": "Computer Vision Techniques (Knowledge)",
+            "percentage": 45,
+            "badge": "mid",
+            "tag": "Computer vision, image processing"
+          }
+        ]
+      },
+      {
+        "accent": "linear-gradient(to bottom, #8b9a7b, #4a6741)",
+        "overline": "Specialization · NEGLIGIBLE share",
+        "title": "CONVERSATIONAL / VOICE AI",
+        "subs": [
+          {
+            "name": "LLM & AI Application Development",
+            "percentage": 95,
+            "badge": "very-high",
+            "tag": "Google Dialogflow, Rasa, Amazon Lex, Alexa"
+          },
+          {
+            "name": "Networking & Telecom",
+            "percentage": 45,
+            "badge": "mid",
+            "tag": "Telephony integration, contact center systems"
+          },
+          {
+            "name": "Enterprise Systems",
+            "percentage": 45,
+            "badge": "mid",
+            "tag": "CRM, ticketing, enterprise workflow systems"
+          },
+          {
+            "name": "Speech & Audio Processing (Knowledge)",
+            "percentage": 95,
+            "badge": "very-high",
+            "tag": "Speech processing, spoken conversational AI, signal processing"
+          },
+          {
+            "name": "NLP Techniques (Knowledge)",
+            "percentage": 75,
+            "badge": "high",
+            "tag": "NLP, NLU, tokenization"
+          }
+        ]
+      }
+    ],
+    "auxiliaries|all": [
+      {
+        "accent": "linear-gradient(to bottom, #1a6b6b, #b5654a)",
+        "overline": "Auxiliary · ABSOLUTELY ESSENTIAL",
+        "title": "BACKEND & DATA LAYER",
+        "subs": [
+          {
+            "name": "Databases",
+            "percentage": 95,
+            "badge": "very-high",
+            "tag": "SQL, Database Skills, PostgreSQL, MySQL, Oracle, SQL Server, MongoDB, DynamoDB, Cosmos DB, Redis, Memcached, Elasticsearch, OpenSearch, Aurora, Spanner, RDS, Cassandra, ClickHouse, Neo4j, InfluxDB"
+          },
+          {
+            "name": "JavaScript & Node.js Ecosystem",
+            "percentage": 60,
+            "badge": "high",
+            "tag": "Node.js"
+          },
+          {
+            "name": "Messaging & Event Streaming",
+            "percentage": 45,
+            "badge": "mid",
+            "tag": "Apache Kafka, Pulsar, SNS, SQS, Kinesis, Azure Event Hubs, RabbitMQ"
+          },
+          {
+            "name": "Big Data Processing",
+            "percentage": 45,
+            "badge": "mid",
+            "tag": "Big Data, Spark, Hadoop, Hive, Flink, Storm"
+          },
+          {
+            "name": "Data Warehouses & Lakehouse",
+            "percentage": 25,
+            "badge": "low",
+            "tag": "Snowflake, BigQuery, Redshift, Delta Lake, Iceberg, Apache Hudi"
+          }
+        ]
+      },
+      {
+        "accent": "linear-gradient(to bottom, #c9a961, #1a6b6b)",
+        "overline": "Auxiliary · VERY HIGH",
+        "title": "DEVOPS / CI/CD",
+        "subs": [
+          {
+            "name": "Version Control",
+            "percentage": 75,
+            "badge": "high",
+            "tag": "Git, GitHub, GitLab, Bitbucket, VCS, Subversion"
+          },
+          {
+            "name": "CI/CD",
+            "percentage": 60,
+            "badge": "high",
+            "tag": "Jenkins, GitHub Actions, Azure DevOps, GitLab CI/CD, CircleCI, TeamCity, Argo CD, Flux, LaunchDarkly"
+          },
+          {
+            "name": "Monitoring & Observability",
+            "percentage": 45,
+            "badge": "mid",
+            "tag": "Grafana, Prometheus, OpenTelemetry, CloudWatch, Azure Monitor, Splunk, ELK, AppDynamics, Dynatrace, New Relic, Datadog, Wavefront"
+          }
+        ]
+      },
+      {
+        "accent": "linear-gradient(to bottom, #4a6741, #8b9a7b)",
+        "overline": "Auxiliary · VERY HIGH",
+        "title": "CLOUD & CONTAINERS",
+        "subs": [
+          {
+            "name": "Cloud Platforms",
+            "percentage": 95,
+            "badge": "very-high",
+            "tag": "Cloud, S3, Lambda, EC2, VPC, IAM, CloudFront, Functions, Cognitive Services, Blob Storage, App Service, Cloud Run, GCS, Cloud Functions"
+          },
+          {
+            "name": "Containerization & Orchestration",
+            "percentage": 75,
+            "badge": "high",
+            "tag": "Docker, Kubernetes, EKS, GKE, AKS, OpenShift, Container Knowledge, ECS, Mesos, Helm, Kustomize, Operators, CRDs, Istio, Linkerd, Cloud Foundry"
+          },
+          {
+            "name": "Infrastructure as Code",
+            "percentage": 45,
+            "badge": "mid",
+            "tag": "Terraform, CloudFormation, CDK, Ansible, Chef, ARM templates"
+          }
+        ]
+      },
+      {
+        "accent": "linear-gradient(to bottom, #b5654a, #1a6b6b)",
+        "overline": "Auxiliary · MODERATE",
+        "title": "FRONTEND / UI",
+        "subs": [
+          {
+            "name": "React Ecosystem",
+            "percentage": 95,
+            "badge": "very-high",
+            "tag": "React, Next.js, Redux, Zustand, TanStack Query, React Testing Library"
+          },
+          {
+            "name": "Angular Ecosystem",
+            "percentage": 75,
+            "badge": "high",
+            "tag": "Angular"
+          },
+          {
+            "name": "Vue Ecosystem",
+            "percentage": 60,
+            "badge": "high",
+            "tag": "Vue"
+          },
+          {
+            "name": "Frontend Frameworks & Libraries",
+            "percentage": 45,
+            "badge": "mid",
+            "tag": "HTML, CSS, Tailwind, MUI, Ant Design, jQuery, Sass"
+          }
+        ]
+      },
+      {
+        "accent": "linear-gradient(to bottom, #1a6b6b, #4a6741)",
+        "overline": "Auxiliary · MODERATE",
+        "title": "ENTERPRISE AI PLATFORMS",
+        "subs": [
+          {
+            "name": "LLM & AI Application Development",
+            "percentage": 75,
+            "badge": "high",
+            "tag": "Amazon Bedrock, Azure AI Foundry, Azure AI Services, IBM watsonx, Microsoft Copilot, Oracle Cloud AI, Amazon Q, Dataiku"
+          }
+        ]
+      },
+      {
+        "accent": "linear-gradient(to bottom, #4a6741, #c9a961)",
+        "overline": "Auxiliary · LOW",
+        "title": "AI GOVERNANCE & ETHICS",
+        "subs": [
+          {
+            "name": "AI Governance",
+            "percentage": 95,
+            "badge": "very-high",
+            "tag": "Responsible AI, AI Governance frameworks, GenAI Ethics"
+          }
+        ]
+      }
+    ],
+    "specializations|llm-application-developer": [
+      {
+        "accent": "linear-gradient(to bottom, #1a6b6b, #4a6741)",
+        "overline": "Specialization · DOMINANT share",
+        "title": "LLM APPLICATION DEVELOPER",
+        "subs": [
+          {
+            "name": "LLM & AI Application Development",
+            "percentage": 95,
+            "badge": "very-high",
+            "tag": "LangChain, LangGraph, LlamaIndex, Guardrails AI, CrewAI, AutoGen, LLM Development, OpenAI GPT/API, Azure OpenAI, Anthropic Claude, Gemini, Groq, Pinecone, ChromaDB, FAISS, Qdrant, Weaviate, Milvus, MCP, Model Context Protocol, A2A, AutoGPT and similar, LLaMA and similar, LangSmith, Langfuse"
+          },
+          {
+            "name": "Deep Learning & ML Frameworks",
+            "percentage": 45,
+            "badge": "mid",
+            "tag": "PyTorch, TensorFlow"
+          },
+          {
+            "name": "MLOps & ML Infrastructure",
+            "percentage": 45,
+            "badge": "mid",
+            "tag": "Vertex AI, SageMaker, Azure ML, MLflow, W&B, Kubeflow, TFX"
+          },
+          {
+            "name": "Workflow Orchestration",
+            "percentage": 25,
+            "badge": "low",
+            "tag": "Airflow, Data Pipeline Orchestration, Temporal, Workflow Engines"
+          },
+          {
+            "name": "LLM Practices (Knowledge)",
+            "percentage": 95,
+            "badge": "very-high",
+            "tag": "Prompt engineering, RAG, agentic AI, embeddings, fine-tuning, LLM APIs, agent orchestration, multi-agent architectures, context engineering, evaluation frameworks, LLMOps"
+          }
+        ]
+      }
+    ],
+    "specializations|ai-integrated-software-engineer": [
+      {
+        "accent": "linear-gradient(to bottom, #4a6741, #c9a961)",
+        "overline": "Specialization · DOMINANT share",
+        "title": "AI-INTEGRATED SOFTWARE ENGINEER",
+        "subs": [
+          {
+            "name": "Databases",
+            "percentage": 75,
+            "badge": "high",
+            "tag": "Database Skills, SQL, PL/SQL, PostgreSQL, MySQL, SQL Server, Oracle, MongoDB, DynamoDB, DocumentDB, Aurora, Spanner, RDS, Elasticsearch, OpenSearch, Cassandra, ScyllaDB, Athena, Neo4j"
+          },
+          {
+            "name": "Cloud Platforms",
+            "percentage": 75,
+            "badge": "high",
+            "tag": "cloud platform skills, AWS, Azure, Lambda, S3, EC2, VPC, IAM"
+          },
+          {
+            "name": "Containerization & Orchestration",
+            "percentage": 60,
+            "badge": "high",
+            "tag": "Docker, Kubernetes, EKS, GKE, OpenShift, Container Knowledge"
+          },
+          {
+            "name": "JavaScript & Node.js Ecosystem",
+            "percentage": 60,
+            "badge": "high",
+            "tag": "Node.js"
+          },
+          {
+            "name": ".NET Ecosystem",
+            "percentage": 60,
+            "badge": "high",
+            "tag": "ASP.NET"
+          },
+          {
+            "name": "LLM & AI Application Development",
+            "percentage": 25,
+            "badge": "low",
+            "tag": "Barely present"
+          },
+          {
+            "name": "Testing Levels (Knowledge)",
+            "percentage": 45,
+            "badge": "mid",
+            "tag": "Unit testing, integration testing"
+          },
+          {
+            "name": "Concurrency Concepts (Knowledge)",
+            "percentage": 25,
+            "badge": "low",
+            "tag": "Multi-threading, parallelism"
+          },
+          {
+            "name": "Deployment Strategies (Knowledge)",
+            "percentage": 25,
+            "badge": "low",
+            "tag": "Deployment patterns, blue-green, canary"
+          }
+        ]
+      }
+    ],
+    "specializations|ml-dl-engineer": [
+      {
+        "accent": "linear-gradient(to bottom, #b5654a, #c9a961)",
+        "overline": "Specialization · MINOR share",
+        "title": "ML/DL ENGINEER",
+        "subs": [
+          {
+            "name": "Deep Learning & ML Frameworks",
+            "percentage": 95,
+            "badge": "very-high",
+            "tag": "PyTorch, TensorFlow, HuggingFace, spaCy, ML/DL, TensorRT, ONNX, CUDA, NCCL"
+          },
+          {
+            "name": "Python Ecosystem",
+            "percentage": 60,
+            "badge": "high",
+            "tag": "Scikit-learn, XGBoost, LightGBM, LLM era, Pandas, NumPy, SciPy, Matplotlib, Seaborn, Plotly"
+          },
+          {
+            "name": "MLOps & ML Infrastructure",
+            "percentage": 60,
+            "badge": "high",
+            "tag": "SageMaker, Vertex AI, Azure ML, MLflow, W&B, DVC, Kubeflow, TFX"
+          },
+          {
+            "name": "LLM & AI Application Development",
+            "percentage": 60,
+            "badge": "high",
+            "tag": "benchmarking, integrating, vLLM, Triton"
+          },
+          {
+            "name": "ML Paradigms (Knowledge)",
+            "percentage": 60,
+            "badge": "high",
+            "tag": "Reinforcement learning, supervised/unsupervised learning, active learning"
+          },
+          {
+            "name": "ML Techniques (Knowledge)",
+            "percentage": 45,
+            "badge": "mid",
+            "tag": "Classification, clustering, regression, feature engineering"
+          },
+          {
+            "name": "Data Analysis Practices (Knowledge)",
+            "percentage": 45,
+            "badge": "mid",
+            "tag": "Data mining, exploratory analysis"
+          },
+          {
+            "name": "DL Architectures (Knowledge)",
+            "percentage": 45,
+            "badge": "mid",
+            "tag": "Transformers, attention mechanisms, neural network architectures"
+          },
+          {
+            "name": "Statistical & Mathematical Foundations (Knowledge)",
+            "percentage": 45,
+            "badge": "mid",
+            "tag": "Statistics, linear algebra, probability, optimization"
+          },
+          {
+            "name": "Computer Vision Techniques (Knowledge)",
+            "percentage": 45,
+            "badge": "mid",
+            "tag": "Computer vision, image processing"
+          }
+        ]
+      }
+    ],
+    "specializations|conversational-voice-ai": [
+      {
+        "accent": "linear-gradient(to bottom, #8b9a7b, #4a6741)",
+        "overline": "Specialization · NEGLIGIBLE share",
+        "title": "CONVERSATIONAL / VOICE AI",
+        "subs": [
+          {
+            "name": "LLM & AI Application Development",
+            "percentage": 95,
+            "badge": "very-high",
+            "tag": "Google Dialogflow, Rasa, Amazon Lex, Alexa"
+          },
+          {
+            "name": "Networking & Telecom",
+            "percentage": 45,
+            "badge": "mid",
+            "tag": "Telephony integration, contact center systems"
+          },
+          {
+            "name": "Enterprise Systems",
+            "percentage": 45,
+            "badge": "mid",
+            "tag": "CRM, ticketing, enterprise workflow systems"
+          },
+          {
+            "name": "Speech & Audio Processing (Knowledge)",
+            "percentage": 95,
+            "badge": "very-high",
+            "tag": "Speech processing, spoken conversational AI, signal processing"
+          },
+          {
+            "name": "NLP Techniques (Knowledge)",
+            "percentage": 75,
+            "badge": "high",
+            "tag": "NLP, NLU, tokenization"
+          }
+        ]
+      }
+    ],
+    "auxiliaries|backend-data-layer": [
+      {
+        "accent": "linear-gradient(to bottom, #1a6b6b, #b5654a)",
+        "overline": "Auxiliary · ABSOLUTELY ESSENTIAL",
+        "title": "BACKEND & DATA LAYER",
+        "subs": [
+          {
+            "name": "Databases",
+            "percentage": 95,
+            "badge": "very-high",
+            "tag": "SQL, Database Skills, PostgreSQL, MySQL, Oracle, SQL Server, MongoDB, DynamoDB, Cosmos DB, Redis, Memcached, Elasticsearch, OpenSearch, Aurora, Spanner, RDS, Cassandra, ClickHouse, Neo4j, InfluxDB"
+          },
+          {
+            "name": "JavaScript & Node.js Ecosystem",
+            "percentage": 60,
+            "badge": "high",
+            "tag": "Node.js"
+          },
+          {
+            "name": "Messaging & Event Streaming",
+            "percentage": 45,
+            "badge": "mid",
+            "tag": "Apache Kafka, Pulsar, SNS, SQS, Kinesis, Azure Event Hubs, RabbitMQ"
+          },
+          {
+            "name": "Big Data Processing",
+            "percentage": 45,
+            "badge": "mid",
+            "tag": "Big Data, Spark, Hadoop, Hive, Flink, Storm"
+          },
+          {
+            "name": "Data Warehouses & Lakehouse",
+            "percentage": 25,
+            "badge": "low",
+            "tag": "Snowflake, BigQuery, Redshift, Delta Lake, Iceberg, Apache Hudi"
+          }
+        ]
+      }
+    ],
+    "auxiliaries|devops-ci-cd": [
+      {
+        "accent": "linear-gradient(to bottom, #c9a961, #1a6b6b)",
+        "overline": "Auxiliary · VERY HIGH",
+        "title": "DEVOPS / CI/CD",
+        "subs": [
+          {
+            "name": "Version Control",
+            "percentage": 75,
+            "badge": "high",
+            "tag": "Git, GitHub, GitLab, Bitbucket, VCS, Subversion"
+          },
+          {
+            "name": "CI/CD",
+            "percentage": 60,
+            "badge": "high",
+            "tag": "Jenkins, GitHub Actions, Azure DevOps, GitLab CI/CD, CircleCI, TeamCity, Argo CD, Flux, LaunchDarkly"
+          },
+          {
+            "name": "Monitoring & Observability",
+            "percentage": 45,
+            "badge": "mid",
+            "tag": "Grafana, Prometheus, OpenTelemetry, CloudWatch, Azure Monitor, Splunk, ELK, AppDynamics, Dynatrace, New Relic, Datadog, Wavefront"
+          }
+        ]
+      }
+    ],
+    "auxiliaries|cloud-containers": [
+      {
+        "accent": "linear-gradient(to bottom, #4a6741, #8b9a7b)",
+        "overline": "Auxiliary · VERY HIGH",
+        "title": "CLOUD & CONTAINERS",
+        "subs": [
+          {
+            "name": "Cloud Platforms",
+            "percentage": 95,
+            "badge": "very-high",
+            "tag": "Cloud, S3, Lambda, EC2, VPC, IAM, CloudFront, Functions, Cognitive Services, Blob Storage, App Service, Cloud Run, GCS, Cloud Functions"
+          },
+          {
+            "name": "Containerization & Orchestration",
+            "percentage": 75,
+            "badge": "high",
+            "tag": "Docker, Kubernetes, EKS, GKE, AKS, OpenShift, Container Knowledge, ECS, Mesos, Helm, Kustomize, Operators, CRDs, Istio, Linkerd, Cloud Foundry"
+          },
+          {
+            "name": "Infrastructure as Code",
+            "percentage": 45,
+            "badge": "mid",
+            "tag": "Terraform, CloudFormation, CDK, Ansible, Chef, ARM templates"
+          }
+        ]
+      }
+    ],
+    "auxiliaries|frontend-ui": [
+      {
+        "accent": "linear-gradient(to bottom, #b5654a, #1a6b6b)",
+        "overline": "Auxiliary · MODERATE",
+        "title": "FRONTEND / UI",
+        "subs": [
+          {
+            "name": "React Ecosystem",
+            "percentage": 95,
+            "badge": "very-high",
+            "tag": "React, Next.js, Redux, Zustand, TanStack Query, React Testing Library"
+          },
+          {
+            "name": "Angular Ecosystem",
+            "percentage": 75,
+            "badge": "high",
+            "tag": "Angular"
+          },
+          {
+            "name": "Vue Ecosystem",
+            "percentage": 60,
+            "badge": "high",
+            "tag": "Vue"
+          },
+          {
+            "name": "Frontend Frameworks & Libraries",
+            "percentage": 45,
+            "badge": "mid",
+            "tag": "HTML, CSS, Tailwind, MUI, Ant Design, jQuery, Sass"
+          }
+        ]
+      }
+    ],
+    "auxiliaries|enterprise-ai-platforms": [
+      {
+        "accent": "linear-gradient(to bottom, #1a6b6b, #4a6741)",
+        "overline": "Auxiliary · MODERATE",
+        "title": "ENTERPRISE AI PLATFORMS",
+        "subs": [
+          {
+            "name": "LLM & AI Application Development",
+            "percentage": 75,
+            "badge": "high",
+            "tag": "Amazon Bedrock, Azure AI Foundry, Azure AI Services, IBM watsonx, Microsoft Copilot, Oracle Cloud AI, Amazon Q, Dataiku"
+          }
+        ]
+      }
+    ],
+    "auxiliaries|ai-governance-ethics": [
+      {
+        "accent": "linear-gradient(to bottom, #4a6741, #c9a961)",
+        "overline": "Auxiliary · LOW",
+        "title": "AI GOVERNANCE & ETHICS",
+        "subs": [
+          {
+            "name": "AI Governance",
+            "percentage": 95,
+            "badge": "very-high",
+            "tag": "Responsible AI, AI Governance frameworks, GenAI Ethics"
+          }
+        ]
+      }
+    ]
+  }
+}
+DATA:END -->
+
+<!-- RENDERED:BEGIN -->
+<div class="section-heading reveal">
+  <div class="section-heading__top-row">
+    <span class="section-heading__numeral">II</span>
+    <span class="section-heading__label">Taxonomy</span>
+  </div>
+  <h2 class="section-heading__title">Specializations &amp; Auxiliary Skillsets</h2>
+  <p class="section-heading__desc">
+    Deep-dive into the defining skills and knowledge for each specialization and auxiliary cluster. Filter by type and specific area to focus your view.
+  </p>
+</div>
+
+<div class="taxo-browser">
+  <div class="taxo-browser__filters reveal">
+    <div class="taxo-browser__filter-group">
+      <span class="taxo-browser__filter-label">Type</span>
+      <div class="taxo-browser__filter-options" id="taxoLayerFilters">
+        <span class="taxo-browser__option taxo-browser__option--active" data-layer="all">All</span>
+        <span class="taxo-browser__option" data-layer="specializations">Specializations</span>
+        <span class="taxo-browser__option" data-layer="auxiliaries">Auxiliaries</span>
+      </div>
+    </div>
+    <div class="taxo-browser__filter-group">
+      <span class="taxo-browser__filter-label">Focus</span>
+      <div class="taxo-browser__filter-options" id="taxoLevelFilters">
+        <span class="taxo-browser__option taxo-browser__option--active" data-level="all">All</span>
+        <span class="taxo-browser__option" data-level="llm-application-developer">LLM APPLICATION DEVELOPER</span>
+        <span class="taxo-browser__option" data-level="ai-integrated-software-engineer">AI-INTEGRATED SOFTWARE ENGINEER</span>
+        <span class="taxo-browser__option" data-level="ml-dl-engineer">ML/DL ENGINEER</span>
+        <span class="taxo-browser__option" data-level="conversational-voice-ai">CONVERSATIONAL / VOICE AI</span>
+        <span class="taxo-browser__option" data-level="backend-data-layer">BACKEND &amp; DATA LAYER</span>
+        <span class="taxo-browser__option" data-level="devops-ci-cd">DEVOPS / CI/CD</span>
+        <span class="taxo-browser__option" data-level="cloud-containers">CLOUD &amp; CONTAINERS</span>
+        <span class="taxo-browser__option" data-level="frontend-ui">FRONTEND / UI</span>
+        <span class="taxo-browser__option" data-level="enterprise-ai-platforms">ENTERPRISE AI PLATFORMS</span>
+        <span class="taxo-browser__option" data-level="ai-governance-ethics">AI GOVERNANCE &amp; ETHICS</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="taxo-browser__grid" id="taxoGrid"></div>
+</div>
+
+<script>
+var TAXO_DATA = {"all|all": [{"accent": "linear-gradient(to bottom, #1a6b6b, #4a6741)", "overline": "Specialization · DOMINANT share", "title": "LLM APPLICATION DEVELOPER", "subs": [{"name": "LLM & AI Application Development", "pct": 95, "badge": "very-high", "tag": "LangChain, LangGraph, LlamaIndex, Guardrails AI, CrewAI, AutoGen, LLM Development, OpenAI GPT/API, Azure OpenAI, Anthropic Claude, Gemini, Groq, Pinecone, ChromaDB, FAISS, Qdrant, Weaviate, Milvus, MCP, Model Context Protocol, A2A, AutoGPT and similar, LLaMA and similar, LangSmith, Langfuse"}, {"name": "Deep Learning & ML Frameworks", "pct": 45, "badge": "mid", "tag": "PyTorch, TensorFlow"}, {"name": "MLOps & ML Infrastructure", "pct": 45, "badge": "mid", "tag": "Vertex AI, SageMaker, Azure ML, MLflow, W&B, Kubeflow, TFX"}, {"name": "Workflow Orchestration", "pct": 25, "badge": "low", "tag": "Airflow, Data Pipeline Orchestration, Temporal, Workflow Engines"}, {"name": "LLM Practices (Knowledge)", "pct": 95, "badge": "very-high", "tag": "Prompt engineering, RAG, agentic AI, embeddings, fine-tuning, LLM APIs, agent orchestration, multi-agent architectures, context engineering, evaluation frameworks, LLMOps"}]}, {"accent": "linear-gradient(to bottom, #4a6741, #c9a961)", "overline": "Specialization · DOMINANT share", "title": "AI-INTEGRATED SOFTWARE ENGINEER", "subs": [{"name": "Databases", "pct": 75, "badge": "high", "tag": "Database Skills, SQL, PL/SQL, PostgreSQL, MySQL, SQL Server, Oracle, MongoDB, DynamoDB, DocumentDB, Aurora, Spanner, RDS, Elasticsearch, OpenSearch, Cassandra, ScyllaDB, Athena, Neo4j"}, {"name": "Cloud Platforms", "pct": 75, "badge": "high", "tag": "cloud platform skills, AWS, Azure, Lambda, S3, EC2, VPC, IAM"}, {"name": "Containerization & Orchestration", "pct": 60, "badge": "high", "tag": "Docker, Kubernetes, EKS, GKE, OpenShift, Container Knowledge"}, {"name": "JavaScript & Node.js Ecosystem", "pct": 60, "badge": "high", "tag": "Node.js"}, {"name": ".NET Ecosystem", "pct": 60, "badge": "high", "tag": "ASP.NET"}, {"name": "LLM & AI Application Development", "pct": 25, "badge": "low", "tag": "Barely present"}, {"name": "Testing Levels (Knowledge)", "pct": 45, "badge": "mid", "tag": "Unit testing, integration testing"}, {"name": "Concurrency Concepts (Knowledge)", "pct": 25, "badge": "low", "tag": "Multi-threading, parallelism"}, {"name": "Deployment Strategies (Knowledge)", "pct": 25, "badge": "low", "tag": "Deployment patterns, blue-green, canary"}]}, {"accent": "linear-gradient(to bottom, #b5654a, #c9a961)", "overline": "Specialization · MINOR share", "title": "ML/DL ENGINEER", "subs": [{"name": "Deep Learning & ML Frameworks", "pct": 95, "badge": "very-high", "tag": "PyTorch, TensorFlow, HuggingFace, spaCy, ML/DL, TensorRT, ONNX, CUDA, NCCL"}, {"name": "Python Ecosystem", "pct": 60, "badge": "high", "tag": "Scikit-learn, XGBoost, LightGBM, LLM era, Pandas, NumPy, SciPy, Matplotlib, Seaborn, Plotly"}, {"name": "MLOps & ML Infrastructure", "pct": 60, "badge": "high", "tag": "SageMaker, Vertex AI, Azure ML, MLflow, W&B, DVC, Kubeflow, TFX"}, {"name": "LLM & AI Application Development", "pct": 60, "badge": "high", "tag": "benchmarking, integrating, vLLM, Triton"}, {"name": "ML Paradigms (Knowledge)", "pct": 60, "badge": "high", "tag": "Reinforcement learning, supervised/unsupervised learning, active learning"}, {"name": "ML Techniques (Knowledge)", "pct": 45, "badge": "mid", "tag": "Classification, clustering, regression, feature engineering"}, {"name": "Data Analysis Practices (Knowledge)", "pct": 45, "badge": "mid", "tag": "Data mining, exploratory analysis"}, {"name": "DL Architectures (Knowledge)", "pct": 45, "badge": "mid", "tag": "Transformers, attention mechanisms, neural network architectures"}, {"name": "Statistical & Mathematical Foundations (Knowledge)", "pct": 45, "badge": "mid", "tag": "Statistics, linear algebra, probability, optimization"}, {"name": "Computer Vision Techniques (Knowledge)", "pct": 45, "badge": "mid", "tag": "Computer vision, image processing"}]}, {"accent": "linear-gradient(to bottom, #8b9a7b, #4a6741)", "overline": "Specialization · NEGLIGIBLE share", "title": "CONVERSATIONAL / VOICE AI", "subs": [{"name": "LLM & AI Application Development", "pct": 95, "badge": "very-high", "tag": "Google Dialogflow, Rasa, Amazon Lex, Alexa"}, {"name": "Networking & Telecom", "pct": 45, "badge": "mid", "tag": "Telephony integration, contact center systems"}, {"name": "Enterprise Systems", "pct": 45, "badge": "mid", "tag": "CRM, ticketing, enterprise workflow systems"}, {"name": "Speech & Audio Processing (Knowledge)", "pct": 95, "badge": "very-high", "tag": "Speech processing, spoken conversational AI, signal processing"}, {"name": "NLP Techniques (Knowledge)", "pct": 75, "badge": "high", "tag": "NLP, NLU, tokenization"}]}, {"accent": "linear-gradient(to bottom, #1a6b6b, #b5654a)", "overline": "Auxiliary · ABSOLUTELY ESSENTIAL", "title": "BACKEND & DATA LAYER", "subs": [{"name": "Databases", "pct": 95, "badge": "very-high", "tag": "SQL, Database Skills, PostgreSQL, MySQL, Oracle, SQL Server, MongoDB, DynamoDB, Cosmos DB, Redis, Memcached, Elasticsearch, OpenSearch, Aurora, Spanner, RDS, Cassandra, ClickHouse, Neo4j, InfluxDB"}, {"name": "JavaScript & Node.js Ecosystem", "pct": 60, "badge": "high", "tag": "Node.js"}, {"name": "Messaging & Event Streaming", "pct": 45, "badge": "mid", "tag": "Apache Kafka, Pulsar, SNS, SQS, Kinesis, Azure Event Hubs, RabbitMQ"}, {"name": "Big Data Processing", "pct": 45, "badge": "mid", "tag": "Big Data, Spark, Hadoop, Hive, Flink, Storm"}, {"name": "Data Warehouses & Lakehouse", "pct": 25, "badge": "low", "tag": "Snowflake, BigQuery, Redshift, Delta Lake, Iceberg, Apache Hudi"}]}, {"accent": "linear-gradient(to bottom, #c9a961, #1a6b6b)", "overline": "Auxiliary · VERY HIGH", "title": "DEVOPS / CI/CD", "subs": [{"name": "Version Control", "pct": 75, "badge": "high", "tag": "Git, GitHub, GitLab, Bitbucket, VCS, Subversion"}, {"name": "CI/CD", "pct": 60, "badge": "high", "tag": "Jenkins, GitHub Actions, Azure DevOps, GitLab CI/CD, CircleCI, TeamCity, Argo CD, Flux, LaunchDarkly"}, {"name": "Monitoring & Observability", "pct": 45, "badge": "mid", "tag": "Grafana, Prometheus, OpenTelemetry, CloudWatch, Azure Monitor, Splunk, ELK, AppDynamics, Dynatrace, New Relic, Datadog, Wavefront"}]}, {"accent": "linear-gradient(to bottom, #4a6741, #8b9a7b)", "overline": "Auxiliary · VERY HIGH", "title": "CLOUD & CONTAINERS", "subs": [{"name": "Cloud Platforms", "pct": 95, "badge": "very-high", "tag": "Cloud, S3, Lambda, EC2, VPC, IAM, CloudFront, Functions, Cognitive Services, Blob Storage, App Service, Cloud Run, GCS, Cloud Functions"}, {"name": "Containerization & Orchestration", "pct": 75, "badge": "high", "tag": "Docker, Kubernetes, EKS, GKE, AKS, OpenShift, Container Knowledge, ECS, Mesos, Helm, Kustomize, Operators, CRDs, Istio, Linkerd, Cloud Foundry"}, {"name": "Infrastructure as Code", "pct": 45, "badge": "mid", "tag": "Terraform, CloudFormation, CDK, Ansible, Chef, ARM templates"}]}, {"accent": "linear-gradient(to bottom, #b5654a, #1a6b6b)", "overline": "Auxiliary · MODERATE", "title": "FRONTEND / UI", "subs": [{"name": "React Ecosystem", "pct": 95, "badge": "very-high", "tag": "React, Next.js, Redux, Zustand, TanStack Query, React Testing Library"}, {"name": "Angular Ecosystem", "pct": 75, "badge": "high", "tag": "Angular"}, {"name": "Vue Ecosystem", "pct": 60, "badge": "high", "tag": "Vue"}, {"name": "Frontend Frameworks & Libraries", "pct": 45, "badge": "mid", "tag": "HTML, CSS, Tailwind, MUI, Ant Design, jQuery, Sass"}]}, {"accent": "linear-gradient(to bottom, #1a6b6b, #4a6741)", "overline": "Auxiliary · MODERATE", "title": "ENTERPRISE AI PLATFORMS", "subs": [{"name": "LLM & AI Application Development", "pct": 75, "badge": "high", "tag": "Amazon Bedrock, Azure AI Foundry, Azure AI Services, IBM watsonx, Microsoft Copilot, Oracle Cloud AI, Amazon Q, Dataiku"}]}, {"accent": "linear-gradient(to bottom, #4a6741, #c9a961)", "overline": "Auxiliary · LOW", "title": "AI GOVERNANCE & ETHICS", "subs": [{"name": "AI Governance", "pct": 95, "badge": "very-high", "tag": "Responsible AI, AI Governance frameworks, GenAI Ethics"}]}], "specializations|all": [{"accent": "linear-gradient(to bottom, #1a6b6b, #4a6741)", "overline": "Specialization · DOMINANT share", "title": "LLM APPLICATION DEVELOPER", "subs": [{"name": "LLM & AI Application Development", "pct": 95, "badge": "very-high", "tag": "LangChain, LangGraph, LlamaIndex, Guardrails AI, CrewAI, AutoGen, LLM Development, OpenAI GPT/API, Azure OpenAI, Anthropic Claude, Gemini, Groq, Pinecone, ChromaDB, FAISS, Qdrant, Weaviate, Milvus, MCP, Model Context Protocol, A2A, AutoGPT and similar, LLaMA and similar, LangSmith, Langfuse"}, {"name": "Deep Learning & ML Frameworks", "pct": 45, "badge": "mid", "tag": "PyTorch, TensorFlow"}, {"name": "MLOps & ML Infrastructure", "pct": 45, "badge": "mid", "tag": "Vertex AI, SageMaker, Azure ML, MLflow, W&B, Kubeflow, TFX"}, {"name": "Workflow Orchestration", "pct": 25, "badge": "low", "tag": "Airflow, Data Pipeline Orchestration, Temporal, Workflow Engines"}, {"name": "LLM Practices (Knowledge)", "pct": 95, "badge": "very-high", "tag": "Prompt engineering, RAG, agentic AI, embeddings, fine-tuning, LLM APIs, agent orchestration, multi-agent architectures, context engineering, evaluation frameworks, LLMOps"}]}, {"accent": "linear-gradient(to bottom, #4a6741, #c9a961)", "overline": "Specialization · DOMINANT share", "title": "AI-INTEGRATED SOFTWARE ENGINEER", "subs": [{"name": "Databases", "pct": 75, "badge": "high", "tag": "Database Skills, SQL, PL/SQL, PostgreSQL, MySQL, SQL Server, Oracle, MongoDB, DynamoDB, DocumentDB, Aurora, Spanner, RDS, Elasticsearch, OpenSearch, Cassandra, ScyllaDB, Athena, Neo4j"}, {"name": "Cloud Platforms", "pct": 75, "badge": "high", "tag": "cloud platform skills, AWS, Azure, Lambda, S3, EC2, VPC, IAM"}, {"name": "Containerization & Orchestration", "pct": 60, "badge": "high", "tag": "Docker, Kubernetes, EKS, GKE, OpenShift, Container Knowledge"}, {"name": "JavaScript & Node.js Ecosystem", "pct": 60, "badge": "high", "tag": "Node.js"}, {"name": ".NET Ecosystem", "pct": 60, "badge": "high", "tag": "ASP.NET"}, {"name": "LLM & AI Application Development", "pct": 25, "badge": "low", "tag": "Barely present"}, {"name": "Testing Levels (Knowledge)", "pct": 45, "badge": "mid", "tag": "Unit testing, integration testing"}, {"name": "Concurrency Concepts (Knowledge)", "pct": 25, "badge": "low", "tag": "Multi-threading, parallelism"}, {"name": "Deployment Strategies (Knowledge)", "pct": 25, "badge": "low", "tag": "Deployment patterns, blue-green, canary"}]}, {"accent": "linear-gradient(to bottom, #b5654a, #c9a961)", "overline": "Specialization · MINOR share", "title": "ML/DL ENGINEER", "subs": [{"name": "Deep Learning & ML Frameworks", "pct": 95, "badge": "very-high", "tag": "PyTorch, TensorFlow, HuggingFace, spaCy, ML/DL, TensorRT, ONNX, CUDA, NCCL"}, {"name": "Python Ecosystem", "pct": 60, "badge": "high", "tag": "Scikit-learn, XGBoost, LightGBM, LLM era, Pandas, NumPy, SciPy, Matplotlib, Seaborn, Plotly"}, {"name": "MLOps & ML Infrastructure", "pct": 60, "badge": "high", "tag": "SageMaker, Vertex AI, Azure ML, MLflow, W&B, DVC, Kubeflow, TFX"}, {"name": "LLM & AI Application Development", "pct": 60, "badge": "high", "tag": "benchmarking, integrating, vLLM, Triton"}, {"name": "ML Paradigms (Knowledge)", "pct": 60, "badge": "high", "tag": "Reinforcement learning, supervised/unsupervised learning, active learning"}, {"name": "ML Techniques (Knowledge)", "pct": 45, "badge": "mid", "tag": "Classification, clustering, regression, feature engineering"}, {"name": "Data Analysis Practices (Knowledge)", "pct": 45, "badge": "mid", "tag": "Data mining, exploratory analysis"}, {"name": "DL Architectures (Knowledge)", "pct": 45, "badge": "mid", "tag": "Transformers, attention mechanisms, neural network architectures"}, {"name": "Statistical & Mathematical Foundations (Knowledge)", "pct": 45, "badge": "mid", "tag": "Statistics, linear algebra, probability, optimization"}, {"name": "Computer Vision Techniques (Knowledge)", "pct": 45, "badge": "mid", "tag": "Computer vision, image processing"}]}, {"accent": "linear-gradient(to bottom, #8b9a7b, #4a6741)", "overline": "Specialization · NEGLIGIBLE share", "title": "CONVERSATIONAL / VOICE AI", "subs": [{"name": "LLM & AI Application Development", "pct": 95, "badge": "very-high", "tag": "Google Dialogflow, Rasa, Amazon Lex, Alexa"}, {"name": "Networking & Telecom", "pct": 45, "badge": "mid", "tag": "Telephony integration, contact center systems"}, {"name": "Enterprise Systems", "pct": 45, "badge": "mid", "tag": "CRM, ticketing, enterprise workflow systems"}, {"name": "Speech & Audio Processing (Knowledge)", "pct": 95, "badge": "very-high", "tag": "Speech processing, spoken conversational AI, signal processing"}, {"name": "NLP Techniques (Knowledge)", "pct": 75, "badge": "high", "tag": "NLP, NLU, tokenization"}]}], "auxiliaries|all": [{"accent": "linear-gradient(to bottom, #1a6b6b, #b5654a)", "overline": "Auxiliary · ABSOLUTELY ESSENTIAL", "title": "BACKEND & DATA LAYER", "subs": [{"name": "Databases", "pct": 95, "badge": "very-high", "tag": "SQL, Database Skills, PostgreSQL, MySQL, Oracle, SQL Server, MongoDB, DynamoDB, Cosmos DB, Redis, Memcached, Elasticsearch, OpenSearch, Aurora, Spanner, RDS, Cassandra, ClickHouse, Neo4j, InfluxDB"}, {"name": "JavaScript & Node.js Ecosystem", "pct": 60, "badge": "high", "tag": "Node.js"}, {"name": "Messaging & Event Streaming", "pct": 45, "badge": "mid", "tag": "Apache Kafka, Pulsar, SNS, SQS, Kinesis, Azure Event Hubs, RabbitMQ"}, {"name": "Big Data Processing", "pct": 45, "badge": "mid", "tag": "Big Data, Spark, Hadoop, Hive, Flink, Storm"}, {"name": "Data Warehouses & Lakehouse", "pct": 25, "badge": "low", "tag": "Snowflake, BigQuery, Redshift, Delta Lake, Iceberg, Apache Hudi"}]}, {"accent": "linear-gradient(to bottom, #c9a961, #1a6b6b)", "overline": "Auxiliary · VERY HIGH", "title": "DEVOPS / CI/CD", "subs": [{"name": "Version Control", "pct": 75, "badge": "high", "tag": "Git, GitHub, GitLab, Bitbucket, VCS, Subversion"}, {"name": "CI/CD", "pct": 60, "badge": "high", "tag": "Jenkins, GitHub Actions, Azure DevOps, GitLab CI/CD, CircleCI, TeamCity, Argo CD, Flux, LaunchDarkly"}, {"name": "Monitoring & Observability", "pct": 45, "badge": "mid", "tag": "Grafana, Prometheus, OpenTelemetry, CloudWatch, Azure Monitor, Splunk, ELK, AppDynamics, Dynatrace, New Relic, Datadog, Wavefront"}]}, {"accent": "linear-gradient(to bottom, #4a6741, #8b9a7b)", "overline": "Auxiliary · VERY HIGH", "title": "CLOUD & CONTAINERS", "subs": [{"name": "Cloud Platforms", "pct": 95, "badge": "very-high", "tag": "Cloud, S3, Lambda, EC2, VPC, IAM, CloudFront, Functions, Cognitive Services, Blob Storage, App Service, Cloud Run, GCS, Cloud Functions"}, {"name": "Containerization & Orchestration", "pct": 75, "badge": "high", "tag": "Docker, Kubernetes, EKS, GKE, AKS, OpenShift, Container Knowledge, ECS, Mesos, Helm, Kustomize, Operators, CRDs, Istio, Linkerd, Cloud Foundry"}, {"name": "Infrastructure as Code", "pct": 45, "badge": "mid", "tag": "Terraform, CloudFormation, CDK, Ansible, Chef, ARM templates"}]}, {"accent": "linear-gradient(to bottom, #b5654a, #1a6b6b)", "overline": "Auxiliary · MODERATE", "title": "FRONTEND / UI", "subs": [{"name": "React Ecosystem", "pct": 95, "badge": "very-high", "tag": "React, Next.js, Redux, Zustand, TanStack Query, React Testing Library"}, {"name": "Angular Ecosystem", "pct": 75, "badge": "high", "tag": "Angular"}, {"name": "Vue Ecosystem", "pct": 60, "badge": "high", "tag": "Vue"}, {"name": "Frontend Frameworks & Libraries", "pct": 45, "badge": "mid", "tag": "HTML, CSS, Tailwind, MUI, Ant Design, jQuery, Sass"}]}, {"accent": "linear-gradient(to bottom, #1a6b6b, #4a6741)", "overline": "Auxiliary · MODERATE", "title": "ENTERPRISE AI PLATFORMS", "subs": [{"name": "LLM & AI Application Development", "pct": 75, "badge": "high", "tag": "Amazon Bedrock, Azure AI Foundry, Azure AI Services, IBM watsonx, Microsoft Copilot, Oracle Cloud AI, Amazon Q, Dataiku"}]}, {"accent": "linear-gradient(to bottom, #4a6741, #c9a961)", "overline": "Auxiliary · LOW", "title": "AI GOVERNANCE & ETHICS", "subs": [{"name": "AI Governance", "pct": 95, "badge": "very-high", "tag": "Responsible AI, AI Governance frameworks, GenAI Ethics"}]}], "specializations|llm-application-developer": [{"accent": "linear-gradient(to bottom, #1a6b6b, #4a6741)", "overline": "Specialization · DOMINANT share", "title": "LLM APPLICATION DEVELOPER", "subs": [{"name": "LLM & AI Application Development", "pct": 95, "badge": "very-high", "tag": "LangChain, LangGraph, LlamaIndex, Guardrails AI, CrewAI, AutoGen, LLM Development, OpenAI GPT/API, Azure OpenAI, Anthropic Claude, Gemini, Groq, Pinecone, ChromaDB, FAISS, Qdrant, Weaviate, Milvus, MCP, Model Context Protocol, A2A, AutoGPT and similar, LLaMA and similar, LangSmith, Langfuse"}, {"name": "Deep Learning & ML Frameworks", "pct": 45, "badge": "mid", "tag": "PyTorch, TensorFlow"}, {"name": "MLOps & ML Infrastructure", "pct": 45, "badge": "mid", "tag": "Vertex AI, SageMaker, Azure ML, MLflow, W&B, Kubeflow, TFX"}, {"name": "Workflow Orchestration", "pct": 25, "badge": "low", "tag": "Airflow, Data Pipeline Orchestration, Temporal, Workflow Engines"}, {"name": "LLM Practices (Knowledge)", "pct": 95, "badge": "very-high", "tag": "Prompt engineering, RAG, agentic AI, embeddings, fine-tuning, LLM APIs, agent orchestration, multi-agent architectures, context engineering, evaluation frameworks, LLMOps"}]}], "specializations|ai-integrated-software-engineer": [{"accent": "linear-gradient(to bottom, #4a6741, #c9a961)", "overline": "Specialization · DOMINANT share", "title": "AI-INTEGRATED SOFTWARE ENGINEER", "subs": [{"name": "Databases", "pct": 75, "badge": "high", "tag": "Database Skills, SQL, PL/SQL, PostgreSQL, MySQL, SQL Server, Oracle, MongoDB, DynamoDB, DocumentDB, Aurora, Spanner, RDS, Elasticsearch, OpenSearch, Cassandra, ScyllaDB, Athena, Neo4j"}, {"name": "Cloud Platforms", "pct": 75, "badge": "high", "tag": "cloud platform skills, AWS, Azure, Lambda, S3, EC2, VPC, IAM"}, {"name": "Containerization & Orchestration", "pct": 60, "badge": "high", "tag": "Docker, Kubernetes, EKS, GKE, OpenShift, Container Knowledge"}, {"name": "JavaScript & Node.js Ecosystem", "pct": 60, "badge": "high", "tag": "Node.js"}, {"name": ".NET Ecosystem", "pct": 60, "badge": "high", "tag": "ASP.NET"}, {"name": "LLM & AI Application Development", "pct": 25, "badge": "low", "tag": "Barely present"}, {"name": "Testing Levels (Knowledge)", "pct": 45, "badge": "mid", "tag": "Unit testing, integration testing"}, {"name": "Concurrency Concepts (Knowledge)", "pct": 25, "badge": "low", "tag": "Multi-threading, parallelism"}, {"name": "Deployment Strategies (Knowledge)", "pct": 25, "badge": "low", "tag": "Deployment patterns, blue-green, canary"}]}], "specializations|ml-dl-engineer": [{"accent": "linear-gradient(to bottom, #b5654a, #c9a961)", "overline": "Specialization · MINOR share", "title": "ML/DL ENGINEER", "subs": [{"name": "Deep Learning & ML Frameworks", "pct": 95, "badge": "very-high", "tag": "PyTorch, TensorFlow, HuggingFace, spaCy, ML/DL, TensorRT, ONNX, CUDA, NCCL"}, {"name": "Python Ecosystem", "pct": 60, "badge": "high", "tag": "Scikit-learn, XGBoost, LightGBM, LLM era, Pandas, NumPy, SciPy, Matplotlib, Seaborn, Plotly"}, {"name": "MLOps & ML Infrastructure", "pct": 60, "badge": "high", "tag": "SageMaker, Vertex AI, Azure ML, MLflow, W&B, DVC, Kubeflow, TFX"}, {"name": "LLM & AI Application Development", "pct": 60, "badge": "high", "tag": "benchmarking, integrating, vLLM, Triton"}, {"name": "ML Paradigms (Knowledge)", "pct": 60, "badge": "high", "tag": "Reinforcement learning, supervised/unsupervised learning, active learning"}, {"name": "ML Techniques (Knowledge)", "pct": 45, "badge": "mid", "tag": "Classification, clustering, regression, feature engineering"}, {"name": "Data Analysis Practices (Knowledge)", "pct": 45, "badge": "mid", "tag": "Data mining, exploratory analysis"}, {"name": "DL Architectures (Knowledge)", "pct": 45, "badge": "mid", "tag": "Transformers, attention mechanisms, neural network architectures"}, {"name": "Statistical & Mathematical Foundations (Knowledge)", "pct": 45, "badge": "mid", "tag": "Statistics, linear algebra, probability, optimization"}, {"name": "Computer Vision Techniques (Knowledge)", "pct": 45, "badge": "mid", "tag": "Computer vision, image processing"}]}], "specializations|conversational-voice-ai": [{"accent": "linear-gradient(to bottom, #8b9a7b, #4a6741)", "overline": "Specialization · NEGLIGIBLE share", "title": "CONVERSATIONAL / VOICE AI", "subs": [{"name": "LLM & AI Application Development", "pct": 95, "badge": "very-high", "tag": "Google Dialogflow, Rasa, Amazon Lex, Alexa"}, {"name": "Networking & Telecom", "pct": 45, "badge": "mid", "tag": "Telephony integration, contact center systems"}, {"name": "Enterprise Systems", "pct": 45, "badge": "mid", "tag": "CRM, ticketing, enterprise workflow systems"}, {"name": "Speech & Audio Processing (Knowledge)", "pct": 95, "badge": "very-high", "tag": "Speech processing, spoken conversational AI, signal processing"}, {"name": "NLP Techniques (Knowledge)", "pct": 75, "badge": "high", "tag": "NLP, NLU, tokenization"}]}], "auxiliaries|backend-data-layer": [{"accent": "linear-gradient(to bottom, #1a6b6b, #b5654a)", "overline": "Auxiliary · ABSOLUTELY ESSENTIAL", "title": "BACKEND & DATA LAYER", "subs": [{"name": "Databases", "pct": 95, "badge": "very-high", "tag": "SQL, Database Skills, PostgreSQL, MySQL, Oracle, SQL Server, MongoDB, DynamoDB, Cosmos DB, Redis, Memcached, Elasticsearch, OpenSearch, Aurora, Spanner, RDS, Cassandra, ClickHouse, Neo4j, InfluxDB"}, {"name": "JavaScript & Node.js Ecosystem", "pct": 60, "badge": "high", "tag": "Node.js"}, {"name": "Messaging & Event Streaming", "pct": 45, "badge": "mid", "tag": "Apache Kafka, Pulsar, SNS, SQS, Kinesis, Azure Event Hubs, RabbitMQ"}, {"name": "Big Data Processing", "pct": 45, "badge": "mid", "tag": "Big Data, Spark, Hadoop, Hive, Flink, Storm"}, {"name": "Data Warehouses & Lakehouse", "pct": 25, "badge": "low", "tag": "Snowflake, BigQuery, Redshift, Delta Lake, Iceberg, Apache Hudi"}]}], "auxiliaries|devops-ci-cd": [{"accent": "linear-gradient(to bottom, #c9a961, #1a6b6b)", "overline": "Auxiliary · VERY HIGH", "title": "DEVOPS / CI/CD", "subs": [{"name": "Version Control", "pct": 75, "badge": "high", "tag": "Git, GitHub, GitLab, Bitbucket, VCS, Subversion"}, {"name": "CI/CD", "pct": 60, "badge": "high", "tag": "Jenkins, GitHub Actions, Azure DevOps, GitLab CI/CD, CircleCI, TeamCity, Argo CD, Flux, LaunchDarkly"}, {"name": "Monitoring & Observability", "pct": 45, "badge": "mid", "tag": "Grafana, Prometheus, OpenTelemetry, CloudWatch, Azure Monitor, Splunk, ELK, AppDynamics, Dynatrace, New Relic, Datadog, Wavefront"}]}], "auxiliaries|cloud-containers": [{"accent": "linear-gradient(to bottom, #4a6741, #8b9a7b)", "overline": "Auxiliary · VERY HIGH", "title": "CLOUD & CONTAINERS", "subs": [{"name": "Cloud Platforms", "pct": 95, "badge": "very-high", "tag": "Cloud, S3, Lambda, EC2, VPC, IAM, CloudFront, Functions, Cognitive Services, Blob Storage, App Service, Cloud Run, GCS, Cloud Functions"}, {"name": "Containerization & Orchestration", "pct": 75, "badge": "high", "tag": "Docker, Kubernetes, EKS, GKE, AKS, OpenShift, Container Knowledge, ECS, Mesos, Helm, Kustomize, Operators, CRDs, Istio, Linkerd, Cloud Foundry"}, {"name": "Infrastructure as Code", "pct": 45, "badge": "mid", "tag": "Terraform, CloudFormation, CDK, Ansible, Chef, ARM templates"}]}], "auxiliaries|frontend-ui": [{"accent": "linear-gradient(to bottom, #b5654a, #1a6b6b)", "overline": "Auxiliary · MODERATE", "title": "FRONTEND / UI", "subs": [{"name": "React Ecosystem", "pct": 95, "badge": "very-high", "tag": "React, Next.js, Redux, Zustand, TanStack Query, React Testing Library"}, {"name": "Angular Ecosystem", "pct": 75, "badge": "high", "tag": "Angular"}, {"name": "Vue Ecosystem", "pct": 60, "badge": "high", "tag": "Vue"}, {"name": "Frontend Frameworks & Libraries", "pct": 45, "badge": "mid", "tag": "HTML, CSS, Tailwind, MUI, Ant Design, jQuery, Sass"}]}], "auxiliaries|enterprise-ai-platforms": [{"accent": "linear-gradient(to bottom, #1a6b6b, #4a6741)", "overline": "Auxiliary · MODERATE", "title": "ENTERPRISE AI PLATFORMS", "subs": [{"name": "LLM & AI Application Development", "pct": 75, "badge": "high", "tag": "Amazon Bedrock, Azure AI Foundry, Azure AI Services, IBM watsonx, Microsoft Copilot, Oracle Cloud AI, Amazon Q, Dataiku"}]}], "auxiliaries|ai-governance-ethics": [{"accent": "linear-gradient(to bottom, #4a6741, #c9a961)", "overline": "Auxiliary · LOW", "title": "AI GOVERNANCE & ETHICS", "subs": [{"name": "AI Governance", "pct": 95, "badge": "very-high", "tag": "Responsible AI, AI Governance frameworks, GenAI Ethics"}]}]};
+
+function renderTaxoGrid(layer, level) {
+  var key = layer + '|' + level;
+  var data = TAXO_DATA[key] || [];
+  var grid = document.getElementById('taxoGrid');
+  grid.innerHTML = '';
+  if (!data.length) {
+    grid.innerHTML = '<p class="taxo-browser__empty">Nullae categoriae inventae pro hac combinatione filtrorum.</p>';
+    return;
+  }
+  data.forEach(function (card) {
+    var el = document.createElement('div');
+    el.className = 'taxo-card reveal visible';
+    var subsHtml = card.subs.map(function (s) {
+      return '<div class="taxo-card__sub">' +
+        '<span class="taxo-card__sub-name">' + s.name + '</span>' +
+        '<div class="taxo-card__sub-tags">' +
+          '<span class="badge badge--' + s.badge + '">' + s.pct + '%</span>' +
+          '<span class="tag tag--outline">' + s.tag + '</span>' +
+        '</div></div>';
+    }).join('');
+    el.innerHTML =
+      '<div class="taxo-card__accent" style="background:' + card.accent + '"></div>' +
+      '<div class="taxo-card__header">' +
+        '<p class="taxo-card__overline">' + card.overline + '</p>' +
+        '<h3 class="taxo-card__title">' + card.title + '</h3>' +
+      '</div>' +
+      '<div class="taxo-card__subs">' + subsHtml + '</div>';
+    grid.appendChild(el);
+  });
+}
+var currentLayer = 'all', currentLevel = 'all';
+function activateFilter(container, opt) {
+  container.querySelectorAll('.taxo-browser__option').forEach(function (o) { o.classList.remove('taxo-browser__option--active'); });
+  opt.classList.add('taxo-browser__option--active');
+}
+document.getElementById('taxoLayerFilters').addEventListener('click', function (e) {
+  var opt = e.target.closest('.taxo-browser__option');
+  if (!opt) return;
+  activateFilter(this, opt);
+  currentLayer = opt.getAttribute('data-layer');
+  renderTaxoGrid(currentLayer, currentLevel);
+});
+document.getElementById('taxoLevelFilters').addEventListener('click', function (e) {
+  var opt = e.target.closest('.taxo-browser__option');
+  if (!opt) return;
+  activateFilter(this, opt);
+  currentLevel = opt.getAttribute('data-level');
+  renderTaxoGrid(currentLayer, currentLevel);
+});
+renderTaxoGrid('all', 'all');
+</script>
+<!-- RENDERED:END -->
+
+</div>
+
+<div class="fragment" data-component="tabbed-heatmap-matrix" id="skillset-ai-llm-seniority">
+
+<!-- DATA:BEGIN
+{
+  "heading": {
+    "numeral": "III",
+    "label": "Seniority Progression",
+    "title": "Skills & Knowledge by Seniority Level",
+    "desc": "How tool proficiency and knowledge expectations shift from Entry to Staff. Colour intensity indicates prevalence band at each seniority level."
+  },
+  "tabs": [
+    {
+      "key": "skills",
+      "label": "Skills (Tools & Frameworks)"
+    },
+    {
+      "key": "knowledge",
+      "label": "Knowledge (Practices & Patterns)"
+    }
+  ],
+  "legend": [
+    {
+      "color": "#1a6b6b",
+      "label": "Very High (80%+)"
+    },
+    {
+      "color": "#4a6741",
+      "label": "High (60–79%)"
+    },
+    {
+      "color": "#c9a961",
+      "label": "Mid (40–59%)"
+    },
+    {
+      "color": "#b5654a",
+      "label": "Low (20–39%)"
+    },
+    {
+      "color": "#d4c4a8",
+      "label": "Very Low (1–19%)"
+    },
+    {
+      "color": "background:var(--white);border:1px solid var(--sepia)",
+      "label": "Absent (0%)"
+    }
+  ],
+  "data": {
+    "skills": {
+      "columns": [
+        "Entry",
+        "Junior",
+        "Mid",
+        "Senior",
+        "Staff"
+      ],
+      "rows": [
+        {
+          "label": "Programming Languages",
+          "values": [
+            95,
+            95,
+            95,
+            95,
+            95
+          ]
+        },
+        {
+          "label": "LLM & AI Application Development",
+          "values": [
+            75,
+            75,
+            45,
+            75,
+            75
+          ]
+        },
+        {
+          "label": "Databases",
+          "values": [
+            45,
+            45,
+            75,
+            45,
+            45
+          ]
+        },
+        {
+          "label": "Python Ecosystem",
+          "values": [
+            45,
+            45,
+            25,
+            45,
+            0
+          ]
+        },
+        {
+          "label": "Deep Learning & ML Frameworks",
+          "values": [
+            45,
+            45,
+            25,
+            45,
+            45
+          ]
+        },
+        {
+          "label": "Other Ecosystems",
+          "values": [
+            75,
+            45,
+            45,
+            45,
+            45
+          ]
+        },
+        {
+          "label": "Containerization & Orchestration",
+          "values": [
+            0,
+            45,
+            45,
+            75,
+            75
+          ]
+        },
+        {
+          "label": "Cloud Platforms",
+          "values": [
+            0,
+            25,
+            25,
+            25,
+            45
+          ]
+        },
+        {
+          "label": "CI/CD & Version Control",
+          "values": [
+            0,
+            75,
+            0,
+            45,
+            0
+          ]
+        },
+        {
+          "label": "MLOps & ML Infrastructure",
+          "values": [
+            0,
+            45,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Java Ecosystem",
+          "values": [
+            0,
+            0,
+            45,
+            45,
+            45
+          ]
+        }
+      ]
+    },
+    "knowledge": {
+      "columns": [
+        "Entry",
+        "Junior",
+        "Mid",
+        "Senior",
+        "Staff"
+      ],
+      "rows": [
+        {
+          "label": "AI & ML Core",
+          "values": [
+            95,
+            95,
+            95,
+            95,
+            95
+          ]
+        },
+        {
+          "label": "Software Engineering",
+          "values": [
+            75,
+            45,
+            75,
+            75,
+            0
+          ]
+        },
+        {
+          "label": "Architecture & Design",
+          "values": [
+            45,
+            0,
+            45,
+            45,
+            75
+          ]
+        },
+        {
+          "label": "Operations & Process",
+          "values": [
+            45,
+            0,
+            45,
+            0,
+            45
+          ]
+        },
+        {
+          "label": "Niche & Emerging",
+          "values": [
+            25,
+            45,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "AI Governance & Ethics",
+          "values": [
+            0,
+            45,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Testing & Quality",
+          "values": [
+            0,
+            0,
+            45,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Security & Compliance",
+          "values": [
+            0,
+            0,
+            25,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "NLP & Data Sciences",
+          "values": [
+            0,
+            0,
+            25,
+            45,
+            0
+          ]
+        },
+        {
+          "label": "Remaining Categories",
+          "values": [
+            0,
+            0,
+            25,
+            25,
+            45
+          ]
+        }
+      ]
+    }
+  }
+}
+DATA:END -->
+
+<!-- RENDERED:BEGIN -->
+<div class="section-heading reveal">
+  <div class="section-heading__top-row">
+    <span class="section-heading__numeral">III</span>
+    <span class="section-heading__label">Seniority Progression</span>
+  </div>
+  <h2 class="section-heading__title">Skills &amp; Knowledge by Seniority Level</h2>
+  <p class="section-heading__desc">
+    How tool proficiency and knowledge expectations shift from Entry to Staff. Colour intensity indicates prevalence band at each seniority level.
+  </p>
+</div>
+
+<div class="heatmap">
+  <div class="heatmap__tabs" id="heatmapTabs">
+    <span class="heatmap__tab heatmap__tab--active" data-view="skills">Skills (Tools &amp; Frameworks)</span>
+    <span class="heatmap__tab" data-view="knowledge">Knowledge (Practices &amp; Patterns)</span>
+  </div>
+
+  <table class="heatmap__matrix">
+    <thead id="heatmapHead"></thead>
+    <tbody id="heatmapBody"></tbody>
+  </table>
+
+  <div class="heatmap__legend reveal">
+    <div class="heatmap__legend-item">
+      <div class="heatmap__legend-swatch" style="background:#1a6b6b"></div>
+      <span class="heatmap__legend-text">Very High (80%+)</span>
+    </div>
+    <div class="heatmap__legend-item">
+      <div class="heatmap__legend-swatch" style="background:#4a6741"></div>
+      <span class="heatmap__legend-text">High (60–79%)</span>
+    </div>
+    <div class="heatmap__legend-item">
+      <div class="heatmap__legend-swatch" style="background:#c9a961"></div>
+      <span class="heatmap__legend-text">Mid (40–59%)</span>
+    </div>
+    <div class="heatmap__legend-item">
+      <div class="heatmap__legend-swatch" style="background:#b5654a"></div>
+      <span class="heatmap__legend-text">Low (20–39%)</span>
+    </div>
+    <div class="heatmap__legend-item">
+      <div class="heatmap__legend-swatch" style="background:#d4c4a8"></div>
+      <span class="heatmap__legend-text">Very Low (1–19%)</span>
+    </div>
+    <div class="heatmap__legend-item">
+      <div class="heatmap__legend-swatch" style="background:var(--white);border:1px solid var(--sepia)"></div>
+      <span class="heatmap__legend-text">Absent (0%)</span>
+    </div>
+  </div>
+</div>
+
+<script>
+var HEATMAP_DATA = {"skills": {"columns": ["Entry", "Junior", "Mid", "Senior", "Staff"], "rows": [{"label": "Programming Languages", "values": [95, 95, 95, 95, 95]}, {"label": "LLM & AI Application Development", "values": [75, 75, 45, 75, 75]}, {"label": "Databases", "values": [45, 45, 75, 45, 45]}, {"label": "Python Ecosystem", "values": [45, 45, 25, 45, 0]}, {"label": "Deep Learning & ML Frameworks", "values": [45, 45, 25, 45, 45]}, {"label": "Other Ecosystems", "values": [75, 45, 45, 45, 45]}, {"label": "Containerization & Orchestration", "values": [0, 45, 45, 75, 75]}, {"label": "Cloud Platforms", "values": [0, 25, 25, 25, 45]}, {"label": "CI/CD & Version Control", "values": [0, 75, 0, 45, 0]}, {"label": "MLOps & ML Infrastructure", "values": [0, 45, 0, 0, 0]}, {"label": "Java Ecosystem", "values": [0, 0, 45, 45, 45]}]}, "knowledge": {"columns": ["Entry", "Junior", "Mid", "Senior", "Staff"], "rows": [{"label": "AI & ML Core", "values": [95, 95, 95, 95, 95]}, {"label": "Software Engineering", "values": [75, 45, 75, 75, 0]}, {"label": "Architecture & Design", "values": [45, 0, 45, 45, 75]}, {"label": "Operations & Process", "values": [45, 0, 45, 0, 45]}, {"label": "Niche & Emerging", "values": [25, 45, 0, 0, 0]}, {"label": "AI Governance & Ethics", "values": [0, 45, 0, 0, 0]}, {"label": "Testing & Quality", "values": [0, 0, 45, 0, 0]}, {"label": "Security & Compliance", "values": [0, 0, 25, 0, 0]}, {"label": "NLP & Data Sciences", "values": [0, 0, 25, 45, 0]}, {"label": "Remaining Categories", "values": [0, 0, 25, 25, 45]}]}};
+
+function chipClass(v) {
+  if (v === 0 || v === null) return 'absent';
+  if (v < 20) return 'very-low';
+  if (v < 40) return 'low';
+  if (v < 60) return 'mid';
+  if (v < 80) return 'high';
+  return 'very-high';
+}
+function renderHeatmap(viewKey) {
+  var data = HEATMAP_DATA[viewKey];
+  if (!data) return;
+  document.getElementById('heatmapHead').innerHTML =
+    '<tr><th>Competentia</th>' +
+    data.columns.map(function (c) { return '<th>' + c + '</th>'; }).join('') +
+    '</tr>';
+  var tbody = document.getElementById('heatmapBody');
+  tbody.innerHTML = '';
+  data.rows.forEach(function (row) {
+    var tr = document.createElement('tr');
+    var cells = '<td>' + row.label + '</td>';
+    row.values.forEach(function (v) {
+      cells += '<td><span class="hm-chip hm-chip--' + chipClass(v) + '"></span></td>';
+    });
+    tr.innerHTML = cells;
+    tbody.appendChild(tr);
+  });
+}
+document.getElementById('heatmapTabs').addEventListener('click', function (e) {
+  var tab = e.target.closest('.heatmap__tab');
+  if (!tab) return;
+  document.querySelectorAll('.heatmap__tab').forEach(function (t) { t.classList.remove('heatmap__tab--active'); });
+  tab.classList.add('heatmap__tab--active');
+  renderHeatmap(tab.getAttribute('data-view'));
+});
+renderHeatmap('skills');
+</script>
+<!-- RENDERED:END -->
+
+</div>
+
+<div class="fragment" data-component="keyed-insight-list" id="skillset-ai-llm-observations">
+
+<!-- DATA:BEGIN
+{
+  "heading": {
+    "numeral": "IV",
+    "label": "Observations",
+    "title": "Notable Findings",
+    "desc": "Cross-cutting insights from reading across both axes &mdash; seniority and specialization &mdash; and what they mean for career planning."
+  },
+  "insights": [
+    {
+      "key": "The Two-track Reality",
+      "text": "The most important structural insight: AI & LLM Applications is really two markets stitched together under one label.<br><br>Track 1 is the LLM App Builder — someone who lives in the orchestration layer. LangChain, vector databases, prompt engineering, RAG pipelines, agent systems. Your job is to make models useful in products.<br><br>Track 2 is the AI-Integrated SWE — someone who builds software that happens to use AI. Databases, cloud infrastructure, containers, APIs. The AI is a feature, not the job description.<br><br>These two tracks share about the same slice of the market, but their defining skill sets barely overlap. An LLM App Builder's defining tools are LangChain and Pinecone. An AI-Integrated SWE's defining tools are PostgreSQL and Docker. If you're early in your career, pick a track. Straddling both without depth in either is the worst position to be in.<br><br>ML/DL Engineer and Conversational AI exist as distinct paths but represent a small fraction of postings. ML/DL is the deepest technically — PyTorch, TensorFlow, model architectures, experiment tracking. Conversational AI is the narrowest — Dialogflow, Rasa, speech processing. Both are valid careers, but the job volume is thin compared to the two dominant tracks."
+    },
+    {
+      "key": "Python is the Language. Everything Else is Context.",
+      "text": "Python sits at ABSOLUTELY ESSENTIAL across every seniority level. No other language comes close. JavaScript/TypeScript are HIGH at some levels, Java grows with seniority, and Go/Rust appear at Mid and above — but Python is the universal constant.<br><br>What changes with seniority isn't Python's dominance but the polyglot expectation. At Entry, Python plus maybe JavaScript is enough. By Staff, JVM languages hit HIGH, and you're expected to work across Python AI services and Java/Scala enterprise backends. The shift is from &ldquo;Python developer who does AI&rdquo; to &ldquo;AI architect who moves between language ecosystems.&rdquo;"
+    },
+    {
+      "key": "The LLM Tooling Expectation is Already High at Entry",
+      "text": "This is the most surprising data point: LLM Application Frameworks and LLM Provider APIs are both HIGH at Entry level. LangChain, LangGraph, LlamaIndex, OpenAI API, Claude API — employers expect freshers to have hands-on experience with these tools.<br><br>This is not typical. Most engineering profiles ramp tooling expectations gradually. AI & LLM Applications front-loads them. The signal is clear: companies hiring freshers for AI roles want people who've built projects with LLM frameworks, not just taken a course on machine learning theory.<br><br>Vector databases hit MODERATE at Entry. Prompt engineering and RAG are HIGH in knowledge. The bar for &ldquo;AI fresher&rdquo; in 2026 is materially different from what it was even a year ago."
+    },
+    {
+      "key": "Backend & Data is Table Stakes, Not a Bonus",
+      "text": "The Backend & Data auxiliary cluster appears in the vast majority of AI postings. It's the single most common auxiliary skillset — more common than DevOps or Cloud.<br><br>This makes sense: AI work is data work. You can't build a RAG pipeline without a vector store. You can't deploy an AI feature without understanding how your application talks to its database. You can't process training data without pipeline infrastructure.<br><br>If you're an AI engineer who can't write SQL, can't explain the difference between a relational and document database, or has never touched a message queue — you're going to hit a wall in most job interviews. Backend & Data isn't an optional add-on. It's the floor."
+    },
+    {
+      "key": "Seniority Shifts: from Tools to Decisions",
+      "text": "The progression from Entry to Staff reveals a clear pattern:<br><br>Entry/Junior: Tool proficiency dominates. Can you use LangChain? Can you call the OpenAI API? Can you write Python? The interview tests whether you can operate the machinery.<br><br>Mid: Breadth explodes. The number of categories, subcategories, and tools at Mid level is the largest of any tier. You're expected to work across multiple areas — databases, cloud, containers, CI/CD, monitoring — alongside your AI core. This is the &ldquo;full-stack AI engineer&rdquo; level.<br><br>Senior: Depth and ownership replace breadth. Architecture styles, system design, and SRE practices all jump to HIGH. You're not just using tools — you're designing the systems that other engineers build on. MLOps hits HIGH. Security becomes MODERATE. You own production reliability.<br><br>Staff: Strategy and governance. LLM Practices returns to ABSOLUTELY ESSENTIAL (after dropping to HIGH at Senior) — because at Staff, you're setting the LLM strategy, not just implementing it. AI Governance reaches MODERATE. Architecture is HIGH. The shift from Senior to Staff isn't about knowing more tools. It's about owning more decisions."
+    },
+    {
+      "key": "Devops, Cloud, and Containers Are Non-optional",
+      "text": "DevOps/CI/CD and Cloud/Containers are each expected in well over half of postings. Together with Backend & Data, they form a trio of auxiliary skillsets that are so common they're essentially baseline expectations.<br><br>The seniority progression is stark: - At Entry, DevOps and Cloud knowledge is LOW to MODERATE. - By Mid, CI/CD platforms and container runtimes are MODERATE. - At Senior, Kubernetes hits HIGH. IaC (Terraform) is MODERATE. - At Staff, containerization is HIGH across the board.<br><br>If you're planning a career in AI, learning Docker, understanding CI/CD pipelines, and getting comfortable with at least one cloud provider isn't optional enrichment — it's career infrastructure."
+    },
+    {
+      "key": "AI Governance is Small but Growing",
+      "text": "AI Governance appears as an auxiliary cluster in about one in ten postings. In knowledge data, it sits at MODERATE for Junior, LOW for Mid and Senior, and returns to MODERATE at Staff.<br><br>The pattern is telling: early in your career, awareness is expected (you should know responsible AI principles exist). In the middle years, it fades — you're heads-down building. At Staff, it returns because governance is a leadership responsibility.<br><br>The absolute numbers are still small. But regulatory pressure is building, and companies that today list governance as a &ldquo;nice to have&rdquo; will likely make it mandatory. If you're early in your career, building a basic understanding of responsible AI, bias mitigation, and evaluation frameworks is a low-effort, high-optionality investment."
+    },
+    {
+      "key": "The Framework Ecosystem is Volatile — and That's Okay",
+      "text": "The LLM Application Frameworks list shifts between seniority levels. DSPy and Pydantic AI appear at Mid and above. Swarm AI only at Staff. Semantic Kernel grows with seniority. New frameworks like Haystack appear at Junior but not Entry.<br><br>This isn't noise — it reflects the reality of a fast-moving ecosystem. The specific framework that matters next year might not exist today. What matters is the pattern: orchestration frameworks are the core tooling for LLM App Builders, and you need to be comfortable learning new ones.<br><br>Don't optimize for memorizing one framework's API. Optimize for understanding the abstractions — chains, agents, tools, retrieval, memory — that all frameworks implement. The abstraction layer is stable even when the tools churn."
+    },
+    {
+      "key": "Enterprise AI Platforms Are a Parallel Track",
+      "text": "Amazon Bedrock, Azure AI Foundry, IBM watsonx, Microsoft Copilot — these enterprise AI platforms show up in about a quarter of postings. They represent a distinct way of doing AI work: buying platform capabilities rather than building from scratch.<br><br>Enterprise AI Platform roles tend to cluster in larger companies — banks, consulting firms, established IT services. The work is less about cutting-edge ML and more about integration: wiring Bedrock into existing enterprise workflows, configuring Azure AI services for business use cases, deploying Copilot customizations.<br><br>This isn't less valid than building from scratch. It's a different career shape. If you enjoy enterprise architecture and integration work, this is a natural and well-paying lane."
+    },
+    {
+      "key": "ML/DL Engineer: High Barrier, Real Differentiation",
+      "text": "The ML/DL Engineer variant shows the sharpest skill differentiation of any secondary profile. PyTorch and TensorFlow are ABSOLUTELY ESSENTIAL within this variant. Python ML libraries (Scikit-learn, XGBoost) are NOTABLE. Statistical and mathematical foundations matter in ways they don't for the other tracks.<br><br>This is the only variant where DL architectures, ML paradigms, and computer vision appear as defining knowledge. It's also the hardest to break into without a strong academic foundation in ML.<br><br>The tradeoff is real: fewer jobs but genuine technical depth that's harder to commoditize. While LLM App Builder roles risk becoming &ldquo;LangChain operators&rdquo; as frameworks simplify, ML/DL Engineers who understand model internals have more durable career positioning."
+    },
+    {
+      "key": "What's Missing from the Data",
+      "text": "A few gaps worth noting:<br><br>The data captures what job postings ask for, not what the job actually involves day-to-day. Postings tend to overstate requirements (especially at junior levels) and understate the amount of time spent on meetings, debugging, and documentation.<br><br>AI coding assistants (Copilot, Cursor, Claude Code) appear at LOW to MODERATE across levels but are almost certainly more widely used than postings suggest. Companies are slow to list &ldquo;uses AI tools to code&rdquo; as a formal requirement, even when everyone on the team is using them.<br><br>Soft skills — communication, stakeholder management, technical writing — don't appear in this taxonomy at all. They matter more with each level. By Staff, they might be the primary differentiator between good engineers and great ones.<br><br>The market is moving fast. This data reflects a January 2026 snapshot. Some tools in the LOW band today will be HIGH in six months. Some that are HIGH today will be replaced. Use this as a directional compass, not a fixed map."
+    }
+  ]
+}
+DATA:END -->
+
+<!-- RENDERED:BEGIN -->
+<div class="section-heading reveal">
+  <div class="section-heading__top-row">
+    <span class="section-heading__numeral">IV</span>
+    <span class="section-heading__label">Observations</span>
+  </div>
+  <h2 class="section-heading__title">Notable Findings</h2>
+  <p class="section-heading__desc">
+    Cross-cutting insights from reading across both axes &amp;mdash; seniority and specialization &amp;mdash; and what they mean for career planning.
+  </p>
+</div>
+
+<div class="insight-list">
+  <div class="insight-list__items">
+
+    <div class="insight-list__item reveal">
+      <div class="insight-list__accent insight-list__accent--signal"></div>
+      <div class="insight-list__body">
+        <h3 class="insight-list__key">The Two-track Reality</h3>
+        <p class="insight-list__text">
+          The most important structural insight: AI & LLM Applications is really two markets stitched together under one label.<br><br>Track 1 is the LLM App Builder — someone who lives in the orchestration layer. LangChain, vector databases, prompt engineering, RAG pipelines, agent systems. Your job is to make models useful in products.<br><br>Track 2 is the AI-Integrated SWE — someone who builds software that happens to use AI. Databases, cloud infrastructure, containers, APIs. The AI is a feature, not the job description.<br><br>These two tracks share about the same slice of the market, but their defining skill sets barely overlap. An LLM App Builder's defining tools are LangChain and Pinecone. An AI-Integrated SWE's defining tools are PostgreSQL and Docker. If you're early in your career, pick a track. Straddling both without depth in either is the worst position to be in.<br><br>ML/DL Engineer and Conversational AI exist as distinct paths but represent a small fraction of postings. ML/DL is the deepest technically — PyTorch, TensorFlow, model architectures, experiment tracking. Conversational AI is the narrowest — Dialogflow, Rasa, speech processing. Both are valid careers, but the job volume is thin compared to the two dominant tracks.
+        </p>
+      </div>
+    </div>
+
+    <div class="insight-list__item reveal">
+      <div class="insight-list__accent insight-list__accent--moss"></div>
+      <div class="insight-list__body">
+        <h3 class="insight-list__key">Python is the Language. Everything Else is Context.</h3>
+        <p class="insight-list__text">
+          Python sits at ABSOLUTELY ESSENTIAL across every seniority level. No other language comes close. JavaScript/TypeScript are HIGH at some levels, Java grows with seniority, and Go/Rust appear at Mid and above — but Python is the universal constant.<br><br>What changes with seniority isn't Python's dominance but the polyglot expectation. At Entry, Python plus maybe JavaScript is enough. By Staff, JVM languages hit HIGH, and you're expected to work across Python AI services and Java/Scala enterprise backends. The shift is from &ldquo;Python developer who does AI&rdquo; to &ldquo;AI architect who moves between language ecosystems.&rdquo;
+        </p>
+      </div>
+    </div>
+
+    <div class="insight-list__item reveal">
+      <div class="insight-list__accent insight-list__accent--rust"></div>
+      <div class="insight-list__body">
+        <h3 class="insight-list__key">The LLM Tooling Expectation is Already High at Entry</h3>
+        <p class="insight-list__text">
+          This is the most surprising data point: LLM Application Frameworks and LLM Provider APIs are both HIGH at Entry level. LangChain, LangGraph, LlamaIndex, OpenAI API, Claude API — employers expect freshers to have hands-on experience with these tools.<br><br>This is not typical. Most engineering profiles ramp tooling expectations gradually. AI & LLM Applications front-loads them. The signal is clear: companies hiring freshers for AI roles want people who've built projects with LLM frameworks, not just taken a course on machine learning theory.<br><br>Vector databases hit MODERATE at Entry. Prompt engineering and RAG are HIGH in knowledge. The bar for &ldquo;AI fresher&rdquo; in 2026 is materially different from what it was even a year ago.
+        </p>
+      </div>
+    </div>
+
+    <div class="insight-list__item reveal">
+      <div class="insight-list__accent insight-list__accent--gold"></div>
+      <div class="insight-list__body">
+        <h3 class="insight-list__key">Backend & Data is Table Stakes, Not a Bonus</h3>
+        <p class="insight-list__text">
+          The Backend & Data auxiliary cluster appears in the vast majority of AI postings. It's the single most common auxiliary skillset — more common than DevOps or Cloud.<br><br>This makes sense: AI work is data work. You can't build a RAG pipeline without a vector store. You can't deploy an AI feature without understanding how your application talks to its database. You can't process training data without pipeline infrastructure.<br><br>If you're an AI engineer who can't write SQL, can't explain the difference between a relational and document database, or has never touched a message queue — you're going to hit a wall in most job interviews. Backend & Data isn't an optional add-on. It's the floor.
+        </p>
+      </div>
+    </div>
+
+    <div class="insight-list__item reveal">
+      <div class="insight-list__accent insight-list__accent--sage"></div>
+      <div class="insight-list__body">
+        <h3 class="insight-list__key">Seniority Shifts: from Tools to Decisions</h3>
+        <p class="insight-list__text">
+          The progression from Entry to Staff reveals a clear pattern:<br><br>Entry/Junior: Tool proficiency dominates. Can you use LangChain? Can you call the OpenAI API? Can you write Python? The interview tests whether you can operate the machinery.<br><br>Mid: Breadth explodes. The number of categories, subcategories, and tools at Mid level is the largest of any tier. You're expected to work across multiple areas — databases, cloud, containers, CI/CD, monitoring — alongside your AI core. This is the &ldquo;full-stack AI engineer&rdquo; level.<br><br>Senior: Depth and ownership replace breadth. Architecture styles, system design, and SRE practices all jump to HIGH. You're not just using tools — you're designing the systems that other engineers build on. MLOps hits HIGH. Security becomes MODERATE. You own production reliability.<br><br>Staff: Strategy and governance. LLM Practices returns to ABSOLUTELY ESSENTIAL (after dropping to HIGH at Senior) — because at Staff, you're setting the LLM strategy, not just implementing it. AI Governance reaches MODERATE. Architecture is HIGH. The shift from Senior to Staff isn't about knowing more tools. It's about owning more decisions.
+        </p>
+      </div>
+    </div>
+
+    <div class="insight-list__item reveal">
+      <div class="insight-list__accent insight-list__accent--signal"></div>
+      <div class="insight-list__body">
+        <h3 class="insight-list__key">Devops, Cloud, and Containers Are Non-optional</h3>
+        <p class="insight-list__text">
+          DevOps/CI/CD and Cloud/Containers are each expected in well over half of postings. Together with Backend & Data, they form a trio of auxiliary skillsets that are so common they're essentially baseline expectations.<br><br>The seniority progression is stark: - At Entry, DevOps and Cloud knowledge is LOW to MODERATE. - By Mid, CI/CD platforms and container runtimes are MODERATE. - At Senior, Kubernetes hits HIGH. IaC (Terraform) is MODERATE. - At Staff, containerization is HIGH across the board.<br><br>If you're planning a career in AI, learning Docker, understanding CI/CD pipelines, and getting comfortable with at least one cloud provider isn't optional enrichment — it's career infrastructure.
+        </p>
+      </div>
+    </div>
+
+    <div class="insight-list__item reveal">
+      <div class="insight-list__accent insight-list__accent--moss"></div>
+      <div class="insight-list__body">
+        <h3 class="insight-list__key">AI Governance is Small but Growing</h3>
+        <p class="insight-list__text">
+          AI Governance appears as an auxiliary cluster in about one in ten postings. In knowledge data, it sits at MODERATE for Junior, LOW for Mid and Senior, and returns to MODERATE at Staff.<br><br>The pattern is telling: early in your career, awareness is expected (you should know responsible AI principles exist). In the middle years, it fades — you're heads-down building. At Staff, it returns because governance is a leadership responsibility.<br><br>The absolute numbers are still small. But regulatory pressure is building, and companies that today list governance as a &ldquo;nice to have&rdquo; will likely make it mandatory. If you're early in your career, building a basic understanding of responsible AI, bias mitigation, and evaluation frameworks is a low-effort, high-optionality investment.
+        </p>
+      </div>
+    </div>
+
+    <div class="insight-list__item reveal">
+      <div class="insight-list__accent insight-list__accent--rust"></div>
+      <div class="insight-list__body">
+        <h3 class="insight-list__key">The Framework Ecosystem is Volatile — and That's Okay</h3>
+        <p class="insight-list__text">
+          The LLM Application Frameworks list shifts between seniority levels. DSPy and Pydantic AI appear at Mid and above. Swarm AI only at Staff. Semantic Kernel grows with seniority. New frameworks like Haystack appear at Junior but not Entry.<br><br>This isn't noise — it reflects the reality of a fast-moving ecosystem. The specific framework that matters next year might not exist today. What matters is the pattern: orchestration frameworks are the core tooling for LLM App Builders, and you need to be comfortable learning new ones.<br><br>Don't optimize for memorizing one framework's API. Optimize for understanding the abstractions — chains, agents, tools, retrieval, memory — that all frameworks implement. The abstraction layer is stable even when the tools churn.
+        </p>
+      </div>
+    </div>
+
+    <div class="insight-list__item reveal">
+      <div class="insight-list__accent insight-list__accent--gold"></div>
+      <div class="insight-list__body">
+        <h3 class="insight-list__key">Enterprise AI Platforms Are a Parallel Track</h3>
+        <p class="insight-list__text">
+          Amazon Bedrock, Azure AI Foundry, IBM watsonx, Microsoft Copilot — these enterprise AI platforms show up in about a quarter of postings. They represent a distinct way of doing AI work: buying platform capabilities rather than building from scratch.<br><br>Enterprise AI Platform roles tend to cluster in larger companies — banks, consulting firms, established IT services. The work is less about cutting-edge ML and more about integration: wiring Bedrock into existing enterprise workflows, configuring Azure AI services for business use cases, deploying Copilot customizations.<br><br>This isn't less valid than building from scratch. It's a different career shape. If you enjoy enterprise architecture and integration work, this is a natural and well-paying lane.
+        </p>
+      </div>
+    </div>
+
+    <div class="insight-list__item reveal">
+      <div class="insight-list__accent insight-list__accent--sage"></div>
+      <div class="insight-list__body">
+        <h3 class="insight-list__key">ML/DL Engineer: High Barrier, Real Differentiation</h3>
+        <p class="insight-list__text">
+          The ML/DL Engineer variant shows the sharpest skill differentiation of any secondary profile. PyTorch and TensorFlow are ABSOLUTELY ESSENTIAL within this variant. Python ML libraries (Scikit-learn, XGBoost) are NOTABLE. Statistical and mathematical foundations matter in ways they don't for the other tracks.<br><br>This is the only variant where DL architectures, ML paradigms, and computer vision appear as defining knowledge. It's also the hardest to break into without a strong academic foundation in ML.<br><br>The tradeoff is real: fewer jobs but genuine technical depth that's harder to commoditize. While LLM App Builder roles risk becoming &ldquo;LangChain operators&rdquo; as frameworks simplify, ML/DL Engineers who understand model internals have more durable career positioning.
+        </p>
+      </div>
+    </div>
+
+    <div class="insight-list__item reveal">
+      <div class="insight-list__accent insight-list__accent--signal"></div>
+      <div class="insight-list__body">
+        <h3 class="insight-list__key">What's Missing from the Data</h3>
+        <p class="insight-list__text">
+          A few gaps worth noting:<br><br>The data captures what job postings ask for, not what the job actually involves day-to-day. Postings tend to overstate requirements (especially at junior levels) and understate the amount of time spent on meetings, debugging, and documentation.<br><br>AI coding assistants (Copilot, Cursor, Claude Code) appear at LOW to MODERATE across levels but are almost certainly more widely used than postings suggest. Companies are slow to list &ldquo;uses AI tools to code&rdquo; as a formal requirement, even when everyone on the team is using them.<br><br>Soft skills — communication, stakeholder management, technical writing — don't appear in this taxonomy at all. They matter more with each level. By Staff, they might be the primary differentiator between good engineers and great ones.<br><br>The market is moving fast. This data reflects a January 2026 snapshot. Some tools in the LOW band today will be HIGH in six months. Some that are HIGH today will be replaced. Use this as a directional compass, not a fixed map.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</div>
+<!-- RENDERED:END -->
+
+</div>
+</div>
+
+<footer class="site-footer">
+  <div class="deco-line"></div>
+  <p></p>
+  <p style="margin-top:0.5rem">ingrid.fyi</p>
+</footer>
+
+<script>
+  /* === SHELL JS === */
+  /* Scroll reveal */
+  (function(){
+    var obs=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});
+    },{threshold:0.1,rootMargin:'0px 0px -32px 0px'});
+    document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el);});
+  }());
+  /* Header shrink */
+  window.addEventListener('scroll',function(){
+    document.getElementById('siteHeader').classList.toggle('scrolled',window.scrollY>50);
+  });
+
+  /* === COMPONENT JS (auto-collected) === */
+  /* --- filtered-taxonomy-browser --- */
+  document.querySelectorAll('.taxo-browser__filter-options').forEach(function (group) {
+  group.addEventListener('click', function (e) {
+    var opt = e.target.closest('.taxo-browser__option');
+    if (!opt) return;
+    group.querySelectorAll('.taxo-browser__option').forEach(function (o) { o.classList.remove('taxo-browser__option--active'); });
+    opt.classList.add('taxo-browser__option--active');
+    var browser = group.closest('.taxo-browser');
+    var grid = browser.querySelector('.taxo-browser__grid');
+    var filters = {};
+    browser.querySelectorAll('.taxo-browser__option--active').forEach(function (a) {
+      Object.keys(a.dataset).forEach(function (k) { filters[k] = a.dataset[k]; });
+    });
+    grid.querySelectorAll('.taxo-card').forEach(function (card) {
+      var show = true;
+      Object.keys(filters).forEach(function (k) {
+        if (filters[k] !== 'all' && card.dataset[k] && card.dataset[k] !== filters[k]) show = false;
+      });
+      card.style.display = show ? '' : 'none';
+    });
+    var empty = grid.querySelector('.taxo-browser__empty');
+    if (empty) {
+      var anyVisible = grid.querySelector('.taxo-card:not([style*="none"])');
+      empty.style.display = anyVisible ? 'none' : '';
+    }
+  });
+});
+
+  /* --- tabbed-heatmap-matrix --- */
+  document.querySelectorAll('.heatmap__tabs').forEach(function (tabBar) {
+  tabBar.addEventListener('click', function (e) {
+    var tab = e.target.closest('.heatmap__tab');
+    if (!tab) return;
+    tabBar.querySelectorAll('.heatmap__tab').forEach(function (t) { t.classList.remove('heatmap__tab--active'); });
+    tab.classList.add('heatmap__tab--active');
+    var view = tab.getAttribute('data-view');
+    var heatmap = tabBar.closest('.heatmap');
+    heatmap.querySelectorAll('thead[data-view]').forEach(function (th) {
+      th.style.display = (th.getAttribute('data-view') === view) ? '' : 'none';
+    });
+    heatmap.querySelectorAll('tbody[data-view]').forEach(function (tb) {
+      tb.style.display = (tb.getAttribute('data-view') === view) ? '' : 'none';
+    });
+  });
+});
+</script>
+
+</body>
+</html>

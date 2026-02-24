@@ -1,0 +1,16 @@
+{
+  "page_id": "anatomia-professionalis",
+  "title": "Anatomia Professionalis — Career Intelligence | Ingrid",
+  "breadcrumb": "Profiles / Lorem Ipsum",
+  "footer_stats": "Data derived from 1,247 positiones · Feb 2026",
+
+  "components_used": [
+    "hero-centered",
+    "expandable-bar-list"
+  ],
+
+  "fragments": [
+    "anatomia--frag-hero-1.html",
+    "anatomia--frag-expand-skills.html"
+  ]
+}

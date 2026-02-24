@@ -1,0 +1,351 @@
+================================================================================
+AI & LLM APPLICATIONS — AUXILIARY SKILLSETS
+================================================================================
+
+Auxiliary skillsets are the "and also" layers that sit on top of your core
+specialization. A job posting for an LLM App Builder might also expect cloud
+deployment skills, or a CI/CD pipeline mindset, or frontend capability. These
+clusters tell you what those "and also" expectations actually contain.
+
+Bands here are CONTEXT-RELATIVE to each cluster. A tool tagged ABSOLUTELY
+ESSENTIAL within Cloud & Containers means it's near-universal among postings
+that carry that auxiliary tag — not among all AI postings.
+
+
+================================================================================
+1. BACKEND & DATA LAYER
+================================================================================
+
+Prevalence across profile: ABSOLUTELY ESSENTIAL
+(The vast majority of AI & LLM postings expect backend/data skills)
+
+This is the single most common auxiliary skillset. It's so prevalent that calling
+it "auxiliary" almost undersells it — for most AI roles, working with data
+infrastructure is part of the job description, not an add-on.
+
+--- What It Contains ---
+
+Databases                                                  [ABSOLUTELY ESSENTIAL]
+
+  SQL Dialects: [STRONG]
+    SQL. Plain, boring, indispensable SQL. You will write queries.
+
+  General Database Skills: [STRONG]
+    Broad database literacy — understanding when to use what.
+
+  Relational Databases: [NOTABLE]
+    PostgreSQL, MySQL, Oracle, SQL Server. The workhorses.
+
+  NoSQL Document DBs: [MODERATE]
+    MongoDB, DynamoDB, Cosmos DB. For when relational isn't the right fit.
+
+  NoSQL Key-Value: [LOW]
+    Redis, Memcached. Caching layers and fast lookups.
+
+  Search Engines: [LOW]
+    Elasticsearch, OpenSearch. Full-text search and analytics.
+
+  Cloud-Native Relational: [LOW]
+    Aurora, Spanner, RDS. Managed cloud database services.
+
+  NoSQL Wide-Column: [QUITE LOW]
+    Cassandra. High-throughput, distributed storage.
+
+  Analytical / Graph / Time Series: [QUITE LOW]
+    ClickHouse, Neo4j, InfluxDB. Niche use cases.
+
+JavaScript & Node.js Ecosystem                                       [NOTABLE]
+  JavaScript Runtimes: [NOTABLE]
+    Node.js. Many AI products have a Node.js API layer sitting between
+    the frontend and the Python-heavy AI backend.
+
+Messaging & Event Streaming                                         [MODERATE]
+
+  Event Streaming Platforms: [MODERATE]
+    Apache Kafka, Pulsar. Real-time data flow between services.
+
+  Cloud Messaging Services: [LOW]
+    SNS, SQS, Kinesis, Azure Event Hubs. AWS/Azure managed messaging.
+
+  Message Brokers: [LOW]
+    RabbitMQ. Simpler message queuing.
+
+Big Data Processing                                                 [MODERATE]
+
+  General Big Data: [LOW]
+    Broad big data processing skills.
+
+  Batch Processing Frameworks: [LOW]
+    Spark, Hadoop, Hive. Processing large datasets.
+
+  Stream Processing: [NEGLIGIBLE]
+    Flink, Storm. Real-time stream processing — rare but present.
+
+Data Warehouses & Lakehouse                                              [LOW]
+
+  Cloud Data Warehouses: [LOW]
+    Snowflake, BigQuery, Redshift. Analytical storage layer.
+
+  Data Lake Table Formats: [NEGLIGIBLE]
+    Delta Lake, Iceberg, Apache Hudi. Lakehouse patterns — emerging.
+
+    +-----------------------------------------------------------------+
+    | If you're an AI engineer who can't write a SQL query or explain  |
+    | when to use a document store vs. a relational DB, you're going  |
+    | to hit a wall in most job interviews. Backend & Data isn't a    |
+    | "nice to have" auxiliary — it's table stakes for the majority   |
+    | of AI roles in the Indian market.                               |
+    +-----------------------------------------------------------------+
+
+
+================================================================================
+2. DEVOPS / CI/CD
+================================================================================
+
+Prevalence across profile: VERY HIGH
+(Well over half of postings expect DevOps/CI/CD skills)
+
+AI code ships to production like any other code. This cluster covers everything
+from version control to build pipelines to production monitoring.
+
+--- What It Contains ---
+
+Version Control                                                      [STRONG]
+
+  Git Platforms & Tools: [STRONG]
+    Git, GitHub, GitLab, Bitbucket. Non-negotiable.
+
+  General VCS: [MODERATE]
+    Broader version control practices and workflows.
+
+  Legacy VCS: [NEGLIGIBLE]
+    Subversion. Barely registers, but exists in legacy codebases.
+
+CI/CD                                                                [NOTABLE]
+
+  CI/CD Platforms: [NOTABLE]
+    Jenkins, GitHub Actions, Azure DevOps, GitLab CI/CD, CircleCI,
+    TeamCity. You need to know at least one well.
+
+  GitOps Tools: [NEGLIGIBLE]
+    Argo CD, Flux. GitOps-driven deployment — present at senior levels.
+
+  Deployment / Feature Flags: [NEGLIGIBLE]
+    LaunchDarkly, Octopus Deploy. Rare but signals mature teams.
+
+Monitoring & Observability                                           [MODERATE]
+
+  Metrics & Monitoring (Open Source): [MODERATE]
+    Grafana, Prometheus. The open-source monitoring stack.
+
+  Distributed Tracing: [LOW]
+    OpenTelemetry. Tracing requests across microservices.
+
+  Metrics & Monitoring (Cloud Native): [LOW]
+    CloudWatch, Azure Monitor. Cloud-provider monitoring.
+
+  Log Analytics: [LOW]
+    Splunk, ELK. Centralized log management.
+
+  APM: [LOW]
+    AppDynamics, Dynatrace, New Relic. Application performance monitoring.
+
+  Metrics & Monitoring (Commercial): [QUITE LOW]
+    Datadog, Wavefront. Paid monitoring solutions.
+
+    +-----------------------------------------------------------------+
+    | The DevOps expectation scales with seniority. At entry level,   |
+    | knowing Git and understanding CI/CD concepts is enough. By      |
+    | senior level, you're expected to set up pipelines, configure    |
+    | monitoring, and own the deployment process. The tools don't     |
+    | change much — the depth of ownership does.                      |
+    +-----------------------------------------------------------------+
+
+
+================================================================================
+3. CLOUD & CONTAINERS
+================================================================================
+
+Prevalence across profile: VERY HIGH
+(Nearly as common as DevOps)
+
+If you can build an AI pipeline on your laptop but can't deploy it to the cloud,
+most employers will pass. This cluster is about infrastructure — where your code
+runs and how it scales.
+
+--- What It Contains ---
+
+Cloud Platforms                                            [ABSOLUTELY ESSENTIAL]
+
+  General Cloud: [ABSOLUTELY ESSENTIAL]
+    AWS, Azure, or GCP at a working level. "Working level" means you can
+    provision services, manage IAM, configure networking, and deploy
+    applications — not just recognize logos.
+
+  AWS Platform Services: [MODERATE]
+    S3, Lambda, EC2, VPC, IAM, CloudFront. AWS has the strongest presence
+    in the Indian market for AI roles.
+
+  Azure Platform Services: [LOW]
+    Functions, Cognitive Services, Blob Storage, App Service. Azure shows
+    up more in enterprise and Microsoft-shop contexts.
+
+  GCP Platform Services: [QUITE LOW]
+    Cloud Run, GCS, Cloud Functions. GCP is less common but present,
+    especially in ML-heavy orgs that use Vertex AI.
+
+Containerization & Orchestration                                     [STRONG]
+
+  Container Runtimes: [STRONG]
+    Docker. The container baseline. Podman appears at senior levels.
+
+  Kubernetes & Managed: [STRONG]
+    Kubernetes, EKS, GKE, AKS, OpenShift. Container orchestration at scale.
+
+  General Container Knowledge: [NOTABLE]
+    Broader containerization concepts — networking, volumes, registries.
+
+  Non-K8s Orchestration: [LOW]
+    ECS, Mesos. Simpler orchestration alternatives.
+
+  Kubernetes Tooling: [LOW]
+    Helm, Kustomize, Operators, CRDs. Advanced K8s management.
+
+  Service Mesh / PaaS: [NEGLIGIBLE]
+    Istio, Linkerd, Cloud Foundry. Rare but signals complex architectures.
+
+Infrastructure as Code                                               [MODERATE]
+
+  Multi-Cloud Provisioning: [MODERATE]
+    Terraform. The dominant IaC tool.
+
+  Cloud Provisioning (AWS): [LOW]
+    CloudFormation, CDK. AWS-specific infrastructure templates.
+
+  Configuration Management: [QUITE LOW]
+    Ansible, Chef. Server configuration automation.
+
+  Cloud Provisioning (Azure): [NEGLIGIBLE]
+    ARM templates. Azure-specific.
+
+
+================================================================================
+4. FRONTEND / UI
+================================================================================
+
+Prevalence across profile: MODERATE
+(About a third of postings expect frontend skills)
+
+Not every AI role involves frontend work, but a significant minority do —
+especially in smaller teams, product companies, and roles that involve building
+AI-powered user interfaces.
+
+--- What It Contains ---
+
+React Ecosystem                                            [ABSOLUTELY ESSENTIAL]
+
+  General React: [ABSOLUTELY ESSENTIAL]
+    React is dominant in the frontend layer of AI products. Within postings
+    that expect frontend skills, React appears in the overwhelming majority.
+
+  React Meta-Frameworks: [MODERATE]
+    Next.js. Server-side rendering and full-stack React.
+
+  State Management / Data Fetching / Testing: [QUITE LOW]
+    Redux, Zustand, TanStack Query, React Testing Library. Present but
+    not defining at the auxiliary level.
+
+Angular Ecosystem                                                    [STRONG]
+
+  General Angular: [STRONG]
+    Angular shows up strongly in frontend-auxiliary postings. Particularly
+    in enterprise settings and companies with established Angular codebases.
+
+    +-----------------------------------------------------------------+
+    | Angular's strong showing here is notable. In pure frontend roles |
+    | it's a distant second to React. But in AI roles that also need  |
+    | frontend work, Angular holds stronger — likely because enterprise|
+    | AI products (banks, large MNCs) tend to run Angular.            |
+    +-----------------------------------------------------------------+
+
+Vue Ecosystem                                                        [NOTABLE]
+
+  General Vue: [NOTABLE]
+    Vue.js has a surprisingly notable presence in the frontend-auxiliary
+    for AI roles — higher than in many dedicated frontend profiles.
+
+Frontend Frameworks & Libraries                                      [MODERATE]
+
+  Web Fundamentals: [MODERATE]
+    HTML, CSS. The basics don't disappear.
+
+  UI Component Libraries: [LOW]
+    Tailwind, MUI, Ant Design. Component-level tooling.
+
+  Legacy / Other / CSS Preprocessors: [QUITE LOW]
+    jQuery, Sass. Minimal presence.
+
+
+================================================================================
+5. ENTERPRISE AI PLATFORMS
+================================================================================
+
+Prevalence across profile: MODERATE
+(About a quarter of postings)
+
+This cluster signals companies that are buying platform-level AI capabilities
+rather than building everything from scratch. If a job mentions Bedrock or
+Azure AI Foundry, the company is integrating with enterprise AI tooling.
+
+--- What It Contains ---
+
+LLM & AI Application Development                                    [STRONG]
+
+  Enterprise AI Platforms: [STRONG]
+    Amazon Bedrock, Azure AI Foundry, Azure AI Services, IBM watsonx,
+    Microsoft Copilot, Oracle Cloud AI, Amazon Q, Dataiku.
+
+    These are managed AI platforms that provide model hosting, fine-tuning,
+    and deployment out of the box. Your job is to integrate them into
+    business workflows, not to build AI infrastructure from scratch.
+
+    +-----------------------------------------------------------------+
+    | Enterprise AI Platform roles tend to cluster in larger companies |
+    | — banks, consulting firms, established IT services. The work is |
+    | less about cutting-edge ML and more about wiring AI capabilities|
+    | into existing enterprise systems. If you enjoy integration work |
+    | and enterprise architecture, this is a natural fit.             |
+    +-----------------------------------------------------------------+
+
+
+================================================================================
+6. AI GOVERNANCE & ETHICS
+================================================================================
+
+Prevalence across profile: LOW
+(About one in ten postings)
+
+The newest and smallest auxiliary cluster. It signals that the company is
+thinking about responsible AI — or that regulators are making them think about
+it.
+
+--- What It Contains ---
+
+This cluster is defined almost entirely by knowledge, not tools:
+
+AI Governance                                              [ABSOLUTELY ESSENTIAL]
+  Responsible AI, AI Governance frameworks, GenAI Ethics.
+
+  Within the small set of postings that carry this tag, governance knowledge
+  is the core requirement. There aren't many dedicated "AI Ethics Engineer"
+  roles yet — instead, governance shows up as an expected awareness layer
+  on top of other AI work.
+
+    +-----------------------------------------------------------------+
+    | AI Governance is small now, but watch this space. Regulatory     |
+    | pressure is building globally. Companies that today list it as  |
+    | a "nice to have" may make it mandatory within a year or two.    |
+    | If you're early in your career, building a basic understanding  |
+    | of responsible AI frameworks now is a low-effort, high-optionality|
+    | move.                                                           |
+    +-----------------------------------------------------------------+

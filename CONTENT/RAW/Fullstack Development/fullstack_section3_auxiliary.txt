@@ -1,0 +1,37 @@
+## Auxiliary Skillsets — What Else They Want From You
+
+Fullstack has the heaviest auxiliary load of any profile — ten distinct tags, four of which appear in more than half of all postings. This makes sense: if the role is already "do both sides," the market extends that logic to "do everything around it too."
+
+**DevOps / CI/CD — 71.7%**
+The top auxiliary. Git, CI/CD pipelines, monitoring. Seven in ten fullstack postings expect this — the highest DevOps auxiliary rate across any primary profile. Jumps from 35.9% at entry to 79.1% at staff. The message: fullstack developers are expected to ship and monitor their own code, not hand it off. You own the pipeline.
+
+**Cloud & Containers — 64.0%**
+AWS, Azure, GCP, Docker, Kubernetes. Nearly two-thirds. Starts at 40.6% at entry — higher than most profiles — and hits 80.8% at staff. Fullstack developers are increasingly expected to deploy into cloud environments they understand, not just write code that "works on my machine."
+
+**Frontend General — 62.7%**
+HTML/CSS/JS fundamentals, multi-framework awareness. This might seem odd as an "auxiliary" for a fullstack role, but it captures the explicit frontend expectations beyond the specific framework. Highest at entry (84.4%) and descends with seniority — at the top, your frontend skills are assumed, not stated.
+
+**React Frontend — 58.4%**
+React is the frontend framework of choice for fullstack roles. Nearly 6 in 10 postings specify it. Peaks at entry (78.1%) — freshers entering fullstack are overwhelmingly expected to know React. Stays strong at senior (65.2%) and staff (64.9%). React's dominance in fullstack mirrors its dominance in pure frontend.
+
+**Testing & QA — 45.5%**
+Testing frameworks beyond basic unit tests. Nearly half of postings. Climbs sharply from 9.4% at entry to 55.2% at staff. Entry-level fullstack gets a pass on testing; senior fullstack does not. The expectation is that you test your own work across the full stack — frontend, backend, and integration.
+
+**Angular Frontend — 39.0%**
+The second frontend framework. About 4 in 10 postings. More consistent across seniority (14% entry, 41-43% mid through staff) than React. Angular shows up most in Java/.NET fullstack environments — enterprise stacks pair with Angular more often than with React.
+
+**Messaging & Events — 18.7%**
+Kafka, RabbitMQ. About 1 in 5 postings. Grows from near-zero at entry to 32.2% at staff. When fullstack roles touch asynchronous architectures, they expect you to understand the messaging layer. A seniority-gated skill.
+
+**AI / LLM Integration — 16.0%**
+AI/LLM features in fullstack apps. About 1 in 6 postings — notably high for a "general" engineering profile. Consistent across seniority (14-24%), with a slight staff peak (24.3%). The market is already integrating AI features into fullstack roles, and the expectation will likely grow.
+
+**Mobile / Cross-Platform — 7.2%**
+React Native, Flutter. Small — about 1 in 14. The "fullstack+" roles where you also ship mobile. Peaks at junior (14.4%), flat otherwise. A nice-to-have, not a market expectation.
+
+**Vue Frontend — 7.0%**
+The smallest frontend framework auxiliary. Consistent at 5-8% across all levels. Vue's fullstack market in India is tiny.
+
+---
+
+**The pattern:** Fullstack is the "own everything" profile, and the auxiliaries prove it. DevOps, cloud, frontend frameworks, and testing are all majority-expected. The entry-level picture is frontend-heavy (React 78.1%, Frontend General 84.4%) while the staff-level picture is infrastructure-heavy (Cloud 80.8%, DevOps 79.1%). The career arc of a fullstack developer goes from "build the feature" to "build, deploy, test, and monitor the feature." AI integration at 16% is worth noting — fullstack developers are increasingly expected to wire AI capabilities into their applications.

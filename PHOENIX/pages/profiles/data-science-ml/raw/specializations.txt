@@ -1,0 +1,23 @@
+## Specializations Within Data Science & ML
+
+Six lanes, split by ML domain. The top two are in a near dead-heat, with four smaller specializations carving out distinct niches:
+
+**Classical ML / Stats — 35.6%**
+The largest lane, barely. Scikit-learn, feature engineering, classification, regression, recommendation systems, time series. This is the "traditional" data science work that existed well before the GenAI wave. It dominates at junior (38.7%), senior (38.8%), and staff (42.9%) levels. The seniority skew is telling — classical ML isn't fading, it's maturing. Companies still need people who can build a fraud detection model or a recommendation engine without reaching for a transformer. The staff-level peak at 42.9% says: the most senior DS roles still value statistical rigor and classical methods over hype.
+
+**GenAI / LLM Applications — 33.0%**
+Neck and neck with classical ML in aggregate, and the fastest-growing lane. RAG, agents, prompt engineering, LangChain, fine-tuning foundation models. Peaks at mid level (36.6%) and senior (35.3%). At entry level, it's only 21.1% — meaning companies aren't yet hiring freshers *specifically* for GenAI DS work at scale. The overlap with the AI & LLM Applications primary profile is real: the difference is that *these* roles expect you to understand model internals, fine-tuning, and ML fundamentals — not just API integration.
+
+**NLP / NLU — 15.5%**
+Text analytics, named entity recognition, semantic search, HuggingFace. The "pre-LLM" language understanding lane. Still significant at 15-16% across mid, senior, and staff. Many production NLP systems aren't LLM-based — they're custom models trained on domain-specific text data. Search ranking, document classification, sentiment analysis. This lane predates GenAI and coexists with it.
+
+**Computer Vision — 10.7%**
+Image and video processing, OpenCV, CNNs. Here's an unusual seniority pattern: CV is the *largest* lane at entry level (28.9%), then drops to 5.9% at senior. Why? CV is heavily taught in academic ML programs — it's the "hello world" of deep learning. Lots of freshers come in with CV projects. But the production CV market in India is relatively small — concentrated in specific industries like automotive, manufacturing, and surveillance. The entry-level bulge reflects supply (what people learn) more than demand (what companies need at scale).
+
+**Speech & Audio — 3.0%**
+Speech recognition, signal processing, text-to-speech. A small niche at 3%, peaking slightly at entry (5.3%) and mid (4.1%). Tied to companies building voice interfaces, transcription services, or regional-language speech products. Requires specialized signal processing knowledge that most general DS curricula don't cover.
+
+**Edge / Embedded ML — 1.8%**
+Model optimization for edge devices, ONNX, CUDA, RTOS, IoT. The smallest lane at under 2%. This is ML at the hardware boundary — optimizing models to run on phones, cameras, or industrial sensors. Requires knowledge that overlaps more with systems engineering than typical data science. A genuine niche with very few roles but very little competition.
+
+**The takeaway:** Classical ML and GenAI are the two main lanes, and they require different skill profiles. Classical ML rewards statistical depth, feature engineering, and domain knowledge. GenAI rewards familiarity with foundation models, fine-tuning workflows, and the rapidly evolving LLM toolchain. NLP sits between them. CV has a deceptive entry-level bulge — lots of freshers have CV skills, but the job market for it is smaller than it appears. If you're a fresher, note that entry-level roles are more evenly distributed across lanes than senior roles — the market hasn't decided what it wants from junior DS hires yet.

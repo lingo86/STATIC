@@ -1,0 +1,74 @@
+<div class="fragment" data-component="expandable-bar-list" id="frag-expand-skills">
+
+  <div class="section-heading reveal" id="section-i">
+    <div class="section-heading__top-row">
+      <span class="section-heading__numeral">I</span>
+      <span class="section-heading__label">Distributio</span>
+    </div>
+    <h2 class="section-heading__title">Distributio Competentiarum</h2>
+    <p class="section-heading__desc">Singulae competentiae cum decompositione in sub-elementa.</p>
+  </div>
+
+  <div class="expand-bars">
+    <div class="expand-bars__list" id="frag-expand-skills__list">
+
+      <!-- Row 1: desc + tags → expandable -->
+      <div class="expand-bar reveal">
+        <div class="expand-bar__header">
+          <span class="expand-bar__label">Lorem Framework Alpha</span>
+          <div class="expand-bar__track"><div class="expand-bar__fill" style="width:84%"></div></div>
+          <span class="expand-bar__value">84%</span>
+          <span class="expand-bar__chevron">&#9662;</span>
+        </div>
+        <div class="expand-bar__body">
+          <p class="expand-bar__desc">Praesent lacinia tortor nec magna varius at ultricies felis consectetur.</p>
+          <div class="expand-bar__tags">
+            <span class="tag tag--outline">Structura</span>
+            <span class="tag tag--outline">Processus</span>
+            <span class="tag tag--outline">Routatio</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 2: tags only, no desc → expandable, body has tags only -->
+      <div class="expand-bar reveal">
+        <div class="expand-bar__header">
+          <span class="expand-bar__label">Ipsum Biblioteca Beta</span>
+          <div class="expand-bar__track"><div class="expand-bar__fill" style="width:72%"></div></div>
+          <span class="expand-bar__value">72%</span>
+          <span class="expand-bar__chevron">&#9662;</span>
+        </div>
+        <div class="expand-bar__body">
+          <div class="expand-bar__tags">
+            <span class="tag tag--outline">Status</span>
+            <span class="tag tag--outline">Effectus</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 3: desc only, no tags → expandable, body has desc only -->
+      <div class="expand-bar reveal">
+        <div class="expand-bar__header">
+          <span class="expand-bar__label">Dolor Instrumentum Gamma</span>
+          <div class="expand-bar__track"><div class="expand-bar__fill" style="width:58%"></div></div>
+          <span class="expand-bar__value">58%</span>
+          <span class="expand-bar__chevron">&#9662;</span>
+        </div>
+        <div class="expand-bar__body">
+          <p class="expand-bar__desc">Etiam convallis mauris id justo facilisis vel varius arcu bibendum.</p>
+        </div>
+      </div>
+
+      <!-- Row 4: no desc, no tags → flat, non-expandable -->
+      <div class="expand-bar reveal">
+        <div class="expand-bar__header expand-bar__header--flat">
+          <span class="expand-bar__label">Amet Utilitas Delta</span>
+          <div class="expand-bar__track"><div class="expand-bar__fill" style="width:41%"></div></div>
+          <span class="expand-bar__value">41%</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>

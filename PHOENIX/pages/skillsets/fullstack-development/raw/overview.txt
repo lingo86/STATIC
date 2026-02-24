@@ -1,0 +1,2 @@
+Overview
+This taxonomy covers skills and knowledge areas demanded in frontend development roles across five seniority levels: Entry, Junior, Mid, Senior, and Staff. Each item carries a prevalence band indicating how frequently it appears in job postings at that level.

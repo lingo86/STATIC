@@ -1,0 +1,344 @@
+## PART 1 — SKILL DATA (Tools, Frameworks, Languages, Platforms)
+
+### Entry Level
+
+| Category | Subcategory | Band | Skills |
+|---|---|---|---|
+| Programming Languages | Web Languages | HIGH | JavaScript, TypeScript |
+| Programming Languages | JVM Languages | MID | Java |
+| React Ecosystem | React Meta-Frameworks | MID | Next.js |
+| React Ecosystem | React State Management | MID | Zustand |
+| Frontend Frameworks & Libraries | Web Fundamentals | HIGH | HTML/HTML5, CSS/CSS3 |
+| Frontend Frameworks & Libraries | UI Component Libraries | MID | Bootstrap |
+| JavaScript & Node.js Ecosystem | JavaScript Runtimes | HIGH | Node.js |
+| JavaScript & Node.js Ecosystem | Node.js Frameworks | MID | Express.js |
+| JavaScript & Node.js Ecosystem | JS Testing Frameworks | MID | Jest |
+| Project Management & Collaboration | Design Tools | MID | Framer, Figma |
+| Databases | SQL Dialects | MID | SQL |
+| Version Control | Git Platforms & Tools | MID | Git |
+
+---
+
+### Junior Level
+
+| Category | Subcategory | Band | Skills |
+|---|---|---|---|
+| Programming Languages | Web Languages | VERY HIGH | JavaScript, TypeScript, ECMAScript, PHP |
+| Programming Languages | JVM Languages | LOW | Java |
+| Programming Languages | Python | LOW | Python |
+| Programming Languages | Systems Languages | LOW | C/C++ |
+| Programming Languages | Microsoft Ecosystem | LOW | C# |
+| Frontend Frameworks & Libraries | Web Fundamentals | VERY HIGH | CSS/CSS3, HTML/HTML5, DOM, Flexbox, CSS Grid |
+| Frontend Frameworks & Libraries | UI Component Libraries | MID | Tailwind CSS, MUI, Ant Design, Chakra UI, shadcn/ui |
+| Frontend Frameworks & Libraries | CSS Preprocessors | LOW | Sass/SCSS, Less |
+| Frontend Frameworks & Libraries | Legacy Frontend | LOW | jQuery, Knockout.js |
+| Frontend Frameworks & Libraries | CSS-in-JS Solutions | VERY LOW | CSS-in-JS |
+| React Ecosystem | React Meta-Frameworks | MID | Next.js |
+| React Ecosystem | React Testing | LOW | React Testing Library, Enzyme |
+| React Ecosystem | React State Management | LOW | Zustand, Redux/Redux Toolkit |
+| React Ecosystem | React Data Fetching | VERY LOW | TanStack Query, RTK Query |
+| Version Control | Git Platforms & Tools | HIGH | Git, GitHub, Bitbucket, GitLab |
+| Version Control | Legacy VCS | VERY LOW | Apache Subversion |
+| JavaScript & Node.js Ecosystem | JS Runtimes | MID | Node.js, Bun |
+| JavaScript & Node.js Ecosystem | JS Testing Frameworks | MID | Jest, Mocha, Vitest |
+| JavaScript & Node.js Ecosystem | JS Build Tools | MID | Webpack, Vite, Babel, Parcel |
+| JavaScript & Node.js Ecosystem | JS Package Managers | LOW | npm, pnpm, Yarn |
+| JavaScript & Node.js Ecosystem | Node.js Frameworks | LOW | Express.js |
+| Testing Frameworks & Tools | Web Performance Auditing | MID | Lighthouse, WebPageTest |
+| Testing Frameworks & Tools | Web UI Automation | LOW | Cypress, Playwright |
+| Cloud Platforms | AWS Platform Services | LOW | AWS Lambda |
+| Cloud Platforms | Backend-as-a-Service | LOW | Firebase, AWS Amplify |
+| Cloud Platforms | Jamstack Hosting | LOW | Vercel |
+| Databases | SQL Dialects | LOW | SQL |
+| Databases | Relational Databases | LOW | MySQL, PostgreSQL, Oracle |
+| Databases | NoSQL Document DBs | LOW | MongoDB, DynamoDB |
+| Databases | Analytical Databases | VERY LOW | Teradata |
+| Databases | Cloud-Native Relational | VERY LOW | Amazon Aurora |
+| Mobile Development | Cross-Platform Frameworks | LOW | React Native |
+| Mobile Development | Android Development | LOW | Android/AOSP |
+| Mobile Development | iOS Development | LOW | iOS |
+| Mobile Development | iOS Layout Tools | VERY LOW | Auto Layout |
+| Project Management & Collaboration | Design Tools | LOW | Figma |
+| Project Management & Collaboration | Issue Tracking | LOW | Jira |
+| Project Management & Collaboration | IDEs & Code Editors | VERY LOW | VS Code |
+
+---
+
+### Mid Level
+
+| Category | Subcategory | Band | Skills |
+|---|---|---|---|
+| Programming Languages | Web Languages | VERY HIGH | JavaScript, TypeScript, ECMAScript, PHP |
+| Programming Languages | JVM Languages | LOW | Java, Kotlin, Scala |
+| Programming Languages | Python | LOW | Python |
+| Programming Languages | Microsoft Ecosystem | LOW | C# |
+| Programming Languages | Golang | VERY LOW | Go |
+| Programming Languages | Systems Languages | VERY LOW | C/C++ |
+| Programming Languages | Shell & Scripting | VERY LOW | Unix Shell, Ruby, Bash |
+| Frontend Frameworks & Libraries | Web Fundamentals | VERY HIGH | CSS/CSS3, HTML/HTML5, CSS Grid, DOM, Flexbox, AJAX, XHTML |
+| Frontend Frameworks & Libraries | UI Component Libraries | MID | Bootstrap, Tailwind CSS, MUI, Ant Design, shadcn/ui |
+| Frontend Frameworks & Libraries | CSS Preprocessors | MID | Sass/SCSS, Less |
+| Frontend Frameworks & Libraries | Legacy Frontend | LOW | jQuery, Ext JS, Backbone.js, Knockout.js |
+| Frontend Frameworks & Libraries | CSS-in-JS Solutions | LOW | CSS-in-JS, Styled Components |
+| Frontend Frameworks & Libraries | Other Frameworks | LOW | Ember.js, Lit, Kendo UI, SolidJS |
+| Frontend Frameworks & Libraries | Charting Libraries | VERY LOW | D3.js, Chart.js |
+| Frontend Frameworks & Libraries | 3D & Graphics | VERY LOW | WebGL, Three.js |
+| Frontend Frameworks & Libraries | Micro Frontend Tools | VERY LOW | Module Federation, single-spa |
+| Frontend Frameworks & Libraries | Animation Libraries | VERY LOW | Framer Motion |
+| React Ecosystem | State Management | MID | Redux/Redux Toolkit, Zustand, MobX, Recoil |
+| React Ecosystem | React Testing | MID | React Testing Library, Enzyme |
+| React Ecosystem | Meta-Frameworks | LOW | Next.js |
+| React Ecosystem | Data Fetching | LOW | TanStack Query, Relay, RTK Query |
+| React Ecosystem | Redux Middleware | VERY LOW | Redux Saga, Redux Thunk |
+| JavaScript & Node.js Ecosystem | JS Testing Frameworks | HIGH | Jest, Jasmine, Mocha, Karma, Vitest |
+| JavaScript & Node.js Ecosystem | JS Build Tools | MID | Webpack, Vite, Babel, Rollup, Parcel, Rspack |
+| JavaScript & Node.js Ecosystem | JS Runtimes | MID | Node.js |
+| JavaScript & Node.js Ecosystem | JS Package Managers | LOW | npm, Yarn, pnpm |
+| JavaScript & Node.js Ecosystem | Node.js Frameworks | LOW | Express.js, NestJS |
+| JavaScript & Node.js Ecosystem | JS Test Utilities | VERY LOW | Chai |
+| JavaScript & Node.js Ecosystem | JS Task Runners | VERY LOW | Gulp, Grunt |
+| JavaScript & Node.js Ecosystem | JS Monorepo Tools | VERY LOW | Turborepo |
+| Version Control | Git Platforms & Tools | HIGH | Git, GitHub, GitLab, Bitbucket |
+| Version Control | Legacy VCS | VERY LOW | Subversion, Mercurial |
+| Testing Frameworks & Tools | Web UI Automation | MID | Cypress, Playwright, Selenium, Puppeteer, Protractor, TestCafe |
+| Testing Frameworks & Tools | Web Perf Auditing | LOW | Lighthouse, WebPageTest |
+| Testing Frameworks & Tools | Code Quality | VERY LOW | SonarQube |
+| Testing Frameworks & Tools | Cloud Testing | VERY LOW | BrowserStack |
+| Testing Frameworks & Tools | BDD Frameworks | VERY LOW | Robot Framework |
+| Angular Ecosystem | State Management | LOW | NgRx, Akita |
+| Cloud Platforms | AWS Services | LOW | Lambda, S3, CloudFront, IAM, Route 53 |
+| Cloud Platforms | Jamstack Hosting | VERY LOW | Vercel |
+| Cloud Platforms | GCP Services | VERY LOW | Compute Engine, App Engine |
+| Cloud Platforms | Backend-as-a-Service | VERY LOW | AWS Amplify |
+| Cloud Platforms | Azure Services | VERY LOW | App Service, Functions, Storage |
+| Databases | SQL Dialects | LOW | SQL, PL/SQL |
+| Databases | Relational DBs | LOW | MySQL, SQL Server, Oracle, PostgreSQL, SQLite |
+| Databases | NoSQL Document DBs | LOW | MongoDB, DynamoDB, DocumentDB, Cosmos DB |
+| Databases | Search Engines | LOW | Elasticsearch, OpenSearch, Solr |
+| Databases | NoSQL Key-Value | VERY LOW | Redis |
+| Databases | NoSQL Wide-Column | VERY LOW | Cassandra, ScyllaDB |
+| CI/CD | CI/CD Platforms | MID | Jenkins, GitHub Actions, Azure DevOps, GitLab CI/CD, Azure Pipelines, Travis CI, CircleCI, TeamCity |
+| CI/CD | Feature Flags | VERY LOW | LaunchDarkly, Split |
+| Vue Ecosystem | State Management | VERY LOW | Vuex, Pinia |
+| Containerization & Orchestration | Container Runtimes | LOW | Docker |
+| Containerization & Orchestration | Kubernetes & Managed | LOW | Kubernetes, EKS, GKE, OpenShift, AKS |
+| Project Management | Issue Tracking | LOW | Jira, Trello |
+| Project Management | Design Tools | LOW | Figma, Sketch, Adobe XD |
+
+---
+
+### Senior Level
+
+| Category | Subcategory | Band | Skills |
+|---|---|---|---|
+| Programming Languages | Web Languages | VERY HIGH | JavaScript, TypeScript, ECMAScript, PHP |
+| Programming Languages | JVM Languages | LOW | Java, Kotlin, Scala |
+| Programming Languages | Python | LOW | Python |
+| Programming Languages | Microsoft Ecosystem | LOW | C# |
+| Programming Languages | Systems Languages | LOW | C/C++, Rust |
+| Programming Languages | Shell & Scripting | VERY LOW | Ruby |
+| Programming Languages | Golang | VERY LOW | Go |
+| Frontend Frameworks & Libraries | Web Fundamentals | VERY HIGH | CSS/CSS3, HTML/HTML5, DOM, CSS Grid, Flexbox, AJAX |
+| Frontend Frameworks & Libraries | UI Component Libraries | MID | Tailwind CSS, Bootstrap, MUI, Ant Design, Radix UI, shadcn/ui |
+| Frontend Frameworks & Libraries | CSS Preprocessors | MID | Sass/SCSS, Less |
+| Frontend Frameworks & Libraries | CSS-in-JS | LOW | Styled Components, CSS-in-JS |
+| Frontend Frameworks & Libraries | Other Frameworks | LOW | Lit, Kendo UI, Ember.js, Svelte, SolidJS |
+| Frontend Frameworks & Libraries | Legacy Frontend | LOW | jQuery, Backbone.js, RequireJS |
+| Frontend Frameworks & Libraries | Charting Libraries | LOW | D3.js, Chart.js, Highcharts |
+| Frontend Frameworks & Libraries | Micro Frontend Tools | VERY LOW | Module Federation, single-spa |
+| Frontend Frameworks & Libraries | Animation Libraries | VERY LOW | Framer Motion, GSAP |
+| React Ecosystem | Meta-Frameworks | MID | Next.js |
+| React Ecosystem | State Management | MID | Redux/Toolkit, Zustand, MobX, Recoil |
+| React Ecosystem | React Testing | MID | React Testing Library, Enzyme |
+| React Ecosystem | Data Fetching | VERY LOW | TanStack Query |
+| React Ecosystem | Redux Middleware | VERY LOW | Redux Saga, Redux Thunk |
+| JavaScript & Node.js Ecosystem | JS Testing Frameworks | HIGH | Jest, Jasmine, Karma, Mocha, Vitest |
+| JavaScript & Node.js Ecosystem | JS Runtimes | MID | Node.js |
+| JavaScript & Node.js Ecosystem | JS Build Tools | MID | Webpack, Vite, Babel, Rollup |
+| JavaScript & Node.js Ecosystem | JS Package Managers | LOW | npm, Yarn, pnpm |
+| JavaScript & Node.js Ecosystem | Node.js Frameworks | LOW | Express.js, NestJS |
+| JavaScript & Node.js Ecosystem | JS Task Runners | LOW | Gulp, Grunt |
+| JavaScript & Node.js Ecosystem | JS ORMs | VERY LOW | TypeORM, Prisma, Mongoose |
+| Version Control | Git Platforms & Tools | HIGH | Git, GitLab, GitHub, Bitbucket |
+| Version Control | Legacy VCS | VERY LOW | Subversion, Mercurial, Perforce |
+| Angular Ecosystem | State Management | LOW | NgRx, Akita |
+| Testing Frameworks & Tools | Web UI Automation | MID | Cypress, Playwright, Selenium, Protractor, TestCafe, Puppeteer, WebdriverIO |
+| Testing Frameworks & Tools | Web Perf Auditing | LOW | Lighthouse, WebPageTest |
+| Testing Frameworks & Tools | BDD Frameworks | VERY LOW | Cucumber |
+| Testing Frameworks & Tools | Code Quality | VERY LOW | SonarQube |
+| Testing Frameworks & Tools | Accessibility Testing | VERY LOW | Deque Axe |
+| Cloud Platforms | Azure Services | LOW | App Service, Functions, DB for PostgreSQL, Blob Storage |
+| Cloud Platforms | AWS Services | LOW | S3, Lambda, EC2, CloudFront, Fargate |
+| Cloud Platforms | Jamstack Hosting | VERY LOW | Vercel, Netlify |
+| CI/CD | CI/CD Platforms | MID | Jenkins, GitHub Actions, GitLab CI/CD, Azure DevOps, CircleCI, TeamCity, Buildkite |
+| Databases | Relational DBs | LOW | PostgreSQL, Oracle, SQL Server, MySQL, SQLite |
+| Databases | NoSQL Document DBs | LOW | MongoDB, Cosmos DB, DynamoDB, CouchDB |
+| Databases | SQL Dialects | LOW | SQL, PL/SQL |
+| Databases | NoSQL Key-Value | LOW | Redis |
+| Databases | Search Engines | LOW | Elasticsearch, Solr, OpenSearch |
+| Containerization & Orchestration | Container Runtimes | MID | Docker, Podman |
+| Containerization & Orchestration | Kubernetes & Managed | LOW | Kubernetes, OpenShift, EKS, AKS |
+| Vue Ecosystem | State Management | LOW | Pinia, Vuex |
+| Project Management | Issue Tracking | LOW | Jira, Trello |
+| Project Management | Design Tools | LOW | Figma, Adobe XD, InVision, Sketch |
+
+---
+
+### Staff Level
+
+| Category | Subcategory | Band | Skills |
+|---|---|---|---|
+| Programming Languages | Web Languages | VERY HIGH | JavaScript, TypeScript, ECMAScript, PHP |
+| Programming Languages | JVM Languages | MID | Java |
+| Programming Languages | Python | LOW | Python |
+| Frontend Frameworks & Libraries | Web Fundamentals | VERY HIGH | HTML/HTML5, CSS/CSS3 |
+| Frontend Frameworks & Libraries | CSS Preprocessors | MID | Sass/SCSS |
+| Frontend Frameworks & Libraries | Micro Frontend Tools | LOW | Module Federation |
+| Frontend Frameworks & Libraries | Legacy Frontend | LOW | Ext JS |
+| React Ecosystem | React Testing | LOW | React Testing Library |
+| JavaScript & Node.js Ecosystem | JS Runtimes | HIGH | Node.js |
+| JavaScript & Node.js Ecosystem | JS Build Tools | MID | Webpack, Vite |
+| JavaScript & Node.js Ecosystem | JS Testing Frameworks | MID | Jest, Jasmine, Mocha, Karma |
+| JavaScript & Node.js Ecosystem | JS Test Utilities | LOW | Chai |
+| Angular Ecosystem | State Management | MID | NgRx |
+| Version Control | Git Platforms & Tools | MID | Git |
+| Cloud Platforms | AWS Services | LOW | Amazon S3, CloudFront |
+| CI/CD | CI/CD Platforms | MID | Jenkins, Azure DevOps |
+| Databases | Relational DBs | LOW | PostgreSQL |
+| Databases | Search Engines | LOW | Elasticsearch |
+| Databases | SQL Dialects | LOW | SQL |
+| Containerization & Orchestration | Container Runtimes | MID | Docker |
+| Containerization & Orchestration | Kubernetes & Managed | LOW | Kubernetes |
+| LLM & AI Development | AI Coding Assistants | LOW | Claude Code, Cursor |
+
+---
+
+## PART 2 — KNOWLEDGE DATA (Practices, Patterns, Principles)
+
+### Entry Level
+
+| Category | Band | Knowledge Areas |
+|---|---|---|
+| Frontend Rendering Concepts | HIGH | Responsive Design, State Management |
+| Development Process - Practices | HIGH | Code Reviews, Rapid Prototyping |
+| CS Fundamentals | HIGH | Problem Solving |
+| UI/UX Practices | HIGH | UI Design, UX Design, Component Architecture |
+| Programming General | HIGH | Debugging, Performance Optimization |
+| Frontend General | MID | Web Applications, Web Development |
+| Testing Levels | MID | Unit Testing, Integration Testing |
+| DevOps General | MID | CI/CD |
+| Frontend Performance & Rendering | MID | Frontend Performance |
+| CI/CD Practices | MID | Continuous Integration, Continuous Deployment |
+| Specialized Testing | MID | Accessibility Testing |
+| SRE Practices | MID | Troubleshooting |
+
+---
+
+### Junior Level
+
+| Category | Band | Knowledge Areas |
+|---|---|---|
+| CS Fundamentals | VERY HIGH | Problem Solving, Data Structures, Algorithms, Complexity Analysis |
+| Frontend Rendering Concepts | HIGH | Responsive Design, State Management |
+| UI/UX Practices | HIGH | UX Design, Component Architecture, UI Design, Design Systems, Usability, Wireframes |
+| Development Process - Practices | HIGH | Code Reviews, POC Development, TDD |
+| Programming General | HIGH | Debugging, Performance Optimization, Design Patterns, Exception Handling |
+| Agile Methodologies | HIGH | Agile, Scrum, Kanban |
+| REST API Practices | MID | API Integration, REST, REST API Design |
+| Accessibility | MID | A11y Best Practices, WCAG |
+| CI/CD Practices | MID | Continuous Deployment, Continuous Integration, Release Management |
+| Frontend Performance & Rendering | MID | Frontend Performance, SEO |
+| Specialized Testing | MID | Cross-Browser Testing, Accessibility Testing |
+| Frontend Architecture Patterns | MID | Micro Frontends, SSR, Redux/Flux |
+| Architecture Styles | MID | Microservices, Cloud-Native Design, Modular, Serverless |
+| Non-REST API Protocols | MID | GraphQL, WebSockets, gRPC |
+| Testing Levels | MID | Unit Testing, Integration Testing, End-to-End Testing |
+| Programming Paradigms | MID | Async Programming, Functional Programming, OOP |
+| AI / ML General | LOW | AI, Machine Learning, AI Tools, GenAI, LLMs |
+| System Design Practices | LOW | OOAD, Distributed Systems, System Design |
+| Security Practices | LOW | Secure Coding, Secure API Design |
+
+---
+
+### Mid Level
+
+| Category | Band | Knowledge Areas |
+|---|---|---|
+| CS Fundamentals | HIGH | Problem Solving, Data Structures, Algorithms, Complexity Analysis |
+| Frontend Rendering Concepts | HIGH | Responsive Design, State Management |
+| Agile Methodologies | HIGH | Agile, Scrum, XP, SAFe, Kanban |
+| Development Process - Practices | HIGH | Code Reviews, TDD, Rapid Prototyping, POC Development, Design Thinking, BDD, Shift Left |
+| Programming General | HIGH | Performance Optimization, Debugging, Design Patterns, Exception Handling |
+| UI/UX Practices | HIGH | UX Design, Component Architecture, UI Design, Design Systems, Wireframes, Usability, Material Design |
+| API General | HIGH | APIs, Web APIs, Web Services, API Development, SDKs |
+| REST API Practices | MID | REST, API Integration, REST API Design |
+| CI/CD Practices | MID | CI, CD, Git Flow, Release Management, IaC |
+| Specialized Testing | MID | Cross-Browser, Accessibility Testing, Cross-Device, Security Testing, SAST, DAST, API Testing |
+| Frontend Performance & Rendering | MID | Frontend Performance, Core Web Vitals, SEO, PWA |
+| System Design Practices | MID | System Design, Distributed Systems, HLD, LLD, OOAD, Cloud Architecture |
+| Frontend Architecture Patterns | MID | Micro Frontends, SSR, Redux/Flux, SSG, CSR |
+| SRE Practices | MID | Troubleshooting, Incident Management, Root Cause Analysis, SRE |
+| Non-REST API Protocols | MID | GraphQL, WebSockets, Webhooks, gRPC, SSE, SOAP |
+| Testing Levels | MID | Unit Testing, Integration Testing, E2E Testing, Component Testing, System Testing |
+| Accessibility | MID | A11y Best Practices, WCAG |
+| Programming Paradigms | LOW | OOP, Async Programming, Functional Programming, Reactive Programming |
+| AI / ML General | LOW | AI, AI Tools, Machine Learning, LLMs, GenAI |
+| Architecture Styles | LOW | Microservices, Modular, Cloud-Native, N-Tier, Clean Architecture, API-First |
+| Observability Practices | LOW | Monitoring, Performance Analysis, Profiling, Logging, Telemetry, Alerting |
+| Security Practices | LOW | Secure Coding, Secure API Design, Threat Modeling |
+| LLM Practices | VERY LOW | Agentic AI, RAG, Embeddings, Prompt Engineering, Agent Orchestration |
+
+---
+
+### Senior Level
+
+| Category | Band | Knowledge Areas |
+|---|---|---|
+| Agile Methodologies | HIGH | Agile, Scrum, XP, Kanban, SAFe, Lean |
+| CS Fundamentals | HIGH | Problem Solving, Data Structures, Algorithms, Complexity Analysis |
+| Programming General | HIGH | Performance Optimization, Debugging, Design Patterns, Exception Handling |
+| CI/CD Practices | HIGH | CI, CD, Release Management, Git Flow |
+| Frontend Rendering Concepts | HIGH | Responsive Design, State Management |
+| UI/UX Practices | HIGH | Component Architecture, Design Systems, UX Design, UI Design, Usability, Wireframes |
+| Development Process - Practices | HIGH | Code Reviews, TDD, Rapid Prototyping, POC Development |
+| REST API Practices | HIGH | REST, API Integration, REST API Design, Rate Limiting, API Documentation |
+| Frontend Performance & Rendering | MID | Frontend Performance, Core Web Vitals, SEO, PWA |
+| Specialized Testing | MID | Cross-Browser, Accessibility Testing, Cross-Device, Security Testing |
+| Architecture General | MID | Software Architecture, Architectural Patterns, Full-Stack, Reliability, UML, Middleware |
+| System Design Practices | MID | System Design, HLD, LLD, OOAD, Distributed Systems, Cloud Architecture, Data Architecture |
+| Non-REST API Protocols | MID | GraphQL, WebSockets, SOAP, GraphQL Design, gRPC |
+| Architecture Styles | MID | Microservices, Modular, SOA, Cloud-Native, Clean Architecture, API-First, Serverless, Monolithic |
+| Frontend Architecture Patterns | MID | Micro Frontends, SSR, Redux/Flux, SSG, CSR |
+| Testing Practices | MID | Test Automation, Test Case Design, Benchmarking, Code Coverage, Continuous Testing |
+| SRE Practices | MID | Troubleshooting, Incident Management, Root Cause Analysis, SLOs, SRE, FinOps |
+| Security Practices | MID | Secure Coding, Secure API Design, Threat Modeling, Data Privacy |
+| Observability Practices | MID | Monitoring, Profiling, Performance Analysis, Logging, Alerting, Telemetry |
+| Resilience Patterns | MID | Scalability, Application Resiliency |
+| AI / ML General | LOW | AI Tools, AI, GenAI, LLMs, Machine Learning |
+| LLM Practices | VERY LOW | Agentic AI |
+
+---
+
+### Staff Level
+
+| Category | Band | Knowledge Areas |
+|---|---|---|
+| Frontend Performance & Rendering | HIGH | Frontend Performance, Core Web Vitals |
+| UI/UX Practices | HIGH | Design Systems, Component Architecture, UX Design, UI Design |
+| CS Fundamentals | HIGH | Problem Solving, Algorithms, Data Structures |
+| REST API Practices | HIGH | REST, REST API Design, API Integration |
+| Frontend Architecture Patterns | HIGH | Micro Frontends, Redux/Flux |
+| CI/CD Practices | HIGH | CI, CD, Release Management |
+| Development Process - Practices | HIGH | TDD, POC Development, Design Thinking |
+| Security Practices | MID | Secure Coding, Data Privacy |
+| System Design Practices | MID | System Design, HLD, Distributed Systems, LLD |
+| Architecture Styles | MID | Microservices, SOA, API-First Design |
+| Specialized Testing | MID | Accessibility Testing, Cross-Browser Testing |
+| Resilience Patterns | MID | Scalability, Application Resiliency |
+| Resilience & Availability | MID | High Availability, Fault Tolerance |
+| Code Principles | MID | SOLID |
+| Programming Paradigms | MID | Event-Driven Programming, OOP, Reactive Programming |
+| Agile Methodologies | MID | Agile, Scrum |
+| Observability Practices | LOW | Monitoring, Profiling, Telemetry |
+| LLM Practices | LOW | Agentic AI |
+| DevOps General | MID | CI/CD, SCM, DevOps, Workflows, Observability |

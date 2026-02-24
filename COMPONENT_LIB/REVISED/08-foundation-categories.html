@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>08 · Foundation Categories</title>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="design-tokens.css">
+  <link rel="stylesheet" href="atoms.css">
+  <style>
+    /* ============================================
+       08 · FOUNDATION CATEGORIES
+       Stat coverage strip + intro text +
+       category blocks with variable-column skill grids.
+       ============================================ */
+
+    .foundation {
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    /* --- Stat coverage strip --- */
+    .foundation__stats {
+      display: flex;
+      gap: var(--space-2xl);
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--border-thin);
+      margin-bottom: var(--space-xl);
+    }
+
+    .foundation__stat {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .foundation__stat-value {
+      font-family: var(--font-prose);
+      font-weight: 700;
+      font-size: 1.8rem;
+      line-height: 1;
+      color: var(--signal);
+    }
+
+    .foundation__stat-label {
+      font-family: var(--font-system);
+      font-weight: 300;
+      font-size: var(--text-label);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--ink-light);
+      margin-top: var(--space-2xs);
+    }
+
+    /* --- Intro text --- */
+    .foundation__intro {
+      font-family: var(--font-prose);
+      font-weight: 300;
+      font-size: var(--text-body);
+      line-height: var(--leading-body);
+      color: var(--ink-light);
+      max-width: 740px;
+      margin-bottom: var(--space-2xl);
+    }
+
+    /* --- Category block --- */
+    .foundation__category {
+      margin-bottom: var(--space-2xl);
+    }
+
+    .foundation__category-header {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .foundation__category-accent {
+      width: 40px;
+      height: 2px;
+      background: var(--moss);
+      flex-shrink: 0;
+      margin-top: 0.5em;
+    }
+
+    .foundation__category-accent--rust { background: var(--rust); }
+    .foundation__category-accent--signal { background: var(--signal); }
+
+    .foundation__category-title {
+      font-family: var(--font-prose);
+      font-weight: 700;
+      font-size: var(--text-h3);
+      line-height: var(--leading-heading);
+      color: var(--ink);
+    }
+
+    /* --- Skill grid (variable columns) --- */
+    .foundation__skills {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: var(--space-sm) var(--space-lg);
+    }
+
+    .foundation__skill {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-xs) 0;
+    }
+
+    .foundation__skill-name {
+      font-family: var(--font-prose);
+      font-weight: 400;
+      font-size: var(--text-body-sm);
+      color: var(--ink);
+    }
+
+    .foundation__skill-pct {
+      font-family: var(--font-system);
+      font-weight: 600;
+      font-size: var(--text-tag);
+      color: var(--signal);
+      letter-spacing: 0.5px;
+      margin-left: auto;
+    }
+
+
+    /* --- Responsive --- */
+    @media (max-width: 899px) {
+      .foundation__stats { gap: var(--space-xl); flex-wrap: wrap; }
+    }
+    @media (max-width: 599px) {
+      .foundation__stats { gap: var(--space-lg); }
+      .foundation__skills { grid-template-columns: 1fr; }
+    }
+
+
+    /* --- Preview scaffold --- */
+    .preview-wrap {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: var(--space-3xl) var(--content-padding);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="preview-wrap">
+
+    <div class="section-heading reveal">
+      <div class="section-heading__top-row">
+        <span class="section-heading__numeral">V</span>
+        <span class="section-heading__label">Fundamenta</span>
+      </div>
+      <h2 class="section-heading__title">Competentiae Basales</h2>
+      <p class="section-heading__desc">
+        Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae.
+      </p>
+    </div>
+
+    <!-- ============================================================
+         FOUNDATION CATEGORIES — begin copy
+         ============================================================ -->
+    <div class="foundation">
+
+      <div class="foundation__stats reveal">
+        <div class="foundation__stat">
+          <span class="foundation__stat-value">847</span>
+          <span class="foundation__stat-label">Positiones Analysatae</span>
+        </div>
+        <div class="foundation__stat">
+          <span class="foundation__stat-value">91%</span>
+          <span class="foundation__stat-label">Cum Fundamentis</span>
+        </div>
+        <div class="foundation__stat">
+          <span class="foundation__stat-value">23</span>
+          <span class="foundation__stat-label">Competentiae Distinctae</span>
+        </div>
+      </div>
+
+      <p class="foundation__intro reveal">
+        Lorem ipsum dolor sit amet consectetur adipiscing elit. Fusce bibendum felis vitae arcu pharetra vel commodo magna ultrices sed dignissim eros at lorem molestie.
+      </p>
+
+      <div class="foundation__category reveal">
+        <div class="foundation__category-header">
+          <div class="foundation__category-accent"></div>
+          <h3 class="foundation__category-title">Architectura Structuralis</h3>
+        </div>
+        <div class="foundation__skills">
+          <div class="foundation__skill">
+            <span class="foundation__skill-name">Lorem Primum</span>
+            <span class="foundation__skill-pct">88%</span>
+          </div>
+          <div class="foundation__skill">
+            <span class="foundation__skill-name">Ipsum Secundum</span>
+            <span class="foundation__skill-pct">76%</span>
+          </div>
+          <div class="foundation__skill">
+            <span class="foundation__skill-name">Dolor Tertium</span>
+            <span class="foundation__skill-pct">64%</span>
+          </div>
+          <div class="foundation__skill">
+            <span class="foundation__skill-name">Amet Quartum</span>
+            <span class="foundation__skill-pct">52%</span>
+          </div>
+          <div class="foundation__skill">
+            <span class="foundation__skill-name">Consectetur Quintum</span>
+            <span class="foundation__skill-pct">41%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="foundation__category reveal">
+        <div class="foundation__category-header">
+          <div class="foundation__category-accent foundation__category-accent--rust"></div>
+          <h3 class="foundation__category-title">Instrumenta Operativa</h3>
+        </div>
+        <div class="foundation__skills">
+          <div class="foundation__skill">
+            <span class="foundation__skill-name">Adipiscing Alpha</span>
+            <span class="foundation__skill-pct">72%</span>
+          </div>
+          <div class="foundation__skill">
+            <span class="foundation__skill-name">Elit Beta</span>
+            <span class="foundation__skill-pct">55%</span>
+          </div>
+          <div class="foundation__skill">
+            <span class="foundation__skill-name">Fusce Gamma</span>
+            <span class="foundation__skill-pct">38%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="foundation__category reveal">
+        <div class="foundation__category-header">
+          <div class="foundation__category-accent foundation__category-accent--signal"></div>
+          <h3 class="foundation__category-title">Probatio et Qualitas</h3>
+        </div>
+        <div class="foundation__skills">
+          <div class="foundation__skill">
+            <span class="foundation__skill-name">Bibendum Prima</span>
+            <span class="foundation__skill-pct">67%</span>
+          </div>
+          <div class="foundation__skill">
+            <span class="foundation__skill-name">Tincidunt Secunda</span>
+            <span class="foundation__skill-pct">49%</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <!-- ============================================================
+         FOUNDATION CATEGORIES — end copy
+         ============================================================ -->
+
+  </div>
+
+  <script>
+    (function () {
+      var obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+      }, { threshold: 0.1, rootMargin: '0px 0px -32px 0px' });
+      document.querySelectorAll('.reveal').forEach(function (el) { obs.observe(el); });
+    }());
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CardSet5</title>
+  <link rel="stylesheet" href="profiles/components/design-tokens.css">
+  <style>
+    /* ============================================
+       INDUSTRY DISTRIBUTION COMPONENT
+       Section: V. INDUSTRY DISTRIBUTION
+       ============================================ */
+
+    .industry-section {
+      background-color: var(--color-bg);
+      width: 100%;
+    }
+
+    .industry-section__inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: var(--space-2xl) 60px;
+    }
+
+    /* ---- Section Label ---- */
+    .industry-section__label {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: var(--text-label);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--color-accent-teal);
+      line-height: 18.72px;
+      margin-bottom: var(--space-sm);
+    }
+
+    /* ---- Heading ---- */
+    .industry-section__heading {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: var(--text-h2);
+      line-height: 1.2;
+      color: var(--color-text-primary);
+      margin-bottom: var(--space-md);
+    }
+
+    /* ---- Intro Paragraph ---- */
+    .industry-section__intro {
+      font-family: var(--font-heading);
+      font-weight: 300;
+      font-size: var(--text-body);
+      line-height: 1.85;
+      color: var(--color-text-secondary);
+      max-width: 740px;
+      margin-bottom: var(--space-2xl);
+    }
+
+    /* ---- Industry Card Grid ---- */
+    /* 6 columns, 4 rows = 24 cards */
+    .industry-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+    }
+
+    /* ---- Industry Card ---- */
+    .industry-card {
+      background: var(--color-bg-white);
+      border: 0.8px solid var(--color-border);
+      padding: 20px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+    }
+
+    .industry-card__name {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: var(--text-h5);
+      line-height: 1.35;
+      color: var(--color-text-primary);
+    }
+
+    /* ---- Teal bar (relative size indicator) ---- */
+    .industry-card__bar-track {
+      width: 100%;
+      height: 3px;
+      background: rgba(212, 196, 168, 0.4);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .industry-card__bar-fill {
+      height: 100%;
+      background: var(--color-accent-teal);
+      border-radius: 2px;
+    }
+
+    .industry-card__pct {
+      font-family: var(--font-mono);
+      font-weight: 300;
+      font-size: var(--text-caption);
+      color: var(--color-text-secondary);
+      letter-spacing: 0.5px;
+    }
+
+    /* ---- Dominant card (IT Consulting Services — largest) ---- */
+    .industry-card--dominant .industry-card__bar-fill {
+      background: var(--color-accent-teal);
+    }
+
+    .industry-card--dominant .industry-card__pct {
+      color: var(--color-accent-teal);
+      font-weight: 600;
+    }
+
+    /* ============================================
+       RESPONSIVE BREAKPOINTS
+       ============================================ */
+
+    @media (max-width: 1200px) {
+      .industry-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .industry-section__inner {
+        padding: var(--space-xl) 40px;
+      }
+
+      .industry-section__heading {
+        font-size: 34px;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .industry-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .industry-section__inner {
+        padding: var(--space-lg) 24px;
+      }
+
+      .industry-section__heading {
+        font-size: 28px;
+      }
+
+      .industry-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+
+      .industry-card {
+        padding: 14px 12px 12px;
+      }
+
+      .industry-card__name {
+        font-size: 14px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .industry-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================================================
+       INDUSTRY DISTRIBUTION SECTION
+       ================================================ -->
+  <section class="industry-section" aria-labelledby="industry-heading">
+    <div class="industry-section__inner">
+
+      <!-- Section label -->
+      <p class="industry-section__label">
+        V. Industry Distribution
+      </p>
+
+      <!-- Main heading -->
+      <h2 class="industry-section__heading" id="industry-heading">
+        Sectors Demanding Frontend Talent
+      </h2>
+
+      <!-- Intro -->
+      <p class="industry-section__intro">
+        Frontend development spans every sector, but demand clusters heavily in a few key industries.
+      </p>
+
+      <!-- Industry card grid — 24 cards, 6 columns x 4 rows -->
+      <!--
+        Bar fill widths are normalised relative to the maximum value (60.1%).
+        Formula: (value / 60.1) * 100 = fill percentage of track width.
+      -->
+      <div class="industry-grid" role="list" aria-label="Industry distribution of frontend job postings">
+
+        <!-- Row 1 -->
+        <article class="industry-card industry-card--dominant" role="listitem" aria-label="IT Consulting Services: 60.1%">
+          <h3 class="industry-card__name">IT Consulting Services</h3>
+          <div class="industry-card__bar-track" aria-hidden="true">
+            <div class="industry-card__bar-fill" style="width: 100%;"></div>
+          </div>
+          <span class="industry-card__pct">60.1%</span>
+        </article>
+
+        <article class="industry-card" role="listitem" aria-label="SaaS: 12.6%">
+          <h3 class="industry-card__name">SaaS</h3>
+          <div class="industry-card__bar-track" aria-hidden="true">
+            <div class="industry-card__bar-fill" style="width: 21%;"></div>
+          </div>
+          <span class="industry-card__pct">12.6%</span>
+        </article>
+
+        <article class="industry-card" role="listitem" aria-label="Travel Hospitality Tech: 12%">
+          <h3 class="industry-card__name">Travel &amp; Hospitality Tech</h3>
+          <div class="industry-card__bar-track" aria-hidden="true">
+            <div class="industry-card__bar-fill" style="width: 20%;"></div>
+          </div>
+          <span class="industry-card__pct">12%</span>
+        </article>
+
+        <article class="industry-card" role="listitem" aria-label="Banking Traditional Finance: 9.3%">
+          <h3 class="industry-card__name">Banking &amp; Traditional Finance</h3>
+          <div class="industry-card__bar-track" aria-hidden="true">
+            <div class="industry-card__bar-fill" style="width: 15.5%;"></div>
+          </div>
+          <span class="industry-card__pct">9.3%</span>
+        </article>
+
+        <article class="industry-card" role="listitem" aria-label="Cloud Infrastructure: 3.3%">
+          <h3 class="industry-card__name">Cloud Infrastructure</h3>
+          <div class="industry-card__bar-track" aria-hidden="true">
+            <div class="industry-card__bar-fill" style="width: 5.5%;"></div>
+          </div>
+          <span class="industry-card__pct">3.3%</span>
+        </article>
+
+        <article class="industry-card" role="listitem" aria-label="HR Tech: 2.7%">
+          <h3 class="industry-card__name">HR Tech</h3>
+          <div class="industry-card__bar-track" aria-hidden="true">
+            <div class="industry-card__bar-fill" style="width: 4.5%;"></div>
+          </div>
+          <span class="industry-card__pct">2.7%</span>
+        </article>
+
+        <!-- Row 2 -->
+        <article class="industry-card" role="listitem" aria-label="AI ML Platforms: 2.7%">
+          <h3 class="industry-card__name">AI / ML Platforms</h3>
+          <div class="industry-card__bar-track" aria-hidden="true">
+            <div class="industry-card__bar-fill" style="width: 4.5%;"></div>
+          </div>
+          <span class="industry-card__pct">2.7%</span>
+        </article>
+
+        <article class="industry-card" role="listitem" aria-label="Cybersecurity: 2.7%">
+          <h3 class="industry-card__name">Cybersecurity</h3>
+          <div class="industry-card__bar-track" aria-hidden="true">
+            <div class="industry-card__bar-fill" style="width: 4.5%;"></div>
+          </div>
+          <span class="industry-card__pct">2.7%</span>
+        </article>
+
+        <article class="industry-card" role="listitem" aria-label="Wealth Management: 2.7%">
+          <h3 class="industry-card__name">Wealth Management</h3>
+          <div class="industry-card__bar-track" aria-hidden="true">
+            <div class="industry-card__bar-fill" style="width: 4.5%;"></div>
+          </div>
+          <span class="industry-card__pct">2.7%</span>
+        </article>
+
+        <article class="industry-card" role="listitem" aria-label="Insurance Insurtech: 2.7%">
+          <h3 class="industry-card__name">Insurance &amp; Insurtech</h3>
+          <div class="industry-card__bar-track" aria-hidden="true">
+            <div class="industry-card__bar-fill" style="width: 4.5%;"></div>
+          </div>
+          <span class="industry-card__pct">2.7%</span>
+        </article>
+
+        <article class="industry-card" role="listitem" aria-label="Healthtech Healthcare: 2.2%">
+          <h3 class="industry-card__name">Healthtech &amp; Healthcare</h3>
+          <div class="industry-card__bar-track" aria-hidden="true">
+            <div class="industry-card__bar-fill" style="width: 3.7%;"></div>
+          </div>
+          <span class="industry-card__pct">2.2%</span>
+        </article>
+
+        <article class="industry-card" role="listitem" aria-label="Hardware Semiconductors: 2.2%">
+          <h3 class="industry-card__name">Hardware &amp; Semiconductors</h3>
+          <div class="industry-card__bar-track" aria-hidden="true">
+            <div class="industry-card__bar-fill" style="width: 3.7%;"></div>
+          </div>
+          <span class="industry-card__pct">2.2%</span>
+        </article>
+
+        <!-- Row 3 -->
+        <article class="industry-card" role="listitem" aria-label="Staffing Outsourcing: 1.6%">
+          <h3 class="industry-card__name">Staffing &amp; Outsourcing</h3>
+          <div class="industry-card__bar-track" aria-hidden="true">
+            <div class="industry-card__bar-fill" style="width: 2.7%;"></div>
+          </div>
+          <span class="industry-card__pct">1.6%</span>
+        </article>
+
+        <article class="industry-card" role="listitem" aria-label="Edtech: 1.6%">
+          <h3 class="industry-card__name">Edtech</h3>
+          <div class="industry-card__bar-track" aria-hidden="true">
+            <div class="industry-card__bar-fill" style="width: 2.7%;"></div>
+          </div>
+          <span class="industry-card__pct">1.6%</span>
+        </article>
+
+        <article class="industry-card" role="listitem" aria-label="Network Security: 1.1%">
+          <h3 class="industry-card__name">Network Security</h3>
+          <div class="industry-card__bar-track" aria-hidden="true">
+            <div class="industry-card__bar-fill" style="width: 1.8%;"></div>
+          </div>
+          <span class="industry-card__pct">1.1%</span>
+        </article>
+
+        <article class="industry-card" role="listitem" aria-label="Data Analytics: 1.1%">
+          <h3 class="industry-card__name">Data Analytics</h3>
+          <div class="industry-card__bar-track" aria-hidden="true">
+            <div class="industry-card__bar-fill" style="width: 1.8%;"></div>
+          </div>
+          <span class="industry-card__pct">1.1%</span>
+        </article>
+
+        <article class="industry-card" role="listitem" aria-label="Fintech: 1.1%">
+          <h3 class="industry-card__name">Fintech</h3>
+          <div class="industry-card__bar-track" aria-hidden="true">
+            <div class="industry-card__bar-fill" style="width: 1.8%;"></div>
+          </div>
+          <span class="industry-card__pct">1.1%</span>
+        </article>
+
+        <article class="industry-card" role="listitem" aria-label="Logistics: 1.1%">
+          <h3 class="industry-card__name">Logistics</h3>
+          <div class="industry-card__bar-track" aria-hidden="true">
+            <div class="industry-card__bar-fill" style="width: 1.8%;"></div>
+          </div>
+          <span class="industry-card__pct">1.1%</span>
+        </article>
+
+        <!-- Row 4 -->
+        <article class="industry-card" role="listitem" aria-label="Industrial Manufacturing: 1.1%">
+          <h3 class="industry-card__name">Industrial &amp; Manufacturing</h3>
+          <div class="industry-card__bar-track" aria-hidden="true">
+            <div class="industry-card__bar-fill" style="width: 1.8%;"></div>
+          </div>
+          <span class="industry-card__pct">1.1%</span>
+        </article>
+
+        <article class="industry-card" role="listitem" aria-label="IoT Embedded: 0.5%">
+          <h3 class="industry-card__name">IoT &amp; Embedded</h3>
+          <div class="industry-card__bar-track" aria-hidden="true">
+            <div class="industry-card__bar-fill" style="width: 0.8%;"></div>
+          </div>
+          <span class="industry-card__pct">0.5%</span>
+        </article>
+
+        <article class="industry-card" role="listitem" aria-label="Ecommerce: 0.5%">
+          <h3 class="industry-card__name">Ecommerce</h3>
+          <div class="industry-card__bar-track" aria-hidden="true">
+            <div class="industry-card__bar-fill" style="width: 0.8%;"></div>
+          </div>
+          <span class="industry-card__pct">0.5%</span>
+        </article>
+
+        <article class="industry-card" role="listitem" aria-label="Telecom: 0.5%">
+          <h3 class="industry-card__name">Telecom</h3>
+          <div class="industry-card__bar-track" aria-hidden="true">
+            <div class="industry-card__bar-fill" style="width: 0.8%;"></div>
+          </div>
+          <span class="industry-card__pct">0.5%</span>
+        </article>
+
+        <article class="industry-card" role="listitem" aria-label="Media Publishing: 0.5%">
+          <h3 class="industry-card__name">Media &amp; Publishing</h3>
+          <div class="industry-card__bar-track" aria-hidden="true">
+            <div class="industry-card__bar-fill" style="width: 0.8%;"></div>
+          </div>
+          <span class="industry-card__pct">0.5%</span>
+        </article>
+
+        <article class="industry-card" role="listitem" aria-label="Developer Tools: 0.5%">
+          <h3 class="industry-card__name">Developer Tools</h3>
+          <div class="industry-card__bar-track" aria-hidden="true">
+            <div class="industry-card__bar-fill" style="width: 0.8%;"></div>
+          </div>
+          <span class="industry-card__pct">0.5%</span>
+        </article>
+
+      </div><!-- /industry-grid -->
+
+    </div><!-- /inner -->
+  </section>
+
+</body>
+</html>

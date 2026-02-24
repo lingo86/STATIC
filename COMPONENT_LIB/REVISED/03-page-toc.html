@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>03 · Page Table of Contents</title>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="design-tokens.css">
+  <link rel="stylesheet" href="atoms.css">
+  <style>
+    /* ============================================
+       03 · PAGE TABLE OF CONTENTS
+       Boxed ToC with Roman numeral sections
+       and indented Arabic sub-sections.
+       No <a> tags — scroll via JS data attributes.
+       ============================================ */
+
+    .page-toc {
+      background: var(--white);
+      border: var(--border-thin);
+      padding: var(--space-xl) var(--space-2xl) var(--space-2xl);
+      max-width: 560px;
+    }
+
+    .page-toc__label {
+      font-family: var(--font-system);
+      font-weight: 600;
+      font-size: var(--text-label);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--signal);
+      line-height: 1;
+      margin-bottom: var(--space-lg);
+    }
+
+    .page-toc__list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Section entry */
+    .page-toc__item {
+      display: flex;
+      align-items: baseline;
+      gap: 0.9rem;
+      padding: 0.65rem 0;
+      border-bottom: var(--border-thin);
+      cursor: pointer;
+      transition: background var(--ease-default);
+    }
+    .page-toc__item:last-child { border-bottom: none; }
+    .page-toc__item:hover { background: var(--signal-light); }
+
+    .page-toc__numeral {
+      font-family: var(--font-system);
+      font-weight: 600;
+      font-size: var(--text-label);
+      letter-spacing: 1.5px;
+      color: var(--signal);
+      flex-shrink: 0;
+      width: 1.75rem;
+      text-align: right;
+    }
+
+    .page-toc__title {
+      font-family: var(--font-prose);
+      font-weight: 600;
+      font-size: var(--text-body-sm);
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    /* Sub-section entry */
+    .page-toc__sublist { list-style: none; }
+
+    .page-toc__subitem {
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+      padding: 0.45rem 0 0.45rem 2.6rem;
+      border-bottom: var(--border-thin);
+      cursor: pointer;
+      transition: background var(--ease-default);
+    }
+    .page-toc__subitem:last-child { border-bottom: none; }
+    .page-toc__subitem:hover { background: var(--signal-light); }
+
+    .page-toc__subnumeral {
+      font-family: var(--font-system);
+      font-weight: 400;
+      font-size: var(--text-overline);
+      letter-spacing: 1px;
+      color: var(--ink-light);
+      flex-shrink: 0;
+      width: 1.25rem;
+      text-align: right;
+    }
+
+    .page-toc__subtitle {
+      font-family: var(--font-prose);
+      font-weight: 400;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: var(--ink-light);
+      transition: color var(--ease-default);
+    }
+    .page-toc__subitem:hover .page-toc__subtitle { color: var(--ink); }
+
+
+    /* --- Responsive --- */
+    @media (max-width: 899px) {
+      .page-toc { padding: var(--space-lg) var(--space-lg) var(--space-xl); }
+      .page-toc__subitem { padding-left: var(--space-xl); }
+    }
+    @media (max-width: 599px) {
+      .page-toc { max-width: 100%; padding: var(--space-md) var(--space-md) var(--space-lg); }
+      .page-toc__subitem { padding-left: 1.75rem; }
+    }
+
+
+    /* --- Preview scaffold --- */
+    .preview-wrap {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: var(--space-3xl) var(--content-padding);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="preview-wrap">
+
+    <!-- ============================================================
+         PAGE TOC — begin copy
+         ============================================================ -->
+    <nav class="page-toc reveal" aria-label="Table of Contents">
+      <p class="page-toc__label">Contents</p>
+      <ul class="page-toc__list">
+
+        <li>
+          <span class="page-toc__item" data-scroll-to="section-i">
+            <span class="page-toc__numeral">I</span>
+            <span class="page-toc__title">Anatomia Competentiae</span>
+          </span>
+          <ul class="page-toc__sublist">
+            <li>
+              <span class="page-toc__subitem" data-scroll-to="sub-1-1">
+                <span class="page-toc__subnumeral">1</span>
+                <span class="page-toc__subtitle">Fundamenta Universalia</span>
+              </span>
+            </li>
+            <li>
+              <span class="page-toc__subitem" data-scroll-to="sub-1-2">
+                <span class="page-toc__subnumeral">2</span>
+                <span class="page-toc__subtitle">Specialisatio Instrumentorum</span>
+              </span>
+            </li>
+          </ul>
+        </li>
+
+        <li>
+          <span class="page-toc__item" data-scroll-to="section-ii">
+            <span class="page-toc__numeral">II</span>
+            <span class="page-toc__title">Taxonomia Munerum</span>
+          </span>
+        </li>
+
+        <li>
+          <span class="page-toc__item" data-scroll-to="section-iii">
+            <span class="page-toc__numeral">III</span>
+            <span class="page-toc__title">Geographia Remunerationis</span>
+          </span>
+          <ul class="page-toc__sublist">
+            <li>
+              <span class="page-toc__subitem" data-scroll-to="sub-3-1">
+                <span class="page-toc__subnumeral">1</span>
+                <span class="page-toc__subtitle">Stipendium per Urbem</span>
+              </span>
+            </li>
+            <li>
+              <span class="page-toc__subitem" data-scroll-to="sub-3-2">
+                <span class="page-toc__subnumeral">2</span>
+                <span class="page-toc__subtitle">Progressio Auctoritatis</span>
+              </span>
+            </li>
+          </ul>
+        </li>
+
+        <li>
+          <span class="page-toc__item" data-scroll-to="section-iv">
+            <span class="page-toc__numeral">IV</span>
+            <span class="page-toc__title">Distributio Industriae</span>
+          </span>
+        </li>
+
+      </ul>
+    </nav>
+    <!-- ============================================================
+         PAGE TOC — end copy
+         ============================================================ -->
+
+  </div>
+
+  <script>
+    /* ToC scroll */
+    (function () {
+      document.querySelectorAll('[data-scroll-to]').forEach(function (item) {
+        item.addEventListener('click', function () {
+          var t = document.getElementById(item.getAttribute('data-scroll-to'));
+          if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+    }());
+
+    /* Scroll reveal */
+    (function () {
+      var obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.reveal').forEach(function (el) { obs.observe(el); });
+    }());
+  </script>
+
+</body>
+</html>

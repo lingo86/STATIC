@@ -1,0 +1,11 @@
+## What is Fullstack Development?
+
+Fullstack Development means you own both sides — the frontend that users see and the backend that powers it. You build the API, write the business logic, design the database schema, *and* build the UI that consumes it all.
+
+In practice, "fullstack" rarely means 50/50. Most fullstack roles lean backend-heavy — you're a backend engineer who can build a competent frontend, not a frontend specialist who dabbles in servers. The market reflects this: fullstack specializations are defined by *backend ecosystem* (Java/Spring, .NET, Node.js, Python), with frontend frameworks treated as auxiliary skills layered on top.
+
+The appeal of fullstack is ownership. You can ship a complete feature end-to-end without waiting for another team. Startups and mid-size companies love this. Large enterprises tend to split the roles. The tradeoff: you're a generalist by definition, which means you'll rarely be the deepest expert on either side.
+
+**What this profile is *not*:** Frontend Development (which specializes in browser-side work), Backend Development (which specializes in server-side), or Mobile Development (which targets native/cross-platform apps). Fullstack explicitly spans frontend and backend within web stacks — MERN, MEAN, Java+React, .NET+Angular, Django+Vue, and similar combinations.
+
+The practical implication for your career: fullstack gives you breadth and optionality early, but the market at senior levels increasingly rewards depth. Many senior "fullstack" engineers eventually lean decisively toward backend architecture or frontend platform work — pure fullstack at staff level is less common than you'd think.

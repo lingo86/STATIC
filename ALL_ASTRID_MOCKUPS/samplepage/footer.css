@@ -1,0 +1,30 @@
+/* FOOTER STYLES */
+
+.snr-site-footer {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 3rem 3rem 4rem;
+  text-align: center;
+  color: var(--snr-ink-light);
+  font-size: 0.9rem;
+}
+
+.snr-site-footer p {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--snr-ink-light);
+  letter-spacing: 0.5px;
+}
+
+/* Responsive */
+@media (max-width: 899px) {
+  .snr-site-footer { 
+    padding: 3rem 2rem; 
+  }
+}
+
+@media (max-width: 599px) {
+  .snr-site-footer { 
+    padding: 2rem 1.2rem 3rem; 
+  }
+}

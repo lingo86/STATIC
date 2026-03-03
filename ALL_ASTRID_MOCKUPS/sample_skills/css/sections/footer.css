@@ -1,0 +1,7 @@
+/* === SECTION: FOOTER === */
+.site-footer {
+  text-align: center;
+  padding: 3rem;
+  color: var(--ink-light);
+  font-size: 0.9rem;
+}

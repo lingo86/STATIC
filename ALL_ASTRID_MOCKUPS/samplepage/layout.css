@@ -1,0 +1,114 @@
+/* BASE LAYOUT STYLES */
+
+* { 
+  margin: 0; 
+  padding: 0; 
+  box-sizing: border-box; 
+}
+
+html { 
+  scroll-behavior: smooth; 
+}
+
+body {
+  font-family: var(--font-serif);
+  background: var(--snr-parchment);
+  color: var(--snr-ink);
+  font-weight: 300;
+  line-height: 1.8;
+  font-size: 1.05rem;
+}
+
+/* Decorative line */
+.snr-deco-line {
+  width: 100px;
+  height: 2px;
+  background: linear-gradient(to right, transparent, var(--snr-signal), transparent);
+  margin: 4rem auto;
+}
+
+/* Section containers */
+.snr-page-section {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 3rem 5rem;
+}
+
+.snr-section-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--snr-signal);
+  margin-bottom: 0.8rem;
+}
+
+.snr-section-heading {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  color: var(--snr-ink);
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+
+.snr-section-intro {
+  max-width: 780px;
+  color: var(--snr-ink-light);
+  margin-bottom: 2.5rem;
+  font-size: 1.05rem;
+}
+
+/* Editorial prose */
+.snr-editorial-content { 
+  max-width: 780px; 
+}
+
+.snr-editorial-content p {
+  color: var(--snr-ink-light);
+  margin-bottom: 1.5rem;
+  font-size: 1.05rem;
+}
+
+.snr-editorial-content p strong {
+  color: var(--snr-ink);
+  font-weight: 600;
+}
+
+/* Scroll reveal */
+.snr-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.snr-reveal.snr-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 899px) {
+  .snr-page-section { 
+    padding: 0 2rem 4rem; 
+  }
+}
+
+@media (max-width: 599px) {
+  .snr-page-section { 
+    padding: 0 1.2rem 3rem; 
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snr-reveal { 
+    opacity: 1; 
+    transform: none; 
+    transition: none; 
+  }
+  * { 
+    transition-duration: 0s !important; 
+    animation-duration: 0s !important; 
+  }
+}

@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Frontend Development — Career Intelligence | Ingrid</title>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* === BASE STYLES === */
+    :root {
+      --parchment: #f8f6f0;
+      --ink: #2a2419;
+      --ink-light: #5a524a;
+      --sepia: #d4c4a8;
+      --signal: #1a6b6b;
+      --signal-light: rgba(26, 107, 107, 0.08);
+      --signal-glow: rgba(26, 107, 107, 0.25);
+      --moss: #4a6741;
+      --sage: #8a9a7e;
+      --rust: #b5654a;
+      --gold: #c9a961;
+      --white: #fff;
+      --font-prose: 'Crimson Pro', serif;
+      --font-system: 'IBM Plex Mono', monospace;
+      --text-hero: clamp(1.75rem, 5vw + 0.5rem, 3.5rem);
+      --text-h2: clamp(1.5rem, 4vw, 2.5rem);
+      --text-h3: clamp(1.25rem, 3vw, 1.5rem);
+      --text-h4: 1.3rem;
+      --text-body: 1.05rem;
+      --text-body-sm: 0.95rem;
+      --text-caption: 0.8rem;
+      --text-label: 0.65rem;
+      --text-tag: 0.75rem;
+      --text-overline: 0.6rem;
+      --text-micro: 0.56rem;
+      --text-stat: 2.5rem;
+      --text-numeral: 3rem;
+      --leading-tight: 1.15;
+      --leading-heading: 1.2;
+      --leading-snug: 1.4;
+      --leading-body: 1.8;
+      --leading-loose: 1.85;
+      --space-2xs: 0.25rem;
+      --space-xs: 0.5rem;
+      --space-sm: 0.75rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2rem;
+      --space-2xl: 3rem;
+      --space-3xl: 4rem;
+      --space-4xl: 6rem;
+      --max-width: 1400px;
+      --content-padding: 3rem;
+      --narrow-max: 840px;
+      --mid-max: 1000px;
+      --border-thin: 1px solid var(--sepia);
+      --border-medium: 2px solid var(--sepia);
+      --border-accent: 2px solid var(--signal);
+      --radius-none: 0;
+      --radius-sm: 2px;
+      --radius-md: 4px;
+      --radius-lg: 8px;
+      --radius-xl: 16px;
+      --radius-full: 9999px;
+      --shadow-sm: 0 2px 8px rgba(42, 36, 25, 0.06);
+      --shadow-md: 0 4px 16px rgba(42, 36, 25, 0.08);
+      --shadow-lg: 0 12px 30px rgba(42, 36, 25, 0.10);
+      --shadow-header: 0 2px 12px rgba(42, 36, 25, 0.08);
+      --shadow-hover: 0 12px 30px rgba(42, 36, 25, 0.10);
+      --shadow-glow: 0 0 0 3px var(--signal-glow);
+      --ease-default: 0.2s ease;
+      --ease-slow: 0.3s ease;
+      --ease-reveal: 0.55s ease;
+      --gradient-bar: linear-gradient(to right, var(--signal), var(--moss));
+      --gradient-accent: linear-gradient(to right, var(--signal), var(--moss));
+      --gradient-deco: linear-gradient(to right, transparent, var(--signal), transparent);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Crimson Pro', serif;
+      background: var(--parchment);
+      color: var(--ink);
+      font-weight: 300;
+      line-height: 1.8;
+      font-size: 1.05rem;
+    }
+
+    /* --- HEADER --- */
+    .site-header {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.1rem var(--content-padding);
+      background: var(--white);
+      border-bottom: 1px solid var(--ink);
+      box-shadow: var(--shadow-header);
+      transition: padding var(--ease-slow), box-shadow var(--ease-slow);
+    }
+    .site-header.scrolled {
+      padding-top: 0.6rem;
+      padding-bottom: 0.6rem;
+      box-shadow: 0 4px 20px rgba(42, 36, 25, 0.12);
+    }
+    .site-title {
+      font-family: var(--font-prose);
+      font-weight: 700;
+      font-size: 1.5rem;
+      letter-spacing: -0.5px;
+      color: var(--ink);
+      line-height: 1;
+    }
+    .site-title .dot { color: var(--signal); }
+    .breadcrumb {
+      font-family: var(--font-system);
+      font-size: 0.7rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--ink-light);
+    }
+
+    /* --- PAGE LAYOUT --- */
+    .page-wrap {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: var(--space-3xl) var(--content-padding) var(--space-3xl);
+    }
+    .section {
+      margin-bottom: var(--space-4xl);
+    }
+    .section:last-child { margin-bottom: 0; }
+
+    /* --- ATOMS: TAGS --- */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.35rem 0.75rem;
+      font-family: var(--font-system);
+      font-weight: 400;
+      font-size: var(--text-tag);
+      line-height: 1.5;
+      white-space: nowrap;
+      border-radius: var(--radius-sm);
+      transition: background var(--ease-default), color var(--ease-default), transform var(--ease-default);
+    }
+    .tag--outline {
+      background: transparent;
+      border: 1px solid var(--sepia);
+      color: var(--ink-light);
+    }
+    .tag--signal {
+      background: var(--signal-light);
+      border: 1px solid var(--signal-glow);
+      color: var(--signal);
+    }
+    .tag--signal-fill { background: var(--signal); color: var(--white); border: none; font-weight: 600; letter-spacing: 0.5px; }
+    .tag--rust-fill   { background: var(--rust);   color: var(--white); border: none; font-weight: 600; letter-spacing: 0.5px; }
+    .tag--moss-fill   { background: var(--moss);   color: var(--white); border: none; font-weight: 600; letter-spacing: 0.5px; }
+    .tag--gold-fill   { background: var(--gold);   color: var(--white); border: none; font-weight: 600; letter-spacing: 0.5px; }
+    .tag--ink-fill    { background: var(--ink);    color: var(--white); border: none; font-weight: 600; letter-spacing: 0.5px; }
+    .tag--rust {
+      background: transparent;
+      border: 1px solid var(--rust);
+      color: var(--rust);
+    }
+    .tag--moss {
+      background: transparent;
+      border: 1px solid var(--moss);
+      color: var(--moss);
+    }
+
+    /* --- ATOMS: SECTION HEADING --- */
+    .section-heading {
+      padding: 0 0 var(--space-xl);
+      margin-bottom: var(--space-2xl);
+      border-bottom: 2px solid var(--sepia);
+    }
+    .section-heading__top-row {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .section-heading__numeral {
+      font-family: var(--font-prose);
+      font-weight: 700;
+      font-size: var(--text-numeral);
+      line-height: 1;
+      color: var(--sepia);
+      flex-shrink: 0;
+      user-select: none;
+    }
+    .section-heading__label {
+      font-family: var(--font-system);
+      font-weight: 600;
+      font-size: var(--text-label);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--signal);
+      line-height: 1.8;
+    }
+    .section-heading__title {
+      font-family: var(--font-prose);
+      font-weight: 700;
+      font-size: var(--text-h2);
+      line-height: var(--leading-heading);
+      color: var(--ink);
+      margin-bottom: var(--space-sm);
+    }
+    .section-heading__desc {
+      font-family: var(--font-prose);
+      font-weight: 300;
+      font-size: var(--text-body);
+      line-height: var(--leading-loose);
+      color: var(--ink-light);
+      max-width: 740px;
+    }
+
+    /* --- ATOMS: DECO LINE --- */
+    .deco-line {
+      width: 100px;
+      height: 2px;
+      background: var(--gradient-deco);
+      margin: 0 auto;
+    }
+
+    /* --- SCROLL REVEAL --- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity var(--ease-reveal), transform var(--ease-reveal);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+
+    /* --- PAGE TOC --- */
+    .page-toc {
+      background: var(--white);
+      border: var(--border-thin);
+      padding: var(--space-xl) var(--space-2xl) var(--space-2xl);
+      max-width: 560px;
+    }
+    .page-toc__label {
+      font-family: var(--font-system);
+      font-weight: 600;
+      font-size: var(--text-label);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--signal);
+      line-height: 1;
+      margin-bottom: var(--space-lg);
+    }
+    .page-toc__list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+    }
+    .page-toc__item {
+      display: flex;
+      align-items: baseline;
+      gap: 0.9rem;
+      padding: 0.65rem 0;
+      border-bottom: var(--border-thin);
+      cursor: pointer;
+      transition: background var(--ease-default);
+    }
+    .page-toc__item:last-child { border-bottom: none; }
+    .page-toc__item:hover { background: var(--signal-light); }
+    .page-toc__numeral {
+      font-family: var(--font-system);
+      font-weight: 600;
+      font-size: var(--text-label);
+      letter-spacing: 1.5px;
+      color: var(--signal);
+      flex-shrink: 0;
+      width: 1.75rem;
+      text-align: right;
+    }
+    .page-toc__title {
+      font-family: var(--font-prose);
+      font-weight: 600;
+      font-size: var(--text-body-sm);
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    /* --- PROSE BLOCK --- */
+    .prose-block {
+      max-width: var(--narrow-max);
+      margin: 0 auto;
+    }
+    .prose-block__body {
+      font-family: var(--font-prose);
+      font-weight: 300;
+      font-size: var(--text-body);
+      line-height: var(--leading-body);
+      color: var(--ink);
+    }
+    .prose-block__body p { margin-bottom: var(--space-lg); }
+    .prose-block__body p:last-child { margin-bottom: 0; }
+    .prose-block__body strong { font-weight: 700; color: var(--ink); }
+    .prose-block__pullquote {
+      margin: var(--space-2xl) 0;
+      padding: var(--space-lg) 0 var(--space-lg) var(--space-xl);
+      border-left: 3px solid var(--signal);
+    }
+    .prose-block__pullquote-text {
+      font-family: var(--font-prose);
+      font-weight: 400;
+      font-size: 1.35rem;
+      line-height: var(--leading-snug);
+      color: var(--ink);
+      font-style: italic;
+    }
+
+    /* --- FEATURE CARD GRID --- */
+    .feature-grid { max-width: var(--max-width); margin: 0 auto; }
+    .feature-grid__cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+    .feature-card {
+      background: var(--white);
+      border: var(--border-thin);
+      padding: var(--space-xl) var(--space-lg);
+      transition: box-shadow var(--ease-slow), border-color var(--ease-slow);
+    }
+    .feature-card:hover { box-shadow: var(--shadow-hover); border-color: var(--signal); }
+    .feature-card--featured {
+      grid-column: span 2;
+      border-color: var(--signal);
+      border-width: 2px;
+    }
+    .feature-card__stat {
+      font-family: var(--font-prose);
+      font-weight: 700;
+      font-size: var(--text-stat);
+      line-height: 1;
+      color: var(--signal);
+      margin-bottom: var(--space-xs);
+    }
+    .feature-card__stat--ink { color: var(--ink); }
+    .feature-card__label {
+      font-family: var(--font-system);
+      font-weight: 600;
+      font-size: var(--text-label);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--ink-light);
+      margin-bottom: var(--space-md);
+    }
+    .feature-card__desc {
+      font-family: var(--font-prose);
+      font-weight: 300;
+      font-size: var(--text-body-sm);
+      line-height: var(--leading-body);
+      color: var(--ink-light);
+    }
+    .feature-grid__footnote {
+      background: var(--signal-light);
+      border-left: 3px solid var(--signal);
+      padding: var(--space-md) var(--space-lg);
+      font-family: var(--font-prose);
+      font-weight: 300;
+      font-size: var(--text-caption);
+      line-height: var(--leading-body);
+      color: var(--ink-light);
+    }
+    .feature-grid__footnote strong { font-weight: 700; color: var(--ink); }
+
+    /* --- STICKY INTRO STACK --- */
+    .sticky-intro { max-width: var(--max-width); margin: 0 auto; }
+    .sticky-intro__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-3xl);
+      align-items: start;
+    }
+    .sticky-intro__left { position: sticky; top: 120px; }
+    .sticky-intro__tagline {
+      font-family: var(--font-prose);
+      font-weight: 300;
+      font-size: var(--text-body);
+      line-height: var(--leading-body);
+      color: var(--ink-light);
+      margin-bottom: var(--space-xl);
+    }
+    .sticky-intro__tagline strong { font-weight: 700; color: var(--ink); }
+    .sticky-intro__note {
+      font-family: var(--font-system);
+      font-weight: 300;
+      font-size: var(--text-tag);
+      line-height: 1.7;
+      color: var(--ink-light);
+      border-left: 2px solid var(--sepia);
+      padding-left: var(--space-md);
+    }
+    .sticky-intro__cards {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+    }
+    .anatomy-card {
+      position: relative;
+      background: var(--white);
+      border: 1.6px solid var(--sepia);
+      border-radius: var(--radius-xl);
+      padding: var(--space-xl);
+    }
+    .anatomy-card__overline {
+      position: absolute;
+      top: -9.6px;
+      left: 24px;
+      background: var(--parchment);
+      padding: 0 10px;
+      font-family: var(--font-system);
+      font-weight: 600;
+      font-size: var(--text-overline);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      line-height: 1.8;
+      white-space: nowrap;
+    }
+    .anatomy-card__overline--signal { color: var(--signal); }
+    .anatomy-card__overline--moss   { color: var(--moss); }
+    .anatomy-card__overline--sage   { color: var(--sage); }
+    .anatomy-card__overline--rust   { color: var(--rust); }
+    .anatomy-card__overline--gold   { color: var(--gold); }
+    .anatomy-card__heading {
+      font-family: var(--font-prose);
+      font-weight: 700;
+      font-size: var(--text-h3);
+      line-height: 1.3;
+      color: var(--ink);
+      margin-bottom: var(--space-sm);
+      padding-top: 6px;
+    }
+    .anatomy-card__desc {
+      font-family: var(--font-prose);
+      font-weight: 300;
+      font-size: var(--text-body-sm);
+      line-height: var(--leading-body);
+      color: var(--ink-light);
+      margin-bottom: var(--space-lg);
+    }
+    .anatomy-card__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    /* --- RANKED CARD GRID --- */
+    .ranked-grid { max-width: var(--max-width); margin: 0 auto; }
+    .ranked-grid__cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: var(--space-xl);
+    }
+    .ranked-card {
+      background: var(--white);
+      border: var(--border-thin);
+      padding: var(--space-xl);
+      transition: box-shadow var(--ease-slow), border-color var(--ease-slow);
+    }
+    .ranked-card:hover { box-shadow: var(--shadow-hover); border-color: var(--signal); }
+    .ranked-card__header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: var(--space-xs);
+    }
+    .ranked-card__title {
+      font-family: var(--font-prose);
+      font-weight: 700;
+      font-size: var(--text-h4);
+      line-height: var(--leading-heading);
+      color: var(--ink);
+    }
+    .ranked-card__pct {
+      font-family: var(--font-prose);
+      font-weight: 700;
+      font-size: 1.8rem;
+      line-height: 1;
+      color: var(--signal);
+    }
+    .ranked-card__bar {
+      width: 100%;
+      height: 6px;
+      background: var(--parchment);
+      border-radius: var(--radius-full);
+      margin-bottom: var(--space-lg);
+      overflow: hidden;
+    }
+    .ranked-card__bar-fill {
+      height: 100%;
+      background: var(--gradient-accent);
+      border-radius: var(--radius-full);
+    }
+    .ranked-card__items {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-lg);
+    }
+    .ranked-card__item {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+      font-family: var(--font-prose);
+      font-weight: 300;
+      font-size: var(--text-body-sm);
+      color: var(--ink);
+    }
+    .ranked-card__item-bullet {
+      width: 6px;
+      height: 6px;
+      border-radius: var(--radius-full);
+      background: var(--signal);
+      flex-shrink: 0;
+      margin-top: 0.5em;
+    }
+    .ranked-card__absences {
+      padding-top: var(--space-md);
+      border-top: var(--border-thin);
+    }
+    .ranked-card__absences-label {
+      font-family: var(--font-system);
+      font-weight: 600;
+      font-size: var(--text-overline);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--rust);
+      margin-bottom: var(--space-xs);
+    }
+    .ranked-card__absences-text {
+      font-family: var(--font-prose);
+      font-weight: 300;
+      font-size: var(--text-caption);
+      line-height: var(--leading-body);
+      color: var(--ink-light);
+    }
+
+    /* --- FILTERED BAR CHART --- */
+    .bar-chart { max-width: var(--mid-max); margin: 0 auto; }
+    .bar-chart__tabs {
+      display: flex;
+      gap: var(--space-2xs);
+      margin-bottom: var(--space-xl);
+      flex-wrap: wrap;
+    }
+    .bar-chart__tab {
+      font-family: var(--font-system);
+      font-weight: 400;
+      font-size: var(--text-tag);
+      letter-spacing: 1px;
+      color: var(--ink-light);
+      padding: 0.4rem 0.9rem;
+      border: var(--border-thin);
+      border-radius: var(--radius-sm);
+      background: transparent;
+      cursor: pointer;
+      transition: all var(--ease-default);
+    }
+    .bar-chart__tab:hover { border-color: var(--signal); color: var(--signal); }
+    .bar-chart__tab--active {
+      background: var(--signal);
+      color: var(--white);
+      border-color: var(--signal);
+      font-weight: 600;
+    }
+    .bar-chart__rows {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .bar-chart__row {
+      display: grid;
+      grid-template-columns: 160px 1fr 48px;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .bar-chart__label {
+      font-family: var(--font-prose);
+      font-weight: 400;
+      font-size: var(--text-body-sm);
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .bar-chart__track {
+      width: 100%;
+      height: 10px;
+      background: var(--parchment);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+      border: 1px solid var(--sepia);
+    }
+    .bar-chart__fill {
+      height: 100%;
+      background: var(--signal);
+      border-radius: var(--radius-full);
+      transition: width 0.4s ease;
+    }
+    .bar-chart__value {
+      font-family: var(--font-system);
+      font-weight: 600;
+      font-size: var(--text-tag);
+      color: var(--signal);
+      text-align: right;
+      letter-spacing: 0.5px;
+    }
+
+    /* --- ANNOTATED BAR ROWS --- */
+    .anno-bars { max-width: var(--mid-max); margin: 0 auto; }
+    .anno-bars__list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .anno-bars__row {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: var(--space-xl);
+      padding: var(--space-lg) 0;
+      border-bottom: var(--border-thin);
+      align-items: start;
+    }
+    .anno-bars__row:last-child { border-bottom: none; }
+    .anno-bars__left {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2xs);
+    }
+    .anno-bars__name {
+      font-family: var(--font-prose);
+      font-weight: 700;
+      font-size: var(--text-body);
+      color: var(--ink);
+      line-height: var(--leading-snug);
+    }
+    .anno-bars__pct {
+      font-family: var(--font-system);
+      font-weight: 600;
+      font-size: var(--text-tag);
+      color: var(--signal);
+      letter-spacing: 0.5px;
+    }
+    .anno-bars__right {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .anno-bars__bar {
+      width: 100%;
+      height: 8px;
+      background: var(--parchment);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+      border: 1px solid var(--sepia);
+    }
+    .anno-bars__bar-fill {
+      height: 100%;
+      background: linear-gradient(to right, var(--signal), var(--moss));
+      border-radius: var(--radius-full);
+    }
+    .anno-bars__desc {
+      font-family: var(--font-prose);
+      font-weight: 300;
+      font-size: var(--text-body-sm);
+      line-height: var(--leading-body);
+      color: var(--ink-light);
+    }
+    .anno-bars__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2xs);
+    }
+
+    /* --- TABBED RANGE TABLE --- */
+    .range-table { max-width: var(--mid-max); margin: 0 auto; }
+    .range-table__tabs {
+      display: flex;
+      gap: var(--space-2xs);
+      margin-bottom: var(--space-xl);
+      flex-wrap: wrap;
+    }
+    .range-table__tab {
+      font-family: var(--font-system);
+      font-weight: 400;
+      font-size: var(--text-tag);
+      letter-spacing: 1px;
+      color: var(--ink-light);
+      padding: 0.4rem 0.9rem;
+      border: var(--border-thin);
+      border-radius: var(--radius-sm);
+      background: transparent;
+      cursor: pointer;
+      transition: all var(--ease-default);
+    }
+    .range-table__tab:hover { border-color: var(--signal); color: var(--signal); }
+    .range-table__tab--active {
+      background: var(--signal);
+      color: var(--white);
+      border-color: var(--signal);
+      font-weight: 600;
+    }
+    .range-table__grid {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .range-table__head th {
+      font-family: var(--font-system);
+      font-weight: 600;
+      font-size: var(--text-overline);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--ink-light);
+      padding: var(--space-xs) var(--space-sm);
+      text-align: left;
+      border-bottom: 2px solid var(--sepia);
+    }
+    .range-table__head th:last-child { text-align: right; }
+    .range-table__body tr { border-bottom: var(--border-thin); }
+    .range-table__body td { padding: var(--space-sm); vertical-align: middle; }
+    .range-table__row-label {
+      font-family: var(--font-prose);
+      font-weight: 400;
+      font-size: var(--text-body-sm);
+      color: var(--ink);
+    }
+    .range-table__range {
+      position: relative;
+      height: 20px;
+      min-width: 200px;
+    }
+    .range-table__range-track {
+      position: absolute;
+      top: 50%; left: 0; right: 0;
+      height: 4px;
+      background: var(--parchment);
+      border: 1px solid var(--sepia);
+      border-radius: var(--radius-full);
+      transform: translateY(-50%);
+    }
+    .range-table__range-bar {
+      position: absolute;
+      top: 50%;
+      height: 8px;
+      background: var(--signal);
+      border-radius: var(--radius-full);
+      transform: translateY(-50%);
+      opacity: 0.35;
+    }
+    .range-table__range-median {
+      position: absolute;
+      top: 50%;
+      width: 12px; height: 12px;
+      background: var(--signal);
+      border-radius: var(--radius-full);
+      border: 2px solid var(--white);
+      transform: translate(-50%, -50%);
+      box-shadow: var(--shadow-sm);
+    }
+    .range-table__row-value {
+      font-family: var(--font-system);
+      font-weight: 600;
+      font-size: var(--text-tag);
+      color: var(--signal);
+      text-align: right;
+      letter-spacing: 0.5px;
+    }
+
+    /* --- FEATURED POSTINGS --- */
+    .featured-postings { max-width: var(--max-width); margin: 0 auto; }
+    .featured-postings__lenses {
+      display: flex;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-xl);
+      flex-wrap: wrap;
+    }
+    .featured-postings__lens {
+      font-family: var(--font-system);
+      font-weight: 400;
+      font-size: var(--text-tag);
+      letter-spacing: 1px;
+      color: var(--ink-light);
+      padding: 0.5rem 1.1rem;
+      border: var(--border-thin);
+      border-radius: var(--radius-full);
+      background: transparent;
+      cursor: pointer;
+      transition: all var(--ease-default);
+    }
+    .featured-postings__lens:hover { border-color: var(--signal); color: var(--signal); }
+    .featured-postings__lens--active {
+      background: var(--signal);
+      color: var(--white);
+      border-color: var(--signal);
+      font-weight: 600;
+    }
+    .featured-postings__feed {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+    .posting-card {
+      background: var(--white);
+      border: var(--border-thin);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      transition: box-shadow var(--ease-slow), border-color var(--ease-slow);
+    }
+    .posting-card:hover { box-shadow: var(--shadow-hover); border-color: var(--signal); }
+    .posting-card__header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .posting-card__company {
+      font-family: var(--font-prose);
+      font-weight: 700;
+      font-size: var(--text-h4);
+      color: var(--ink);
+    }
+    .posting-card__meta {
+      font-family: var(--font-system);
+      font-weight: 300;
+      font-size: var(--text-tag);
+      color: var(--ink-light);
+      letter-spacing: 0.5px;
+    }
+    .posting-card__summary {
+      font-family: var(--font-prose);
+      font-weight: 300;
+      font-size: var(--text-body-sm);
+      line-height: var(--leading-body);
+      color: var(--ink-light);
+    }
+    .posting-card__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2xs);
+    }
+    .posting-card__footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--border-thin);
+    }
+    .posting-card__date {
+      font-family: var(--font-system);
+      font-weight: 300;
+      font-size: var(--text-overline);
+      color: var(--ink-light);
+      letter-spacing: 0.5px;
+    }
+    .featured-postings__load-more {
+      display: block;
+      margin: 0 auto;
+      font-family: var(--font-system);
+      font-weight: 600;
+      font-size: var(--text-tag);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--signal);
+      padding: 0.6rem 2rem;
+      border: 2px solid var(--signal);
+      border-radius: var(--radius-sm);
+      background: transparent;
+      cursor: pointer;
+      transition: all var(--ease-default);
+    }
+    .featured-postings__load-more:hover {
+      background: var(--signal);
+      color: var(--white);
+    }
+
+    /* --- FOOTER --- */
+    .site-footer {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: var(--space-2xl) var(--content-padding) var(--space-2xl);
+      font-family: var(--font-system);
+      font-size: 0.7rem;
+      color: var(--ink-light);
+      letter-spacing: 0.5px;
+      text-align: center;
+    }
+
+    /* --- RESPONSIVE: 899px --- */
+    @media (max-width: 899px) {
+      .site-header { padding: 0.8rem var(--space-xl); }
+      .page-wrap { padding: var(--space-2xl) var(--space-xl) var(--space-2xl); }
+      .section-heading__numeral { font-size: 2.25rem; }
+      .feature-card--featured { grid-column: span 1; }
+      .sticky-intro__grid { grid-template-columns: 1fr; gap: var(--space-xl); }
+      .sticky-intro__left { position: static; }
+      .anatomy-card { border-radius: 12px; }
+      .anatomy-card__overline { top: -8px; left: 20px; font-size: 0.55rem; }
+      .anno-bars__row { grid-template-columns: 140px 1fr; gap: var(--space-md); }
+      .page-toc { padding: var(--space-lg) var(--space-lg) var(--space-xl); }
+    }
+
+    /* --- RESPONSIVE: 599px --- */
+    @media (max-width: 599px) {
+      .site-header { padding: 0.6rem var(--space-md); }
+      .site-title { font-size: 1.3rem; }
+      .page-wrap { padding: var(--space-xl) var(--space-md) var(--space-xl); }
+      .section-heading { margin-bottom: var(--space-xl); padding-bottom: var(--space-lg); }
+      .section-heading__numeral { font-size: 1.75rem; }
+      .section-heading__top-row { gap: var(--space-xs); }
+      .tag { padding: 0.3rem 0.6rem; font-size: 0.68rem; }
+      .prose-block__pullquote { padding-left: var(--space-lg); margin: var(--space-xl) 0; }
+      .prose-block__pullquote-text { font-size: 1.15rem; }
+      .feature-grid__cards { grid-template-columns: 1fr; }
+      .anatomy-card { padding: var(--space-lg); border-radius: 10px; }
+      .anatomy-card__overline { top: -7px; left: 16px; }
+      .ranked-grid__cards { grid-template-columns: 1fr; }
+      .bar-chart__row { grid-template-columns: 100px 1fr 40px; gap: var(--space-sm); }
+      .bar-chart__label { font-size: var(--text-caption); }
+      .anno-bars__row { grid-template-columns: 1fr; gap: var(--space-sm); }
+      .range-table__range { min-width: 100px; }
+      .featured-postings__feed { grid-template-columns: 1fr; }
+      .page-toc { max-width: 100%; padding: var(--space-md) var(--space-md) var(--space-lg); }
+    }
+
+    /* --- REDUCED MOTION --- */
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      * { transition-duration: 0s !important; animation-duration: 0s !important; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <span class="site-title">ingrid<span class="dot">.</span>fyi</span>
+  <span class="breadcrumb">Profiles / Frontend Development</span>
+</header>
+
+<div class="page-wrap">
+
+  <!-- ============ TABLE OF CONTENTS ============ -->
+  <section class="section" id="fe-toc">
+    <div class="page-toc reveal">
+      <div class="page-toc__label">Contents</div>
+      <ul class="page-toc__list">
+        <li class="page-toc__item" data-target="fe-overview">
+          <span class="page-toc__numeral">I</span>
+          <span class="page-toc__title">What is Frontend Development?</span>
+        </li>
+        <li class="page-toc__item" data-target="fe-market-snapshot">
+          <span class="page-toc__numeral">II</span>
+          <span class="page-toc__title">Market Snapshot</span>
+        </li>
+        <li class="page-toc__item" data-target="fe-specializations">
+          <span class="page-toc__numeral">III</span>
+          <span class="page-toc__title">Specializations</span>
+        </li>
+        <li class="page-toc__item" data-target="fe-whos-hiring">
+          <span class="page-toc__numeral">IV</span>
+          <span class="page-toc__title">Who's Hiring</span>
+        </li>
+        <li class="page-toc__item" data-target="fe-where-jobs">
+          <span class="page-toc__numeral">V</span>
+          <span class="page-toc__title">Where the Jobs Are</span>
+        </li>
+        <li class="page-toc__item" data-target="fe-seniority">
+          <span class="page-toc__numeral">VI</span>
+          <span class="page-toc__title">The Seniority Ladder</span>
+        </li>
+        <li class="page-toc__item" data-target="fe-salary">
+          <span class="page-toc__numeral">VII</span>
+          <span class="page-toc__title">Salary Landscape</span>
+        </li>
+        <li class="page-toc__item" data-target="fe-auxiliary">
+          <span class="page-toc__numeral">VIII</span>
+          <span class="page-toc__title">Auxiliary Skills</span>
+        </li>
+        <li class="page-toc__item" data-target="fe-featured-postings">
+          <span class="page-toc__numeral">IX</span>
+          <span class="page-toc__title">Featured Postings</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ I. OVERVIEW ============ -->
+  <section class="section" id="fe-overview">
+    <div class="section-heading reveal">
+      <div class="section-heading__top-row">
+        <span class="section-heading__numeral">I</span>
+        <span class="section-heading__label">Overview</span>
+      </div>
+      <h2 class="section-heading__title">What is Frontend Development?</h2>
+    </div>
+    <div class="prose-block reveal">
+      <div class="prose-block__body">
+        <p>Frontend development means building web interfaces using JavaScript frameworks, HTML, and CSS. You own everything that runs in the browser.</p>
+        <p>The role sits between design and backend. You translate UI specs into working, performant interfaces that talk to APIs. In larger orgs, the boundary with backend is clean. In startups, you'll often stretch into server-side rendering, basic API work, or even mobile.</p>
+        <blockquote class="prose-block__pullquote">
+          <p class="prose-block__pullquote-text">The defining axis of this profile is which JavaScript framework you work with — React, Angular, or Vue. That single choice shapes your job options, the companies you can target, and the ecosystem of tools you'll live in.</p>
+        </blockquote>
+        <p><strong>What this profile is not:</strong> Fullstack (which splits time between frontend and backend), Mobile (iOS/Android native or cross-platform), or UI/UX Design (which defines what to build, not how to build it). There's overlap with all three, but the hiring market treats them as distinct lanes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ II. MARKET SNAPSHOT ============ -->
+  <section class="section" id="fe-market-snapshot">
+    <div class="section-heading reveal">
+      <div class="section-heading__top-row">
+        <span class="section-heading__numeral">II</span>
+        <span class="section-heading__label">Market Snapshot</span>
+      </div>
+      <h2 class="section-heading__title">The Frontend Job Market at a Glance</h2>
+      <p class="section-heading__desc">A bird's-eye view of the frontend development hiring landscape, derived from 4,218 active job postings across India.</p>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-grid__cards">
+        <div class="feature-card feature-card--featured reveal">
+          <div class="feature-card__stat">4,218</div>
+          <div class="feature-card__label">Active Postings</div>
+          <p class="feature-card__desc">The total number of frontend-specific job postings currently active across all major job platforms. This makes frontend development one of the largest hiring profiles in India's tech market.</p>
+        </div>
+        <div class="feature-card reveal reveal-delay-1">
+          <div class="feature-card__stat">12.3%</div>
+          <div class="feature-card__label">Share of Market</div>
+          <p class="feature-card__desc">Frontend development accounts for 12.3% of all technology job postings, making it the third-largest profile after Fullstack and Backend.</p>
+        </div>
+        <div class="feature-card reveal reveal-delay-2">
+          <div class="feature-card__stat feature-card__stat--ink">3rd</div>
+          <div class="feature-card__label">Largest Profile</div>
+          <p class="feature-card__desc">Behind Fullstack (18.1%) and Backend Development (14.7%). Ahead of Data Engineering, Mobile, and DevOps.</p>
+        </div>
+        <div class="feature-card reveal reveal-delay-3">
+          <div class="feature-card__stat">68%</div>
+          <div class="feature-card__label">Top 3 Cities</div>
+          <p class="feature-card__desc">Bangalore, Mumbai, and Hyderabad together concentrate over two-thirds of all frontend job postings. Geographic concentration is high.</p>
+        </div>
+      </div>
+      <div class="feature-grid__footnote reveal">
+        <strong>Methodology:</strong> Data sourced from active job postings across major platforms. Postings are deduplicated, classified by role taxonomy, and tagged by framework requirement, seniority, and location. Last updated January 2026.
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ III. SPECIALIZATIONS ============ -->
+  <section class="section" id="fe-specializations">
+    <div class="section-heading reveal">
+      <div class="section-heading__top-row">
+        <span class="section-heading__numeral">III</span>
+        <span class="section-heading__label">Specializations</span>
+      </div>
+      <h2 class="section-heading__title">Specializations Within Frontend Development</h2>
+      <p class="section-heading__desc">Every frontend job posting maps to one of five specializations, defined by framework requirement. Here's how the market splits.</p>
+    </div>
+    <div class="sticky-intro">
+      <div class="sticky-intro__grid">
+        <div class="sticky-intro__left reveal">
+          <p class="sticky-intro__tagline"><strong>Five specializations</strong> emerge from analyzing the frontend job market. Each is defined by its framework requirement, and the single choice of framework shapes your job options, target companies, and tooling ecosystem.</p>
+          <p class="sticky-intro__note">Note: The takeaway — React is the volume play. Angular is the enterprise play. Framework-agnostic is your entry window if you haven't picked a lane yet — but that window closes fast.</p>
+        </div>
+        <div class="sticky-intro__cards">
+          <article class="anatomy-card reveal" role="listitem">
+            <span class="anatomy-card__overline anatomy-card__overline--signal">51.7% Market Share</span>
+            <h3 class="anatomy-card__heading">React Developer</h3>
+            <p class="anatomy-card__desc">The default. Majority share at every seniority level, from entry (48.3%) to senior (55.5%). The ecosystem includes Redux/Zustand for state management, Next.js for SSR/routing, and React Testing Library. If you pick one framework and go deep, this is the statistically safest bet.</p>
+            <div class="anatomy-card__tags">
+              <span class="tag tag--signal-fill">React</span>
+              <span class="tag tag--outline">Redux/Zustand</span>
+              <span class="tag tag--outline">Next.js</span>
+            </div>
+          </article>
+          <article class="anatomy-card reveal" role="listitem">
+            <span class="anatomy-card__overline anatomy-card__overline--moss">23.7% Market Share</span>
+            <h3 class="anatomy-card__heading">Multi-Framework</h3>
+            <p class="anatomy-card__desc">Roles expecting 2+ frameworks. Typically React + Angular, sometimes Vue as well. Common in service companies and consulting where you get staffed across different client stacks. 99.5% of these still expect React, 90.1% expect Angular, 53.8% expect Vue.</p>
+            <div class="anatomy-card__tags">
+              <span class="tag tag--signal-fill">React</span>
+              <span class="tag tag--rust-fill">Angular</span>
+              <span class="tag tag--outline">Vue</span>
+            </div>
+          </article>
+          <article class="anatomy-card reveal" role="listitem">
+            <span class="anatomy-card__overline anatomy-card__overline--rust">13.1% Market Share</span>
+            <h3 class="anatomy-card__heading">Angular</h3>
+            <p class="anatomy-card__desc">Enterprise-heavy. Banks, large internal platforms, mature organizations. Angular's share increases at senior (15.4%) and staff (17.6%) levels — the companies using Angular tend to have long tenure tracks and stable codebases. Smaller market, but deeper roots where it exists.</p>
+            <div class="anatomy-card__tags">
+              <span class="tag tag--rust-fill">Angular</span>
+              <span class="tag tag--outline">Enterprise</span>
+            </div>
+          </article>
+          <article class="anatomy-card reveal" role="listitem">
+            <span class="anatomy-card__overline anatomy-card__overline--sage">10.0% Market Share</span>
+            <h3 class="anatomy-card__heading">Framework-Agnostic</h3>
+            <p class="anatomy-card__desc">No specific framework required. Emphasis on core JS, HTML/CSS, browser fundamentals, accessibility. This is 27.6% of entry-level postings — roughly 1 in 4 fresher-friendly frontend jobs don't require framework expertise yet. But it drops to 6.6% at senior level. The market gives you a grace period, then expects you to specialize.</p>
+            <div class="anatomy-card__tags">
+              <span class="tag tag--moss-fill">Core JS</span>
+              <span class="tag tag--outline">HTML/CSS</span>
+              <span class="tag tag--outline">Accessibility</span>
+            </div>
+          </article>
+          <article class="anatomy-card reveal" role="listitem">
+            <span class="anatomy-card__overline anatomy-card__overline--gold">1.5% Market Share</span>
+            <h3 class="anatomy-card__heading">Vue</h3>
+            <p class="anatomy-card__desc">Loyal community, tiny hiring footprint in India. Peaks at 4.2% for junior roles, near-zero elsewhere. You can build a career here, but your job search radius will be narrow.</p>
+            <div class="anatomy-card__tags">
+              <span class="tag tag--gold-fill">Vue</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ IV. WHO'S HIRING ============ -->
+  <section class="section" id="fe-whos-hiring">
+    <div class="section-heading reveal">
+      <div class="section-heading__top-row">
+        <span class="section-heading__numeral">IV</span>
+        <span class="section-heading__label">Who's Hiring</span>
+      </div>
+      <h2 class="section-heading__title">Company Types Hiring Frontend Developers</h2>
+      <p class="section-heading__desc">Not all companies hiring frontend talent are the same. The type of employer shapes your day-to-day, your tech stack, and your career trajectory.</p>
+    </div>
+    <div class="ranked-grid">
+      <div class="ranked-grid__cards">
+        <article class="ranked-card reveal">
+          <div class="ranked-card__header">
+            <span class="ranked-card__title">Product Companies</span>
+            <span class="ranked-card__pct">38%</span>
+          </div>
+          <div class="ranked-card__bar"><div class="ranked-card__bar-fill" style="width:38%"></div></div>
+          <div class="ranked-card__items">
+            <div class="ranked-card__item"><span class="ranked-card__item-bullet"></span><span>Deep ownership of a single codebase</span></div>
+            <div class="ranked-card__item"><span class="ranked-card__item-bullet"></span><span>React-dominant (62% of product postings)</span></div>
+            <div class="ranked-card__item"><span class="ranked-card__item-bullet"></span><span>Performance optimization is a selling point</span></div>
+            <div class="ranked-card__item"><span class="ranked-card__item-bullet"></span><span>Strongest in Fintech, SaaS, E-commerce</span></div>
+          </div>
+          <div class="ranked-card__absences">
+            <div class="ranked-card__absences-label">Notable Absences</div>
+            <p class="ranked-card__absences-text">Few legacy Angular codebases. Rarely require multi-framework skills.</p>
+          </div>
+        </article>
+        <article class="ranked-card reveal reveal-delay-1">
+          <div class="ranked-card__header">
+            <span class="ranked-card__title">Service / Consulting</span>
+            <span class="ranked-card__pct">29%</span>
+          </div>
+          <div class="ranked-card__bar"><div class="ranked-card__bar-fill" style="width:29%"></div></div>
+          <div class="ranked-card__items">
+            <div class="ranked-card__item"><span class="ranked-card__item-bullet"></span><span>Client-rotation model — different stacks per project</span></div>
+            <div class="ranked-card__item"><span class="ranked-card__item-bullet"></span><span>Multi-framework expectation is highest here (41%)</span></div>
+            <div class="ranked-card__item"><span class="ranked-card__item-bullet"></span><span>Breadth valued over depth</span></div>
+            <div class="ranked-card__item"><span class="ranked-card__item-bullet"></span><span>TCS, Infosys, Wipro, Cognizant, HCL</span></div>
+          </div>
+          <div class="ranked-card__absences">
+            <div class="ranked-card__absences-label">Notable Absences</div>
+            <p class="ranked-card__absences-text">Rarely hire for Vue-only. Few niche specializations.</p>
+          </div>
+        </article>
+        <article class="ranked-card reveal reveal-delay-2">
+          <div class="ranked-card__header">
+            <span class="ranked-card__title">Startups</span>
+            <span class="ranked-card__pct">22%</span>
+          </div>
+          <div class="ranked-card__bar"><div class="ranked-card__bar-fill" style="width:22%"></div></div>
+          <div class="ranked-card__items">
+            <div class="ranked-card__item"><span class="ranked-card__item-bullet"></span><span>Move fast, wear multiple hats</span></div>
+            <div class="ranked-card__item"><span class="ranked-card__item-bullet"></span><span>React + Next.js is the default stack</span></div>
+            <div class="ranked-card__item"><span class="ranked-card__item-bullet"></span><span>Fullstack leaning — expect backend overlap</span></div>
+            <div class="ranked-card__item"><span class="ranked-card__item-bullet"></span><span>Strongest in Bangalore (44% of startup postings)</span></div>
+          </div>
+          <div class="ranked-card__absences">
+            <div class="ranked-card__absences-label">Notable Absences</div>
+            <p class="ranked-card__absences-text">Almost never Angular. Few structured seniority paths.</p>
+          </div>
+        </article>
+        <article class="ranked-card reveal reveal-delay-3">
+          <div class="ranked-card__header">
+            <span class="ranked-card__title">Enterprise / MNC</span>
+            <span class="ranked-card__pct">11%</span>
+          </div>
+          <div class="ranked-card__bar"><div class="ranked-card__bar-fill" style="width:11%"></div></div>
+          <div class="ranked-card__items">
+            <div class="ranked-card__item"><span class="ranked-card__item-bullet"></span><span>Large internal platforms and portals</span></div>
+            <div class="ranked-card__item"><span class="ranked-card__item-bullet"></span><span>Angular share highest here (28%)</span></div>
+            <div class="ranked-card__item"><span class="ranked-card__item-bullet"></span><span>Process-heavy, compliance-driven</span></div>
+            <div class="ranked-card__item"><span class="ranked-card__item-bullet"></span><span>Banks, insurance, telecom, government IT</span></div>
+          </div>
+          <div class="ranked-card__absences">
+            <div class="ranked-card__absences-label">Notable Absences</div>
+            <p class="ranked-card__absences-text">Rarely hire entry-level for frontend specifically. Few startup-style roles.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ V. WHERE THE JOBS ARE ============ -->
+  <section class="section" id="fe-where-jobs">
+    <div class="section-heading reveal">
+      <div class="section-heading__top-row">
+        <span class="section-heading__numeral">V</span>
+        <span class="section-heading__label">Geography</span>
+      </div>
+      <h2 class="section-heading__title">Where the Jobs Are</h2>
+      <p class="section-heading__desc">Frontend jobs concentrate heavily in a few cities. The geographic distribution shifts depending on company type.</p>
+    </div>
+    <div class="bar-chart">
+      <div class="bar-chart__tabs" id="feGeoTabs">
+        <button class="bar-chart__tab bar-chart__tab--active" data-tab="all">All</button>
+        <button class="bar-chart__tab" data-tab="product">Product</button>
+        <button class="bar-chart__tab" data-tab="service">Service</button>
+      </div>
+      <div class="bar-chart__rows" id="feGeoRows">
+        <!-- JS rendered -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VI. SENIORITY LADDER ============ -->
+  <section class="section" id="fe-seniority">
+    <div class="section-heading reveal">
+      <div class="section-heading__top-row">
+        <span class="section-heading__numeral">VI</span>
+        <span class="section-heading__label">Seniority</span>
+      </div>
+      <h2 class="section-heading__title">The Seniority Ladder</h2>
+      <p class="section-heading__desc">How the frontend market distributes across experience levels, and what each level actually expects from you.</p>
+    </div>
+    <div class="anno-bars">
+      <div class="anno-bars__list">
+        <div class="anno-bars__row reveal">
+          <div class="anno-bars__left">
+            <span class="anno-bars__name">Entry Level</span>
+            <span class="anno-bars__pct">18%</span>
+          </div>
+          <div class="anno-bars__right">
+            <div class="anno-bars__bar"><div class="anno-bars__bar-fill" style="width:18%"></div></div>
+            <p class="anno-bars__desc">0-1 years experience. Core HTML/CSS/JS, one framework (usually React), basic Git. You're expected to implement UI from designs, fix bugs, and write simple tests. Most entry roles are at service companies (42%) and startups (28%).</p>
+          </div>
+        </div>
+        <div class="anno-bars__row reveal">
+          <div class="anno-bars__left">
+            <span class="anno-bars__name">Junior</span>
+            <span class="anno-bars__pct">31%</span>
+          </div>
+          <div class="anno-bars__right">
+            <div class="anno-bars__bar"><div class="anno-bars__bar-fill" style="width:31%"></div></div>
+            <p class="anno-bars__desc">1-3 years. The largest band. You're expected to own features end-to-end within an existing codebase. State management, API integration, responsive design, testing are standard expectations. Framework depth matters more than breadth.</p>
+          </div>
+        </div>
+        <div class="anno-bars__row reveal">
+          <div class="anno-bars__left">
+            <span class="anno-bars__name">Mid-Level</span>
+            <span class="anno-bars__pct">28%</span>
+          </div>
+          <div class="anno-bars__right">
+            <div class="anno-bars__bar"><div class="anno-bars__bar-fill" style="width:28%"></div></div>
+            <p class="anno-bars__desc">3-5 years. Architectural decisions enter the picture — component design patterns, performance optimization, build pipeline configuration, CI/CD. You're mentoring juniors and reviewing code. Cross-functional collaboration increases.</p>
+          </div>
+        </div>
+        <div class="anno-bars__row reveal">
+          <div class="anno-bars__left">
+            <span class="anno-bars__name">Senior</span>
+            <span class="anno-bars__pct">17%</span>
+          </div>
+          <div class="anno-bars__right">
+            <div class="anno-bars__bar"><div class="anno-bars__bar-fill" style="width:17%"></div></div>
+            <p class="anno-bars__desc">5-8+ years. Technical leadership. You're setting frontend standards, owning the architecture, driving performance culture. Testing, CI/CD, and cloud familiarity are nearly universal expectations (60%+ of postings). Product companies dominate at this level.</p>
+          </div>
+        </div>
+        <div class="anno-bars__row reveal">
+          <div class="anno-bars__left">
+            <span class="anno-bars__name">Lead / Staff+</span>
+            <span class="anno-bars__pct">6%</span>
+          </div>
+          <div class="anno-bars__right">
+            <div class="anno-bars__bar"><div class="anno-bars__bar-fill" style="width:6%"></div></div>
+            <p class="anno-bars__desc">8+ years. Strategic role — you're defining the frontend platform, evaluating frameworks for the org, and bridging engineering with product. Coding is secondary to influence. Small but well-compensated tier, mostly at product companies and large enterprises.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VII. SALARY LANDSCAPE ============ -->
+  <section class="section" id="fe-salary">
+    <div class="section-heading reveal">
+      <div class="section-heading__top-row">
+        <span class="section-heading__numeral">VII</span>
+        <span class="section-heading__label">Compensation</span>
+      </div>
+      <h2 class="section-heading__title">Salary Landscape</h2>
+      <p class="section-heading__desc">What the market pays at each level. Ranges are wide — company type, city, and specialization all influence the number.</p>
+    </div>
+    <div class="range-table">
+      <div class="range-table__tabs" id="feSalaryTabs">
+        <button class="range-table__tab range-table__tab--active" data-tab="seniority">By Seniority</button>
+        <button class="range-table__tab" data-tab="city">By City</button>
+      </div>
+      <table class="range-table__grid" id="feSalaryTable">
+        <!-- JS rendered -->
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ VIII. AUXILIARY SKILLS ============ -->
+  <section class="section" id="fe-auxiliary">
+    <div class="section-heading reveal">
+      <div class="section-heading__top-row">
+        <span class="section-heading__numeral">VIII</span>
+        <span class="section-heading__label">Auxiliary Skills</span>
+      </div>
+      <h2 class="section-heading__title">What Else They Want From You</h2>
+      <p class="section-heading__desc">Cross-functional expectations layered on top of your core frontend work. These are the "and also..." tags on a job posting.</p>
+    </div>
+    <div class="anno-bars">
+      <div class="anno-bars__list">
+        <div class="anno-bars__row reveal">
+          <div class="anno-bars__left">
+            <span class="anno-bars__name">Frontend Testing</span>
+            <span class="anno-bars__pct">50.6%</span>
+          </div>
+          <div class="anno-bars__right">
+            <div class="anno-bars__bar"><div class="anno-bars__bar-fill" style="width:50.6%"></div></div>
+            <p class="anno-bars__desc">The most common auxiliary ask. Mostly JavaScript testing frameworks and browser automation tools. Drops to 17.2% at entry level, but by senior level 60.2% of postings expect it.</p>
+            <div class="anno-bars__tags">
+              <span class="tag tag--outline">Jest</span>
+              <span class="tag tag--outline">React Testing Library</span>
+              <span class="tag tag--outline">Cypress</span>
+              <span class="tag tag--outline">Playwright</span>
+            </div>
+          </div>
+        </div>
+        <div class="anno-bars__row reveal">
+          <div class="anno-bars__left">
+            <span class="anno-bars__name">CI/CD &amp; DevOps</span>
+            <span class="anno-bars__pct">40.3%</span>
+          </div>
+          <div class="anno-bars__right">
+            <div class="anno-bars__bar"><div class="anno-bars__bar-fill" style="width:40.3%"></div></div>
+            <p class="anno-bars__desc">The expectation is that you can build, containerize, and deploy your own code without hand-holding from the DevOps team. Steep seniority curve: 10.3% at entry, 50.5% at senior.</p>
+            <div class="anno-bars__tags">
+              <span class="tag tag--outline">Jenkins</span>
+              <span class="tag tag--outline">GitHub Actions</span>
+              <span class="tag tag--outline">Docker</span>
+            </div>
+          </div>
+        </div>
+        <div class="anno-bars__row reveal">
+          <div class="anno-bars__left">
+            <span class="anno-bars__name">Cloud Infrastructure</span>
+            <span class="anno-bars__pct">23.5%</span>
+          </div>
+          <div class="anno-bars__right">
+            <div class="anno-bars__bar"><div class="anno-bars__bar-fill" style="width:23.5%"></div></div>
+            <p class="anno-bars__desc">Mostly means knowing which cloud services your frontend touches. 91.1% of these are just general cloud platform familiarity. Rare at entry level (3.4%), more common as you grow into ownership of deployment.</p>
+            <div class="anno-bars__tags">
+              <span class="tag tag--outline">AWS</span>
+              <span class="tag tag--outline">S3</span>
+              <span class="tag tag--outline">CloudFront</span>
+            </div>
+          </div>
+        </div>
+        <div class="anno-bars__row reveal">
+          <div class="anno-bars__left">
+            <span class="anno-bars__name">Node.js Backend</span>
+            <span class="anno-bars__pct">21.1%</span>
+          </div>
+          <div class="anno-bars__right">
+            <div class="anno-bars__bar"><div class="anno-bars__bar-fill" style="width:21.1%"></div></div>
+            <p class="anno-bars__desc">The "fullstack-lite" expectation — you won't own the backend, but you should be able to build a simple API or fix a server-side rendering issue. Consistent across seniority levels.</p>
+            <div class="anno-bars__tags">
+              <span class="tag tag--outline">Node.js</span>
+              <span class="tag tag--outline">Express</span>
+            </div>
+          </div>
+        </div>
+        <div class="anno-bars__row reveal">
+          <div class="anno-bars__left">
+            <span class="anno-bars__name">Database</span>
+            <span class="anno-bars__pct">15.8%</span>
+          </div>
+          <div class="anno-bars__right">
+            <div class="anno-bars__bar"><div class="anno-bars__bar-fill" style="width:15.8%"></div></div>
+            <p class="anno-bars__desc">Shows up when frontend devs are expected to query data directly or work closely with the data layer. Flat across seniority, suggesting this is company-dependent.</p>
+            <div class="anno-bars__tags">
+              <span class="tag tag--outline">SQL</span>
+              <span class="tag tag--outline">MongoDB</span>
+            </div>
+          </div>
+        </div>
+        <div class="anno-bars__row reveal">
+          <div class="anno-bars__left">
+            <span class="anno-bars__name">Mobile / Cross-Platform</span>
+            <span class="anno-bars__pct">8.3%</span>
+          </div>
+          <div class="anno-bars__right">
+            <div class="anno-bars__bar"><div class="anno-bars__bar-fill" style="width:8.3%"></div></div>
+            <p class="anno-bars__desc">A small slice of frontend roles expect you to occasionally ship mobile alongside web. Cross-platform frameworks make up 60.6% of this auxiliary.</p>
+            <div class="anno-bars__tags">
+              <span class="tag tag--outline">React Native</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ IX. FEATURED POSTINGS ============ -->
+  <section class="section" id="fe-featured-postings">
+    <div class="section-heading reveal">
+      <div class="section-heading__top-row">
+        <span class="section-heading__numeral">IX</span>
+        <span class="section-heading__label">Featured Postings</span>
+      </div>
+      <h2 class="section-heading__title">What Real Postings Look Like</h2>
+      <p class="section-heading__desc">A curated sample of current frontend job postings, filtered through three lenses. These are representative, not exhaustive.</p>
+    </div>
+    <div class="featured-postings">
+      <div class="featured-postings__lenses reveal" id="feLenses">
+        <button class="featured-postings__lens featured-postings__lens--active" data-lens="fresher">Fresher-Friendly</button>
+        <button class="featured-postings__lens" data-lens="product">At a Product Company</button>
+        <button class="featured-postings__lens" data-lens="startup">At a Startup</button>
+      </div>
+      <div class="featured-postings__feed reveal" id="featuredFeed">
+        <!-- JS rendered -->
+      </div>
+      <button class="featured-postings__load-more reveal" id="featuredLoadMore">Load more</button>
+    </div>
+  </section>
+
+</div>
+
+<footer class="site-footer">
+  <div class="deco-line" style="margin-bottom:2rem"></div>
+  <p>Data derived from 4,218 postings · Last updated January 2026</p>
+  <p style="margin-top:0.5rem">ingrid.fyi — Career intelligence through rigorous classification</p>
+</footer>
+
+<script>
+  /* ============ DATA ============ */
+
+  var geoData = {
+    all: [
+      { label: 'Bangalore', pct: 34 },
+      { label: 'Mumbai', pct: 18 },
+      { label: 'Hyderabad', pct: 15 },
+      { label: 'Pune', pct: 12 },
+      { label: 'Delhi-NCR', pct: 11 },
+      { label: 'Chennai', pct: 6 },
+      { label: 'Other', pct: 4 }
+    ],
+    product: [
+      { label: 'Bangalore', pct: 42 },
+      { label: 'Mumbai', pct: 19 },
+      { label: 'Hyderabad', pct: 12 },
+      { label: 'Pune', pct: 10 },
+      { label: 'Delhi-NCR', pct: 9 },
+      { label: 'Chennai', pct: 5 },
+      { label: 'Other', pct: 3 }
+    ],
+    service: [
+      { label: 'Bangalore', pct: 26 },
+      { label: 'Hyderabad', pct: 20 },
+      { label: 'Pune', pct: 17 },
+      { label: 'Chennai', pct: 14 },
+      { label: 'Mumbai', pct: 12 },
+      { label: 'Delhi-NCR', pct: 8 },
+      { label: 'Other', pct: 3 }
+    ]
+  };
+
+  var salaryData = {
+    seniority: [
+      { label: 'Entry Level', min: 4, max: 8, median: 6, unit: 'LPA' },
+      { label: 'Junior', min: 7, max: 15, median: 10, unit: 'LPA' },
+      { label: 'Mid-Level', min: 12, max: 25, median: 18, unit: 'LPA' },
+      { label: 'Senior', min: 20, max: 40, median: 28, unit: 'LPA' },
+      { label: 'Lead / Staff+', min: 30, max: 60, median: 42, unit: 'LPA' }
+    ],
+    city: [
+      { label: 'Bangalore', min: 6, max: 45, median: 18, unit: 'LPA' },
+      { label: 'Mumbai', min: 5, max: 40, median: 16, unit: 'LPA' },
+      { label: 'Hyderabad', min: 5, max: 38, median: 15, unit: 'LPA' },
+      { label: 'Pune', min: 4, max: 35, median: 14, unit: 'LPA' },
+      { label: 'Delhi-NCR', min: 5, max: 38, median: 15, unit: 'LPA' },
+      { label: 'Chennai', min: 4, max: 32, median: 13, unit: 'LPA' }
+    ]
+  };
+
+  var postingsData = {
+    fresher: [
+      { company: 'Groww', type: 'Product', typeTag: 'signal-fill', city: 'Bangalore', level: 'Entry Level', salary: '4-8 LPA', summary: 'React + TypeScript stack with Redux state management. Building fintech dashboards with real-time data feeds. Pair programming culture, strong mentoring.', skills: ['React', 'TypeScript', 'Redux'], industry: 'Fintech', industryTag: 'moss', posted: 'Posted 3 days ago' },
+      { company: 'TCS Digital', type: 'Service', typeTag: 'rust-fill', city: 'Pune', level: 'Entry Level', salary: '3.5-6 LPA', summary: 'Campus hiring track for frontend developers. Training on Angular + React. Rotational projects across banking and insurance clients.', skills: ['JavaScript', 'HTML/CSS', 'Angular'], industry: 'IT Services', industryTag: 'outline', posted: 'Posted 1 week ago' },
+      { company: 'Razorpay', type: 'Product', typeTag: 'signal-fill', city: 'Bangalore', level: 'Entry Level', salary: '6-10 LPA', summary: 'Payments UI team. React with Next.js, heavy focus on performance and accessibility. High-traffic interfaces serving millions of merchants.', skills: ['React', 'Next.js', 'CSS'], industry: 'Fintech', industryTag: 'moss', posted: 'Posted 5 days ago' },
+      { company: 'Freshworks', type: 'Product', typeTag: 'signal-fill', city: 'Chennai', level: 'Entry Level', salary: '5-8 LPA', summary: 'SaaS product team building CRM interfaces. React ecosystem with internal component library. Good exposure to design systems.', skills: ['React', 'JavaScript', 'Storybook'], industry: 'SaaS', industryTag: 'outline', posted: 'Posted 2 days ago' }
+    ],
+    product: [
+      { company: 'PhonePe', type: 'Product', typeTag: 'signal-fill', city: 'Bangalore', level: 'Mid-Level', salary: '18-30 LPA', summary: 'Payments dashboard team. React + TypeScript with micro-frontend architecture. Performance-critical interfaces handling 4B+ monthly transactions.', skills: ['React', 'TypeScript', 'Micro-frontends'], industry: 'Fintech', industryTag: 'moss', posted: 'Posted 2 days ago' },
+      { company: 'Flipkart', type: 'Product', typeTag: 'signal-fill', city: 'Bangalore', level: 'Senior', salary: '28-45 LPA', summary: 'Seller platform frontend architecture. Leading a team of 6, driving migration from legacy stack to React + Next.js. Heavy emphasis on core web vitals.', skills: ['React', 'Next.js', 'Performance', 'Architecture'], industry: 'E-commerce', industryTag: 'outline', posted: 'Posted 1 week ago' },
+      { company: 'Zerodha', type: 'Product', typeTag: 'signal-fill', city: 'Bangalore', level: 'Mid-Level', salary: '15-25 LPA', summary: 'Trading platform UI. Real-time data visualization with React. Small team, high ownership, direct impact on millions of retail investors.', skills: ['React', 'WebSockets', 'D3.js'], industry: 'Fintech', industryTag: 'moss', posted: 'Posted 4 days ago' },
+      { company: 'Swiggy', type: 'Product', typeTag: 'signal-fill', city: 'Bangalore', level: 'Junior', salary: '10-16 LPA', summary: 'Consumer app web frontend. React with server-side rendering, A/B testing infrastructure. Fast iteration cycles, data-driven feature development.', skills: ['React', 'SSR', 'A/B Testing'], industry: 'Foodtech', industryTag: 'outline', posted: 'Posted 6 days ago' }
+    ],
+    startup: [
+      { company: 'Cred', type: 'Startup', typeTag: 'gold-fill', city: 'Bangalore', level: 'Junior', salary: '12-20 LPA', summary: 'Fintech rewards platform. React + Next.js with heavy animation work. Design-forward team, high visual polish expected. Small frontend team with outsized impact.', skills: ['React', 'Next.js', 'Framer Motion', 'CSS'], industry: 'Fintech', industryTag: 'moss', posted: 'Posted 1 day ago' },
+      { company: 'Licious', type: 'Startup', typeTag: 'gold-fill', city: 'Bangalore', level: 'Mid-Level', salary: '14-22 LPA', summary: 'D2C e-commerce frontend. React with headless CMS integration. Building the next-gen shopping experience for meat and seafood delivery.', skills: ['React', 'Headless CMS', 'E-commerce'], industry: 'D2C', industryTag: 'outline', posted: 'Posted 3 days ago' },
+      { company: 'Slice', type: 'Startup', typeTag: 'gold-fill', city: 'Bangalore', level: 'Entry Level', salary: '5-9 LPA', summary: 'Neo-banking platform. React + TypeScript, building onboarding flows and credit card management interfaces. Fast-moving team, weekly releases.', skills: ['React', 'TypeScript', 'REST APIs'], industry: 'Fintech', industryTag: 'moss', posted: 'Posted 5 days ago' },
+      { company: 'Urban Company', type: 'Startup', typeTag: 'gold-fill', city: 'Delhi-NCR', level: 'Junior', salary: '8-14 LPA', summary: 'Home services marketplace. React web app with PWA capabilities. Focus on mobile-first responsive design and offline support.', skills: ['React', 'PWA', 'Responsive Design'], industry: 'Marketplace', industryTag: 'outline', posted: 'Posted 4 days ago' }
+    ]
+  };
+
+  /* ============ RENDERERS ============ */
+
+  function renderGeoChart(tab) {
+    var data = geoData[tab] || geoData.all;
+    var maxPct = Math.max.apply(null, data.map(function(d) { return d.pct; }));
+    var html = '';
+    data.forEach(function(d) {
+      html += '<div class="bar-chart__row">' +
+        '<span class="bar-chart__label">' + d.label + '</span>' +
+        '<div class="bar-chart__track"><div class="bar-chart__fill" style="width:' + (d.pct / maxPct * 100) + '%"></div></div>' +
+        '<span class="bar-chart__value">' + d.pct + '%</span>' +
+      '</div>';
+    });
+    document.getElementById('feGeoRows').innerHTML = html;
+  }
+
+  function renderSalaryTable(tab) {
+    var data = salaryData[tab] || salaryData.seniority;
+    var globalMax = 60;
+    var html = '<thead class="range-table__head"><tr>' +
+      '<th>Level</th><th>Range</th><th>Median</th>' +
+    '</tr></thead><tbody class="range-table__body">';
+    data.forEach(function(d) {
+      var leftPct = (d.min / globalMax * 100);
+      var widthPct = ((d.max - d.min) / globalMax * 100);
+      var medianPct = (d.median / globalMax * 100);
+      html += '<tr>' +
+        '<td class="range-table__row-label">' + d.label + '</td>' +
+        '<td><div class="range-table__range">' +
+          '<div class="range-table__range-track"></div>' +
+          '<div class="range-table__range-bar" style="left:' + leftPct + '%;width:' + widthPct + '%"></div>' +
+          '<div class="range-table__range-median" style="left:' + medianPct + '%"></div>' +
+        '</div></td>' +
+        '<td class="range-table__row-value">' + d.median + ' ' + d.unit + '</td>' +
+      '</tr>';
+    });
+    html += '</tbody>';
+    document.getElementById('feSalaryTable').innerHTML = html;
+  }
+
+  function renderPostings(lens) {
+    var data = postingsData[lens] || postingsData.fresher;
+    var html = '';
+    data.forEach(function(p) {
+      var skillTags = p.skills.map(function(s) {
+        return '<span class="tag tag--outline">' + s + '</span>';
+      }).join('');
+      html += '<div class="posting-card">' +
+        '<div class="posting-card__header">' +
+          '<span class="posting-card__company">' + p.company + '</span>' +
+          '<span class="tag tag--' + p.typeTag + '">' + p.type + '</span>' +
+        '</div>' +
+        '<div class="posting-card__meta">' +
+          '<span>' + p.city + '</span> · <span>' + p.level + '</span> · <span>' + p.salary + '</span>' +
+        '</div>' +
+        '<p class="posting-card__summary">' + p.summary + '</p>' +
+        '<div class="posting-card__tags">' + skillTags + '</div>' +
+        '<div class="posting-card__footer">' +
+          '<span class="tag tag--' + p.industryTag + '">' + p.industry + '</span>' +
+          '<span class="posting-card__date">' + p.posted + '</span>' +
+        '</div>' +
+      '</div>';
+    });
+    document.getElementById('featuredFeed').innerHTML = html;
+  }
+
+  /* ============ EVENT HANDLERS ============ */
+
+  /* ToC scroll */
+  document.querySelectorAll('.page-toc__item').forEach(function(item) {
+    item.addEventListener('click', function() {
+      var target = document.getElementById(item.getAttribute('data-target'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  /* Geo tabs */
+  document.getElementById('feGeoTabs').addEventListener('click', function(e) {
+    var btn = e.target.closest('.bar-chart__tab');
+    if (!btn) return;
+    document.querySelectorAll('#feGeoTabs .bar-chart__tab').forEach(function(t) { t.classList.remove('bar-chart__tab--active'); });
+    btn.classList.add('bar-chart__tab--active');
+    renderGeoChart(btn.getAttribute('data-tab'));
+  });
+
+  /* Salary tabs */
+  document.getElementById('feSalaryTabs').addEventListener('click', function(e) {
+    var btn = e.target.closest('.range-table__tab');
+    if (!btn) return;
+    document.querySelectorAll('#feSalaryTabs .range-table__tab').forEach(function(t) { t.classList.remove('range-table__tab--active'); });
+    btn.classList.add('range-table__tab--active');
+    renderSalaryTable(btn.getAttribute('data-tab'));
+  });
+
+  /* Postings lens tabs */
+  document.getElementById('feLenses').addEventListener('click', function(e) {
+    var btn = e.target.closest('.featured-postings__lens');
+    if (!btn) return;
+    document.querySelectorAll('#feLenses .featured-postings__lens').forEach(function(t) { t.classList.remove('featured-postings__lens--active'); });
+    btn.classList.add('featured-postings__lens--active');
+    renderPostings(btn.getAttribute('data-lens'));
+  });
+
+  /* Load more (simulated) */
+  document.getElementById('featuredLoadMore').addEventListener('click', function() {
+    this.textContent = 'No more postings';
+    this.disabled = true;
+    this.style.opacity = '0.5';
+    this.style.cursor = 'default';
+  });
+
+  /* ============ SCROLL REVEAL ============ */
+  (function() {
+    var obs = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) {
+        if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -32px 0px' });
+    document.querySelectorAll('.reveal').forEach(function(el) { obs.observe(el); });
+  }());
+
+  /* ============ HEADER SHRINK ============ */
+  window.addEventListener('scroll', function() {
+    document.getElementById('siteHeader').classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  /* ============ INITIAL RENDER ============ */
+  renderGeoChart('all');
+  renderSalaryTable('seniority');
+  renderPostings('fresher');
+</script>
+
+</body>
+</html>

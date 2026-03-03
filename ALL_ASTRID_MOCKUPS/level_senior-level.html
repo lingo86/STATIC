@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Senior-Level Software Engineer — Career Intelligence | Ingrid</title>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* BASE STYLES — snr namespace */
+    :root {
+      --snr-parchment: #f8f6f0;
+      --snr-ink: #2a2419;
+      --snr-ink-light: #5a524a;
+      --snr-sepia: #d4c4a8;
+      --snr-signal: #1a6b6b;
+      --snr-signal-light: rgba(26, 107, 107, 0.08);
+      --snr-signal-glow: rgba(26, 107, 107, 0.25);
+      --snr-moss: #4a6741;
+      --snr-sage: #8a9a7e;
+      --snr-rust: #b5654a;
+      --snr-gold: #c9a961;
+      --snr-white: #fff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Crimson Pro', serif;
+      background: var(--snr-parchment);
+      color: var(--snr-ink);
+      font-weight: 300;
+      line-height: 1.8;
+      font-size: 1.05rem;
+    }
+
+    /* --- HEADER --- */
+    .snr-site-header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.5rem 3rem;
+      background: var(--snr-parchment);
+      border-bottom: 1px solid transparent;
+      transition: padding 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .snr-site-header.snr-scrolled {
+      padding: 0.8rem 3rem;
+      border-bottom: 1px solid var(--snr-sepia);
+      box-shadow: 0 2px 12px rgba(42, 36, 25, 0.06);
+    }
+    .snr-site-title {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 1.6rem;
+      color: var(--snr-ink);
+      letter-spacing: -0.5px;
+    }
+    .snr-site-title .snr-dot { color: var(--snr-signal); }
+    .snr-breadcrumb {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 400;
+      color: var(--snr-ink-light);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    /* Hero */
+    .snr-hero {
+      padding: 10rem 3rem 4rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .snr-hero-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--snr-signal);
+      margin-bottom: 1.2rem;
+    }
+    .snr-hero-title {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: clamp(1.75rem, 5vw + 0.5rem, 3.5rem);
+      line-height: 1.15;
+      color: var(--snr-ink);
+      margin-bottom: 0.6rem;
+    }
+    .snr-hero-subtitle {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 300;
+      font-size: clamp(1.1rem, 2vw, 1.45rem);
+      color: var(--snr-ink-light);
+      margin-bottom: 2.5rem;
+      max-width: 700px;
+    }
+    .snr-hero-body {
+      max-width: 780px;
+      color: var(--snr-ink-light);
+      font-size: 1.08rem;
+    }
+
+    /* Deco line */
+    .snr-deco-line {
+      width: 100px;
+      height: 2px;
+      background: linear-gradient(to right, transparent, var(--snr-signal), transparent);
+      margin: 4rem auto;
+    }
+
+    /* Section containers */
+    .snr-page-section {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 3rem 5rem;
+    }
+    .snr-section-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--snr-signal);
+      margin-bottom: 0.8rem;
+    }
+    .snr-section-heading {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: clamp(1.5rem, 4vw, 2.5rem);
+      color: var(--snr-ink);
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+    .snr-section-intro {
+      max-width: 780px;
+      color: var(--snr-ink-light);
+      margin-bottom: 2.5rem;
+      font-size: 1.05rem;
+    }
+
+    /* Editorial prose */
+    .snr-editorial-content { max-width: 780px; }
+    .snr-editorial-content p {
+      color: var(--snr-ink-light);
+      margin-bottom: 1.5rem;
+      font-size: 1.05rem;
+    }
+    .snr-editorial-content p strong {
+      color: var(--snr-ink);
+      font-weight: 600;
+    }
+
+    /* Employer cards */
+    .snr-employer-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    .snr-employer-card {
+      background: var(--snr-white);
+      border: 1px solid var(--snr-sepia);
+      border-radius: 2px;
+      padding: 2rem 2.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .snr-employer-card:hover {
+      box-shadow: 0 12px 30px rgba(42, 36, 25, 0.08);
+      border-color: var(--snr-signal);
+    }
+    .snr-employer-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--snr-signal), var(--snr-moss));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+    .snr-employer-card:hover::before { transform: scaleX(1); }
+    .snr-employer-card-header {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.5rem;
+      margin-bottom: 0.3rem;
+    }
+    .snr-employer-card-name {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 1.4rem;
+      color: var(--snr-ink);
+    }
+    .snr-employer-card-share {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--snr-signal);
+    }
+    .snr-employer-card-examples {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--snr-ink-light);
+      font-weight: 300;
+      margin-bottom: 0.8rem;
+    }
+    .snr-employer-card-signal {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+    .snr-signal-up { color: var(--snr-moss); }
+    .snr-signal-down { color: var(--snr-rust); }
+    .snr-signal-neutral { color: var(--snr-ink-light); }
+    .snr-employer-card-roles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .snr-role-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--snr-signal-light);
+      border: 1px solid rgba(26, 107, 107, 0.2);
+      color: var(--snr-signal);
+      padding: 0.4rem 0.85rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 400;
+      border-radius: 2px;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+      cursor: default;
+    }
+    .snr-role-tag:hover {
+      background: var(--snr-signal);
+      color: var(--snr-white);
+      transform: translateY(-2px);
+    }
+    .snr-role-tag-pct { font-weight: 600; }
+    .snr-employer-card-insight {
+      color: var(--snr-ink-light);
+      font-size: 1rem;
+      border-top: 1px solid var(--snr-sepia);
+      padding-top: 1rem;
+    }
+    .snr-employer-card-insight strong {
+      color: var(--snr-ink);
+      font-weight: 600;
+    }
+    .snr-employer-card-dual-header {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--snr-ink-light);
+      font-weight: 400;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Matchmaking — role-centric */
+    .snr-matchmaking-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 2rem;
+    }
+    .snr-matchmaking-card {
+      background: var(--snr-white);
+      border: 1px solid var(--snr-sepia);
+      border-radius: 2px;
+      padding: 2rem;
+      transition: box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .snr-matchmaking-card:hover {
+      box-shadow: 0 12px 30px rgba(42, 36, 25, 0.08);
+      border-color: var(--snr-signal);
+    }
+    .snr-matchmaking-card-role {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: var(--snr-ink);
+      margin-bottom: 0.3rem;
+    }
+    .snr-matchmaking-card-share {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 400;
+      color: var(--snr-ink-light);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 1rem;
+    }
+    .snr-matchmaking-row { margin-bottom: 0.8rem; }
+    .snr-matchmaking-row-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.62rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--snr-moss);
+      margin-bottom: 0.3rem;
+    }
+    .snr-matchmaking-row-text {
+      color: var(--snr-ink-light);
+      font-size: 0.95rem;
+    }
+    .snr-matchmaking-row-text strong {
+      color: var(--snr-ink);
+      font-weight: 600;
+    }
+    .snr-matchmaking-card-note {
+      color: var(--snr-ink-light);
+      font-size: 0.92rem;
+      border-top: 1px solid var(--snr-sepia);
+      padding-top: 0.8rem;
+      margin-top: 0.8rem;
+      font-style: italic;
+    }
+
+    /* Inflection point / editorial cards */
+    .snr-inflection-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+    .snr-inflection-card {
+      background: var(--snr-white);
+      border: 1px solid var(--snr-sepia);
+      border-radius: 2px;
+      padding: 2.5rem;
+      position: relative;
+    }
+    .snr-inflection-card-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.6rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      color: var(--snr-signal);
+      margin-bottom: 0.6rem;
+    }
+    .snr-inflection-card-title {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: var(--snr-ink);
+      margin-bottom: 1.2rem;
+    }
+    .snr-inflection-card-body {
+      color: var(--snr-ink-light);
+      font-size: 1.02rem;
+      max-width: 780px;
+    }
+    .snr-inflection-card-body p { margin-bottom: 1rem; }
+    .snr-inflection-card-body p:last-child { margin-bottom: 0; }
+    .snr-inflection-card-body strong {
+      color: var(--snr-ink);
+      font-weight: 600;
+    }
+    .snr-inflection-highlight {
+      background: var(--snr-signal-light);
+      border: 1px solid rgba(26, 107, 107, 0.15);
+      padding: 1rem 1.2rem;
+      margin-top: 1.2rem;
+      border-radius: 2px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--snr-signal);
+      font-weight: 500;
+      line-height: 1.6;
+    }
+
+    /* Transition section */
+    .snr-transition-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+    .snr-transition-card {
+      background: var(--snr-white);
+      border: 1px solid var(--snr-sepia);
+      border-radius: 2px;
+      padding: 2rem;
+    }
+    .snr-transition-card-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.6rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      color: var(--snr-signal);
+      margin-bottom: 0.6rem;
+    }
+    .snr-transition-card-title {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: var(--snr-ink);
+      margin-bottom: 1rem;
+    }
+    .snr-transition-item {
+      padding: 0.6rem 0;
+      border-bottom: 1px solid var(--snr-sepia);
+      color: var(--snr-ink-light);
+      font-size: 0.95rem;
+    }
+    .snr-transition-item:last-child { border-bottom: none; }
+    .snr-transition-item strong {
+      color: var(--snr-ink);
+      font-weight: 600;
+    }
+
+    /* Scroll reveal */
+    .snr-reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .snr-reveal.snr-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Footer */
+    .snr-site-footer {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 3rem 3rem 4rem;
+      text-align: center;
+      color: var(--snr-ink-light);
+      font-size: 0.9rem;
+    }
+    .snr-site-footer p {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--snr-ink-light);
+      letter-spacing: 0.5px;
+    }
+
+    /* Responsive */
+    @media (max-width: 899px) {
+      .snr-site-header { padding: 1.2rem 2rem; }
+      .snr-site-header.snr-scrolled { padding: 0.7rem 2rem; }
+      .snr-hero { padding: 8rem 2rem 3rem; }
+      .snr-page-section { padding: 0 2rem 4rem; }
+      .snr-matchmaking-grid { grid-template-columns: 1fr; }
+      .snr-employer-card { padding: 1.5rem 1.8rem; }
+      .snr-inflection-card { padding: 1.8rem; }
+      .snr-site-footer { padding: 3rem 2rem; }
+    }
+    @media (max-width: 599px) {
+      .snr-site-header { padding: 1rem 1.2rem; }
+      .snr-site-header.snr-scrolled { padding: 0.6rem 1.2rem; }
+      .snr-breadcrumb { display: none; }
+      .snr-hero { padding: 7rem 1.2rem 2.5rem; }
+      .snr-page-section { padding: 0 1.2rem 3rem; }
+      .snr-matchmaking-grid,
+      .snr-transition-grid { grid-template-columns: 1fr; }
+      .snr-employer-card { padding: 1.2rem 1.4rem; }
+      .snr-employer-card-name { font-size: 1.2rem; }
+      .snr-inflection-card { padding: 1.4rem; }
+      .snr-site-footer { padding: 2rem 1.2rem 3rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .snr-reveal { opacity: 1; transform: none; transition: none; }
+      * { transition-duration: 0s !important; animation-duration: 0s !important; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="snr-site-header" id="snrSiteHeader">
+  <span class="snr-site-title">ingrid<span class="snr-dot">.</span>fyi</span>
+  <span class="snr-breadcrumb">Levels / Senior-Level Software Engineer</span>
+</header>
+
+<!-- SECTION 1: HERO -->
+<section class="snr-hero">
+  <div class="snr-reveal">
+    <div class="snr-hero-label">Level Classification · 6–10 Years Experience</div>
+    <h1 class="snr-hero-title">Senior-Level Software Engineer</h1>
+    <p class="snr-hero-subtitle">You drive systems, not just features. The market pays accordingly.</p>
+  </div>
+  <div class="snr-reveal">
+    <p class="snr-hero-body">Senior-level is the second-largest segment of the job market — roughly a third of all postings. The dynamics shift here: depth beats breadth, architecture matters, and companies are paying for judgment, not just output. Median salaries jump significantly from mid-level, but so do expectations. You're no longer evaluated on what you can build — you're evaluated on what you choose to build, and why.</p>
+  </div>
+</section>
+
+<div class="snr-deco-line snr-reveal"></div>
+
+<!-- SECTION 2: ROLE LANDSCAPE -->
+<section class="snr-page-section" id="snrRoleLandscape">
+  <div class="snr-reveal">
+    <div class="snr-section-label">Section II — Role Taxonomy</div>
+    <h2 class="snr-section-heading">Role Landscape at Senior Level</h2>
+    <p class="snr-section-intro">At senior, the market rewards depth and infrastructure expertise. The role distribution reflects what companies value most in engineers with 6–10 years of experience.</p>
+  </div>
+  <div class="snr-editorial-content snr-reveal" id="snrRoleLandscapeContent"></div>
+</section>
+
+<div class="snr-deco-line snr-reveal"></div>
+
+<!-- SECTION 3: EMPLOYER LANDSCAPE -->
+<section class="snr-page-section" id="snrEmployerLandscape">
+  <div class="snr-reveal">
+    <div class="snr-section-label">Section III — Employer Taxonomy</div>
+    <h2 class="snr-section-heading">Employer Landscape</h2>
+    <p class="snr-section-intro">The employer mix shifts significantly at senior. MNC Tech and WITCH gain share; MAANG's window narrows; startups and small shops recede.</p>
+  </div>
+  <div class="snr-employer-stack" id="snrEmployerStack"></div>
+</section>
+
+<div class="snr-deco-line snr-reveal"></div>
+
+<!-- SECTION 4: INDUSTRY × ROLE MATCHMAKING -->
+<section class="snr-page-section" id="snrMatchmaking">
+  <div class="snr-reveal">
+    <div class="snr-section-label">Section IV — Industry × Role Matchmaking</div>
+    <h2 class="snr-section-heading">Which Industries Want Your Profile</h2>
+    <p class="snr-section-intro">Senior-level is high-volume and high-signal. Find your role to see where industry demand concentrates at 6–10 years experience.</p>
+  </div>
+  <div class="snr-matchmaking-grid" id="snrMatchmakingGrid"></div>
+</section>
+
+<div class="snr-deco-line snr-reveal"></div>
+
+<!-- SECTION 5: THE SENIOR INFLECTION POINT -->
+<section class="snr-page-section" id="snrInflection">
+  <div class="snr-reveal">
+    <div class="snr-section-label">Section V — Strategic Analysis</div>
+    <h2 class="snr-section-heading">The Senior Inflection Point</h2>
+    <p class="snr-section-intro">Four structural patterns in the data that shape senior-level career strategy.</p>
+  </div>
+  <div class="snr-inflection-stack" id="snrInflectionStack"></div>
+</section>
+
+<div class="snr-deco-line snr-reveal"></div>
+
+<!-- SECTION 6: TRANSITION GUIDE -->
+<section class="snr-page-section" id="snrTransitionGuide">
+  <div class="snr-reveal">
+    <div class="snr-section-label">Section VI — Transition Cartography</div>
+    <h2 class="snr-section-heading">Senior → Staff: The Transition Guide</h2>
+    <p class="snr-section-intro">What changes when you cross from senior (6–10 years) to staff (10+ years), and how to prepare for the shift.</p>
+  </div>
+  <div class="snr-transition-grid" id="snrTransitionGrid"></div>
+</section>
+
+<footer class="snr-site-footer">
+  <div class="snr-deco-line" style="margin-bottom:2rem"></div>
+  <p>Data derived from 20,000+ postings · Last updated February 2026</p>
+  <p style="margin-top:0.5rem">ingrid.fyi — Career intelligence through rigorous classification</p>
+</footer>
+
+<script>
+/* ===== DATA ===== */
+
+const SNR_ROLE_LANDSCAPE_HTML = `
+<p><strong>Backend Development (~21%) pulls further ahead</strong> — its highest share at any level. The market's appetite for senior backend engineers is structurally insatiable. If you've been doing backend for 6+ years, you're in the strongest position of any specialization.</p>
+
+<p><strong>Systems & Embedded (~11%) is over-indexed</strong> vs overall (~10%). This is where the role hits its stride — deep firmware, kernel, and infrastructure work that demands years of accumulated expertise. Hardware/semiconductor companies and MNC Tech are the primary buyers.</p>
+
+<p><strong>DevOps & Platform Engineering (~9%) grows from mid-level's ~7%.</strong> At senior, this starts looking like Platform Engineering and SRE. The scope shifts from "manage pipelines" to "design infrastructure strategy." Cloud infrastructure, cybersecurity, and social media companies concentrate their senior DevOps hiring.</p>
+
+<p><strong>Enterprise Platforms (~8%) drops from mid-level's ~13%.</strong> The peak has passed. Senior EP roles exist but they're architect-level — fewer positions, higher bar, concentrated in IT consulting and cloud infra.</p>
+
+<p><strong>QA & Testing (~8%) continues its decline</strong> from junior (~15%) and mid (~10%). The squeeze is real. Senior QA is almost entirely SDET, test architecture, or test platform work. Manual QA has effectively disappeared at this level.</p>
+
+<p><strong>Data Engineering (~6%) grows meaningfully</strong> from mid-level's ~5%. Senior data engineers are in demand at GCCs, retail, e-commerce, and banking. T1 Global companies (Uber, Stripe) dedicate ~20% of their senior hiring to data engineering.</p>
+
+<p><strong>AI & LLM Applications (~6%) holds steady.</strong> At senior, these are architecture and production-grade AI roles — not the experimental junior/mid work. Soonicorns and early startups still concentrate AI hiring, but the nature of the work shifts from integration to system design.</p>
+
+<p><strong>Security Engineering (~1.5%) finally registers</strong> at market average. The payoff for years of building security expertise arrives here — cybersecurity companies dedicate ~15% of their senior hiring to security roles.</p>
+
+<p><strong>Generalist Software Engineer (~2%) continues declining.</strong> At senior, "generalist" mostly means staff-augmentation or consulting bench roles.</p>
+
+<p><strong>Frontend Development (~4%) is at its thinnest.</strong> At senior, frontend largely folds into fullstack or specializes into design systems and performance engineering.</p>
+`;
+
+const SNR_EMPLOYERS = [
+  {
+    name: "MNC Tech (Legacy)",
+    share: "~28% of senior market (vs ~25% overall)",
+    examples: "IBM, Cisco, Oracle, Qualcomm, VMware etc.",
+    signal: "▲ Over-indexed — peaks at senior. These companies prefer experienced engineers.",
+    signalDir: "up",
+    roles: [
+      { n: "Systems & Embedded", p: "~17%" },
+      { n: "Backend", p: "~17%" },
+      { n: "Fullstack", p: "~13%" },
+      { n: "Enterprise Platforms", p: "~11%" },
+      { n: "DevOps", p: "~10%" }
+    ],
+    insight: "The broadest and most balanced role distribution at senior. Systems & Embedded is the standout — <strong>legacy MNCs are the primary employer for senior embedded engineers.</strong> DevOps at ~10% is also strong, driven by infrastructure modernization."
+  },
+  {
+    name: "Established SME",
+    share: "~22% of senior market",
+    examples: "Scaled, profitable companies — often ones you haven't heard of.",
+    signal: "Consistent across all levels.",
+    signalDir: "neutral",
+    roles: [
+      { n: "Backend", p: "~25%" },
+      { n: "Fullstack", p: "~17%" },
+      { n: "QA", p: "~10%" },
+      { n: "Systems & Embedded", p: "~10%" },
+      { n: "Domain-Specific", p: "~6%" }
+    ],
+    insight: "Backend-dominant, with a meaningful Domain-Specific slice (~6%) that reflects complex business logic in scaled companies. <strong>SMEs at senior offer real architectural ownership — you're often the most senior engineer in the room.</strong>"
+  },
+  {
+    name: "MNC Non-Tech",
+    share: "~14% of senior market (vs ~19% overall)",
+    examples: "Goldman Sachs, JP Morgan, Deloitte, Barclays etc.",
+    signal: "▼ Under-indexed — hired heavily at mid. Fewer but more specialized roles at senior.",
+    signalDir: "down",
+    roles: [
+      { n: "Backend", p: "~22%" },
+      { n: "Fullstack", p: "~20%" },
+      { n: "Enterprise Platforms", p: "~13%" },
+      { n: "QA", p: "~9%" },
+      { n: "DevOps", p: "~8%" },
+      { n: "Data Engineering", p: "~7%" }
+    ],
+    insight: "EP share drops from ~28% at mid to ~13% at senior. The implementer army shrinks; what remains are architects and technical leads. <strong>Data Engineering grows to ~7% — financial institutions need senior engineers to manage complex data pipelines.</strong>"
+  },
+  {
+    name: "WITCH",
+    share: "~13% of senior market (vs ~9% overall)",
+    examples: "TCS, Infosys, Wipro, HCL, Cognizant etc.",
+    signal: "▲ Over-indexed — the biggest shift in the entire employer landscape. WITCH bounces back at senior.",
+    signalDir: "up",
+    roles: [
+      { n: "Backend", p: "~16%" },
+      { n: "QA", p: "~13%" },
+      { n: "Fullstack", p: "~12%" },
+      { n: "DevOps", p: "~11%" },
+      { n: "Systems & Embedded", p: "~10%" },
+      { n: "Enterprise Platforms", p: "~9%" }
+    ],
+    insight: "WITCH's share drops from entry (~campus) to mid (~9%), then rebounds at senior (~13%). <strong>These companies need experienced leads to run client delivery teams.</strong> The roles are more diverse than at mid — still QA-heavy but Backend and DevOps are now meaningful slices. Senior WITCH roles often come with team lead responsibilities and client-facing work."
+  },
+  {
+    name: "Soonicorn",
+    share: "~7% of senior market",
+    examples: "Late-stage startups approaching unicorn status (Series C+)",
+    signal: "",
+    signalDir: "neutral",
+    roles: [
+      { n: "Backend", p: "~22%" },
+      { n: "Fullstack", p: "~16%" },
+      { n: "AI/LLM", p: "~14%" },
+      { n: "Systems & Embedded", p: "~11%" },
+      { n: "QA", p: "~9%" }
+    ],
+    insight: "<strong>AI/LLM at ~14% remains among the highest of any class.</strong> Systems & Embedded at ~11% is new at senior — soonicorns with hardware or infrastructure products need deep expertise. The AI play continues from mid to senior, but the work shifts from integration to architecture."
+  },
+  {
+    name: "GCC",
+    share: "~4% of senior market (vs ~4% overall)",
+    examples: "Walmart Labs, Target India, Goldman GCC etc.",
+    signal: "",
+    signalDir: "neutral",
+    roles: [
+      { n: "Backend", p: "~30%" },
+      { n: "Fullstack", p: "~16%" },
+      { n: "DevOps", p: "~15%" },
+      { n: "AI/LLM", p: "~8%" },
+      { n: "Enterprise Platforms", p: "~7%" },
+      { n: "Data Engineering", p: "~6%" }
+    ],
+    insight: "<strong>DevOps at ~15% is the standout — well above market average.</strong> GCCs need senior platform engineers to run global infrastructure. Data Engineering drops from mid-level's ~12% to ~6% — GCCs value mid-level data engineers more, senior data engineers less. The emphasis shifts to DevOps and architecture."
+  },
+  {
+    name: "Funded Startups",
+    share: "~3% of senior market",
+    examples: "Series A–C startups that need senior leadership.",
+    signal: "",
+    signalDir: "neutral",
+    roles: [
+      { n: "Fullstack", p: "~24%" },
+      { n: "Backend", p: "~22%" },
+      { n: "QA", p: "~9%" },
+      { n: "AI/LLM", p: "~7%" }
+    ],
+    insight: "Fullstack overtakes Backend at senior — funded startups want senior engineers who can work across the stack. <strong>Data Analytics & BI at ~3% is the highest of any company class at any level — a niche pocket for senior analysts at growth-stage companies.</strong>"
+  },
+  {
+    name: "Small Shops (LALA)",
+    share: "~3% of senior market (vs ~4% overall)",
+    examples: "Small niche firms — embedded, IoT, industrial automation.",
+    signal: "",
+    signalDir: "neutral",
+    roles: [
+      { n: "Backend", p: "~20%" },
+      { n: "Systems & Embedded", p: "~17%" },
+      { n: "Fullstack", p: "~13%" },
+      { n: "Enterprise Platforms", p: "~10%" },
+      { n: "Domain-Specific", p: "~9%" }
+    ],
+    insight: "<strong>Systems & Embedded at ~17% is striking</strong> — small niche firms doing embedded systems, IoT, and industrial automation. Domain-Specific at ~9% reflects specialized shops that need engineers who understand their vertical deeply."
+  },
+  {
+    name: "MAANG",
+    share: "~2% of senior market (vs ~5% overall)",
+    examples: "Google, Meta, Apple, Amazon, Microsoft, Netflix",
+    signal: "▼ Dramatically under-indexed. The window has narrowed.",
+    signalDir: "down",
+    roles: [
+      { n: "Systems & Embedded", p: "~21%" },
+      { n: "DevOps", p: "~18%" },
+      { n: "AI/LLM", p: "~13%" },
+      { n: "Backend", p: "~12%" },
+      { n: "Enterprise Platforms", p: "~7%" },
+      { n: "Data Engineering", p: "~7%" }
+    ],
+    insight: "MAANG's share drops from ~7% at mid to ~2% at senior. Senior MAANG hiring is overwhelmingly internal promotion and referral-driven. Open-market postings are sparse and ultra-specialized: Systems & Embedded and DevOps/Platform dominate, not Backend. <strong>If you didn't make the MAANG jump at mid, the external path gets significantly harder. Referrals become essential.</strong>"
+  },
+  {
+    name: "Indian Product (Large)",
+    share: "~2% of senior market",
+    examples: "Flipkart, Razorpay, Swiggy, PhonePe, Zerodha etc.",
+    signal: "",
+    signalDir: "neutral",
+    roles: [
+      { n: "Backend", p: "~29%" },
+      { n: "DevOps", p: "~21%" },
+      { n: "Frontend", p: "~11%" },
+      { n: "QA", p: "~9%" },
+      { n: "AI/LLM", p: "~8%" }
+    ],
+    insight: "DevOps at ~21% is a massive jump from mid-level's ~8%. Senior hires at Indian product companies are increasingly about platform reliability and scale. <strong>Frontend at ~11% is the highest of any company class at senior — design systems and performance engineering at scale.</strong>"
+  },
+  {
+    name: "Early Startups",
+    share: "~1% of senior market",
+    examples: "Pre-seed to Seed stage companies.",
+    signal: "",
+    signalDir: "neutral",
+    roles: [
+      { n: "Backend", p: "~35%" },
+      { n: "AI/LLM", p: "~16%" },
+      { n: "Systems & Embedded", p: "~12%" },
+      { n: "Mobile", p: "~6%" },
+      { n: "Data Science", p: "~6%" }
+    ],
+    insight: "<strong>The most Backend-concentrated class at senior.</strong> Early startups hiring senior engineers want someone who can build the core system from scratch. AI/LLM at ~16% is strong. Data Science at ~6% is the highest of any class — early startups are the rare place where senior DS roles actually exist."
+  },
+  {
+    name: "Unicorn & T1 Global",
+    share: "Unicorn ~2% · T1 Global ~1%",
+    examples: "",
+    signal: "",
+    signalDir: "neutral",
+    roles: [],
+    isCombined: true,
+    subgroups: [
+      { label: "Unicorn", roles: [{ n: "Backend", p: "~20%" }, { n: "Fullstack", p: "~15%" }, { n: "DevOps", p: "~13%" }, { n: "Data Eng", p: "~12%" }, { n: "Security", p: "~7%" }] },
+      { label: "T1 Global", roles: [{ n: "Backend", p: "~26%" }, { n: "DevOps", p: "~26%" }, { n: "Data Eng", p: "~20%" }] }
+    ],
+    insight: "Unicorns have the broadest role spread. <strong>Security at ~7% is the highest of any class at senior — unicorns invest in security talent at scale.</strong> T1 Global (Uber, Stripe) is infrastructure-heavy: nearly half their senior hiring is DevOps + Data Engineering."
+  }
+];
+
+const SNR_MATCHMAKING = [
+  {
+    role: "Backend Developer",
+    share: "~21% of senior market",
+    strong: "Travel/hospitality (~35%), fintech (~32%), developer tools (~32%), cybersecurity (~30%), sales/marketing tech (~31%)",
+    strongHighlight: "Fintech's backend appetite is insatiable across all levels.",
+    note: "Backend at senior is broadly dominant. These industries concentrate it most."
+  },
+  {
+    role: "Fullstack Developer",
+    share: "~12% of senior market",
+    strong: "Real estate/proptech (~43%), ERP/business process software (~42%), IoT/embedded systems (~34%), pharma (~28%), travel/hospitality (~26%), data analytics platforms (~25%)",
+    strongHighlight: "",
+    note: "Senior Fullstack roles are increasingly \"tech lead\" positions — you're expected to own the full product surface."
+  },
+  {
+    role: "Systems & Embedded",
+    share: "~11% of senior market",
+    strong: "Hardware/semiconductors (~47%), network security infra (~35%), automotive (~33%), industrial manufacturing (~28%), telecom (~27%)",
+    strongHighlight: "Concentration is even stronger than at mid. Senior embedded engineers are in structurally short supply.",
+    note: ""
+  },
+  {
+    role: "DevOps & Platform Eng",
+    share: "~9% of senior market",
+    strong: "Social media platforms (~41%), gaming (~26%), T1 Global (~26%), Indian Product Large (~21%), GCCs (~15%), cloud infra (~14%), retail (~14%), cybersecurity (~12%)",
+    strongHighlight: "Senior DevOps has evolved into platform engineering and SRE.",
+    note: "The industries hiring here run infrastructure at scale."
+  },
+  {
+    role: "QA & Testing",
+    share: "~8% of senior market",
+    strong: "Legaltech (~37%), logistics (~26%), conglomerates (~22%), healthtech (~15%), industrial manufacturing (~13%)",
+    strongHighlight: "",
+    note: "QA at senior is test architecture and platform work. Industries that still hire heavily are compliance-driven or have complex integration requirements."
+  },
+  {
+    role: "Enterprise Platforms",
+    share: "~8% of senior market",
+    strong: "IT consulting (~14%), cloud infrastructure (~13%), telecom (~13%), pharma (~11%), ERP software (~13%)",
+    strongHighlight: "",
+    note: "Senior EP = architect. Fewer roles, higher compensation, and the expectation that you're designing implementation strategy, not executing it."
+  },
+  {
+    role: "AI & LLM Applications",
+    share: "~6% of senior market",
+    strong: "Early startups (~16%), AI/ML platforms (~15%), soonicorns (~14%), pharma (~11%), telecom (~11%)",
+    strongHighlight: "",
+    note: "Senior AI roles are production architecture — designing LLM pipelines, inference infrastructure, and ML systems at scale. Companies want someone who's shipped AI in production."
+  },
+  {
+    role: "Data Engineering",
+    share: "~6% of senior market",
+    strong: "Food delivery (~32%), T1 Global (~20%), data analytics platforms (~12%), e-commerce (~10%), banking (~9%), retail (~9%)",
+    strongHighlight: "T1 Global dedicates ~20% of senior hiring to data engineering.",
+    note: "Senior data engineering is pipeline architecture and data platform design. Demand is concentrated in data-intensive industries."
+  },
+  {
+    role: "Security Engineering",
+    share: "~1.5% of senior market",
+    strong: "Cybersecurity (~15%), network security infra (~11%), developer tools (~6%), unicorns (~7%)",
+    strongHighlight: "The payoff for years of security expertise arrives at senior.",
+    note: "Demand is narrow but concentrated and well-compensated. Construction tech and conglomerates are unexpected pockets."
+  },
+  {
+    role: "Mobile Development",
+    share: "~2% of senior market",
+    strong: "Edtech (~13%), AI/ML platforms (~5%), e-commerce (~4%)",
+    strongHighlight: "",
+    note: "Mobile at senior is thin. Most companies have consolidated mobile into fewer senior engineers or shifted to cross-platform frameworks."
+  },
+  {
+    role: "Frontend Development",
+    share: "~4% of senior market",
+    strong: "Travel/hospitality (~11%), Indian Product Large (~11%), edtech (~12%)",
+    strongHighlight: "",
+    note: "Senior frontend is design systems, performance engineering, and web platform architecture. Generic \"React developer\" roles have largely merged into fullstack."
+  },
+  {
+    role: "Domain-Specific Dev",
+    share: "~5% of senior market",
+    strong: "Insurance (~20%), energy/oil & gas (~16%), pharma (~13%), wealth management (~13%), fintech (~11%), banking (~12%)",
+    strongHighlight: "",
+    note: "Industries with deep regulatory or business logic complexity. Senior domain engineers are valued for judgment that takes years to build."
+  },
+  {
+    role: "Data Science & ML",
+    share: "~1.3% of senior market",
+    strong: "Early startups (~6%), hardware/semiconductors (~3%), e-commerce (~3%)",
+    strongHighlight: "",
+    note: "Still thin, but more real than at mid-level. Early startups are the most likely employer for senior DS/ML roles."
+  }
+];
+
+const SNR_INFLECTION = [
+  {
+    label: "The Fork",
+    title: "IC vs Management",
+    body: `<p>Senior is where the fork appears. The market doesn't force the choice — both paths exist — but the signals diverge. <strong>IC-track senior engineers are valued for depth:</strong> system design, architecture, and deep domain expertise. <strong>Management-track seniors are valued for</strong> cross-team coordination, hiring, and delivery execution.</p>
+<p>The data can't tell you which path to take, but it shows where each leads: staff-level IC roles are rare (&lt;5% of the market), while management roles aren't captured in SWE postings at all. Choose based on what energizes you, not what seems scarcer.</p>`,
+    highlight: "Both paths are real. Choose based on what energizes you, not scarcity."
+  },
+  {
+    label: "The Niche Premium",
+    title: "Specialization Pays Disproportionately at Senior",
+    body: `<p>The roles with the steepest growth from mid to senior — <strong>Systems & Embedded, DevOps/Platform, Data Engineering, Security</strong> — are all infrastructure and platform roles. The market is telling you: senior engineers who understand systems at depth are worth more than senior engineers who build features.</p>
+<p>Backend remains dominant by volume, but the sharpest compensation premiums tend to be in these less-crowded infrastructure niches.</p>`,
+    highlight: "Infrastructure and platform roles command the steepest premiums at senior level."
+  },
+  {
+    label: "The MAANG Ceiling",
+    title: "MAANG Drops from ~7% at Mid to ~2% at Senior",
+    body: `<p>This isn't because MAANG stops hiring — it's because the channel changes. Senior MAANG hiring is predominantly internal promotion and referral networks. Open-market MAANG senior postings are rare and ultra-specialized (Systems & Embedded, DevOps, AI — not general backend).</p>
+<p><strong>If MAANG is your goal and you didn't make the move at mid, the path now runs through referrals, internal transfers, or niche specialization</strong> that MAANG can't easily find internally.</p>`,
+    highlight: "The external path to MAANG at senior runs through referrals and niche specialization."
+  },
+  {
+    label: "The WITCH Rebound",
+    title: "WITCH Rising from ~9% at Mid to ~13% at Senior",
+    body: `<p>One of the more counterintuitive data points. The explanation: WITCH companies need experienced leads to anchor client delivery teams. <strong>These aren't the same QA-heavy roles from junior.</strong> Senior WITCH roles are more diverse, often come with team lead responsibilities, and involve direct client-facing work.</p>
+<p>The pay ceiling is lower than product companies, but the roles themselves are substantially different from early-career WITCH experience.</p>`,
+    highlight: "Senior WITCH roles are team leads and client-facing architects — a different job entirely from early-career WITCH."
+  }
+];
+
+const SNR_TRANSITION_CARDS = [
+  {
+    label: "Market Shift",
+    title: "What Changes at Staff",
+    items: [
+      "<strong>Staff-level postings are &lt;5% of the market.</strong> The open-market path narrows dramatically.",
+      "Scope shifts from <strong>system to organization-level impact.</strong>",
+      "Technical strategy and cross-org influence are the primary hiring signals.",
+      "<strong>Most staff promotions happen internally.</strong> Job-hopping into a staff title is rare and typically requires deep specialization or a strong referral network."
+    ]
+  },
+  {
+    label: "Skill Building",
+    title: "What to Develop Now",
+    items: [
+      "<strong>Technical strategy:</strong> the ability to evaluate and choose between architectural approaches for the business, not just the system.",
+      "<strong>Organizational influence:</strong> building consensus across teams without positional authority.",
+      "<strong>Written communication:</strong> RFCs, architecture decision records, technical strategy documents.",
+      "<strong>Mentoring at scale:</strong> not just 1:1 mentoring, but shaping engineering practices and culture."
+    ]
+  },
+  {
+    label: "Common Paths",
+    title: "Typical Trajectories from Senior",
+    items: [
+      "<strong>Deep IC:</strong> become the recognized expert in a technical domain. Systems & Embedded, Data Engineering, and Security are where deep IC paths are most structurally supported.",
+      "<strong>Platform/Infra:</strong> DevOps → SRE → Platform Engineering is a natural staff-level arc at companies with scale.",
+      "<strong>Architecture:</strong> Backend → System Architect is the highest-volume path, but increasingly requires cross-domain knowledge.",
+      "<strong>Management:</strong> Engineering Manager → Senior EM → Director. Not captured in this data but real. The fork is now."
+    ]
+  },
+  {
+    label: "Company Dynamics",
+    title: "The Landscape at Staff (Preview)",
+    items: [
+      "Staff postings are <strong>dominated by MNC Tech and Established SMEs.</strong>",
+      "<strong>MAANG staff roles almost never appear</strong> in open postings — they're entirely internal.",
+      "WITCH maintains a presence — senior delivery leads who cross into staff territory through client-facing architecture roles.",
+      "The realistic external path to staff is through companies with a <strong>defined IC ladder: typically MNC Tech, GCCs, and unicorns.</strong>"
+    ]
+  }
+];
+
+
+/* ===== RENDERERS ===== */
+
+function snrRenderRoleLandscape() {
+  document.getElementById('snrRoleLandscapeContent').innerHTML = SNR_ROLE_LANDSCAPE_HTML;
+}
+
+function snrRenderEmployers() {
+  const stack = document.getElementById('snrEmployerStack');
+  stack.innerHTML = SNR_EMPLOYERS.map((e, i) => {
+    let rolesHTML = '';
+    if (e.isCombined && e.subgroups && e.subgroups.length > 0) {
+      rolesHTML = e.subgroups.map(sg => `
+        <div style="margin-bottom:0.6rem">
+          <div class="snr-employer-card-dual-header">${sg.label}:</div>
+          <div class="snr-employer-card-roles">
+            ${sg.roles.map(r => `<span class="snr-role-tag"><span>${r.n}</span> <span class="snr-role-tag-pct">${r.p}</span></span>`).join('')}
+          </div>
+        </div>
+      `).join('');
+    } else if (e.roles && e.roles.length > 0) {
+      rolesHTML = `<div class="snr-employer-card-roles">
+        ${e.roles.map(r => `<span class="snr-role-tag"><span>${r.n}</span> <span class="snr-role-tag-pct">${r.p}</span></span>`).join('')}
+      </div>`;
+    }
+
+    return `
+    <div class="snr-employer-card snr-reveal" style="transition-delay: ${i * 60}ms">
+      <div class="snr-employer-card-header">
+        <span class="snr-employer-card-name">${e.name}</span>
+        <span class="snr-employer-card-share">${e.share}</span>
+      </div>
+      ${e.examples ? `<div class="snr-employer-card-examples">${e.examples}</div>` : ''}
+      ${e.signal ? `<div class="snr-employer-card-signal snr-signal-${e.signalDir}">${e.signal}</div>` : ''}
+      ${rolesHTML}
+      <div class="snr-employer-card-insight">${e.insight}</div>
+    </div>`;
+  }).join('');
+}
+
+function snrRenderMatchmaking() {
+  const grid = document.getElementById('snrMatchmakingGrid');
+  grid.innerHTML = SNR_MATCHMAKING.map((m, i) => {
+    let rows = '';
+    if (m.strong) {
+      rows += `<div class="snr-matchmaking-row">
+        <div class="snr-matchmaking-row-label">Strong fit</div>
+        <div class="snr-matchmaking-row-text">${m.strong}</div>
+        ${m.strongHighlight ? `<div class="snr-matchmaking-row-text" style="margin-top:0.4rem"><strong>${m.strongHighlight}</strong></div>` : ''}
+      </div>`;
+    }
+    if (m.note) {
+      rows += `<div class="snr-matchmaking-card-note">${m.note}</div>`;
+    }
+    return `
+    <div class="snr-matchmaking-card snr-reveal" style="transition-delay: ${i * 50}ms">
+      <div class="snr-matchmaking-card-role">${m.role}</div>
+      <div class="snr-matchmaking-card-share">${m.share}</div>
+      ${rows}
+    </div>`;
+  }).join('');
+}
+
+function snrRenderInflection() {
+  const stack = document.getElementById('snrInflectionStack');
+  stack.innerHTML = SNR_INFLECTION.map((p, i) => `
+    <div class="snr-inflection-card snr-reveal" style="transition-delay: ${i * 80}ms">
+      <div class="snr-inflection-card-label">${p.label}</div>
+      <div class="snr-inflection-card-title">${p.title}</div>
+      <div class="snr-inflection-card-body">${p.body}</div>
+      ${p.highlight ? `<div class="snr-inflection-highlight">${p.highlight}</div>` : ''}
+    </div>
+  `).join('');
+}
+
+function snrRenderTransitionGuide() {
+  const grid = document.getElementById('snrTransitionGrid');
+  grid.innerHTML = SNR_TRANSITION_CARDS.map((card, i) => `
+    <div class="snr-transition-card snr-reveal" style="transition-delay: ${i * 80}ms">
+      <div class="snr-transition-card-label">${card.label}</div>
+      <div class="snr-transition-card-title">${card.title}</div>
+      ${card.items.map(item => `<div class="snr-transition-item">${item}</div>`).join('')}
+    </div>
+  `).join('');
+}
+
+
+/* ===== SCROLL REVEAL ===== */
+
+function snrInitScrollReveal() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('snr-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.snr-reveal').forEach(el => observer.observe(el));
+}
+
+
+/* ===== HEADER SHRINK ===== */
+
+window.addEventListener('scroll', () => {
+  document.getElementById('snrSiteHeader').classList.toggle('snr-scrolled', window.scrollY > 50);
+});
+
+
+/* ===== INITIAL RENDER ===== */
+
+snrRenderRoleLandscape();
+snrRenderEmployers();
+snrRenderMatchmaking();
+snrRenderInflection();
+snrRenderTransitionGuide();
+snrInitScrollReveal();
+</script>
+</body>
+</html>

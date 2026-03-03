@@ -1,0 +1,84 @@
+/* MATCHMAKING SECTION STYLES */
+
+.snr-matchmaking-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 2rem;
+}
+
+.snr-matchmaking-card {
+  background: var(--snr-white);
+  border: 1px solid var(--snr-sepia);
+  border-radius: 2px;
+  padding: 2rem;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.snr-matchmaking-card:hover {
+  box-shadow: 0 12px 30px rgba(42, 36, 25, 0.08);
+  border-color: var(--snr-signal);
+}
+
+.snr-matchmaking-card-role {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: var(--snr-ink);
+  margin-bottom: 0.3rem;
+}
+
+.snr-matchmaking-card-share {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 400;
+  color: var(--snr-ink-light);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 1rem;
+}
+
+.snr-matchmaking-row { 
+  margin-bottom: 0.8rem; 
+}
+
+.snr-matchmaking-row-label {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--snr-moss);
+  margin-bottom: 0.3rem;
+}
+
+.snr-matchmaking-row-text {
+  color: var(--snr-ink-light);
+  font-size: 0.95rem;
+}
+
+.snr-matchmaking-row-text strong {
+  color: var(--snr-ink);
+  font-weight: 600;
+}
+
+.snr-matchmaking-card-note {
+  color: var(--snr-ink-light);
+  font-size: 0.92rem;
+  border-top: 1px solid var(--snr-sepia);
+  padding-top: 0.8rem;
+  margin-top: 0.8rem;
+  font-style: italic;
+}
+
+/* Responsive */
+@media (max-width: 899px) {
+  .snr-matchmaking-grid { 
+    grid-template-columns: 1fr; 
+  }
+}
+
+@media (max-width: 599px) {
+  .snr-matchmaking-grid { 
+    grid-template-columns: 1fr; 
+  }
+}

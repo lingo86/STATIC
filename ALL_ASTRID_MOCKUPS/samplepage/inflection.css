@@ -1,0 +1,78 @@
+/* INFLECTION POINTS SECTION STYLES */
+
+.snr-inflection-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.snr-inflection-card {
+  background: var(--snr-white);
+  border: 1px solid var(--snr-sepia);
+  border-radius: 2px;
+  padding: 2.5rem;
+  position: relative;
+}
+
+.snr-inflection-card-label {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2.5px;
+  color: var(--snr-signal);
+  margin-bottom: 0.6rem;
+}
+
+.snr-inflection-card-title {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: var(--snr-ink);
+  margin-bottom: 1.2rem;
+}
+
+.snr-inflection-card-body {
+  color: var(--snr-ink-light);
+  font-size: 1.02rem;
+  max-width: 780px;
+}
+
+.snr-inflection-card-body p { 
+  margin-bottom: 1rem; 
+}
+
+.snr-inflection-card-body p:last-child { 
+  margin-bottom: 0; 
+}
+
+.snr-inflection-card-body strong {
+  color: var(--snr-ink);
+  font-weight: 600;
+}
+
+.snr-inflection-highlight {
+  background: var(--snr-signal-light);
+  border: 1px solid rgba(26, 107, 107, 0.15);
+  padding: 1rem 1.2rem;
+  margin-top: 1.2rem;
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--snr-signal);
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+/* Responsive */
+@media (max-width: 899px) {
+  .snr-inflection-card { 
+    padding: 1.8rem; 
+  }
+}
+
+@media (max-width: 599px) {
+  .snr-inflection-card { 
+    padding: 1.4rem; 
+  }
+}

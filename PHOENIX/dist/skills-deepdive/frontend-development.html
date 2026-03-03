@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skills Deepdive: Frontend Development — Career Intelligence | Ingrid</title>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* === BASE STYLES === */
+    :root {
+      --parchment: #f8f6f0;
+      --ink: #2a2419;
+      --ink-light: #5a524a;
+      --sepia: #d4c4a8;
+      --signal: #1a6b6b;
+      --signal-light: rgba(26, 107, 107, 0.08);
+      --signal-glow: rgba(26, 107, 107, 0.25);
+      --moss: #4a6741;
+      --sage: #8a9a7e;
+      --rust: #b5654a;
+      --gold: #c9a961;
+      --white: #fff;
+      --font-prose: 'Crimson Pro', serif;
+      --font-system: 'IBM Plex Mono', monospace;
+      --text-hero: clamp(1.75rem, 5vw + 0.5rem, 3.5rem);
+      --text-h2: clamp(1.5rem, 4vw, 2.5rem);
+      --text-h3: clamp(1.25rem, 3vw, 1.5rem);
+      --text-h4: 1.3rem;
+      --text-body: 1.05rem;
+      --text-body-sm: 0.95rem;
+      --text-caption: 0.8rem;
+      --text-label: 0.65rem;
+      --text-tag: 0.75rem;
+      --text-overline: 0.6rem;
+      --text-micro: 0.56rem;
+      --text-stat: 2.5rem;
+      --text-numeral: 3rem;
+      --leading-tight: 1.15;
+      --leading-heading: 1.2;
+      --leading-snug: 1.4;
+      --leading-body: 1.8;
+      --leading-loose: 1.85;
+      --space-2xs: 0.25rem;
+      --space-xs: 0.5rem;
+      --space-sm: 0.75rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2rem;
+      --space-2xl: 3rem;
+      --space-3xl: 4rem;
+      --space-4xl: 6rem;
+      --max-width: 1400px;
+      --content-padding: 3rem;
+      --narrow-max: 840px;
+      --mid-max: 1000px;
+      --border-thin: 1px solid var(--sepia);
+      --border-medium: 2px solid var(--sepia);
+      --border-accent: 2px solid var(--signal);
+      --radius-none: 0;
+      --radius-sm: 2px;
+      --radius-md: 4px;
+      --radius-lg: 8px;
+      --radius-xl: 16px;
+      --radius-full: 9999px;
+      --shadow-sm: 0 2px 8px rgba(42, 36, 25, 0.06);
+      --shadow-md: 0 4px 16px rgba(42, 36, 25, 0.08);
+      --shadow-lg: 0 12px 30px rgba(42, 36, 25, 0.10);
+      --shadow-header: 0 2px 12px rgba(42, 36, 25, 0.08);
+      --shadow-hover: 0 12px 30px rgba(42, 36, 25, 0.10);
+      --shadow-glow: 0 0 0 3px var(--signal-glow);
+      --ease-default: 0.2s ease;
+      --ease-slow: 0.3s ease;
+      --ease-reveal: 0.55s ease;
+      --gradient-bar: linear-gradient(to right, var(--signal), var(--moss));
+      --gradient-accent: linear-gradient(to right, var(--signal), var(--moss));
+      --gradient-deco: linear-gradient(to right, transparent, var(--signal), transparent);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Crimson Pro', serif;
+      background: var(--parchment);
+      color: var(--ink);
+      font-weight: 300;
+      line-height: 1.8;
+      font-size: 1.05rem;
+    }
+
+    /* --- HEADER --- */
+    .site-header {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.1rem var(--content-padding);
+      background: var(--white);
+      border-bottom: 1px solid var(--ink);
+      box-shadow: var(--shadow-header);
+      transition: padding var(--ease-slow), box-shadow var(--ease-slow);
+    }
+    .site-header.scrolled {
+      padding-top: 0.6rem;
+      padding-bottom: 0.6rem;
+      box-shadow: 0 4px 20px rgba(42, 36, 25, 0.12);
+    }
+    .site-title { font-family: var(--font-prose); font-weight: 700; font-size: 1.5rem; letter-spacing: -0.5px; color: var(--ink); line-height: 1; }
+    .site-title .dot { color: var(--signal); }
+    .breadcrumb { font-family: var(--font-system); font-size: 0.7rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ink-light); }
+
+    /* --- PAGE LAYOUT --- */
+    .page-wrap { max-width: var(--max-width); margin: 0 auto; padding: var(--space-3xl) var(--content-padding) var(--space-3xl); }
+    .section { margin-bottom: var(--space-4xl); }
+    .section:last-child { margin-bottom: 0; }
+
+    /* --- ATOMS: TAGS --- */
+    .tag { display: inline-flex; align-items: center; padding: 0.35rem 0.75rem; font-family: var(--font-system); font-weight: 400; font-size: var(--text-tag); line-height: 1.5; white-space: nowrap; border-radius: var(--radius-sm); transition: background var(--ease-default), color var(--ease-default), transform var(--ease-default); }
+    .tag--outline { background: transparent; border: 1px solid var(--sepia); color: var(--ink-light); }
+    .tag--signal { background: var(--signal-light); border: 1px solid var(--signal-glow); color: var(--signal); }
+    .tag--signal-fill { background: var(--signal); color: var(--white); border: none; font-weight: 600; letter-spacing: 0.5px; }
+    .tag--rust-fill { background: var(--rust); color: var(--white); border: none; font-weight: 600; letter-spacing: 0.5px; }
+    .tag--moss-fill { background: var(--moss); color: var(--white); border: none; font-weight: 600; letter-spacing: 0.5px; }
+    .tag--gold-fill { background: var(--gold); color: var(--white); border: none; font-weight: 600; letter-spacing: 0.5px; }
+    .tag--rust { background: transparent; border: 1px solid var(--rust); color: var(--rust); }
+    .tag--moss { background: transparent; border: 1px solid var(--moss); color: var(--moss); }
+
+    /* --- ATOMS: SECTION HEADING --- */
+    .section-heading { padding: 0 0 var(--space-xl); margin-bottom: var(--space-2xl); border-bottom: 2px solid var(--sepia); }
+    .section-heading__top-row { display: flex; align-items: baseline; gap: var(--space-md); margin-bottom: var(--space-md); }
+    .section-heading__numeral { font-family: var(--font-prose); font-weight: 700; font-size: var(--text-numeral); line-height: 1; color: var(--sepia); flex-shrink: 0; user-select: none; }
+    .section-heading__label { font-family: var(--font-system); font-weight: 600; font-size: var(--text-label); letter-spacing: 3px; text-transform: uppercase; color: var(--signal); line-height: 1.8; }
+    .section-heading__title { font-family: var(--font-prose); font-weight: 700; font-size: var(--text-h2); line-height: var(--leading-heading); color: var(--ink); margin-bottom: var(--space-sm); }
+    .section-heading__desc { font-family: var(--font-prose); font-weight: 300; font-size: var(--text-body); line-height: var(--leading-loose); color: var(--ink-light); max-width: 740px; }
+
+    /* --- ATOMS: DECO LINE --- */
+    .deco-line { width: 100px; height: 2px; background: var(--gradient-deco); margin: 0 auto; }
+
+    /* --- SCROLL REVEAL --- */
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity var(--ease-reveal), transform var(--ease-reveal); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+
+    /* --- PROSE BLOCK --- */
+    .prose-block { max-width: var(--narrow-max); margin: 0 auto; }
+    .prose-block__body { font-family: var(--font-prose); font-weight: 300; font-size: var(--text-body); line-height: var(--leading-body); color: var(--ink); }
+    .prose-block__body p { margin-bottom: var(--space-lg); }
+    .prose-block__body p:last-child { margin-bottom: 0; }
+    .prose-block__body strong { font-weight: 700; color: var(--ink); }
+
+    /* --- RANKED CARD GRID --- */
+    .ranked-grid { max-width: var(--max-width); margin: 0 auto; }
+    .ranked-grid__cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: var(--space-xl); }
+    .ranked-card { background: var(--white); border: var(--border-thin); padding: var(--space-xl); transition: box-shadow var(--ease-slow), border-color var(--ease-slow); }
+    .ranked-card:hover { box-shadow: var(--shadow-hover); border-color: var(--signal); }
+    .ranked-card__header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: var(--space-xs); }
+    .ranked-card__title { font-family: var(--font-prose); font-weight: 700; font-size: var(--text-h4); line-height: var(--leading-heading); color: var(--ink); }
+    .ranked-card__pct { font-family: var(--font-prose); font-weight: 700; font-size: 1.8rem; line-height: 1; color: var(--signal); }
+    .ranked-card__bar { width: 100%; height: 6px; background: var(--parchment); border-radius: var(--radius-full); margin-bottom: var(--space-lg); overflow: hidden; }
+    .ranked-card__bar-fill { height: 100%; background: var(--gradient-accent); border-radius: var(--radius-full); }
+    .ranked-card__items { display: flex; flex-direction: column; gap: var(--space-xs); margin-bottom: var(--space-lg); }
+    .ranked-card__item { display: flex; align-items: baseline; gap: var(--space-sm); font-family: var(--font-prose); font-weight: 300; font-size: var(--text-body-sm); color: var(--ink); }
+    .ranked-card__item-bullet { width: 6px; height: 6px; border-radius: var(--radius-full); background: var(--signal); flex-shrink: 0; margin-top: 0.5em; }
+
+    /* --- GROUPED ROWS --- */
+    .grouped-rows { max-width: var(--mid-max); margin: 0 auto; }
+    .grouped-rows__group { margin-bottom: var(--space-2xl); }
+    .grouped-rows__group-header { display: flex; align-items: baseline; gap: var(--space-md); padding-bottom: var(--space-sm); border-bottom: 2px solid var(--sepia); margin-bottom: var(--space-lg); }
+    .grouped-rows__group-title { font-family: var(--font-prose); font-weight: 700; font-size: var(--text-h4); color: var(--ink); }
+    .grouped-rows__group-count { font-family: var(--font-system); font-weight: 400; font-size: var(--text-tag); color: var(--ink-light); letter-spacing: 0.5px; }
+    .grouped-rows__items { display: flex; flex-direction: column; gap: 0; }
+    .grouped-rows__row { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: var(--space-lg); padding: var(--space-sm) 0; border-bottom: var(--border-thin); }
+    .grouped-rows__row:last-child { border-bottom: none; }
+    .grouped-rows__row-title { font-family: var(--font-prose); font-weight: 400; font-size: var(--text-body); color: var(--ink); }
+    .grouped-rows__row-pct { font-family: var(--font-system); font-weight: 600; font-size: var(--text-tag); color: var(--signal); letter-spacing: 0.5px; min-width: 3rem; text-align: right; }
+    .grouped-rows__row-tags { display: flex; flex-wrap: wrap; gap: var(--space-2xs); justify-content: flex-end; }
+
+    /* --- FILTERED BAR CHART --- */
+    .bar-chart { max-width: var(--mid-max); margin: 0 auto; }
+    .bar-chart__tabs { display: flex; gap: var(--space-2xs); margin-bottom: var(--space-xl); flex-wrap: wrap; }
+    .bar-chart__tab { font-family: var(--font-system); font-weight: 400; font-size: var(--text-tag); letter-spacing: 1px; color: var(--ink-light); padding: 0.4rem 0.9rem; border: var(--border-thin); border-radius: var(--radius-sm); background: transparent; cursor: pointer; transition: all var(--ease-default); }
+    .bar-chart__tab:hover { border-color: var(--signal); color: var(--signal); }
+    .bar-chart__tab--active { background: var(--signal); color: var(--white); border-color: var(--signal); font-weight: 600; }
+    .bar-chart__rows { display: flex; flex-direction: column; gap: var(--space-md); }
+    .bar-chart__row { display: grid; grid-template-columns: 160px 1fr 48px; align-items: center; gap: var(--space-md); }
+    .bar-chart__label { font-family: var(--font-prose); font-weight: 400; font-size: var(--text-body-sm); color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bar-chart__track { width: 100%; height: 10px; background: var(--parchment); border-radius: var(--radius-full); overflow: hidden; border: 1px solid var(--sepia); }
+    .bar-chart__fill { height: 100%; background: var(--signal); border-radius: var(--radius-full); transition: width 0.4s ease; }
+    .bar-chart__value { font-family: var(--font-system); font-weight: 600; font-size: var(--text-tag); color: var(--signal); text-align: right; letter-spacing: 0.5px; }
+
+    /* --- NUMBERED SECTION GRID --- */
+    .numsec-grid { max-width: var(--max-width); margin: 0 auto; }
+    .numsec-grid__cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: var(--space-xl); }
+    .numsec-card { background: var(--white); border: var(--border-thin); padding: var(--space-xl); transition: box-shadow var(--ease-slow), border-color var(--ease-slow); }
+    .numsec-card:hover { box-shadow: var(--shadow-hover); border-color: var(--signal); }
+    .numsec-card__numeral { font-family: var(--font-prose); font-weight: 700; font-size: 2rem; line-height: 1; color: var(--sepia); margin-bottom: var(--space-xs); }
+    .numsec-card__label { font-family: var(--font-system); font-weight: 600; font-size: var(--text-overline); letter-spacing: 2.5px; text-transform: uppercase; color: var(--signal); margin-bottom: var(--space-sm); }
+    .numsec-card__title { font-family: var(--font-prose); font-weight: 700; font-size: var(--text-h4); line-height: var(--leading-heading); color: var(--ink); margin-bottom: var(--space-lg); }
+    .numsec-card__items { display: flex; flex-direction: column; gap: var(--space-sm); }
+    .numsec-card__item { display: flex; align-items: baseline; gap: var(--space-sm); padding-bottom: var(--space-sm); border-bottom: var(--border-thin); }
+    .numsec-card__item:last-child { border-bottom: none; padding-bottom: 0; }
+    .numsec-card__item-name { font-family: var(--font-prose); font-weight: 400; font-size: var(--text-body-sm); color: var(--ink); flex: 1; }
+    .numsec-card__item-note { font-family: var(--font-system); font-weight: 400; font-size: var(--text-tag); color: var(--ink-light); letter-spacing: 0.5px; white-space: nowrap; }
+
+    /* --- MICRO CARD GRID --- */
+    .micro-grid { max-width: var(--max-width); margin: 0 auto; }
+    .micro-grid__cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--space-sm); }
+    .micro-card { background: var(--white); border: var(--border-thin); padding: var(--space-sm) var(--space-md); display: flex; flex-direction: column; gap: var(--space-2xs); transition: border-color var(--ease-default), box-shadow var(--ease-default); }
+    .micro-card:hover { border-color: var(--signal); box-shadow: var(--shadow-sm); }
+    .micro-card__top { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-xs); }
+    .micro-card__name { font-family: var(--font-prose); font-weight: 400; font-size: var(--text-caption); color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .micro-card__pct { font-family: var(--font-system); font-weight: 600; font-size: var(--text-tag); color: var(--signal); flex-shrink: 0; letter-spacing: 0.5px; }
+    .micro-card__bar { width: 100%; height: 3px; background: var(--parchment); border-radius: var(--radius-full); overflow: hidden; }
+    .micro-card__bar-fill { height: 100%; background: var(--signal); border-radius: var(--radius-full); }
+
+    /* --- KEYED INSIGHT LIST --- */
+    .insight-list { max-width: var(--narrow-max); margin: 0 auto; }
+    .insight-list__items { display: flex; flex-direction: column; gap: var(--space-2xl); }
+    .insight-list__item { display: grid; grid-template-columns: 4px 1fr; gap: var(--space-lg); align-items: stretch; }
+    .insight-list__accent { border-radius: var(--radius-full); }
+    .insight-list__accent--signal { background: var(--signal); }
+    .insight-list__accent--moss { background: var(--moss); }
+    .insight-list__accent--rust { background: var(--rust); }
+    .insight-list__accent--gold { background: var(--gold); }
+    .insight-list__accent--sage { background: var(--sage); }
+    .insight-list__body { display: flex; flex-direction: column; gap: var(--space-xs); }
+    .insight-list__key { font-family: var(--font-prose); font-weight: 700; font-size: var(--text-h4); line-height: var(--leading-heading); color: var(--ink); }
+    .insight-list__text { font-family: var(--font-prose); font-weight: 300; font-size: var(--text-body); line-height: var(--leading-body); color: var(--ink-light); }
+    .insight-list__text strong { font-weight: 600; color: var(--ink); }
+
+    /* --- FOOTER --- */
+    .site-footer { max-width: var(--max-width); margin: 0 auto; padding: var(--space-2xl) var(--content-padding) var(--space-2xl); font-family: var(--font-system); font-size: 0.7rem; color: var(--ink-light); letter-spacing: 0.5px; text-align: center; }
+
+    /* --- RESPONSIVE: 899px --- */
+    @media (max-width: 899px) {
+      .site-header { padding: 0.8rem var(--space-xl); }
+      .page-wrap { padding: var(--space-2xl) var(--space-xl) var(--space-2xl); }
+      .section-heading__numeral { font-size: 2.25rem; }
+      .micro-grid__cards { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+    }
+
+    /* --- RESPONSIVE: 599px --- */
+    @media (max-width: 599px) {
+      .site-header { padding: 0.6rem var(--space-md); }
+      .site-title { font-size: 1.3rem; }
+      .page-wrap { padding: var(--space-xl) var(--space-md) var(--space-xl); }
+      .section-heading { margin-bottom: var(--space-xl); padding-bottom: var(--space-lg); }
+      .section-heading__numeral { font-size: 1.75rem; }
+      .section-heading__top-row { gap: var(--space-xs); }
+      .tag { padding: 0.3rem 0.6rem; font-size: 0.68rem; }
+      .ranked-grid__cards { grid-template-columns: 1fr; }
+      .grouped-rows__row { grid-template-columns: 1fr auto; gap: var(--space-sm); }
+      .grouped-rows__row-tags { display: none; }
+      .bar-chart__row { grid-template-columns: 100px 1fr 40px; gap: var(--space-sm); }
+      .bar-chart__label { font-size: var(--text-caption); }
+      .numsec-grid__cards { grid-template-columns: 1fr; }
+      .micro-grid__cards { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--space-xs); }
+      .insight-list__item { gap: var(--space-md); }
+      .insight-list__key { font-size: 1.15rem; }
+    }
+
+    /* --- REDUCED MOTION --- */
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      * { transition-duration: 0s !important; animation-duration: 0s !important; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <span class="site-title">ingrid<span class="dot">.</span>fyi</span>
+  <span class="breadcrumb">Skills Deepdive / Frontend Development</span>
+</header>
+
+<div class="page-wrap">
+
+  <!-- ============ I. HOW TO READ THIS PAGE ============ -->
+  <section class="section" id="sd-intro">
+    <div class="section-heading reveal">
+      <div class="section-heading__top-row">
+        <span class="section-heading__numeral">I</span>
+        <span class="section-heading__label">Introduction</span>
+      </div>
+      <h2 class="section-heading__title">How to Read This Page</h2>
+    </div>
+    <div class="prose-block reveal">
+      <div class="prose-block__body">
+        <p><strong>247 distinct skills</strong> appear across 4,218 frontend development job postings. The top 10 skills alone cover 68% of all skill mentions — the distribution is heavily concentrated at the top, with a very long tail of niche technologies.</p>
+        <p>We've organized this data into layers: categories that group related skills, the divide between table-stakes and differentiators, how skill expectations shift with seniority, and which skills are distinctive to each specialization. Each view tells a different story about what the market actually values.</p>
+        <p>Numbers represent <strong>posting prevalence</strong> — the percentage of job postings that mention a given skill. A skill at 52% means it appears in roughly half of all frontend postings. This is not a measure of importance or difficulty; it's a measure of how often employers explicitly ask for it.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ II. SKILL CATEGORIES ============ -->
+  <section class="section" id="sd-categories">
+    <div class="section-heading reveal">
+      <div class="section-heading__top-row">
+        <span class="section-heading__numeral">II</span>
+        <span class="section-heading__label">Skill Categories</span>
+      </div>
+      <h2 class="section-heading__title">The Six Pillars of Frontend Skills</h2>
+      <p class="section-heading__desc">Skills cluster into six natural categories. Here's how prevalent each category is and which skills anchor it.</p>
+    </div>
+    <div class="ranked-grid">
+      <div class="ranked-grid__cards">
+        <article class="ranked-card reveal">
+          <div class="ranked-card__header">
+            <span class="ranked-card__title">JavaScript Frameworks</span>
+            <span class="ranked-card__pct">89%</span>
+          </div>
+          <div class="ranked-card__bar"><div class="ranked-card__bar-fill" style="width:89%"></div></div>
+          <div class="ranked-card__items">
+            <div class="ranked-card__item"><span class="ranked-card__item-bullet"></span><span>React (52%), Angular (37%), Vue (5%)</span></div>
+            <div class="ranked-card__item"><span class="ranked-card__item-bullet"></span><span>Next.js (28%), Redux (35%), Zustand (8%)</span></div>
+            <div class="ranked-card__item"><span class="ranked-card__item-bullet"></span><span>The core of your identity as a frontend dev</span></div>
+          </div>
+        </article>
+        <article class="ranked-card reveal reveal-delay-1">
+          <div class="ranked-card__header">
+            <span class="ranked-card__title">CSS &amp; Styling</span>
+            <span class="ranked-card__pct">72%</span>
+          </div>
+          <div class="ranked-card__bar"><div class="ranked-card__bar-fill" style="width:72%"></div></div>
+          <div class="ranked-card__items">
+            <div class="ranked-card__item"><span class="ranked-card__item-bullet"></span><span>CSS3 (72%), Sass/SCSS (34%), Tailwind (18%)</span></div>
+            <div class="ranked-card__item"><span class="ranked-card__item-bullet"></span><span>Styled Components (12%), CSS Modules (9%)</span></div>
+            <div class="ranked-card__item"><span class="ranked-card__item-bullet"></span><span>Responsive design is assumed, not asked for</span></div>
+          </div>
+        </article>
+        <article class="ranked-card reveal reveal-delay-2">
+          <div class="ranked-card__header">
+            <span class="ranked-card__title">State Management</span>
+            <span class="ranked-card__pct">58%</span>
+          </div>
+          <div class="ranked-card__bar"><div class="ranked-card__bar-fill" style="width:58%"></div></div>
+          <div class="ranked-card__items">
+            <div class="ranked-card__item"><span class="ranked-card__item-bullet"></span><span>Redux (35%), Context API (22%), MobX (8%)</span></div>
+            <div class="ranked-card__item"><span class="ranked-card__item-bullet"></span><span>Zustand rising fast (8% overall, 14% in 2025 posts)</span></div>
+            <div class="ranked-card__item"><span class="ranked-card__item-bullet"></span><span>More relevant at mid+ seniority</span></div>
+          </div>
+        </article>
+        <article class="ranked-card reveal reveal-delay-3">
+          <div class="ranked-card__header">
+            <span class="ranked-card__title">Build Tools</span>
+            <span class="ranked-card__pct">51%</span>
+          </div>
+          <div class="ranked-card__bar"><div class="ranked-card__bar-fill" style="width:51%"></div></div>
+          <div class="ranked-card__items">
+            <div class="ranked-card__item"><span class="ranked-card__item-bullet"></span><span>Webpack (38%), Vite (15%), Babel (12%)</span></div>
+            <div class="ranked-card__item"><span class="ranked-card__item-bullet"></span><span>npm/Yarn (31%), ESLint (22%), Prettier (14%)</span></div>
+            <div class="ranked-card__item"><span class="ranked-card__item-bullet"></span><span>Vite gaining ground over Webpack quickly</span></div>
+          </div>
+        </article>
+        <article class="ranked-card reveal reveal-delay-4">
+          <div class="ranked-card__header">
+            <span class="ranked-card__title">Testing</span>
+            <span class="ranked-card__pct">47%</span>
+          </div>
+          <div class="ranked-card__bar"><div class="ranked-card__bar-fill" style="width:47%"></div></div>
+          <div class="ranked-card__items">
+            <div class="ranked-card__item"><span class="ranked-card__item-bullet"></span><span>Jest (32%), RTL (24%), Cypress (18%)</span></div>
+            <div class="ranked-card__item"><span class="ranked-card__item-bullet"></span><span>Playwright (11%), Storybook (8%)</span></div>
+            <div class="ranked-card__item"><span class="ranked-card__item-bullet"></span><span>Entry: 17% ask for testing. Senior: 60%</span></div>
+          </div>
+        </article>
+        <article class="ranked-card reveal reveal-delay-5">
+          <div class="ranked-card__header">
+            <span class="ranked-card__title">API Integration</span>
+            <span class="ranked-card__pct">43%</span>
+          </div>
+          <div class="ranked-card__bar"><div class="ranked-card__bar-fill" style="width:43%"></div></div>
+          <div class="ranked-card__items">
+            <div class="ranked-card__item"><span class="ranked-card__item-bullet"></span><span>REST APIs (38%), GraphQL (19%), Axios (15%)</span></div>
+            <div class="ranked-card__item"><span class="ranked-card__item-bullet"></span><span>React Query/SWR (12%), WebSockets (7%)</span></div>
+            <div class="ranked-card__item"><span class="ranked-card__item-bullet"></span><span>The bridge between frontend and backend</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ III. TABLE STAKES VS DIFFERENTIATORS ============ -->
+  <section class="section" id="sd-stakes">
+    <div class="section-heading reveal">
+      <div class="section-heading__top-row">
+        <span class="section-heading__numeral">III</span>
+        <span class="section-heading__label">Skill Tiers</span>
+      </div>
+      <h2 class="section-heading__title">Table Stakes vs. Differentiators</h2>
+      <p class="section-heading__desc">Skills above 40% prevalence are table stakes — the market assumes you have them. Skills between 15-40% are your differentiators — where you build competitive advantage.</p>
+    </div>
+    <div class="grouped-rows reveal">
+      <div class="grouped-rows__group">
+        <div class="grouped-rows__group-header">
+          <span class="grouped-rows__group-title">Table Stakes (40%+)</span>
+          <span class="grouped-rows__group-count">Everyone expects these</span>
+        </div>
+        <div class="grouped-rows__items">
+          <div class="grouped-rows__row">
+            <span class="grouped-rows__row-title">JavaScript (ES6+)</span>
+            <span class="grouped-rows__row-pct">89%</span>
+            <div class="grouped-rows__row-tags"><span class="tag tag--signal">Core</span></div>
+          </div>
+          <div class="grouped-rows__row">
+            <span class="grouped-rows__row-title">CSS3 / HTML5</span>
+            <span class="grouped-rows__row-pct">72%</span>
+            <div class="grouped-rows__row-tags"><span class="tag tag--signal">Core</span></div>
+          </div>
+          <div class="grouped-rows__row">
+            <span class="grouped-rows__row-title">Git</span>
+            <span class="grouped-rows__row-pct">61%</span>
+            <div class="grouped-rows__row-tags"><span class="tag tag--outline">Tooling</span></div>
+          </div>
+          <div class="grouped-rows__row">
+            <span class="grouped-rows__row-title">React</span>
+            <span class="grouped-rows__row-pct">52%</span>
+            <div class="grouped-rows__row-tags"><span class="tag tag--signal-fill">Framework</span></div>
+          </div>
+          <div class="grouped-rows__row">
+            <span class="grouped-rows__row-title">State Management</span>
+            <span class="grouped-rows__row-pct">58%</span>
+            <div class="grouped-rows__row-tags"><span class="tag tag--outline">Architecture</span></div>
+          </div>
+          <div class="grouped-rows__row">
+            <span class="grouped-rows__row-title">Testing Frameworks</span>
+            <span class="grouped-rows__row-pct">47%</span>
+            <div class="grouped-rows__row-tags"><span class="tag tag--outline">Quality</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="grouped-rows__group">
+        <div class="grouped-rows__group-header">
+          <span class="grouped-rows__group-title">Differentiators (15-40%)</span>
+          <span class="grouped-rows__group-count">Your competitive edge</span>
+        </div>
+        <div class="grouped-rows__items">
+          <div class="grouped-rows__row">
+            <span class="grouped-rows__row-title">TypeScript</span>
+            <span class="grouped-rows__row-pct">38%</span>
+            <div class="grouped-rows__row-tags"><span class="tag tag--moss">Rising</span></div>
+          </div>
+          <div class="grouped-rows__row">
+            <span class="grouped-rows__row-title">Redux</span>
+            <span class="grouped-rows__row-pct">35%</span>
+            <div class="grouped-rows__row-tags"><span class="tag tag--outline">State</span></div>
+          </div>
+          <div class="grouped-rows__row">
+            <span class="grouped-rows__row-title">Sass / SCSS</span>
+            <span class="grouped-rows__row-pct">34%</span>
+            <div class="grouped-rows__row-tags"><span class="tag tag--outline">Styling</span></div>
+          </div>
+          <div class="grouped-rows__row">
+            <span class="grouped-rows__row-title">Next.js</span>
+            <span class="grouped-rows__row-pct">28%</span>
+            <div class="grouped-rows__row-tags"><span class="tag tag--moss">Rising</span></div>
+          </div>
+          <div class="grouped-rows__row">
+            <span class="grouped-rows__row-title">GraphQL</span>
+            <span class="grouped-rows__row-pct">19%</span>
+            <div class="grouped-rows__row-tags"><span class="tag tag--outline">API</span></div>
+          </div>
+          <div class="grouped-rows__row">
+            <span class="grouped-rows__row-title">Tailwind CSS</span>
+            <span class="grouped-rows__row-pct">18%</span>
+            <div class="grouped-rows__row-tags"><span class="tag tag--moss">Rising</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ IV. SKILL DEMAND BY EXPERIENCE ============ -->
+  <section class="section" id="sd-by-experience">
+    <div class="section-heading reveal">
+      <div class="section-heading__top-row">
+        <span class="section-heading__numeral">IV</span>
+        <span class="section-heading__label">Experience Curve</span>
+      </div>
+      <h2 class="section-heading__title">Skill Demand by Experience Level</h2>
+      <p class="section-heading__desc">The skills employers ask for shift dramatically as you move up the ladder. What matters at entry is not what matters at senior.</p>
+    </div>
+    <div class="bar-chart">
+      <div class="bar-chart__tabs" id="sdExpTabs">
+        <button class="bar-chart__tab bar-chart__tab--active" data-tab="entry">Entry</button>
+        <button class="bar-chart__tab" data-tab="junior">Junior</button>
+        <button class="bar-chart__tab" data-tab="mid">Mid-Level</button>
+        <button class="bar-chart__tab" data-tab="senior">Senior</button>
+      </div>
+      <div class="bar-chart__rows" id="sdExpRows">
+        <!-- JS rendered -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ V. SKILLS BY SPECIALIZATION ============ -->
+  <section class="section" id="sd-by-spec">
+    <div class="section-heading reveal">
+      <div class="section-heading__top-row">
+        <span class="section-heading__numeral">V</span>
+        <span class="section-heading__label">By Specialization</span>
+      </div>
+      <h2 class="section-heading__title">Skills That Define Each Lane</h2>
+      <p class="section-heading__desc">Each specialization has its own distinctive skill profile — the technologies that are disproportionately common in that lane compared to the overall market.</p>
+    </div>
+    <div class="numsec-grid">
+      <div class="numsec-grid__cards">
+        <article class="numsec-card reveal">
+          <div class="numsec-card__numeral">I</div>
+          <div class="numsec-card__label">React Lane</div>
+          <h3 class="numsec-card__title">React Developer</h3>
+          <div class="numsec-card__items">
+            <div class="numsec-card__item"><span class="numsec-card__item-name">Next.js</span><span class="numsec-card__item-note">42% (vs 28% overall)</span></div>
+            <div class="numsec-card__item"><span class="numsec-card__item-name">Redux / Zustand</span><span class="numsec-card__item-note">48% (vs 35%)</span></div>
+            <div class="numsec-card__item"><span class="numsec-card__item-name">React Query</span><span class="numsec-card__item-note">18% (vs 12%)</span></div>
+            <div class="numsec-card__item"><span class="numsec-card__item-name">Styled Components</span><span class="numsec-card__item-note">16% (vs 12%)</span></div>
+            <div class="numsec-card__item"><span class="numsec-card__item-name">Storybook</span><span class="numsec-card__item-note">12% (vs 8%)</span></div>
+            <div class="numsec-card__item"><span class="numsec-card__item-name">React Testing Library</span><span class="numsec-card__item-note">32% (vs 24%)</span></div>
+          </div>
+        </article>
+        <article class="numsec-card reveal reveal-delay-1">
+          <div class="numsec-card__numeral">II</div>
+          <div class="numsec-card__label">Angular Lane</div>
+          <h3 class="numsec-card__title">Angular Developer</h3>
+          <div class="numsec-card__items">
+            <div class="numsec-card__item"><span class="numsec-card__item-name">RxJS</span><span class="numsec-card__item-note">68% (vs 9% overall)</span></div>
+            <div class="numsec-card__item"><span class="numsec-card__item-name">NgRx</span><span class="numsec-card__item-note">34% (vs 4%)</span></div>
+            <div class="numsec-card__item"><span class="numsec-card__item-name">Angular Material</span><span class="numsec-card__item-note">31% (vs 4%)</span></div>
+            <div class="numsec-card__item"><span class="numsec-card__item-name">TypeScript</span><span class="numsec-card__item-note">72% (vs 38%)</span></div>
+            <div class="numsec-card__item"><span class="numsec-card__item-name">Jasmine / Karma</span><span class="numsec-card__item-note">28% (vs 5%)</span></div>
+          </div>
+        </article>
+        <article class="numsec-card reveal reveal-delay-2">
+          <div class="numsec-card__numeral">III</div>
+          <div class="numsec-card__label">Vue Lane</div>
+          <h3 class="numsec-card__title">Vue Developer</h3>
+          <div class="numsec-card__items">
+            <div class="numsec-card__item"><span class="numsec-card__item-name">Vuex / Pinia</span><span class="numsec-card__item-note">72% (vs 3% overall)</span></div>
+            <div class="numsec-card__item"><span class="numsec-card__item-name">Nuxt.js</span><span class="numsec-card__item-note">45% (vs 1%)</span></div>
+            <div class="numsec-card__item"><span class="numsec-card__item-name">Vue Router</span><span class="numsec-card__item-note">68% (vs 2%)</span></div>
+            <div class="numsec-card__item"><span class="numsec-card__item-name">Composition API</span><span class="numsec-card__item-note">38% (vs 1%)</span></div>
+            <div class="numsec-card__item"><span class="numsec-card__item-name">Vitest</span><span class="numsec-card__item-note">22% (vs 1%)</span></div>
+          </div>
+        </article>
+        <article class="numsec-card reveal reveal-delay-3">
+          <div class="numsec-card__numeral">IV</div>
+          <div class="numsec-card__label">Multi-Framework</div>
+          <h3 class="numsec-card__title">Multi-Framework</h3>
+          <div class="numsec-card__items">
+            <div class="numsec-card__item"><span class="numsec-card__item-name">Angular + React</span><span class="numsec-card__item-note">90% have both</span></div>
+            <div class="numsec-card__item"><span class="numsec-card__item-name">TypeScript</span><span class="numsec-card__item-note">55% (vs 38%)</span></div>
+            <div class="numsec-card__item"><span class="numsec-card__item-name">Micro-frontends</span><span class="numsec-card__item-note">12% (vs 5%)</span></div>
+            <div class="numsec-card__item"><span class="numsec-card__item-name">Design Patterns</span><span class="numsec-card__item-note">18% (vs 9%)</span></div>
+            <div class="numsec-card__item"><span class="numsec-card__item-name">Module Federation</span><span class="numsec-card__item-note">8% (vs 2%)</span></div>
+          </div>
+        </article>
+        <article class="numsec-card reveal reveal-delay-4">
+          <div class="numsec-card__numeral">V</div>
+          <div class="numsec-card__label">Framework-Agnostic</div>
+          <h3 class="numsec-card__title">Framework-Agnostic</h3>
+          <div class="numsec-card__items">
+            <div class="numsec-card__item"><span class="numsec-card__item-name">HTML5 / CSS3</span><span class="numsec-card__item-note">92% (vs 72%)</span></div>
+            <div class="numsec-card__item"><span class="numsec-card__item-name">Accessibility (a11y)</span><span class="numsec-card__item-note">24% (vs 8%)</span></div>
+            <div class="numsec-card__item"><span class="numsec-card__item-name">Web Components</span><span class="numsec-card__item-note">12% (vs 2%)</span></div>
+            <div class="numsec-card__item"><span class="numsec-card__item-name">Performance Tuning</span><span class="numsec-card__item-note">18% (vs 11%)</span></div>
+            <div class="numsec-card__item"><span class="numsec-card__item-name">Browser APIs</span><span class="numsec-card__item-note">15% (vs 5%)</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VI. FULL SKILL MAP ============ -->
+  <section class="section" id="sd-skill-map">
+    <div class="section-heading reveal">
+      <div class="section-heading__top-row">
+        <span class="section-heading__numeral">VI</span>
+        <span class="section-heading__label">Skill Map</span>
+      </div>
+      <h2 class="section-heading__title">The Complete Skill Landscape</h2>
+      <p class="section-heading__desc">Every skill that appears in at least 3% of frontend postings, ranked by prevalence. The full taxonomy at a glance.</p>
+    </div>
+    <div class="micro-grid reveal" id="sdSkillMap">
+      <!-- JS rendered -->
+    </div>
+  </section>
+
+  <!-- ============ VII. WHAT'S DECLINING OR ABSENT ============ -->
+  <section class="section" id="sd-declining">
+    <div class="section-heading reveal">
+      <div class="section-heading__top-row">
+        <span class="section-heading__numeral">VII</span>
+        <span class="section-heading__label">Declining Skills</span>
+      </div>
+      <h2 class="section-heading__title">What's Declining or Absent</h2>
+      <p class="section-heading__desc">Technologies that the market has moved past — or never adopted in India. If your curriculum still teaches these, it may be time to update.</p>
+    </div>
+    <div class="insight-list">
+      <div class="insight-list__items">
+        <div class="insight-list__item reveal">
+          <div class="insight-list__accent insight-list__accent--rust"></div>
+          <div class="insight-list__body">
+            <div class="insight-list__key">jQuery is effectively dead in hiring</div>
+            <div class="insight-list__text">At <strong>2.1%</strong> of postings, jQuery barely registers. The few mentions are in legacy maintenance roles at enterprises. No new project starts with jQuery, and no employer expects you to learn it. If your bootcamp taught jQuery as a core skill, it was preparing you for 2015.</div>
+          </div>
+        </div>
+        <div class="insight-list__item reveal">
+          <div class="insight-list__accent insight-list__accent--rust"></div>
+          <div class="insight-list__body">
+            <div class="insight-list__key">Backbone.js: 0.3% and falling</div>
+            <div class="insight-list__text">A pioneer framework that paved the way for modern SPAs. Now effectively extinct in Indian hiring. The <strong>0.3%</strong> represents a handful of maintenance positions at companies that haven't migrated yet.</div>
+          </div>
+        </div>
+        <div class="insight-list__item reveal">
+          <div class="insight-list__accent insight-list__accent--gold"></div>
+          <div class="insight-list__body">
+            <div class="insight-list__key">AngularJS (1.x) is not Angular</div>
+            <div class="insight-list__text">AngularJS (the pre-2016 version) appears in <strong>1.8%</strong> of postings — almost exclusively in legacy migration roles. Angular (2+) at 37% is a completely different framework. If a college syllabus lists "AngularJS," it's teaching a deprecated technology.</div>
+          </div>
+        </div>
+        <div class="insight-list__item reveal">
+          <div class="insight-list__accent insight-list__accent--sage"></div>
+          <div class="insight-list__body">
+            <div class="insight-list__key">Ember, Meteor, Knockout: below the noise floor</div>
+            <div class="insight-list__text">Each appears in fewer than <strong>0.5%</strong> of postings. These frameworks have active communities elsewhere, but the Indian hiring market has consolidated around React, Angular, and (distantly) Vue. Learning these is a hobby, not a career strategy.</div>
+          </div>
+        </div>
+        <div class="insight-list__item reveal">
+          <div class="insight-list__accent insight-list__accent--moss"></div>
+          <div class="insight-list__body">
+            <div class="insight-list__key">The browser wars are over — IE compatibility has vanished</div>
+            <div class="insight-list__text">Not a single posting in our dataset mentions Internet Explorer compatibility. Cross-browser testing has shifted entirely to Chrome, Firefox, Safari, and Edge. The polyfill era is done.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer class="site-footer">
+  <div class="deco-line" style="margin-bottom:2rem"></div>
+  <p>Data derived from 4,218 postings · Last updated January 2026</p>
+  <p style="margin-top:0.5rem">ingrid.fyi — Career intelligence through rigorous classification</p>
+</footer>
+
+<script>
+  /* ============ DATA ============ */
+
+  var expSkillData = {
+    entry: [
+      { label: 'HTML5 / CSS3', pct: 82 },
+      { label: 'JavaScript (ES6+)', pct: 78 },
+      { label: 'React', pct: 45 },
+      { label: 'Git', pct: 42 },
+      { label: 'REST APIs', pct: 35 },
+      { label: 'Responsive Design', pct: 31 },
+      { label: 'Bootstrap / Tailwind', pct: 28 },
+      { label: 'npm / Yarn', pct: 22 },
+      { label: 'Testing (any)', pct: 17 },
+      { label: 'TypeScript', pct: 14 }
+    ],
+    junior: [
+      { label: 'JavaScript (ES6+)', pct: 91 },
+      { label: 'React', pct: 58 },
+      { label: 'CSS3 / Sass', pct: 68 },
+      { label: 'Redux', pct: 38 },
+      { label: 'Git', pct: 55 },
+      { label: 'TypeScript', pct: 32 },
+      { label: 'REST APIs', pct: 42 },
+      { label: 'Jest / RTL', pct: 28 },
+      { label: 'Webpack / Vite', pct: 31 },
+      { label: 'Next.js', pct: 22 }
+    ],
+    mid: [
+      { label: 'JavaScript (ES6+)', pct: 94 },
+      { label: 'React', pct: 55 },
+      { label: 'TypeScript', pct: 48 },
+      { label: 'State Management', pct: 62 },
+      { label: 'Testing (Jest/Cypress)', pct: 52 },
+      { label: 'CI/CD', pct: 38 },
+      { label: 'Performance Optimization', pct: 32 },
+      { label: 'Next.js / SSR', pct: 35 },
+      { label: 'Code Review / Mentoring', pct: 28 },
+      { label: 'System Design', pct: 22 }
+    ],
+    senior: [
+      { label: 'System Design', pct: 67 },
+      { label: 'Architecture Patterns', pct: 58 },
+      { label: 'Mentoring / Leadership', pct: 42 },
+      { label: 'Performance Engineering', pct: 51 },
+      { label: 'Testing Strategy', pct: 60 },
+      { label: 'CI/CD / DevOps', pct: 55 },
+      { label: 'TypeScript', pct: 52 },
+      { label: 'Cloud Platforms', pct: 38 },
+      { label: 'Micro-frontends', pct: 28 },
+      { label: 'Tech Strategy', pct: 22 }
+    ]
+  };
+
+  var skillMapData = [
+    { name: 'JavaScript', pct: 89 }, { name: 'CSS3', pct: 72 }, { name: 'HTML5', pct: 68 },
+    { name: 'Git', pct: 61 }, { name: 'React', pct: 52 }, { name: 'TypeScript', pct: 38 },
+    { name: 'Angular', pct: 37 }, { name: 'Redux', pct: 35 }, { name: 'Sass/SCSS', pct: 34 },
+    { name: 'REST APIs', pct: 38 }, { name: 'Jest', pct: 32 }, { name: 'npm/Yarn', pct: 31 },
+    { name: 'Next.js', pct: 28 }, { name: 'React Testing Library', pct: 24 },
+    { name: 'ESLint', pct: 22 }, { name: 'Context API', pct: 22 }, { name: 'GraphQL', pct: 19 },
+    { name: 'Tailwind CSS', pct: 18 }, { name: 'Cypress', pct: 18 }, { name: 'Docker', pct: 17 },
+    { name: 'Webpack', pct: 38 }, { name: 'Vite', pct: 15 }, { name: 'Axios', pct: 15 },
+    { name: 'Prettier', pct: 14 }, { name: 'Styled Components', pct: 12 },
+    { name: 'Babel', pct: 12 }, { name: 'React Query', pct: 12 }, { name: 'Playwright', pct: 11 },
+    { name: 'Performance', pct: 11 }, { name: 'CSS Modules', pct: 9 }, { name: 'RxJS', pct: 9 },
+    { name: 'MobX', pct: 8 }, { name: 'Zustand', pct: 8 }, { name: 'Storybook', pct: 8 },
+    { name: 'Accessibility', pct: 8 }, { name: 'WebSockets', pct: 7 },
+    { name: 'Material UI', pct: 7 }, { name: 'Ant Design', pct: 6 },
+    { name: 'Vue', pct: 5 }, { name: 'Micro-frontends', pct: 5 },
+    { name: 'Design Systems', pct: 5 }, { name: 'PWA', pct: 4 },
+    { name: 'NgRx', pct: 4 }, { name: 'Angular Material', pct: 4 },
+    { name: 'Storybook', pct: 4 }, { name: 'Web Components', pct: 3 },
+    { name: 'Svelte', pct: 3 }, { name: 'Figma (Dev)', pct: 3 }
+  ];
+
+  /* ============ RENDERERS ============ */
+
+  function renderExpChart(tab) {
+    var data = expSkillData[tab] || expSkillData.entry;
+    var maxPct = Math.max.apply(null, data.map(function(d) { return d.pct; }));
+    var html = '';
+    data.forEach(function(d) {
+      html += '<div class="bar-chart__row">' +
+        '<span class="bar-chart__label">' + d.label + '</span>' +
+        '<div class="bar-chart__track"><div class="bar-chart__fill" style="width:' + (d.pct / maxPct * 100) + '%"></div></div>' +
+        '<span class="bar-chart__value">' + d.pct + '%</span>' +
+      '</div>';
+    });
+    document.getElementById('sdExpRows').innerHTML = html;
+  }
+
+  function renderSkillMap() {
+    var sorted = skillMapData.slice().sort(function(a, b) { return b.pct - a.pct; });
+    var html = '<div class="micro-grid__cards">';
+    sorted.forEach(function(s) {
+      html += '<div class="micro-card">' +
+        '<div class="micro-card__top">' +
+          '<span class="micro-card__name">' + s.name + '</span>' +
+          '<span class="micro-card__pct">' + s.pct + '%</span>' +
+        '</div>' +
+        '<div class="micro-card__bar"><div class="micro-card__bar-fill" style="width:' + s.pct + '%"></div></div>' +
+      '</div>';
+    });
+    html += '</div>';
+    document.getElementById('sdSkillMap').innerHTML = html;
+  }
+
+  /* ============ EVENT HANDLERS ============ */
+
+  document.getElementById('sdExpTabs').addEventListener('click', function(e) {
+    var btn = e.target.closest('.bar-chart__tab');
+    if (!btn) return;
+    document.querySelectorAll('#sdExpTabs .bar-chart__tab').forEach(function(t) { t.classList.remove('bar-chart__tab--active'); });
+    btn.classList.add('bar-chart__tab--active');
+    renderExpChart(btn.getAttribute('data-tab'));
+  });
+
+  /* ============ SCROLL REVEAL ============ */
+  (function() {
+    var obs = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) {
+        if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -32px 0px' });
+    document.querySelectorAll('.reveal').forEach(function(el) { obs.observe(el); });
+  }());
+
+  /* ============ HEADER SHRINK ============ */
+  window.addEventListener('scroll', function() {
+    document.getElementById('siteHeader').classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  /* ============ INITIAL RENDER ============ */
+  renderExpChart('entry');
+  renderSkillMap();
+</script>
+
+</body>
+</html>

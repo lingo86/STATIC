@@ -1,0 +1,54 @@
+/* HERO SECTION STYLES */
+
+.snr-hero {
+  padding: 10rem 3rem 4rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.snr-hero-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--snr-signal);
+  margin-bottom: 1.2rem;
+}
+
+.snr-hero-title {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: clamp(1.75rem, 5vw + 0.5rem, 3.5rem);
+  line-height: 1.15;
+  color: var(--snr-ink);
+  margin-bottom: 0.6rem;
+}
+
+.snr-hero-subtitle {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(1.1rem, 2vw, 1.45rem);
+  color: var(--snr-ink-light);
+  margin-bottom: 2.5rem;
+  max-width: 700px;
+}
+
+.snr-hero-body {
+  max-width: 780px;
+  color: var(--snr-ink-light);
+  font-size: 1.08rem;
+}
+
+/* Responsive */
+@media (max-width: 899px) {
+  .snr-hero { 
+    padding: 8rem 2rem 3rem; 
+  }
+}
+
+@media (max-width: 599px) {
+  .snr-hero { 
+    padding: 7rem 1.2rem 2.5rem; 
+  }
+}

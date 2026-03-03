@@ -1,0 +1,74 @@
+/* === RESET & BASE === */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Crimson Pro', serif;
+  background: var(--parchment);
+  color: var(--ink);
+  font-weight: 300;
+  line-height: 1.8;
+  font-size: 1.05rem;
+}
+
+/* === SHARED UTILITIES === */
+.section-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.65rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 3px;
+  color: var(--signal);
+  margin-bottom: 0.75rem;
+}
+.deco-line {
+  width: 100px; height: 2px; margin: 0 auto;
+  background: linear-gradient(to right, transparent, var(--signal), transparent);
+}
+
+/* === SKILL TAGS (shared across sections — compact) === */
+.skill-tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.68rem; font-weight: 400;
+  padding: 0.3rem 0.6rem;
+  background: var(--signal-light);
+  border: 1px solid rgba(26, 107, 107, 0.15);
+  color: var(--signal);
+  border-radius: 3px;
+  cursor: default;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.skill-tag.moss-tag {
+  background: rgba(74, 103, 65, 0.08);
+  border-color: rgba(74, 103, 65, 0.2);
+  color: var(--moss);
+}
+.skill-tag.rust-tag {
+  background: rgba(181, 101, 74, 0.08);
+  border-color: rgba(181, 101, 74, 0.2);
+  color: var(--rust);
+}
+.skill-tag.sage-tag {
+  background: rgba(138, 154, 126, 0.1);
+  border-color: rgba(138, 154, 126, 0.2);
+  color: var(--sage);
+}
+.skill-tag.gold-tag {
+  background: rgba(201, 169, 97, 0.08);
+  border-color: rgba(201, 169, 97, 0.2);
+  color: var(--gold);
+}
+
+/* === REVEAL ANIMATION === */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* === REDUCED MOTION === */
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  * { transition-duration: 0s !important; animation-duration: 0s !important; }
+}

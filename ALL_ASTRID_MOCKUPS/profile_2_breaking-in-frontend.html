@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Breaking Into Frontend Development — Career Intelligence | Ingrid</title>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* BASE STYLES */
+    :root {
+      --parchment: #f8f6f0;
+      --ink: #2a2419;
+      --ink-light: #5a524a;
+      --sepia: #d4c4a8;
+      --signal: #1a6b6b;
+      --signal-light: rgba(26, 107, 107, 0.08);
+      --signal-glow: rgba(26, 107, 107, 0.25);
+      --moss: #4a6741;
+      --sage: #8a9a7e;
+      --rust: #b5654a;
+      --gold: #c9a961;
+      --white: #fff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Crimson Pro', serif;
+      background: var(--parchment);
+      color: var(--ink);
+      font-weight: 300;
+      line-height: 1.8;
+      font-size: 1.05rem;
+    }
+
+    /* --- HEADER --- */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 3rem;
+      background: var(--parchment);
+      transition: padding 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .site-header.scrolled {
+      padding: 0.8rem 3rem;
+      box-shadow: 0 2px 20px rgba(42, 36, 25, 0.08);
+    }
+
+    .site-title {
+      font-family: 'Crimson Pro', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.5px;
+    }
+
+    .site-title .dot {
+      color: var(--signal);
+    }
+
+    .breadcrumb {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--ink-light);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    /* --- PAGE STYLES --- */
+
+    /* --- Hero --- */
+    .breaking-hero {
+      padding: 8rem 3rem 4rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .breaking-hero-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--signal);
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+
+    .breaking-hero h1 {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: clamp(1.75rem, 5vw + 0.5rem, 3.5rem);
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 1.5rem;
+      max-width: 800px;
+    }
+
+    .breaking-hero-subtitle {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 300;
+      font-size: 1.2rem;
+      line-height: 1.8;
+      color: var(--ink-light);
+      max-width: 680px;
+    }
+
+    .breaking-hero-meta {
+      display: flex;
+      gap: 2rem;
+      margin-top: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .breaking-hero-stat {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .breaking-hero-stat-value {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 2rem;
+      color: var(--signal);
+      line-height: 1.2;
+    }
+
+    .breaking-hero-stat-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--ink-light);
+      font-weight: 400;
+    }
+
+    .deco-line {
+      width: 100px;
+      height: 2px;
+      background: linear-gradient(to right, transparent, var(--signal), transparent);
+      margin: 3rem auto;
+    }
+
+    /* --- Sections --- */
+    .breaking-section {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 3rem 4rem;
+    }
+
+    .breaking-section-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--signal);
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    .breaking-section h2 {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: clamp(1.5rem, 4vw, 2.5rem);
+      color: var(--ink);
+      margin-bottom: 1rem;
+    }
+
+    .breaking-section-intro {
+      font-weight: 300;
+      color: var(--ink-light);
+      max-width: 720px;
+      margin-bottom: 2.5rem;
+      line-height: 1.8;
+    }
+
+    /* --- Reality Check Card --- */
+    .reality-card {
+      background: var(--white);
+      border: 1px solid var(--sepia);
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 3rem;
+    }
+
+    .reality-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(to right, var(--rust), var(--gold));
+    }
+
+    .reality-card h3 {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: var(--ink);
+      margin-bottom: 1.5rem;
+    }
+
+    .reality-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .reality-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .reality-icon {
+      width: 48px;
+      height: 48px;
+      min-width: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--white);
+    }
+
+    .reality-icon-rust { background: linear-gradient(135deg, var(--rust), var(--gold)); }
+    .reality-icon-moss { background: linear-gradient(135deg, var(--moss), var(--sage)); }
+    .reality-icon-signal { background: linear-gradient(135deg, var(--signal), var(--moss)); }
+
+    .reality-item-title {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: var(--ink);
+      margin-bottom: 0.25rem;
+    }
+
+    .reality-item-text {
+      font-weight: 300;
+      font-size: 0.95rem;
+      color: var(--ink-light);
+      line-height: 1.7;
+    }
+
+    /* --- Minimum Viable Skillset --- */
+    .mvs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+
+    .mvs-card {
+      background: var(--white);
+      border: 1px solid var(--sepia);
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .mvs-card:hover {
+      box-shadow: 0 12px 30px rgba(42, 36, 25, 0.1);
+      border-color: var(--signal);
+    }
+
+    .mvs-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(to right, var(--signal), var(--moss));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+
+    .mvs-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .mvs-card-numeral {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 2.5rem;
+      color: var(--sepia);
+      line-height: 1;
+      margin-bottom: 0.75rem;
+    }
+
+    .mvs-card-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--signal);
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .mvs-card h3 {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 1.4rem;
+      color: var(--ink);
+      margin-bottom: 1rem;
+    }
+
+    .mvs-card-desc {
+      font-weight: 300;
+      color: var(--ink-light);
+      margin-bottom: 1.5rem;
+      line-height: 1.7;
+      font-size: 0.95rem;
+    }
+
+    .mvs-skill-list {
+      list-style: none;
+    }
+
+    .mvs-skill-list li {
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--sepia);
+      font-weight: 300;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+    }
+
+    .mvs-skill-list li:last-child {
+      border-bottom: none;
+    }
+
+    .mvs-skill-bullet {
+      width: 6px;
+      height: 6px;
+      min-width: 6px;
+      border-radius: 50%;
+      background: var(--signal);
+      margin-top: 0.5rem;
+    }
+
+    .mvs-skill-name {
+      color: var(--ink);
+      font-weight: 400;
+    }
+
+    .mvs-skill-note {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--ink-light);
+      margin-left: auto;
+      white-space: nowrap;
+    }
+
+    /* --- Learning Path Timeline --- */
+    .timeline-container {
+      position: relative;
+      padding-left: 3rem;
+    }
+
+    .timeline-container::before {
+      content: '';
+      position: absolute;
+      left: 12px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--sepia);
+    }
+
+    .timeline-phase {
+      position: relative;
+      margin-bottom: 3rem;
+    }
+
+    .timeline-phase:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -3rem;
+      top: 0.25rem;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid var(--signal);
+      background: var(--parchment);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .timeline-dot-inner {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--signal);
+    }
+
+    .timeline-phase-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--signal);
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .timeline-phase h3 {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 1.4rem;
+      color: var(--ink);
+      margin-bottom: 0.75rem;
+    }
+
+    .timeline-phase-desc {
+      font-weight: 300;
+      color: var(--ink-light);
+      line-height: 1.8;
+      margin-bottom: 1.25rem;
+      max-width: 640px;
+    }
+
+    .timeline-skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .timeline-skill-tag {
+      background: var(--signal-light);
+      border: 1px solid rgba(26, 107, 107, 0.2);
+      color: var(--signal);
+      padding: 0.4rem 0.8rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 400;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+      cursor: default;
+    }
+
+    .timeline-skill-tag:hover {
+      background: var(--signal);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    .timeline-skill-tag.secondary {
+      background: transparent;
+      border-color: var(--sepia);
+      color: var(--ink-light);
+    }
+
+    .timeline-skill-tag.secondary:hover {
+      background: var(--signal-light);
+      border-color: rgba(26, 107, 107, 0.2);
+      color: var(--signal);
+    }
+
+    /* --- Entry Points --- */
+    .entry-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .entry-card {
+      background: var(--white);
+      border: 1px solid var(--sepia);
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .entry-card:hover {
+      box-shadow: 0 12px 30px rgba(42, 36, 25, 0.1);
+      border-color: var(--signal);
+    }
+
+    .entry-card-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--white);
+      margin-bottom: 1.25rem;
+    }
+
+    .entry-card h3 {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: var(--ink);
+      margin-bottom: 0.75rem;
+    }
+
+    .entry-card-desc {
+      font-weight: 300;
+      color: var(--ink-light);
+      line-height: 1.7;
+      font-size: 0.95rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .entry-card-detail {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--ink-light);
+      letter-spacing: 1px;
+    }
+
+    /* --- Mistakes Section --- */
+    .mistakes-list {
+      max-width: 780px;
+    }
+
+    .mistake-item {
+      background: var(--white);
+      border: 1px solid var(--sepia);
+      padding: 1.75rem 2rem;
+      margin-bottom: 1rem;
+      display: flex;
+      gap: 1.25rem;
+      align-items: flex-start;
+      transition: border-color 0.2s ease;
+    }
+
+    .mistake-item:hover {
+      border-color: var(--rust);
+    }
+
+    .mistake-numeral {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 1.8rem;
+      color: var(--sepia);
+      line-height: 1;
+      min-width: 2rem;
+    }
+
+    .mistake-content h3 {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 600;
+      font-size: 1.15rem;
+      color: var(--ink);
+      margin-bottom: 0.35rem;
+    }
+
+    .mistake-content p {
+      font-weight: 300;
+      color: var(--ink-light);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    /* --- Portfolio Section --- */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+
+    .portfolio-card {
+      background: var(--white);
+      border: 1px solid var(--sepia);
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .portfolio-card:hover {
+      box-shadow: 0 12px 30px rgba(42, 36, 25, 0.1);
+      border-color: var(--signal);
+    }
+
+    .portfolio-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(to right, var(--signal), var(--moss));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+
+    .portfolio-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .portfolio-card-difficulty {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    .difficulty-starter { color: var(--moss); }
+    .difficulty-intermediate { color: var(--gold); }
+    .difficulty-advanced { color: var(--rust); }
+
+    .portfolio-card h3 {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: var(--ink);
+      margin-bottom: 0.75rem;
+    }
+
+    .portfolio-card-desc {
+      font-weight: 300;
+      color: var(--ink-light);
+      line-height: 1.7;
+      font-size: 0.95rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .portfolio-card-skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .portfolio-skill-tag {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--ink-light);
+      background: var(--parchment);
+      border: 1px solid var(--sepia);
+      padding: 0.3rem 0.6rem;
+    }
+
+    /* --- Junior Horizon --- */
+    .horizon-card {
+      background: var(--white);
+      border: 1px solid var(--sepia);
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .horizon-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(to right, var(--moss), var(--signal));
+    }
+
+    .horizon-card h3 {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: var(--ink);
+      margin-bottom: 1rem;
+    }
+
+    .horizon-desc {
+      font-weight: 300;
+      color: var(--ink-light);
+      max-width: 720px;
+      margin-bottom: 2rem;
+      line-height: 1.8;
+    }
+
+    .horizon-columns {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .horizon-column-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .horizon-label-tools { color: var(--signal); }
+    .horizon-label-knowledge { color: var(--moss); }
+
+    .horizon-skill-list {
+      list-style: none;
+    }
+
+    .horizon-skill-list li {
+      padding: 0.4rem 0;
+      border-bottom: 1px solid var(--sepia);
+      font-weight: 300;
+      font-size: 0.95rem;
+      color: var(--ink);
+      display: flex;
+      align-items: baseline;
+      gap: 0.6rem;
+    }
+
+    .horizon-skill-list li:last-child {
+      border-bottom: none;
+    }
+
+    .horizon-bullet {
+      width: 5px;
+      height: 5px;
+      min-width: 5px;
+      border-radius: 50%;
+      margin-top: 0.55rem;
+    }
+
+    .horizon-bullet-tools { background: var(--signal); }
+    .horizon-bullet-knowledge { background: var(--moss); }
+
+    /* --- Scroll Reveal --- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* --- FOOTER --- */
+    .site-footer {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 3rem 3rem 4rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--ink-light);
+      font-weight: 300;
+    }
+
+    /* --- RESPONSIVE --- */
+    @media (max-width: 899px) {
+      .breaking-hero { padding: 7rem 2rem 3rem; }
+      .breaking-section { padding: 0 2rem 3rem; }
+      .site-header { padding: 1.2rem 2rem; }
+      .site-header.scrolled { padding: 0.7rem 2rem; }
+      .site-footer { padding: 2rem; }
+      .breaking-hero-meta { gap: 1.5rem; }
+      .reality-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 599px) {
+      .breaking-hero { padding: 6rem 1.25rem 2.5rem; }
+      .breaking-section { padding: 0 1.25rem 2.5rem; }
+      .site-header { padding: 1rem 1.25rem; }
+      .site-header.scrolled { padding: 0.6rem 1.25rem; }
+      .site-footer { padding: 1.5rem 1.25rem; }
+      .breadcrumb { display: none; }
+      .breaking-hero h1 { font-size: 1.75rem; }
+      .breaking-hero-stat-value { font-size: 1.6rem; }
+      .mvs-grid,
+      .entry-grid,
+      .portfolio-grid,
+      .horizon-columns { grid-template-columns: 1fr; }
+      .timeline-container { padding-left: 2.5rem; }
+      .timeline-container::before { left: 8px; }
+      .timeline-dot { left: -2.5rem; width: 20px; height: 20px; }
+      .timeline-dot-inner { width: 8px; height: 8px; }
+      .mistake-item { flex-direction: column; gap: 0.5rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      * { transition-duration: 0s !important; animation-duration: 0s !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header" id="siteHeader">
+    <span class="site-title">ingrid<span class="dot">.</span>fyi</span>
+    <span class="breadcrumb">
+      Roles / Frontend Development / Breaking In
+    </span>
+  </header>
+
+  <!-- HERO -->
+  <section class="breaking-hero">
+    <div class="reveal">
+      <span class="breaking-hero-label">Field Guide — Entry Protocol</span>
+      <h1>Breaking Into Frontend Development</h1>
+      <p class="breaking-hero-subtitle">
+        A data-informed guide for fresh graduates and career-switchers. What employers actually ask for at the entry level, the realistic learning sequence, and the common entry points into India's most accessible engineering role.
+      </p>
+      <div class="breaking-hero-meta">
+        <div class="breaking-hero-stat">
+          <span class="breaking-hero-stat-value">522</span>
+          <span class="breaking-hero-stat-label">Postings Analysed</span>
+        </div>
+        <div class="breaking-hero-stat">
+          <span class="breaking-hero-stat-value">61%</span>
+          <span class="breaking-hero-stat-label">Mention a Framework</span>
+        </div>
+        <div class="breaking-hero-stat">
+          <span class="breaking-hero-stat-value">React</span>
+          <span class="breaking-hero-stat-label">Dominant Ecosystem</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="deco-line"></div>
+
+  <!-- I. REALITY CHECK -->
+  <section class="breaking-section" id="realityCheck">
+    <div class="reveal">
+      <span class="breaking-section-label">I — Market Reality</span>
+      <h2>The Landscape, Honestly</h2>
+      <p class="breaking-section-intro">
+        Before investing months in learning, understand the terrain. These patterns emerge clearly from 522 frontend job postings across India in January 2026.
+      </p>
+    </div>
+    <div class="reality-card reveal">
+      <h3>What the Data Shows</h3>
+      <div class="reality-grid" id="realityGrid"></div>
+    </div>
+  </section>
+
+  <!-- II. MINIMUM VIABLE SKILLSET -->
+  <section class="breaking-section" id="mvsSection">
+    <div class="reveal">
+      <span class="breaking-section-label">II — Minimum Viable Skillset</span>
+      <h2>What Entry-Level Postings Actually Ask For</h2>
+      <p class="breaking-section-intro">
+        Distilled from the entry-level skill taxonomy. These are the skills that appear most frequently in fresher and entry-level frontend postings — ranked by demand prevalence.
+      </p>
+    </div>
+    <div class="mvs-grid" id="mvsGrid"></div>
+  </section>
+
+  <!-- III. LEARNING PATH -->
+  <section class="breaking-section" id="learningPath">
+    <div class="reveal">
+      <span class="breaking-section-label">III — Learning Sequence</span>
+      <h2>A Realistic Learning Timeline</h2>
+      <p class="breaking-section-intro">
+        Structured around the actual skill priorities from entry-level postings. Learn what matters first, not what looks impressive on a tutorial thumbnail.
+      </p>
+    </div>
+    <div class="timeline-container" id="timelineContainer"></div>
+  </section>
+
+  <!-- IV. ENTRY POINTS -->
+  <section class="breaking-section" id="entryPoints">
+    <div class="reveal">
+      <span class="breaking-section-label">IV — Common Entry Points</span>
+      <h2>Where Freshers Actually Land</h2>
+      <p class="breaking-section-intro">
+        From the employer taxonomy data: the types of companies that hire entry and junior frontend developers, and what each path looks like.
+      </p>
+    </div>
+    <div class="entry-grid" id="entryGrid"></div>
+  </section>
+
+  <!-- V. PORTFOLIO PROJECTS -->
+  <section class="breaking-section" id="portfolioSection">
+    <div class="reveal">
+      <span class="breaking-section-label">V — Portfolio That Counts</span>
+      <h2>Projects That Signal Competence</h2>
+      <p class="breaking-section-intro">
+        Recruiters see hundreds of to-do apps and weather dashboards. These project ideas are calibrated to demonstrate skills that entry-level postings actually demand.
+      </p>
+    </div>
+    <div class="portfolio-grid" id="portfolioGrid"></div>
+  </section>
+
+  <!-- VI. MISTAKES TO AVOID -->
+  <section class="breaking-section" id="mistakesSection">
+    <div class="reveal">
+      <span class="breaking-section-label">VI — Common Pitfalls</span>
+      <h2>Mistakes That Cost Months</h2>
+      <p class="breaking-section-intro">
+        Patterns we see repeatedly in early-career developers that misalign effort with what the market rewards.
+      </p>
+    </div>
+    <div class="mistakes-list" id="mistakesList"></div>
+  </section>
+
+  <!-- VII. THE JUNIOR HORIZON -->
+  <section class="breaking-section" id="horizonSection">
+    <div class="reveal">
+      <span class="breaking-section-label">VII — What Comes Next</span>
+      <h2>The Junior-Level Horizon</h2>
+      <p class="breaking-section-intro">
+        Once you land that first role, the skill expectations broaden considerably. Here is what junior-level postings layer on top of entry-level requirements — your growth roadmap for the first 1–2 years on the job.
+      </p>
+    </div>
+    <div class="horizon-card reveal" id="horizonCard"></div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="deco-line" style="margin-bottom:2rem"></div>
+    <p>Data derived from 522 postings · Last updated January 2026</p>
+    <p style="margin-top:0.5rem">ingrid.fyi — Career intelligence through rigorous classification</p>
+  </footer>
+
+  <script>
+    /* === DATA === */
+
+    const realityData = [
+      {
+        icon: 'I', iconClass: 'reality-icon-signal',
+        title: 'React Dominates',
+        text: 'React appears in 45% of all frontend postings. Angular holds 10%, Vue 4%. If you are choosing a framework to learn first, the data strongly favours React.'
+      },
+      {
+        icon: 'II', iconClass: 'reality-icon-moss',
+        title: 'Entry-Level Postings Are Scarce',
+        text: 'The vast majority of frontend openings are at the mid level. Entry-level roles exist but are competitive. Your first job may come through internships, service companies, or startups rather than direct applications.'
+      },
+      {
+        icon: 'III', iconClass: 'reality-icon-rust',
+        title: 'IT Consulting Is the Largest Employer',
+        text: 'IT consulting services account for 60% of all frontend postings. SaaS (13%) and travel/hospitality tech (12%) follow. Your first role will likely be at a consulting firm — and that is a perfectly valid start.'
+      },
+      {
+        icon: 'IV', iconClass: 'reality-icon-signal',
+        title: 'Bangalore Leads, But Options Exist',
+        text: 'Bangalore has the highest concentration of postings, followed by Hyderabad, Pune, and Chennai. Delhi NCR and Mumbai also have meaningful demand. Do not limit your search geographically.'
+      },
+      {
+        icon: 'V', iconClass: 'reality-icon-moss',
+        title: 'Full-Stack Expectations Are Rising',
+        text: '48% of frontend postings mention backend languages like Node.js, Python, or Java. Employers increasingly expect frontend developers to be conversant with the full stack, especially at mid-level and above.'
+      },
+      {
+        icon: 'VI', iconClass: 'reality-icon-rust',
+        title: 'Testing Is Not Optional',
+        text: '40% of postings mention testing tools. Jest, Cypress, and React Testing Library lead the list. Testing competence distinguishes serious candidates from tutorial-completers.'
+      }
+    ];
+
+    const mvsData = [
+      {
+        numeral: 'I',
+        label: 'Foundation',
+        title: 'Core Languages & Web Fundamentals',
+        desc: 'These appear in virtually every entry-level frontend posting. They are the absolute non-negotiables — master these before moving to anything else.',
+        skills: [
+          { name: 'HTML / HTML5', note: 'essential' },
+          { name: 'CSS / CSS3', note: 'essential' },
+          { name: 'JavaScript', note: 'essential' },
+          { name: 'TypeScript', note: 'increasingly expected' },
+          { name: 'Responsive Design', note: 'core concept' },
+          { name: 'State Management', note: 'core concept' }
+        ]
+      },
+      {
+        numeral: 'II',
+        label: 'Framework',
+        title: 'React Ecosystem',
+        desc: 'React is the dominant framework by a wide margin. Entry-level postings expect working knowledge of core React and its primary meta-framework.',
+        skills: [
+          { name: 'React (Core + Hooks)', note: 'primary framework' },
+          { name: 'Next.js', note: 'meta-framework' },
+          { name: 'Component Architecture', note: 'design pattern' },
+          { name: 'UI / UX Design Awareness', note: 'knowledge' }
+        ]
+      },
+      {
+        numeral: 'III',
+        label: 'Tooling',
+        title: 'Development Environment & Practices',
+        desc: 'Beyond writing code, employers expect you to work within professional development workflows from day one.',
+        skills: [
+          { name: 'Git', note: 'version control' },
+          { name: 'Node.js / npm', note: 'runtime & packages' },
+          { name: 'Code Reviews', note: 'practice' },
+          { name: 'Unit Testing', note: 'testing level' },
+          { name: 'CI/CD Awareness', note: 'concept' },
+          { name: 'Problem Solving / DSA', note: 'cs fundamentals' }
+        ]
+      },
+      {
+        numeral: 'IV',
+        label: 'Supplementary',
+        title: 'Differentiators at Entry Level',
+        desc: 'These are not always required, but having them signals initiative and broadens the roles you qualify for.',
+        skills: [
+          { name: 'Java', note: 'often paired' },
+          { name: 'SQL', note: 'database basics' },
+          { name: 'Express.js', note: 'backend awareness' },
+          { name: 'Rapid Prototyping', note: 'development practice' },
+          { name: 'Frontend Performance', note: 'optimization' },
+          { name: 'Framer / Design Tools', note: 'collaboration' }
+        ]
+      }
+    ];
+
+    const timelineData = [
+      {
+        label: 'Weeks 1–4',
+        title: 'The Bedrock',
+        desc: 'Start with the languages that power every web page. No frameworks yet — understand what happens in the browser first. Build simple pages, style them, make them interactive with vanilla JavaScript. Learn responsive design early.',
+        primarySkills: ['HTML5', 'CSS3', 'JavaScript (ES6+)', 'Responsive Design'],
+        secondarySkills: ['DOM Manipulation', 'Flexbox & Grid', 'Browser DevTools']
+      },
+      {
+        label: 'Weeks 5–8',
+        title: 'Enter React',
+        desc: 'With solid JavaScript fundamentals, React will make far more sense. Learn components, hooks, state management, and JSX. Build two or three small apps to internalise the patterns. Start using Git for everything you build.',
+        primarySkills: ['React (Core)', 'React Hooks', 'Component Architecture', 'Git'],
+        secondarySkills: ['JSX', 'Context API', 'npm']
+      },
+      {
+        label: 'Weeks 9–12',
+        title: 'Expand the Stack',
+        desc: 'Add TypeScript — the market increasingly expects it. Learn Next.js for server-side rendering and routing. Begin writing tests. Explore basic state management patterns beyond local state.',
+        primarySkills: ['TypeScript', 'Next.js', 'Jest', 'State Management'],
+        secondarySkills: ['Redux Basics', 'React Testing Library', 'Unit Testing']
+      },
+      {
+        label: 'Weeks 13–18',
+        title: 'Professional Practices',
+        desc: 'Shift from building to building well. Learn to write testable code, participate in code reviews, understand CI/CD pipelines conceptually. Build a portfolio project that demonstrates professional-grade work.',
+        primarySkills: ['Code Reviews', 'Testing Practices', 'CI/CD Concepts', 'Performance Optimization'],
+        secondarySkills: ['Frontend Performance', 'A11y Basics', 'Problem Solving']
+      },
+      {
+        label: 'Weeks 19–24',
+        title: 'Broaden and Apply',
+        desc: 'Add backend awareness — basic Node.js/Express or API integration. Solve DSA problems consistently. Polish your portfolio. Start applying. The entry-level skillset from the data is achievable in this window with focused effort.',
+        primarySkills: ['Node.js / Express.js', 'SQL Basics', 'REST APIs', 'DSA Practice'],
+        secondarySkills: ['API Integration', 'Rapid Prototyping', 'Design Collaboration']
+      }
+    ];
+
+    const entryData = [
+      {
+        icon: 'I', bgClass: 'reality-icon-signal',
+        title: 'IT Consulting & Service Companies',
+        desc: 'The largest employer class for freshers. Companies like Accenture, TCS, and similar firms hire in volume and provide structured training programs. The work may not be cutting-edge, but the exposure to professional workflows, code reviews, and large codebases is valuable.',
+        detail: '60% of all frontend postings · Structured onboarding'
+      },
+      {
+        icon: 'II', bgClass: 'reality-icon-moss',
+        title: 'Startups & Funded Startups',
+        desc: 'Smaller teams mean broader responsibilities earlier. You will wear multiple hats — frontend, some backend, maybe deployment. The learning curve is steep but the breadth of experience is unmatched. Look for funded startups where compensation is more reliable.',
+        detail: 'Broader exposure · Steeper learning curve'
+      },
+      {
+        icon: 'III', bgClass: 'reality-icon-rust',
+        title: 'MAANG & Large Product Companies',
+        desc: 'Highly competitive at entry level — junior data shows postings at Microsoft, JPMorgan, and similar firms. These roles typically require strong DSA skills and often come through campus placements or competitive hiring programs.',
+        detail: 'High bar · Campus placement preferred'
+      },
+      {
+        icon: 'IV', bgClass: 'reality-icon-signal',
+        title: 'GCCs & MNC Non-Tech',
+        desc: 'Global Capability Centres of banks, healthcare companies, and manufacturing firms increasingly build frontend teams in India. These roles at junior level offer stability, decent compensation, and exposure to enterprise-grade systems.',
+        detail: 'Growing segment · Enterprise exposure'
+      }
+    ];
+
+    const portfolioData = [
+      {
+        difficulty: 'Starter',
+        diffClass: 'difficulty-starter',
+        title: 'Responsive Product Page',
+        desc: 'A pixel-perfect, fully responsive product or landing page built with semantic HTML and CSS only — no frameworks. Demonstrates mastery of fundamentals that 97% of postings require.',
+        skills: ['HTML5', 'CSS3', 'Responsive Design', 'Flexbox', 'Grid']
+      },
+      {
+        difficulty: 'Starter',
+        diffClass: 'difficulty-starter',
+        title: 'Interactive Data Dashboard',
+        desc: 'A React dashboard that fetches data from a public API, displays it with charts or cards, and includes filtering. Shows React fundamentals, state management, and API integration.',
+        skills: ['React', 'Hooks', 'REST API', 'State Management', 'CSS']
+      },
+      {
+        difficulty: 'Intermediate',
+        diffClass: 'difficulty-intermediate',
+        title: 'Task Manager with Authentication',
+        desc: 'A full-stack task manager using Next.js, TypeScript, and a simple Express.js backend. Includes user authentication, CRUD operations, and unit tests. Covers the breadth of what entry-level postings ask for.',
+        skills: ['Next.js', 'TypeScript', 'Express.js', 'Jest', 'Git']
+      },
+      {
+        difficulty: 'Intermediate',
+        diffClass: 'difficulty-intermediate',
+        title: 'Component Library & Documentation',
+        desc: 'Build a small, reusable component library (buttons, forms, cards, modals) with TypeScript, proper props typing, and tests. Document it with usage examples. Signals mature engineering thinking.',
+        skills: ['React', 'TypeScript', 'Testing Library', 'Component Architecture', 'A11y']
+      },
+      {
+        difficulty: 'Advanced',
+        diffClass: 'difficulty-advanced',
+        title: 'Performance-Optimised E-Commerce UI',
+        desc: 'A product listing page with search, filters, pagination, image lazy loading, and performance optimisation. Demonstrate Core Web Vitals awareness, code splitting, and accessibility. This is the portfolio centrepiece.',
+        skills: ['Next.js', 'TypeScript', 'Performance', 'A11y', 'SEO', 'Unit Tests']
+      }
+    ];
+
+    const mistakesData = [
+      {
+        title: 'Learning frameworks before JavaScript',
+        text: 'React, Angular, and Vue are all built on JavaScript. Skipping fundamentals means debugging becomes guesswork and you cannot adapt when the ecosystem shifts.'
+      },
+      {
+        title: 'Ignoring TypeScript',
+        text: 'TypeScript appears in 60% of frontend postings. It is no longer a nice-to-have — it is an expectation. Learn it alongside React, not as an afterthought.'
+      },
+      {
+        title: 'Avoiding testing entirely',
+        text: '40% of postings mention testing. Submitting a portfolio project with zero tests signals that you only code in ideal conditions. Write tests from your first React project onward.'
+      },
+      {
+        title: 'Chasing every new framework',
+        text: 'The data is clear: React at 45%, Angular at 10%, Vue at 4%. Pick React, go deep. You can explore others once employed. Breadth without depth helps nobody.'
+      },
+      {
+        title: 'Neglecting Git and collaboration workflows',
+        text: '55% of postings mention version control. Your GitHub profile with clean commits, meaningful messages, and branching strategy says more than any certificate.'
+      },
+      {
+        title: 'Skipping CS fundamentals',
+        text: 'Problem solving, data structures, and algorithms appear prominently even in frontend postings. MAANG and product companies gate on this. Solve problems consistently, not in bursts before interviews.'
+      },
+      {
+        title: 'Only building to-do apps',
+        text: 'Every bootcamp graduate has the same projects. Build things that demonstrate the specific skills employers demand — responsive design, API integration, testing, performance optimisation.'
+      }
+    ];
+
+    const horizonSkillsData = {
+      tools: [
+        'Redux / Redux Toolkit / Zustand',
+        'React Testing Library + Enzyme',
+        'Cypress + Playwright',
+        'Webpack + Vite + Babel',
+        'Sass / SCSS + Tailwind CSS',
+        'React Native (cross-platform)',
+        'Vercel / Firebase (deployment)',
+        'Jest + Mocha + Vitest',
+        'Figma (design collaboration)',
+        'Jira (project tracking)'
+      ],
+      knowledge: [
+        'Data Structures + Algorithms + Complexity',
+        'Agile / Scrum / Kanban',
+        'A11y Best Practices + WCAG',
+        'CI/CD Practices + Release Management',
+        'REST API Design + API Integration',
+        'Micro Frontends + SSR + Redux/Flux',
+        'Cross-Browser + Accessibility Testing',
+        'Asynchronous Programming + FP + OOP',
+        'Microservices + Cloud-Native + Serverless',
+        'System Design + OOAD'
+      ]
+    };
+
+    /* === RENDERERS === */
+
+    function renderReality() {
+      const grid = document.getElementById('realityGrid');
+      grid.innerHTML = realityData.map(item => `
+        <div class="reality-item">
+          <div class="reality-icon ${item.iconClass}">${item.icon}</div>
+          <div>
+            <div class="reality-item-title">${item.title}</div>
+            <div class="reality-item-text">${item.text}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderMVS() {
+      const grid = document.getElementById('mvsGrid');
+      grid.innerHTML = mvsData.map(item => `
+        <div class="mvs-card reveal">
+          <div class="mvs-card-numeral">${item.numeral}</div>
+          <span class="mvs-card-label">${item.label}</span>
+          <h3>${item.title}</h3>
+          <p class="mvs-card-desc">${item.desc}</p>
+          <ul class="mvs-skill-list">
+            ${item.skills.map(s => `
+              <li>
+                <span class="mvs-skill-bullet"></span>
+                <span class="mvs-skill-name">${s.name}</span>
+                <span class="mvs-skill-note">${s.note}</span>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+      `).join('');
+    }
+
+    function renderTimeline() {
+      const container = document.getElementById('timelineContainer');
+      container.innerHTML = timelineData.map(phase => `
+        <div class="timeline-phase reveal">
+          <div class="timeline-dot"><div class="timeline-dot-inner"></div></div>
+          <span class="timeline-phase-label">${phase.label}</span>
+          <h3>${phase.title}</h3>
+          <p class="timeline-phase-desc">${phase.desc}</p>
+          <div class="timeline-skills">
+            ${phase.primarySkills.map(s => `<span class="timeline-skill-tag">${s}</span>`).join('')}
+            ${phase.secondarySkills.map(s => `<span class="timeline-skill-tag secondary">${s}</span>`).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderEntryPoints() {
+      const grid = document.getElementById('entryGrid');
+      grid.innerHTML = entryData.map(item => `
+        <div class="entry-card reveal">
+          <div class="entry-card-icon ${item.bgClass}">${item.icon}</div>
+          <h3>${item.title}</h3>
+          <p class="entry-card-desc">${item.desc}</p>
+          <span class="entry-card-detail">${item.detail}</span>
+        </div>
+      `).join('');
+    }
+
+    function renderPortfolio() {
+      const grid = document.getElementById('portfolioGrid');
+      grid.innerHTML = portfolioData.map(item => `
+        <div class="portfolio-card reveal">
+          <span class="portfolio-card-difficulty ${item.diffClass}">${item.difficulty}</span>
+          <h3>${item.title}</h3>
+          <p class="portfolio-card-desc">${item.desc}</p>
+          <div class="portfolio-card-skills">
+            ${item.skills.map(s => `<span class="portfolio-skill-tag">${s}</span>`).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderMistakes() {
+      const list = document.getElementById('mistakesList');
+      list.innerHTML = mistakesData.map((item, i) => `
+        <div class="mistake-item reveal">
+          <span class="mistake-numeral">${i + 1}</span>
+          <div class="mistake-content">
+            <h3>${item.title}</h3>
+            <p>${item.text}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderHorizon() {
+      const card = document.getElementById('horizonCard');
+      card.innerHTML = `
+        <h3>Skills That Junior Postings Add</h3>
+        <p class="horizon-desc">Once past the entry gate, the junior-level taxonomy expands significantly. These are the most prevalent additions — the skills that separate a first-year developer from a fresh graduate.</p>
+        <div class="horizon-columns">
+          <div>
+            <span class="horizon-column-label horizon-label-tools">Tools & Frameworks</span>
+            <ul class="horizon-skill-list">
+              ${horizonSkillsData.tools.map(s => `
+                <li><span class="horizon-bullet horizon-bullet-tools"></span>${s}</li>
+              `).join('')}
+            </ul>
+          </div>
+          <div>
+            <span class="horizon-column-label horizon-label-knowledge">Knowledge & Practices</span>
+            <ul class="horizon-skill-list">
+              ${horizonSkillsData.knowledge.map(s => `
+                <li><span class="horizon-bullet horizon-bullet-knowledge"></span>${s}</li>
+              `).join('')}
+            </ul>
+          </div>
+        </div>
+      `;
+    }
+
+    /* === SCROLL REVEAL === */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, index) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, index * 100);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    function initReveal() {
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    }
+
+    /* === HEADER SHRINK === */
+    window.addEventListener('scroll', () => {
+      document.getElementById('siteHeader').classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    /* === INITIAL RENDER === */
+    renderReality();
+    renderMVS();
+    renderTimeline();
+    renderEntryPoints();
+    renderPortfolio();
+    renderMistakes();
+    renderHorizon();
+    initReveal();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bangalore — City Insights | Ingrid</title>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* BASE STYLES */
+    :root {
+      --parchment: #f8f6f0;
+      --ink: #2a2419;
+      --ink-light: #5a524a;
+      --sepia: #d4c4a8;
+      --signal: #1a6b6b;
+      --signal-light: rgba(26, 107, 107, 0.08);
+      --signal-glow: rgba(26, 107, 107, 0.25);
+      --moss: #4a6741;
+      --sage: #8a9a7e;
+      --rust: #b5654a;
+      --gold: #c9a961;
+      --white: #fff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Crimson Pro', serif;
+      background: var(--parchment);
+      color: var(--ink);
+      font-weight: 300;
+      line-height: 1.8;
+      font-size: 1.05rem;
+    }
+
+    /* --- HEADER --- */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 3rem;
+      background: var(--parchment);
+      transition: padding 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .site-header.scrolled {
+      padding: 0.8rem 3rem;
+      box-shadow: 0 2px 20px rgba(42, 36, 25, 0.08);
+    }
+
+    .site-title {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: var(--ink);
+      letter-spacing: -0.5px;
+    }
+
+    .site-title .dot {
+      color: var(--signal);
+    }
+
+    .breadcrumb {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 400;
+      color: var(--ink-light);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    /* --- PAGE STYLES --- */
+
+    /* -- Hero -- */
+    .blr-hero {
+      padding: 8rem 3rem 4rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .blr-hero-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--signal);
+      margin-bottom: 1.5rem;
+    }
+
+    .blr-hero-title {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: clamp(1.75rem, 5vw + 0.5rem, 3.5rem);
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 1.5rem;
+    }
+
+    .blr-hero-subtitle {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 300;
+      font-size: clamp(1.1rem, 2vw, 1.35rem);
+      color: var(--ink-light);
+      max-width: 780px;
+      line-height: 1.8;
+    }
+
+    .blr-deco-line {
+      width: 100px;
+      height: 2px;
+      background: linear-gradient(to right, transparent, var(--signal), transparent);
+      margin: 3rem 0;
+    }
+
+    /* -- Sections -- */
+    .blr-section {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 3rem 4rem;
+    }
+
+    .blr-section-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--signal);
+      margin-bottom: 0.75rem;
+    }
+
+    .blr-section-heading {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: clamp(1.5rem, 4vw, 2.5rem);
+      color: var(--ink);
+      margin-bottom: 1.5rem;
+      line-height: 1.2;
+    }
+
+    .blr-section-intro {
+      font-weight: 300;
+      color: var(--ink-light);
+      max-width: 780px;
+      margin-bottom: 2.5rem;
+      line-height: 1.8;
+    }
+
+    /* -- Employer Cards -- */
+    .blr-employer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .blr-employer-card {
+      background: var(--white);
+      border: 1px solid var(--sepia);
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .blr-employer-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(to right, var(--signal), var(--moss));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+
+    .blr-employer-card:hover {
+      box-shadow: 0 12px 30px rgba(42, 36, 25, 0.1);
+      border-color: var(--signal);
+    }
+
+    .blr-employer-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .blr-employer-numeral {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--ink-light);
+      margin-bottom: 0.75rem;
+    }
+
+    .blr-employer-name {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: var(--ink);
+      margin-bottom: 0.25rem;
+    }
+
+    .blr-employer-share {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 2.5rem;
+      color: var(--signal);
+      margin-bottom: 0.5rem;
+    }
+
+    .blr-employer-desc {
+      font-weight: 300;
+      color: var(--ink-light);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      margin-bottom: 1.25rem;
+    }
+
+    .blr-employer-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .blr-skill-tag {
+      display: inline-flex;
+      align-items: center;
+      background: var(--signal-light);
+      border: 1px solid rgba(26, 107, 107, 0.2);
+      color: var(--signal);
+      padding: 0.4rem 0.8rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 400;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+      cursor: pointer;
+      min-height: 40px;
+    }
+
+    .blr-skill-tag:hover {
+      background: var(--signal);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    .blr-skill-tag:active {
+      transform: scale(0.97);
+    }
+
+    /* -- Premium Ecosystem Banner -- */
+    .blr-premium-banner {
+      background: var(--white);
+      border: 2px solid var(--signal);
+      padding: 2rem 2.5rem;
+      margin-bottom: 2.5rem;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .blr-premium-stat {
+      text-align: center;
+      min-width: 120px;
+    }
+
+    .blr-premium-stat-value {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 2.5rem;
+      color: var(--signal);
+      line-height: 1.1;
+    }
+
+    .blr-premium-stat-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.6rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--ink-light);
+      margin-top: 0.25rem;
+    }
+
+    .blr-premium-desc {
+      flex: 1;
+      font-weight: 300;
+      color: var(--ink-light);
+      line-height: 1.7;
+      min-width: 250px;
+    }
+
+    /* -- Callout -- */
+    .blr-callout {
+      background: var(--white);
+      border-left: 4px solid var(--gold);
+      padding: 1.5rem 2rem;
+      margin: 2.5rem 0;
+      font-weight: 300;
+      color: var(--ink-light);
+      line-height: 1.8;
+    }
+
+    .blr-callout-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    /* -- Role Bars -- */
+    .blr-role-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .blr-role-item {
+      background: var(--white);
+      border: 1px solid var(--sepia);
+      padding: 1.25rem 1.75rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      position: relative;
+    }
+
+    .blr-role-item:hover {
+      border-color: var(--signal);
+      box-shadow: 0 4px 16px rgba(42, 36, 25, 0.06);
+    }
+
+    .blr-role-pct {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 1.6rem;
+      color: var(--signal);
+      min-width: 65px;
+      text-align: right;
+    }
+
+    .blr-role-info {
+      flex: 1;
+    }
+
+    .blr-role-name {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--ink);
+      margin-bottom: 0.2rem;
+    }
+
+    .blr-role-detail {
+      font-weight: 300;
+      font-size: 0.92rem;
+      color: var(--ink-light);
+      line-height: 1.6;
+    }
+
+    .blr-role-bar-track {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 3px;
+      background: var(--sepia);
+      width: 100%;
+    }
+
+    .blr-role-bar-fill {
+      height: 100%;
+      background: var(--signal);
+      transition: width 0.6s ease;
+    }
+
+    /* -- Strengths Grid -- */
+    .blr-strengths-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+      margin-top: 2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .blr-strength-item {
+      background: var(--white);
+      border: 1px solid var(--sepia);
+      padding: 1.5rem;
+      text-align: center;
+      transition: border-color 0.2s ease;
+    }
+
+    .blr-strength-item:hover {
+      border-color: var(--moss);
+    }
+
+    .blr-strength-value {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 1.8rem;
+      color: var(--moss);
+    }
+
+    .blr-strength-name {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--ink-light);
+      margin-top: 0.25rem;
+    }
+
+    .blr-strength-note {
+      font-weight: 300;
+      font-size: 0.85rem;
+      color: var(--ink-light);
+      margin-top: 0.5rem;
+      line-height: 1.5;
+    }
+
+    /* -- Industry -- */
+    .blr-industry-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .blr-industry-card {
+      background: var(--white);
+      border: 1px solid var(--sepia);
+      padding: 1.75rem;
+      transition: box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .blr-industry-card:hover {
+      box-shadow: 0 8px 24px rgba(42, 36, 25, 0.08);
+      border-color: var(--signal);
+    }
+
+    .blr-industry-share {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 2rem;
+      color: var(--signal);
+      margin-bottom: 0.25rem;
+    }
+
+    .blr-industry-name {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--ink);
+      margin-bottom: 0.75rem;
+    }
+
+    .blr-industry-desc {
+      font-weight: 300;
+      font-size: 0.92rem;
+      color: var(--ink-light);
+      line-height: 1.7;
+    }
+
+    /* -- Consumer Internet Mini-Cards -- */
+    .blr-consumer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.25rem;
+      margin-top: 2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .blr-consumer-card {
+      background: var(--white);
+      border: 1px solid var(--sepia);
+      padding: 1.25rem;
+      border-left: 3px solid var(--rust);
+    }
+
+    .blr-consumer-name {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--ink);
+      margin-bottom: 0.25rem;
+    }
+
+    .blr-consumer-share {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--rust);
+      letter-spacing: 1px;
+      margin-bottom: 0.5rem;
+    }
+
+    .blr-consumer-desc {
+      font-weight: 300;
+      font-size: 0.85rem;
+      color: var(--ink-light);
+      line-height: 1.6;
+    }
+
+    /* -- Salary -- */
+    .blr-salary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .blr-salary-card {
+      background: var(--white);
+      border: 1px solid var(--sepia);
+      padding: 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .blr-salary-card:hover {
+      border-color: var(--signal);
+      box-shadow: 0 8px 24px rgba(42, 36, 25, 0.08);
+    }
+
+    .blr-salary-level {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--ink-light);
+      margin-bottom: 1rem;
+    }
+
+    .blr-salary-median {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 2.5rem;
+      color: var(--signal);
+      line-height: 1.1;
+    }
+
+    .blr-salary-unit {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 400;
+      color: var(--ink-light);
+      letter-spacing: 1px;
+      margin-top: 0.25rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .blr-salary-range {
+      font-weight: 300;
+      font-size: 0.9rem;
+      color: var(--ink-light);
+    }
+
+    .blr-salary-note {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      font-weight: 400;
+      color: var(--moss);
+      margin-top: 0.5rem;
+    }
+
+    .blr-salary-bar-track {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--sepia);
+    }
+
+    .blr-salary-bar-fill {
+      height: 100%;
+      background: linear-gradient(to right, var(--signal), var(--moss));
+    }
+
+    /* -- Strategy Cards -- */
+    .blr-strategy-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .blr-strategy-card {
+      background: var(--white);
+      border: 1px solid var(--sepia);
+      padding: 2rem 2.5rem;
+      display: flex;
+      gap: 2rem;
+      align-items: flex-start;
+      transition: box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .blr-strategy-card:hover {
+      box-shadow: 0 8px 24px rgba(42, 36, 25, 0.08);
+      border-color: var(--signal);
+    }
+
+    .blr-strategy-numeral {
+      width: 52px;
+      height: 52px;
+      min-width: 52px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--signal), var(--moss));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: var(--white);
+    }
+
+    .blr-strategy-content {
+      flex: 1;
+    }
+
+    .blr-strategy-title {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+    }
+
+    .blr-strategy-desc {
+      font-weight: 300;
+      color: var(--ink-light);
+      line-height: 1.8;
+      font-size: 0.95rem;
+    }
+
+    /* -- Reveal -- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* --- FOOTER --- */
+    .site-footer {
+      max-width: 1400px;
+      margin: 2rem auto 0;
+      padding: 2rem 3rem 3rem;
+      text-align: center;
+      color: var(--ink-light);
+      font-size: 0.9rem;
+      font-weight: 300;
+    }
+
+    .site-footer .deco-line {
+      width: 100px;
+      height: 2px;
+      background: linear-gradient(to right, transparent, var(--signal), transparent);
+      margin: 0 auto 2rem;
+    }
+
+    /* --- RESPONSIVE --- */
+    @media (max-width: 899px) {
+      .site-header { padding: 1.2rem 2rem; }
+      .site-header.scrolled { padding: 0.7rem 2rem; }
+      .blr-hero { padding: 7rem 2rem 3rem; }
+      .blr-section { padding: 0 2rem 3rem; }
+      .blr-employer-grid { grid-template-columns: 1fr; }
+      .blr-salary-grid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+      .blr-strategy-card { flex-direction: column; gap: 1rem; }
+      .blr-premium-banner { flex-direction: column; text-align: center; }
+      .site-footer { padding: 2rem; }
+    }
+
+    @media (max-width: 599px) {
+      .site-header { padding: 1rem 1.25rem; }
+      .site-header.scrolled { padding: 0.6rem 1.25rem; }
+      .breadcrumb { display: none; }
+      .blr-hero { padding: 6rem 1.25rem 2.5rem; }
+      .blr-section { padding: 0 1.25rem 2.5rem; }
+      .blr-employer-grid { grid-template-columns: 1fr; }
+      .blr-industry-grid { grid-template-columns: 1fr; }
+      .blr-salary-grid { grid-template-columns: 1fr; }
+      .blr-strengths-grid { grid-template-columns: repeat(2, 1fr); }
+      .blr-consumer-grid { grid-template-columns: 1fr; }
+      .blr-role-item { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+      .blr-role-pct { text-align: left; }
+      .blr-strategy-card { padding: 1.5rem; }
+      .blr-callout { padding: 1.25rem 1.5rem; }
+      .blr-premium-banner { padding: 1.5rem; }
+      .site-footer { padding: 1.5rem 1.25rem; }
+    }
+
+    /* --- REDUCED MOTION --- */
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      * { transition-duration: 0s !important; animation-duration: 0s !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header" id="siteHeader">
+    <span class="site-title">ingrid<span class="dot">.</span>fyi</span>
+    <span class="breadcrumb">Cities / Bangalore</span>
+  </header>
+
+  <!-- HERO -->
+  <section class="blr-hero">
+    <div class="blr-hero-label reveal">City Insights</div>
+    <h1 class="blr-hero-title reveal">Bangalore</h1>
+    <p class="blr-hero-subtitle reveal">
+      India's most diverse and deepest tech job market. The largest posting volume and employer base of any Indian city, spanning every company class — from MAANG and Tier-1 global firms to early-stage startups — and every engineering profile.
+    </p>
+    <div class="blr-deco-line reveal"></div>
+    <p class="blr-hero-subtitle reveal" style="font-size: 1rem;">
+      If you want maximum optionality — the ability to move between startups, product companies, MNCs, and GCCs without relocating — Bangalore is the only Indian city that offers it at scale. It is also the national epicenter for AI/ML hiring, with soonicorns and MAANG offices driving outsized demand for AI &amp; LLM application roles.
+    </p>
+  </section>
+
+  <!-- EMPLOYER LANDSCAPE -->
+  <section class="blr-section" id="blrEmployers">
+    <div class="blr-section-label reveal">II. Employer Landscape</div>
+    <h2 class="blr-section-heading reveal">Who's Hiring</h2>
+    <p class="blr-section-intro reveal">
+      Bangalore's employer mix is the most balanced in India, though MNC Tech leads by a clear margin. No single dominant employer type — genuine market diversity.
+    </p>
+    <div class="blr-employer-grid" id="blrEmployerGrid"></div>
+
+    <!-- Premium Ecosystem -->
+    <div class="blr-premium-banner reveal">
+      <div class="blr-premium-stat">
+        <div class="blr-premium-stat-value">~20%</div>
+        <div class="blr-premium-stat-label">Premium Ecosystem</div>
+      </div>
+      <div class="blr-premium-stat">
+        <div class="blr-premium-stat-value">~16%</div>
+        <div class="blr-premium-stat-label">National Average</div>
+      </div>
+      <div class="blr-premium-desc">
+        The "premium" ecosystem — MAANG, Tier-1, GCC, unicorn, Indian product, and soonicorn — accounts for roughly 20% of Bangalore postings vs 16% nationally. This premium density is Bangalore's defining advantage.
+      </div>
+    </div>
+
+    <div class="blr-callout reveal">
+      <div class="blr-callout-label">Comparison Note</div>
+      Pune's top two employer classes (MNC Tech + MNC Non-Tech) account for ~66% of postings. In Bangalore, the same two classes account for ~37%. The remaining 63% is distributed across a much wider range of employer types.
+    </div>
+  </section>
+
+  <!-- ROLE BREAKDOWN -->
+  <section class="blr-section" id="blrRoles">
+    <div class="blr-section-label reveal">III. Role Breakdown</div>
+    <h2 class="blr-section-heading reveal">What They're Hiring For</h2>
+    <div class="blr-role-list" id="blrRoleList"></div>
+
+    <div class="blr-section-label reveal" style="margin-top: 3rem;">Notable Strengths</div>
+    <h2 class="blr-section-heading reveal" style="font-size: clamp(1.25rem, 3vw, 1.8rem);">Where Bangalore Leads</h2>
+    <div class="blr-strengths-grid" id="blrStrengthsGrid"></div>
+
+    <div class="blr-callout reveal">
+      <div class="blr-callout-label">Notable Observation</div>
+      Generalist Software Engineer (~3.4%) is higher here than most cities, driven by WITCH (~11% of their roles) and MAANG (~5%). These are typically rotational or oncall roles — worth knowing if you see a "Software Engineer" title without a clear specialization.
+    </div>
+  </section>
+
+  <!-- INDUSTRY IDENTITY -->
+  <section class="blr-section" id="blrIndustries">
+    <div class="blr-section-label reveal">IV. Industry Identity</div>
+    <h2 class="blr-section-heading reveal">Bangalore's Industry DNA</h2>
+    <p class="blr-section-intro reveal">
+      The broadest industry profile in India. IT consulting anchors the market, but SaaS, cloud infrastructure, and AI/ML platforms give the city a depth no other hub matches.
+    </p>
+    <div class="blr-industry-grid" id="blrIndustryGrid"></div>
+
+    <div class="blr-section-label reveal" style="margin-top: 2rem;">Bangalore-Only Industries</div>
+    <h2 class="blr-section-heading reveal" style="font-size: clamp(1.25rem, 3vw, 1.8rem);">Consumer Internet — Present Only Here</h2>
+    <p class="blr-section-intro reveal">
+      These consumer internet industries are essentially Bangalore-only in India.
+    </p>
+    <div class="blr-consumer-grid" id="blrConsumerGrid"></div>
+  </section>
+
+  <!-- SALARY LANDSCAPE -->
+  <section class="blr-section" id="blrSalary">
+    <div class="blr-section-label reveal">V. Salary Landscape</div>
+    <h2 class="blr-section-heading reveal">Compensation by Seniority</h2>
+    <p class="blr-section-intro reveal">Salaries expressed in lakhs per annum (LPA), estimated.</p>
+    <div class="blr-salary-grid" id="blrSalaryGrid"></div>
+    <div class="blr-callout reveal">
+      <div class="blr-callout-label">Salary Takeaway</div>
+      Bangalore pays a modest premium at junior and mid levels (~₹2–3L above national medians) and a significant premium at staff level. The biggest advantage isn't the median — it's the ceiling. The ₹100L+ staff roles at MAANG, GCCs, and top product companies are concentrated here more than anywhere else.
+    </div>
+  </section>
+
+  <!-- BREAKING IN -->
+  <section class="blr-section" id="blrStrategy">
+    <div class="blr-section-label reveal">VI. Breaking In</div>
+    <h2 class="blr-section-heading reveal">Freshers &amp; Early-Career Engineers</h2>
+    <p class="blr-section-intro reveal">
+      Established SMEs (~39% of companies) and WITCH firms (~14% of postings) are the most accessible employers. Staffing and outsourcing firms are also a major pipeline at ~12% of postings. Unlike Pune, Bangalore has a realistic funded startup entry path (~9% funded startups, ~4% early-stage). Junior median salary is ~₹20L, with a realistic ₹8–15L starting range for tier-2/3 graduates entering through consulting or staffing firms.
+    </p>
+    <div class="blr-section-label reveal" style="margin-top:2rem;">Strategic Advice</div>
+    <h2 class="blr-section-heading reveal" style="font-size: clamp(1.25rem, 3vw, 1.8rem);">Seven Principles for Bangalore</h2>
+    <div class="blr-strategy-list" id="blrStrategyList"></div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="deco-line" style="margin-bottom:2rem"></div>
+    <p>Data derived from 20,000+ postings · Last updated February 2026</p>
+    <p style="margin-top:0.5rem">ingrid.fyi — Career intelligence through rigorous classification</p>
+  </footer>
+
+  <script>
+    /* DATA */
+    const employers = [
+      {
+        numeral: 'I',
+        name: 'MNC Tech',
+        share: '~27%',
+        desc: 'Legacy multinationals like Cisco, Qualcomm, and SAP. The single largest employer class, leaning toward systems & embedded (~17%), enterprise platforms (~13%), and DevOps (~11%). Volume roughly 7x larger than Pune\'s MNC Tech.',
+        tags: ['Systems & Embedded', 'Enterprise Platforms', 'DevOps', 'Backend']
+      },
+      {
+        numeral: 'II',
+        name: 'Established SMEs',
+        share: '~20%',
+        desc: 'Mostly IT consulting and SaaS firms. Backend (~21%), fullstack (~14%), and QA (~14%) dominate their hiring profiles.',
+        tags: ['Backend', 'Fullstack', 'QA & Testing']
+      },
+      {
+        numeral: 'III',
+        name: 'WITCH Companies',
+        share: '~14%',
+        desc: 'TCS, Infosys, Wipro — a notably higher share than most cities. QA & testing leads (~17%), followed by DevOps (~13%) and generalist SWE (~11%). Most accessible large-scale employer for freshers.',
+        tags: ['QA & Testing', 'DevOps', 'Generalist SWE']
+      },
+      {
+        numeral: 'IV',
+        name: 'MNC Non-Tech',
+        share: '~10%',
+        desc: 'Banking, manufacturing, and pharma companies with India engineering centers. Enterprise platforms (~15%), fullstack (~18%), and backend (~17%) are the top profiles.',
+        tags: ['Enterprise Platforms', 'Fullstack', 'Backend']
+      },
+      {
+        numeral: 'V',
+        name: 'Soonicorns',
+        share: '~8%',
+        desc: 'Late-stage startups with a striking emphasis on AI — nearly a quarter of soonicorn roles (~23%) are AI-focused, the highest concentration of any employer class in any city.',
+        tags: ['AI & LLM', 'Backend', 'Fullstack', 'Data Engineering']
+      },
+      {
+        numeral: 'VI',
+        name: 'MAANG & Premium Tier',
+        share: '~9%',
+        desc: 'MAANG (~4%), GCCs (~4%), Tier-1 global (~1%). Backend (~18%), systems & embedded (~17%), AI (~13%), and DevOps (~12%) define their core hiring. The ceiling-setters for staff-level compensation.',
+        tags: ['Backend', 'Systems & Embedded', 'AI & LLM', 'DevOps']
+      }
+    ];
+
+    const roles = [
+      { name: 'Backend Development', pct: 17, detail: 'Top profile but slightly below national average (~19%). Reflects Bangalore\'s more even distribution across roles rather than weakness in backend demand.' },
+      { name: 'Fullstack Development', pct: 12, detail: 'Below national average (~14%) and Pune (~17%). Bangalore\'s market is more specialized — employers hire discrete frontend, backend, and platform roles.' },
+      { name: 'Systems & Embedded', pct: 11, detail: 'Driven by hardware/semiconductor companies (48% of their roles), cloud infrastructure, and MNC Tech. Comparable to Pune in share, with much larger absolute volume.' },
+      { name: 'QA & Testing', pct: 10, detail: 'Higher than national average (~9%). Largely driven by WITCH companies where it\'s the #1 profile (~17%). Staffing firms also lean heavily on QA (~16%).' },
+      { name: 'DevOps & Platform', pct: 9, detail: 'Above national average (~8%). Strong demand from MNC Tech (~11%), staffing firms (~14%), and cloud infrastructure (~16%). Strongest DevOps market in India.' },
+      { name: 'Enterprise Platforms', pct: 9, detail: 'Below national average (~11%) and well below Pune (~14%). Bangalore favors engineering roles over platform administration.' },
+      { name: 'AI & LLM Applications', pct: 7, detail: 'Bangalore\'s standout differentiator. Soonicorns (~23%), MAANG (~13%), early-stage startups (~20%), and staffing firms (~16%) all drive significant demand.' },
+      { name: 'Data Engineering', pct: 5, detail: 'On par with national averages. Strong in GCCs (~10%), retail (~11%), and Tier-1 global companies (~16%).' },
+      { name: 'Domain-Specific Dev', pct: 5, detail: 'Driven by fintech (~13%), e-commerce (~7%), and cleantech (~14%).' },
+      { name: 'Frontend Development', pct: 4, detail: 'Present in meaningful volume — absolute opportunity count exceeds most other cities despite modest share.' },
+      { name: 'Generalist SWE', pct: 3.4, detail: 'Driven by WITCH (~11%) and MAANG (~5%). Typically rotational or oncall roles.' },
+      { name: 'Mobile Development', pct: 3, detail: 'Small share but Bangalore has the most mobile openings of any Indian city in absolute terms.' }
+    ];
+
+    const strengths = [
+      { name: 'AI & LLM Applications', value: '~7%', note: 'Highest share and deepest employer diversity nationally' },
+      { name: 'DevOps & Platform', value: '~9%', note: 'Strongest market in India' },
+      { name: 'Data Science & ML', value: '~2%', note: 'Thin as share, but most DS/ML openings of any city' },
+      { name: 'Security Engineering', value: '~1.4%', note: 'Cybersecurity firms dedicate ~15% of roles here' }
+    ];
+
+    const industries = [
+      { name: 'IT Consulting & Services', share: '~42%', desc: 'The largest segment, above national average (~39%). Enterprise platforms (~15%), backend (~16%), and QA (~13%) are the top profiles. Deep WITCH and SME consulting presence.' },
+      { name: 'SaaS', share: '~15%', desc: 'Backend (~23%), fullstack (~14%), and DevOps (~11%) lead. Spans both B2B infrastructure and consumer-facing products — broader than Pune\'s B2B-only SaaS.' },
+      { name: 'Cloud Infrastructure', share: '~13%', desc: 'DevOps (~16%), backend (~14%), enterprise platforms (~14%), and systems & embedded (~13%). Hyperscalers and cloud-native companies.' },
+      { name: 'AI/ML Platforms', share: '~11%', desc: 'A defining Bangalore industry. Over 20% of roles are AI & LLM application roles. Enterprise platforms (~15%) signals AI companies building managed-service and SaaS layers.' },
+      { name: 'Staffing & Outsourcing', share: '~12%', desc: 'QA (~16%), AI (~16%), and DevOps (~14%) dominate. The pipeline through which many freshers enter the Bangalore market.' },
+      { name: 'E-commerce & Marketplaces', share: '~7%', desc: 'Flipkart, Amazon India, and surrounding ecosystem. Backend (~27%), DevOps (~12%), fullstack (~11%). One of few segments where DS/ML has real traction.' },
+      { name: 'Hardware & Semiconductors', share: '~7%', desc: 'Sustains the systems & embedded pipeline, with ~48% of roles in that profile.' },
+      { name: 'Fintech', share: '~6%', desc: 'Backend-led (~29%) with domain-specific development (~13%). Healthy presence.' },
+      { name: 'Cybersecurity', share: 'Present', desc: 'Backend development (~49% of postings), security engineering, and systems work.' },
+      { name: 'Banking & Trad. Finance', share: '~4%', desc: 'Smaller than Pune (~7%) but more AI-focused (~10% of banking roles vs negligible in Pune).' }
+    ];
+
+    const consumerIndustries = [
+      { name: 'Gaming & Entertainment', share: '~1%', desc: 'Backend, DevOps, data engineering, and data science demand.' },
+      { name: 'Social Media & Content', share: '~1%', desc: 'Backend-heavy (38%) with strong DevOps (25%). A few large platforms with Bangalore offices.' },
+      { name: 'Food Delivery', share: '~1%', desc: 'Mobile-first (28%), backend (27%), QA (15%). Swiggy, Zomato, Dunzo effects.' }
+    ];
+
+    const salaries = [
+      { level: 'Entry', median: '₹12L', range: '₹4L – ₹32L', barPct: 16, note: 'Wide upper range from MAANG/product co. entry roles' },
+      { level: 'Junior', median: '₹20L', range: '₹8L – ₹42L', barPct: 27, note: 'Above Pune (~₹18L) and national (~₹18L)' },
+      { level: 'Mid', median: '₹32L', range: '₹12L – ₹65L', barPct: 43, note: 'Above national (~₹29L) and Pune (~₹29L)' },
+      { level: 'Senior', median: '₹50L', range: '₹20L – ₹105L', barPct: 67, note: 'In line with national median' },
+      { level: 'Staff', median: '₹75L', range: '₹30L – ₹200L', barPct: 100, note: 'Highest ceiling nationally — up to ₹200L' }
+    ];
+
+    const strategies = [
+      { title: 'AI/ML Career Path Is Viable from Day One', desc: 'Bangalore is the only city where entry-level AI & LLM application roles exist at soonicorns and early-stage startups. If AI is your target, no other city comes close.' },
+      { title: 'The WITCH Pipeline: Large but Trade-Offs', desc: 'At ~14% of postings, WITCH is the largest accessible employer bloc. But their QA-heavy, generalist-heavy role mix means your first 1–2 years may not build deep engineering skills. Use it as a launchpad, not a destination.' },
+      { title: 'Staffing Firms Are an Underrated Entry Point', desc: 'They account for ~12% of postings and frequently place engineers at client sites (including MNC Tech and MAANG offices). Contract-based, but the exposure to enterprise-grade systems is real.' },
+      { title: 'Break into Product/Startup Layer Early', desc: 'Soonicorns, funded startups, and product companies collectively post ~15% of Bangalore\'s roles. The skill development, mentorship, and resume signal from even a small startup are often superior to large consulting firms.' },
+      { title: 'Backend + DevOps: Highest-Optionality Combination', desc: 'Backend is in demand everywhere. DevOps at ~9% share is the strongest in India, valued by every employer class from WITCH to MAANG. Building both gives you the widest net.' },
+      { title: 'Don\'t Sleep on Data Engineering', desc: 'At ~5% of postings — not the flashiest profile, but GCCs (~10%), retail (~11%), and Tier-1 global firms (~16%) actively hire data engineers. Clear senior/staff-level progression and less competition than backend.' },
+      { title: 'Cost of Living Is the Highest', desc: 'A ₹20L junior salary here has roughly the same purchasing power as ₹15–16L in Pune or Hyderabad. Bangalore\'s premium salaries are partly offset by higher rent and commute costs.' }
+    ];
+
+    /* RENDERERS */
+    function renderEmployers() {
+      const grid = document.getElementById('blrEmployerGrid');
+      grid.innerHTML = employers.map(e => `
+        <div class="blr-employer-card reveal">
+          <div class="blr-employer-numeral">${e.numeral}</div>
+          <div class="blr-employer-share">${e.share}</div>
+          <div class="blr-employer-name">${e.name}</div>
+          <p class="blr-employer-desc">${e.desc}</p>
+          <div class="blr-employer-tags">
+            ${e.tags.map(t => `<span class="blr-skill-tag">${t}</span>`).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderRoles() {
+      const list = document.getElementById('blrRoleList');
+      list.innerHTML = roles.map(r => `
+        <div class="blr-role-item reveal">
+          <div class="blr-role-pct">~${r.pct}%</div>
+          <div class="blr-role-info">
+            <div class="blr-role-name">${r.name}</div>
+            <div class="blr-role-detail">${r.detail}</div>
+          </div>
+          <div class="blr-role-bar-track">
+            <div class="blr-role-bar-fill" style="width: ${(r.pct / 17) * 100}%"></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderStrengths() {
+      const grid = document.getElementById('blrStrengthsGrid');
+      grid.innerHTML = strengths.map(s => `
+        <div class="blr-strength-item reveal">
+          <div class="blr-strength-value">${s.value}</div>
+          <div class="blr-strength-name">${s.name}</div>
+          <div class="blr-strength-note">${s.note}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderIndustries() {
+      const grid = document.getElementById('blrIndustryGrid');
+      grid.innerHTML = industries.map(i => `
+        <div class="blr-industry-card reveal">
+          <div class="blr-industry-share">${i.share}</div>
+          <div class="blr-industry-name">${i.name}</div>
+          <p class="blr-industry-desc">${i.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderConsumer() {
+      const grid = document.getElementById('blrConsumerGrid');
+      grid.innerHTML = consumerIndustries.map(c => `
+        <div class="blr-consumer-card reveal">
+          <div class="blr-consumer-share">${c.share}</div>
+          <div class="blr-consumer-name">${c.name}</div>
+          <p class="blr-consumer-desc">${c.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderSalaries() {
+      const grid = document.getElementById('blrSalaryGrid');
+      grid.innerHTML = salaries.map(s => `
+        <div class="blr-salary-card reveal">
+          <div class="blr-salary-level">${s.level}</div>
+          <div class="blr-salary-median">${s.median}</div>
+          <div class="blr-salary-unit">median LPA</div>
+          <div class="blr-salary-range">Range: ${s.range}</div>
+          ${s.note ? `<div class="blr-salary-note">${s.note}</div>` : ''}
+          <div class="blr-salary-bar-track">
+            <div class="blr-salary-bar-fill" style="width: ${s.barPct}%"></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderStrategies() {
+      const list = document.getElementById('blrStrategyList');
+      list.innerHTML = strategies.map((s, i) => `
+        <div class="blr-strategy-card reveal">
+          <div class="blr-strategy-numeral">${i + 1}</div>
+          <div class="blr-strategy-content">
+            <div class="blr-strategy-title">${s.title}</div>
+            <p class="blr-strategy-desc">${s.desc}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* SCROLL REVEAL */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const siblings = entry.target.parentElement.querySelectorAll('.reveal');
+          const idx = Array.from(siblings).indexOf(entry.target);
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, idx * 100);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    function observeAll() {
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    }
+
+    /* HEADER SHRINK */
+    window.addEventListener('scroll', () => {
+      document.getElementById('siteHeader').classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    /* INITIAL RENDER */
+    renderEmployers();
+    renderRoles();
+    renderStrengths();
+    renderIndustries();
+    renderConsumer();
+    renderSalaries();
+    renderStrategies();
+    observeAll();
+  </script>
+
+</body>
+</html>

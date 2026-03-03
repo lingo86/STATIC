@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI &amp; LLM Applications — Career Intelligence | Ingrid</title>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --parchment: #f8f6f0;
+    --ink: #2a2419;
+    --ink-light: #5a524a;
+    --sepia: #d4c4a8;
+    --signal: #1a6b6b;
+    --signal-light: rgba(26, 107, 107, 0.08);
+    --signal-glow: rgba(26, 107, 107, 0.25);
+    --moss: #4a6741;
+    --sage: #8a9a7e;
+    --rust: #b5654a;
+    --gold: #c9a961;
+    --white: #fff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Crimson Pro', serif;
+    background: var(--parchment);
+    color: var(--ink);
+    font-weight: 300;
+    line-height: 1.8;
+    font-size: 1.05rem;
+  }
+
+  /* --- HEADER --- */
+  .site-header { padding: 1.5rem 3rem; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--sepia); position: sticky; top: 0; background: var(--parchment); z-index: 100; transition: padding 0.3s ease, box-shadow 0.3s ease; }
+  .site-header.scrolled { padding: 0.8rem 3rem; box-shadow: 0 2px 20px rgba(42, 36, 25, 0.08); }
+  .site-title { font-family: 'Crimson Pro', serif; font-weight: 700; font-size: 1.6rem; letter-spacing: -0.5px; color: var(--ink); }
+  .site-title .dot { color: var(--signal); }
+  .breadcrumb { font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; color: var(--ink-light); letter-spacing: 1px; }
+
+  /* --- HERO --- */
+  .hero { max-width: 1400px; margin: 0 auto; padding: 5rem 3rem 3rem; text-align: center; }
+  .section-label { font-family: 'IBM Plex Mono', monospace; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 3px; color: var(--signal); font-weight: 600; display: block; margin-bottom: 1rem; }
+  .hero h1 { font-family: 'Crimson Pro', serif; font-weight: 700; font-size: clamp(1.75rem, 5vw + 0.5rem, 3.5rem); line-height: 1.15; color: var(--ink); margin-bottom: 1.5rem; }
+  .hero-description { max-width: 680px; margin: 0 auto; color: var(--ink-light); font-size: 1.15rem; line-height: 1.85; }
+
+  /* --- DECORATIVE LINE --- */
+  .deco-line { width: 100px; height: 2px; background: linear-gradient(to right, transparent, var(--signal), transparent); margin: 3rem auto; }
+
+  /* --- SECTIONS --- */
+  .section { max-width: 1400px; margin: 0 auto; padding: 4rem 3rem; }
+  .section h2 { font-family: 'Crimson Pro', serif; font-weight: 700; font-size: clamp(1.5rem, 4vw, 2.5rem); margin-bottom: 0.5rem; }
+  .section h3 { font-family: 'Crimson Pro', serif; font-weight: 700; font-size: 1.5rem; margin-bottom: 0.5rem; }
+  .section-intro { color: var(--ink-light); max-width: 700px; margin-bottom: 3rem; font-size: 1.05rem; }
+
+  /* --- PROSE --- */
+  .prose { max-width: 740px; color: var(--ink-light); font-size: 1.05rem; line-height: 1.85; margin-bottom: 2.5rem; }
+  .prose strong { color: var(--ink); font-weight: 600; }
+
+  /* --- NAV TABS --- */
+  .seniority-nav { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+  .seniority-btn { font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; padding: 0.6rem 1.2rem; border: 1px solid var(--sepia); background: var(--white); color: var(--ink-light); cursor: pointer; transition: all 0.2s ease; font-weight: 500; }
+  .seniority-btn:hover { border-color: var(--signal); color: var(--signal); background: var(--signal-light); }
+  .seniority-btn.active { background: var(--signal); color: var(--white); border-color: var(--signal); }
+
+  /* --- CARD --- */
+  .card { background: var(--white); border: 1px solid var(--sepia); padding: 2.5rem; position: relative; overflow: hidden; transition: box-shadow 0.3s ease, border-color 0.3s ease; }
+  .card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(to right, var(--signal), var(--moss)); transform: scaleX(0); transform-origin: left; transition: transform 0.3s ease; }
+  .card:hover { box-shadow: 0 12px 30px rgba(42, 36, 25, 0.1); border-color: var(--signal); }
+  .card:hover::before { transform: scaleX(1); }
+
+  /* --- ANATOMY --- */
+  .anatomy-container { display: grid; grid-template-columns: 1fr 1.2fr; gap: 3rem; align-items: start; margin-top: 2rem; }
+  .anatomy-prose-col { position: sticky; top: 120px; }
+  .anatomy-ring { border: 2px solid var(--sepia); border-radius: 16px; padding: 2rem; position: relative; margin-bottom: 1.5rem; background: var(--white); transition: border-color 0.3s ease, box-shadow 0.3s ease; }
+  .anatomy-ring:hover { border-color: var(--signal); box-shadow: 0 8px 30px rgba(42, 36, 25, 0.06); }
+  .anatomy-ring-label { position: absolute; top: -0.6rem; left: 1.5rem; background: var(--parchment); padding: 0 0.8rem; font-family: 'IBM Plex Mono', monospace; font-size: 0.6rem; text-transform: uppercase; letter-spacing: 2px; font-weight: 600; }
+  .anatomy-ring-label.label-core { color: var(--signal); }
+  .anatomy-ring-label.label-aux { color: var(--rust); }
+  .anatomy-ring-label.label-foundation { color: var(--moss); }
+  .anatomy-ring-label.label-knowledge { color: var(--sage); }
+  .aux-tags-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.8rem; }
+  .aux-tag { font-family: 'IBM Plex Mono', monospace; font-size: 0.65rem; padding: 0.4rem 0.8rem; border: 1px solid var(--sepia); color: var(--ink-light); background: var(--white); transition: all 0.2s ease; cursor: pointer; }
+  .aux-tag:hover { border-color: var(--rust); color: var(--rust); background: rgba(181, 101, 74, 0.05); }
+
+  /* --- SKILL PILLS --- */
+  .skill-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .skill-pill { font-family: 'IBM Plex Mono', monospace; font-size: 0.65rem; padding: 0.3rem 0.7rem; border-radius: 3px; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s ease; cursor: pointer; }
+  .skill-pill.core-color { background: rgba(26, 107, 107, 0.08); color: var(--signal); border: 1px solid rgba(26, 107, 107, 0.2); }
+  .skill-pill.core-color:hover { background: rgba(26, 107, 107, 0.15); border-color: var(--signal); }
+  .skill-pill.aux-color { background: rgba(181, 101, 74, 0.06); color: var(--rust); border: 1px solid rgba(181, 101, 74, 0.2); }
+  .skill-pill.aux-color:hover { background: rgba(181, 101, 74, 0.12); border-color: var(--rust); }
+  .skill-pill.foundation-color { background: rgba(74, 103, 65, 0.06); color: var(--moss); border: 1px solid rgba(74, 103, 65, 0.2); }
+  .skill-pill.foundation-color:hover { background: rgba(74, 103, 65, 0.12); border-color: var(--moss); }
+  .skill-pill.sage-color { background: rgba(138, 154, 126, 0.08); color: var(--sage); border: 1px solid rgba(138, 154, 126, 0.25); }
+  .skill-pill.sage-color:hover { background: rgba(138, 154, 126, 0.15); border-color: var(--sage); }
+
+  /* --- SKILL TREE --- */
+  .skill-tree { margin-top: 2.5rem; }
+  .skill-category { margin-bottom: 3rem; }
+  .skill-category:last-child { margin-bottom: 0; }
+  .cat-title { font-family: 'Crimson Pro', serif; font-weight: 700; font-size: 1.3rem; color: var(--ink); margin-bottom: 0.3rem; }
+  .cat-subtitle { font-family: 'IBM Plex Mono', monospace; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 2px; color: var(--ink-light); margin-bottom: 1rem; }
+  .cat-branch { margin-bottom: 1.5rem; padding: 1.2rem; background: var(--white); border-left: 3px solid var(--sepia); transition: all 0.2s ease; }
+  .cat-branch:hover { border-left-color: var(--signal); background: rgba(255, 255, 255, 0.8); }
+  .cat-branch-name { font-family: 'Crimson Pro', serif; font-weight: 600; font-size: 1rem; color: var(--ink); display: inline-block; margin-right: 0.8rem; }
+  .cat-branch-pct { font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; color: var(--signal); font-weight: 600; }
+  .subcat-row { margin-top: 0.8rem; }
+
+  /* --- KNOWLEDGE GRID --- */
+  .knowledge-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+  .knowledge-card { background: var(--white); border: 1px solid var(--sepia); padding: 1.8rem; transition: all 0.2s ease; }
+  .knowledge-card:hover { border-color: var(--sage); box-shadow: 0 6px 24px rgba(42, 36, 25, 0.08); transform: translateY(-3px); }
+  .knowledge-card-title { font-family: 'Crimson Pro', serif; font-weight: 700; font-size: 1.1rem; color: var(--ink); margin-bottom: 0.4rem; }
+  .knowledge-card-pct { font-family: 'IBM Plex Mono', monospace; font-size: 0.65rem; color: var(--sage); font-weight: 600; display: block; margin-bottom: 1rem; }
+
+  /* --- SALARY TABLE --- */
+  .salary-table-wrap { overflow-x: auto; }
+  .salary-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+  .salary-table thead th { font-family: 'IBM Plex Mono', monospace; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 2px; font-weight: 600; color: var(--signal); padding: 1rem 1.2rem; text-align: left; border-bottom: 2px solid var(--sepia); white-space: nowrap; }
+  .salary-table tbody td { padding: 0.9rem 1.2rem; border-bottom: 1px solid rgba(212, 196, 168, 0.4); vertical-align: middle; }
+  .salary-table tbody tr:hover { background: var(--signal-light); }
+  .salary-table .city { font-weight: 600; }
+  .salary-table .count { font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; color: var(--ink-light); }
+  .salary-bar-cell { position: relative; min-width: 200px; }
+  .salary-bar-track { height: 8px; background: rgba(212, 196, 168, 0.3); position: relative; margin-top: 0.3rem; }
+  .salary-bar-fill { height: 100%; background: linear-gradient(to right, var(--signal), var(--moss)); position: absolute; left: var(--bar-left); width: var(--bar-width); transition: width 0.6s ease; }
+  .salary-bar-median { position: absolute; top: -3px; width: 3px; height: 14px; background: var(--rust); left: var(--median-pos); }
+  .salary-range-text { font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; color: var(--ink-light); margin-top: 0.3rem; }
+  .salary-median-val { font-family: 'Crimson Pro', serif; font-weight: 700; font-size: 1.3rem; color: var(--ink); }
+
+  /* --- COMPANY CLASS BARS --- */
+  .class-bar-row { display: grid; grid-template-columns: 160px 1fr 50px; align-items: center; gap: 1rem; margin-bottom: 0.6rem; }
+  .class-bar-label { font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; letter-spacing: 1px; color: var(--ink); text-align: right; font-weight: 500; }
+  .class-bar-track { height: 24px; background: rgba(212, 196, 168, 0.2); position: relative; }
+  .class-bar-fill { height: 100%; background: var(--signal); transition: width 0.8s ease; }
+  .class-bar-pct { font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; color: var(--ink-light); font-weight: 600; }
+
+  /* --- TOP COMPANIES --- */
+  .city-companies-block { margin-bottom: 2.5rem; }
+  .city-companies-block:last-child { margin-bottom: 0; }
+  .city-heading { font-family: 'Crimson Pro', serif; font-weight: 700; font-size: 1.3rem; color: var(--ink); margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--sepia); }
+  .companies-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+  .company-card { display: flex; align-items: center; gap: 1rem; }
+  .company-rank { font-family: 'Crimson Pro', serif; font-weight: 700; font-size: 1.6rem; color: var(--sepia); min-width: 35px; text-align: center; }
+  .company-info { flex: 1; }
+  .company-name { font-weight: 600; font-size: 1rem; color: var(--ink); }
+  .company-meta { font-family: 'IBM Plex Mono', monospace; font-size: 0.65rem; color: var(--ink-light); letter-spacing: 1px; }
+  .company-levels { display: flex; gap: 0.3rem; margin-top: 0.3rem; flex-wrap: wrap; }
+  .company-level-tag { font-family: 'IBM Plex Mono', monospace; font-size: 0.55rem; text-transform: uppercase; letter-spacing: 1px; padding: 0.15rem 0.5rem; border: 1px solid var(--sepia); color: var(--ink-light); }
+  .company-level-tag.has-junior { border-color: var(--moss); color: var(--moss); font-weight: 600; }
+
+  /* --- INDUSTRY SPREAD --- */
+  .industry-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+  .industry-item { padding: 1.2rem 1.5rem; background: var(--white); border: 1px solid var(--sepia); transition: all 0.2s ease; }
+  .industry-item:hover { border-color: var(--signal); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(42, 36, 25, 0.08); }
+  .industry-name { font-family: 'Crimson Pro', serif; font-weight: 600; font-size: 1rem; color: var(--ink); margin-bottom: 0.3rem; }
+  .industry-bar { height: 4px; background: rgba(212, 196, 168, 0.3); margin: 0.5rem 0; }
+  .industry-bar-fill { height: 100%; background: var(--signal); transition: width 0.5s ease; }
+  .industry-pct { font-family: 'IBM Plex Mono', monospace; font-size: 0.65rem; color: var(--ink-light); font-weight: 600; }
+
+  /* --- ANIMATIONS & REVEAL --- */
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* --- FOOTER --- */
+  .site-footer { text-align: center; padding: 4rem 3rem; border-top: 1px solid var(--sepia); margin-top: 4rem; }
+  .site-footer p { font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; color: var(--ink-light); letter-spacing: 1px; }
+
+  /* --- RESPONSIVE --- */
+  @media (max-width: 1099px) { .anatomy-container { grid-template-columns: 1fr; gap: 2rem; } .anatomy-prose-col { position: static; } }
+  @media (max-width: 899px) { .site-header { padding: 1rem 1.5rem; } .site-header.scrolled { padding: 0.6rem 1.5rem; } .hero { padding: 3rem 1.5rem 2rem; } .section { padding: 3rem 1.5rem; } .card { padding: 1.8rem; } .class-bar-row { grid-template-columns: 120px 1fr 40px; } .class-bar-label { font-size: 0.6rem; } }
+  @media (max-width: 599px) { .site-header { padding: 1rem; flex-direction: column; gap: 0.5rem; } .hero { padding: 2rem 1rem; } .section { padding: 2rem 1rem; } .card { padding: 1.5rem; } .companies-grid { grid-template-columns: 1fr; } .industry-grid { grid-template-columns: 1fr 1fr; } .seniority-btn { font-size: 0.65rem; padding: 0.5rem 0.8rem; } .class-bar-row { grid-template-columns: 100px 1fr 40px; } }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } * { transition-duration: 0s !important; animation-duration: 0s !important; } }
+</style>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <span class="site-title">ingrid<span class="dot">.</span>fyi</span>
+  <span class="breadcrumb">Profiles / AI &amp; LLM Applications</span>
+</header>
+
+<section class="hero">
+  <span class="section-label">Profile Intelligence</span>
+  <h1>AI &amp; LLM Applications</h1>
+  <p class="hero-description">A data-driven field guide to the AI &amp; LLM Applications career path in India. Derived from the systematic classification of 281 job postings across seniority levels, cities, and company types.</p>
+</section>
+
+<div class="deco-line"></div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- I. SKILL ANATOMY -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section class="section" id="skills">
+  <span class="section-label reveal">I. Skill Anatomy</span>
+  <h2 class="reveal">The Complete Skill Landscape</h2>
+  <div class="anatomy-container reveal">
+    <div class="anatomy-prose-col">
+      <div class="prose">
+        <p>Every AI &amp; LLM Applications role is built on four layers: the <strong>core LLM &amp; AI stack</strong> you build with daily, the <strong>foundation</strong> in programming languages and cloud platforms that everything rests on, the <strong>auxiliary</strong> infrastructure — databases, containers, CI/CD — that makes production possible, and the <strong>professional knowledge</strong> that separates a prototype builder from a production engineer. This breakdown shows you what employers actually demand — not what Twitter hypes, but what job postings require.</p>
+      </div>
+    </div>
+    <div class="anatomy-diagram-col">
+      <div class="anatomy-diagram">
+        <div class="anatomy-ring" data-target="core">
+          <span class="anatomy-ring-label label-core">Core Layer</span>
+          <h3>LLM &amp; AI Application Development</h3>
+          <p style="color: var(--ink-light); margin-bottom: 1rem; font-size: 0.95rem;">The defining skill cluster. Frameworks like LangChain and LangGraph, provider APIs from OpenAI and Anthropic, vector databases, agent orchestration, and the protocols that connect them.</p>
+          <div class="aux-tags-row">
+            <span class="aux-tag">LangChain</span><span class="aux-tag">LangGraph</span><span class="aux-tag">OpenAI API</span><span class="aux-tag">Claude</span><span class="aux-tag">Pinecone</span><span class="aux-tag">MCP</span><span class="aux-tag">GitHub Copilot</span><span class="aux-tag">Amazon Bedrock</span><span class="aux-tag">vLLM</span>
+          </div>
+        </div>
+        <div class="anatomy-ring" data-target="foundation">
+          <span class="anatomy-ring-label label-foundation">Foundation Layer</span>
+          <h3>Languages, Cloud &amp; Python Ecosystem</h3>
+          <p style="color: var(--ink-light); margin-bottom: 0.5rem; font-size: 0.95rem;">Python dominates this profile — it appears in virtually every posting. Cloud platforms (AWS, Azure, GCP) and the Python data science stack form the bedrock.</p>
+          <div class="aux-tags-row">
+            <span class="aux-tag">Python</span><span class="aux-tag">Java</span><span class="aux-tag">TypeScript</span><span class="aux-tag">Go</span><span class="aux-tag">AWS</span><span class="aux-tag">Azure</span><span class="aux-tag">FastAPI</span><span class="aux-tag">PyTorch</span><span class="aux-tag">TensorFlow</span>
+          </div>
+        </div>
+        <div class="anatomy-ring" data-target="auxiliary">
+          <span class="anatomy-ring-label label-aux">Auxiliary Layer</span>
+          <h3>Infrastructure &amp; Data Systems</h3>
+          <p style="color: var(--ink-light); margin-bottom: 0.5rem; font-size: 0.95rem;">Databases, containers, CI/CD pipelines, messaging systems, and monitoring — the production scaffolding that turns AI prototypes into reliable services.</p>
+          <div class="aux-tags-row">
+            <span class="aux-tag">Docker</span><span class="aux-tag">Kubernetes</span><span class="aux-tag">PostgreSQL</span><span class="aux-tag">Redis</span><span class="aux-tag">Kafka</span><span class="aux-tag">Jenkins</span><span class="aux-tag">Terraform</span><span class="aux-tag">Elasticsearch</span>
+          </div>
+        </div>
+        <div class="anatomy-ring" data-target="knowledge">
+          <span class="anatomy-ring-label label-knowledge">Knowledge Layer</span>
+          <h3>Professional Practices</h3>
+          <p style="color: var(--ink-light); margin-bottom: 0.5rem; font-size: 0.95rem;">The invisible requirements: prompt engineering, agentic AI patterns, RAG architectures, system design, MLOps, and responsible AI governance.</p>
+          <div class="aux-tags-row">
+            <span class="aux-tag">Prompt Engineering</span><span class="aux-tag">Agentic AI</span><span class="aux-tag">RAG</span><span class="aux-tag">MLOps</span><span class="aux-tag">System Design</span><span class="aux-tag">Microservices</span><span class="aux-tag">Responsible AI</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="deco-line"></div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- CORE LAYER DETAIL -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section class="section" id="core">
+  <span class="section-label reveal">Core Technologies — LLM &amp; AI Application Stack</span>
+  <h2 class="reveal">The Tools That Define This Profile</h2>
+  <div class="prose reveal">
+    <p>This is the fastest-evolving skill cluster in software engineering. LangChain and LangGraph lead the application framework space. OpenAI and Anthropic dominate provider APIs. Vector databases like Pinecone and FAISS enable retrieval-augmented generation. Model Context Protocol (MCP) is emerging as a standard for tool integration. And AI coding assistants — GitHub Copilot, Cursor, Claude Code — are becoming expected competencies, not just nice-to-haves.</p>
+  </div>
+
+  <div class="skill-tree reveal">
+    <div class="skill-category">
+      <div class="cat-title">LLM Application Frameworks</div>
+      <span class="cat-subtitle">Orchestration layers for building LLM-powered applications</span>
+      <div class="cat-branch">
+        <span class="cat-branch-name">Agent &amp; Chain Frameworks</span>
+        <div class="subcat-row"><div class="skill-pills">
+          <span class="skill-pill core-color">LangChain</span><span class="skill-pill core-color">LangGraph</span><span class="skill-pill core-color">LlamaIndex</span><span class="skill-pill core-color">CrewAI</span><span class="skill-pill core-color">Microsoft AutoGen</span><span class="skill-pill core-color">Guardrails AI</span><span class="skill-pill core-color">Semantic Kernel</span><span class="skill-pill core-color">Pydantic AI</span><span class="skill-pill core-color">Haystack</span><span class="skill-pill core-color">Swarm AI</span>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="skill-category">
+      <div class="cat-title">LLM Providers &amp; APIs</div>
+      <span class="cat-subtitle">The model layer — commercial and open-source</span>
+      <div class="cat-branch">
+        <span class="cat-branch-name">Commercial APIs</span>
+        <div class="subcat-row"><div class="skill-pills">
+          <span class="skill-pill core-color">OpenAI GPT / GPT-4</span><span class="skill-pill core-color">Anthropic Claude</span><span class="skill-pill core-color">Gemini</span><span class="skill-pill core-color">Azure OpenAI Service</span><span class="skill-pill core-color">Mistral AI</span><span class="skill-pill core-color">Cohere</span><span class="skill-pill core-color">Groq</span><span class="skill-pill core-color">Google AI</span>
+        </div></div>
+      </div>
+      <div class="cat-branch">
+        <span class="cat-branch-name">Open Source LLMs</span>
+        <div class="subcat-row"><div class="skill-pills">
+          <span class="skill-pill core-color">LLaMA</span><span class="skill-pill core-color">Mixtral</span><span class="skill-pill core-color">Google Gemma</span>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="skill-category">
+      <div class="cat-title">Vector Databases</div>
+      <span class="cat-subtitle">The retrieval layer for RAG and semantic search</span>
+      <div class="cat-branch">
+        <span class="cat-branch-name">Vector Stores</span>
+        <div class="subcat-row"><div class="skill-pills">
+          <span class="skill-pill core-color">Pinecone</span><span class="skill-pill core-color">FAISS</span><span class="skill-pill core-color">Weaviate</span><span class="skill-pill core-color">ChromaDB</span><span class="skill-pill core-color">pgvector</span><span class="skill-pill core-color">Milvus</span><span class="skill-pill core-color">Qdrant</span>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="skill-category">
+      <div class="cat-title">Enterprise AI Platforms</div>
+      <span class="cat-subtitle">Managed AI services from cloud providers</span>
+      <div class="cat-branch">
+        <span class="cat-branch-name">Cloud AI Platforms</span>
+        <div class="subcat-row"><div class="skill-pills">
+          <span class="skill-pill core-color">Amazon Bedrock</span><span class="skill-pill core-color">Azure AI Foundry</span><span class="skill-pill core-color">Azure AI Services</span><span class="skill-pill core-color">Microsoft Copilot</span><span class="skill-pill core-color">Oracle Cloud AI</span><span class="skill-pill core-color">IBM watsonx</span><span class="skill-pill core-color">Amazon Q</span><span class="skill-pill core-color">H2O.ai</span>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="skill-category">
+      <div class="cat-title">Protocols, Agents &amp; Serving</div>
+      <span class="cat-subtitle">Emerging standards, autonomous agents, and inference infrastructure</span>
+      <div class="cat-branch">
+        <span class="cat-branch-name">LLM Protocols</span>
+        <div class="subcat-row"><div class="skill-pills">
+          <span class="skill-pill core-color">Model Context Protocol</span><span class="skill-pill core-color">A2A</span><span class="skill-pill core-color">FastMCP</span>
+        </div></div>
+      </div>
+      <div class="cat-branch">
+        <span class="cat-branch-name">AI Coding Assistants</span>
+        <div class="subcat-row"><div class="skill-pills">
+          <span class="skill-pill core-color">GitHub Copilot</span><span class="skill-pill core-color">Cursor</span><span class="skill-pill core-color">Claude Code</span><span class="skill-pill core-color">Windsurf</span><span class="skill-pill core-color">Cline</span><span class="skill-pill core-color">Continue</span><span class="skill-pill core-color">Aider</span><span class="skill-pill core-color">Amazon CodeWhisperer</span><span class="skill-pill core-color">Codeium</span><span class="skill-pill core-color">Lovable</span>
+        </div></div>
+      </div>
+      <div class="cat-branch">
+        <span class="cat-branch-name">LLM Serving &amp; Inference</span>
+        <div class="subcat-row"><div class="skill-pills">
+          <span class="skill-pill core-color">vLLM</span><span class="skill-pill core-color">NVIDIA Triton</span><span class="skill-pill core-color">SGLang</span><span class="skill-pill core-color">TensorRT-LLM</span><span class="skill-pill core-color">Ollama</span><span class="skill-pill core-color">HuggingFace TGI</span>
+        </div></div>
+      </div>
+      <div class="cat-branch">
+        <span class="cat-branch-name">Autonomous Agents</span>
+        <div class="subcat-row"><div class="skill-pills">
+          <span class="skill-pill core-color">Google Agent Dev Kit</span><span class="skill-pill core-color">AutoGPT</span>
+        </div></div>
+      </div>
+      <div class="cat-branch">
+        <span class="cat-branch-name">Conversational AI Platforms</span>
+        <div class="subcat-row"><div class="skill-pills">
+          <span class="skill-pill core-color">Google Dialogflow</span><span class="skill-pill core-color">Amazon Lex</span><span class="skill-pill core-color">Rasa</span><span class="skill-pill core-color">Alexa</span>
+        </div></div>
+      </div>
+      <div class="cat-branch">
+        <span class="cat-branch-name">LLM Observability</span>
+        <div class="subcat-row"><div class="skill-pills">
+          <span class="skill-pill core-color">LangSmith</span><span class="skill-pill core-color">Langfuse</span>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="deco-line"></div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- FOUNDATION LAYER DETAIL -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section class="section" id="foundation">
+  <span class="section-label reveal">Foundation Technologies — Languages, Cloud &amp; ML</span>
+  <h2 class="reveal">The Bedrock Beneath Every AI Application</h2>
+  <div class="prose reveal">
+    <p>Python is non-negotiable — it appears in virtually every posting at every level. But this profile also demands significant breadth: JVM languages (Java, Scala, Kotlin) for enterprise contexts, Go and Rust for performance-critical systems, TypeScript for full-stack AI applications. Cloud platform fluency across AWS, Azure, and GCP is expected. The deep learning stack (PyTorch, TensorFlow, HuggingFace) and the Python web ecosystem (FastAPI, Flask, Django) complete the foundation.</p>
+  </div>
+  <div class="skill-tree reveal">
+    <div class="skill-category">
+      <div class="cat-title">Programming Languages</div>
+      <span class="cat-subtitle">Appears in virtually all postings</span>
+      <div class="cat-branch"><span class="cat-branch-name">Python</span><div class="subcat-row"><div class="skill-pills"><span class="skill-pill foundation-color">Python</span></div></div></div>
+      <div class="cat-branch"><span class="cat-branch-name">JVM Languages</span><div class="subcat-row"><div class="skill-pills"><span class="skill-pill foundation-color">Java</span><span class="skill-pill foundation-color">Scala</span><span class="skill-pill foundation-color">Kotlin</span><span class="skill-pill foundation-color">Groovy</span></div></div></div>
+      <div class="cat-branch"><span class="cat-branch-name">Web Languages</span><div class="subcat-row"><div class="skill-pills"><span class="skill-pill foundation-color">JavaScript</span><span class="skill-pill foundation-color">TypeScript</span></div></div></div>
+      <div class="cat-branch"><span class="cat-branch-name">Systems &amp; Other</span><div class="subcat-row"><div class="skill-pills"><span class="skill-pill foundation-color">Go</span><span class="skill-pill foundation-color">C/C++</span><span class="skill-pill foundation-color">Rust</span><span class="skill-pill foundation-color">C#</span><span class="skill-pill foundation-color">R</span></div></div></div>
+    </div>
+    <div class="skill-category">
+      <div class="cat-title">Cloud Platforms</div>
+      <span class="cat-subtitle">Multi-cloud fluency expected at mid-level and above</span>
+      <div class="cat-branch"><span class="cat-branch-name">AWS Platform Services</span><div class="subcat-row"><div class="skill-pills"><span class="skill-pill foundation-color">Amazon S3</span><span class="skill-pill foundation-color">AWS Lambda</span><span class="skill-pill foundation-color">Amazon EC2</span><span class="skill-pill foundation-color">AWS Fargate</span><span class="skill-pill foundation-color">Amazon Connect</span><span class="skill-pill foundation-color">AWS IAM</span><span class="skill-pill foundation-color">Amazon Route 53</span></div></div></div>
+      <div class="cat-branch"><span class="cat-branch-name">Azure Platform Services</span><div class="subcat-row"><div class="skill-pills"><span class="skill-pill foundation-color">Azure Functions</span><span class="skill-pill foundation-color">Azure Cognitive Services</span><span class="skill-pill foundation-color">Azure App Service</span><span class="skill-pill foundation-color">Azure Blob Storage</span></div></div></div>
+      <div class="cat-branch"><span class="cat-branch-name">GCP Platform Services</span><div class="subcat-row"><div class="skill-pills"><span class="skill-pill foundation-color">Google Cloud Storage</span><span class="skill-pill foundation-color">Google Cloud Functions</span><span class="skill-pill foundation-color">Google Cloud Run</span><span class="skill-pill foundation-color">Google Compute Engine</span></div></div></div>
+    </div>
+    <div class="skill-category">
+      <div class="cat-title">Python Ecosystem</div>
+      <span class="cat-subtitle">The primary runtime environment for AI applications</span>
+      <div class="cat-branch"><span class="cat-branch-name">Web Frameworks</span><div class="subcat-row"><div class="skill-pills"><span class="skill-pill foundation-color">FastAPI</span><span class="skill-pill foundation-color">Flask</span><span class="skill-pill foundation-color">Django</span><span class="skill-pill foundation-color">Django REST Framework</span><span class="skill-pill foundation-color">Falcon</span></div></div></div>
+      <div class="cat-branch"><span class="cat-branch-name">Data Science Libraries</span><div class="subcat-row"><div class="skill-pills"><span class="skill-pill foundation-color">Pandas</span><span class="skill-pill foundation-color">NumPy</span><span class="skill-pill foundation-color">SciPy</span></div></div></div>
+      <div class="cat-branch"><span class="cat-branch-name">ML Libraries</span><div class="subcat-row"><div class="skill-pills"><span class="skill-pill foundation-color">Scikit-learn</span><span class="skill-pill foundation-color">XGBoost</span></div></div></div>
+      <div class="cat-branch"><span class="cat-branch-name">Testing &amp; Tooling</span><div class="subcat-row"><div class="skill-pills"><span class="skill-pill foundation-color">pytest</span><span class="skill-pill foundation-color">Streamlit</span><span class="skill-pill foundation-color">Jupyter</span><span class="skill-pill foundation-color">SQLAlchemy</span><span class="skill-pill foundation-color">Celery</span></div></div></div>
+    </div>
+    <div class="skill-category">
+      <div class="cat-title">Deep Learning &amp; ML Frameworks</div>
+      <span class="cat-subtitle">The model training and NLP layer</span>
+      <div class="cat-branch"><span class="cat-branch-name">Deep Learning Frameworks</span><div class="subcat-row"><div class="skill-pills"><span class="skill-pill foundation-color">PyTorch</span><span class="skill-pill foundation-color">TensorFlow</span><span class="skill-pill foundation-color">Keras</span><span class="skill-pill foundation-color">JAX</span></div></div></div>
+      <div class="cat-branch"><span class="cat-branch-name">NLP Libraries</span><div class="subcat-row"><div class="skill-pills"><span class="skill-pill foundation-color">HuggingFace</span><span class="skill-pill foundation-color">spaCy</span><span class="skill-pill foundation-color">NLTK</span><span class="skill-pill foundation-color">Sentence Transformers</span></div></div></div>
+      <div class="cat-branch"><span class="cat-branch-name">GPU &amp; Model Optimization</span><div class="subcat-row"><div class="skill-pills"><span class="skill-pill foundation-color">NVIDIA CUDA</span><span class="skill-pill foundation-color">NVIDIA TensorRT</span><span class="skill-pill foundation-color">ONNX</span><span class="skill-pill foundation-color">ONNX Runtime</span><span class="skill-pill foundation-color">Ray</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="deco-line"></div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- AUXILIARY LAYER DETAIL -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section class="section" id="auxiliary">
+  <span class="section-label reveal">Auxiliary Technologies — Production Infrastructure</span>
+  <h2 class="reveal">From Prototype to Production</h2>
+  <div class="prose reveal">
+    <p>AI applications don't run in Jupyter notebooks in production. This layer covers everything needed to ship and operate AI systems at scale: databases (PostgreSQL, MongoDB, DynamoDB), containers and orchestration (Docker, Kubernetes), CI/CD pipelines (Jenkins, GitHub Actions), messaging systems (Kafka, RabbitMQ), monitoring and observability (Grafana, Prometheus), and infrastructure as code (Terraform, CloudFormation).</p>
+  </div>
+  <div class="skill-tree reveal">
+    <div class="skill-category">
+      <div class="cat-title">Databases</div>
+      <span class="cat-subtitle">Relational, NoSQL, search, and analytical stores</span>
+      <div class="cat-branch"><span class="cat-branch-name">Relational Databases</span><div class="subcat-row"><div class="skill-pills"><span class="skill-pill aux-color">PostgreSQL</span><span class="skill-pill aux-color">MySQL</span><span class="skill-pill aux-color">Oracle Database</span><span class="skill-pill aux-color">Microsoft SQL Server</span><span class="skill-pill aux-color">MariaDB</span></div></div></div>
+      <div class="cat-branch"><span class="cat-branch-name">NoSQL Document Stores</span><div class="subcat-row"><div class="skill-pills"><span class="skill-pill aux-color">MongoDB</span><span class="skill-pill aux-color">Amazon DynamoDB</span><span class="skill-pill aux-color">Azure Cosmos DB</span></div></div></div>
+      <div class="cat-branch"><span class="cat-branch-name">Key-Value &amp; Search</span><div class="subcat-row"><div class="skill-pills"><span class="skill-pill aux-color">Redis</span><span class="skill-pill aux-color">Elasticsearch</span><span class="skill-pill aux-color">Amazon OpenSearch</span><span class="skill-pill aux-color">Apache Solr</span><span class="skill-pill aux-color">Neo4j</span></div></div></div>
+      <div class="cat-branch"><span class="cat-branch-name">Cloud-Native &amp; Analytical</span><div class="subcat-row"><div class="skill-pills"><span class="skill-pill aux-color">Amazon Aurora</span><span class="skill-pill aux-color">Amazon RDS</span><span class="skill-pill aux-color">Amazon Athena</span><span class="skill-pill aux-color">Google Cloud Spanner</span><span class="skill-pill aux-color">Apache Cassandra</span></div></div></div>
+    </div>
+    <div class="skill-category">
+      <div class="cat-title">Containerization &amp; Orchestration</div>
+      <span class="cat-subtitle">Container runtimes, Kubernetes, and managed services</span>
+      <div class="cat-branch"><span class="cat-branch-name">Core Container Stack</span><div class="subcat-row"><div class="skill-pills"><span class="skill-pill aux-color">Docker</span><span class="skill-pill aux-color">Kubernetes</span><span class="skill-pill aux-color">Amazon EKS</span><span class="skill-pill aux-color">Azure Kubernetes Service</span><span class="skill-pill aux-color">Google Kubernetes Engine</span><span class="skill-pill aux-color">Helm</span></div></div></div>
+      <div class="cat-branch"><span class="cat-branch-name">Additional Orchestration</span><div class="subcat-row"><div class="skill-pills"><span class="skill-pill aux-color">Amazon ECS</span><span class="skill-pill aux-color">Red Hat OpenShift</span><span class="skill-pill aux-color">Istio</span><span class="skill-pill aux-color">Linkerd</span></div></div></div>
+    </div>
+    <div class="skill-category">
+      <div class="cat-title">CI/CD &amp; Version Control</div>
+      <span class="cat-subtitle">Pipelines, GitOps, and source control</span>
+      <div class="cat-branch"><span class="cat-branch-name">CI/CD Platforms</span><div class="subcat-row"><div class="skill-pills"><span class="skill-pill aux-color">Jenkins</span><span class="skill-pill aux-color">GitHub Actions</span><span class="skill-pill aux-color">Azure DevOps</span><span class="skill-pill aux-color">GitLab CI/CD</span><span class="skill-pill aux-color">Argo CD</span></div></div></div>
+      <div class="cat-branch"><span class="cat-branch-name">Version Control</span><div class="subcat-row"><div class="skill-pills"><span class="skill-pill aux-color">Git</span><span class="skill-pill aux-color">GitHub</span><span class="skill-pill aux-color">GitLab</span><span class="skill-pill aux-color">Bitbucket</span></div></div></div>
+    </div>
+    <div class="skill-category">
+      <div class="cat-title">MLOps &amp; ML Infrastructure</div>
+      <span class="cat-subtitle">Model lifecycle management</span>
+      <div class="cat-branch"><span class="cat-branch-name">Cloud ML Platforms</span><div class="subcat-row"><div class="skill-pills"><span class="skill-pill aux-color">Vertex AI</span><span class="skill-pill aux-color">Amazon SageMaker</span><span class="skill-pill aux-color">Azure Machine Learning</span></div></div></div>
+      <div class="cat-branch"><span class="cat-branch-name">Experiment Tracking &amp; Orchestration</span><div class="subcat-row"><div class="skill-pills"><span class="skill-pill aux-color">MLflow</span><span class="skill-pill aux-color">Weights &amp; Biases</span><span class="skill-pill aux-color">DVC</span><span class="skill-pill aux-color">Kubeflow</span></div></div></div>
+    </div>
+    <div class="skill-category">
+      <div class="cat-title">Messaging, Monitoring &amp; IaC</div>
+      <span class="cat-subtitle">Event streaming, observability, and infrastructure management</span>
+      <div class="cat-branch"><span class="cat-branch-name">Messaging &amp; Event Streaming</span><div class="subcat-row"><div class="skill-pills"><span class="skill-pill aux-color">Apache Kafka</span><span class="skill-pill aux-color">RabbitMQ</span><span class="skill-pill aux-color">Amazon Kinesis</span><span class="skill-pill aux-color">Amazon SNS</span><span class="skill-pill aux-color">Amazon SQS</span></div></div></div>
+      <div class="cat-branch"><span class="cat-branch-name">Monitoring &amp; Observability</span><div class="subcat-row"><div class="skill-pills"><span class="skill-pill aux-color">Grafana</span><span class="skill-pill aux-color">Prometheus</span><span class="skill-pill aux-color">Splunk</span><span class="skill-pill aux-color">OpenTelemetry</span><span class="skill-pill aux-color">Amazon CloudWatch</span></div></div></div>
+      <div class="cat-branch"><span class="cat-branch-name">Infrastructure as Code</span><div class="subcat-row"><div class="skill-pills"><span class="skill-pill aux-color">Terraform</span><span class="skill-pill aux-color">AWS CloudFormation</span><span class="skill-pill aux-color">AWS CDK</span><span class="skill-pill aux-color">Ansible</span></div></div></div>
+    </div>
+    <div class="skill-category">
+      <div class="cat-title">Big Data Processing</div>
+      <span class="cat-subtitle">Batch and stream processing at scale</span>
+      <div class="cat-branch"><span class="cat-branch-name">Processing Frameworks</span><div class="subcat-row"><div class="skill-pills"><span class="skill-pill aux-color">Apache Spark</span><span class="skill-pill aux-color">Apache Hadoop</span><span class="skill-pill aux-color">Apache Hive</span><span class="skill-pill aux-color">Apache Flink</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="deco-line"></div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- KNOWLEDGE LAYER -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section class="section" id="knowledge">
+  <span class="section-label reveal">Professional Knowledge — Practices &amp; Principles</span>
+  <h2 class="reveal">The Invisible Requirements</h2>
+  <div class="prose reveal">
+    <p>These aren't tools you install. They're the working knowledge that separates a prompt-and-pray hobbyist from a production AI engineer — prompt engineering discipline, RAG architecture patterns, agentic AI design, system design thinking, MLOps practices, and responsible AI governance. Job postings demand these at every level, and the sophistication expected scales dramatically from junior to staff.</p>
+  </div>
+  <div class="knowledge-grid reveal">
+    <div class="knowledge-card">
+      <div class="knowledge-card-title">AI &amp; ML General Knowledge</div>
+      <span class="knowledge-card-pct">Appears across all levels</span>
+      <div class="skill-pills"><span class="skill-pill sage-color">LLMs</span><span class="skill-pill sage-color">Generative AI</span><span class="skill-pill sage-color">Machine Learning</span><span class="skill-pill sage-color">Deep Learning</span><span class="skill-pill sage-color">AI Tools</span></div>
+    </div>
+    <div class="knowledge-card">
+      <div class="knowledge-card-title">LLM Practices</div>
+      <span class="knowledge-card-pct">The defining knowledge cluster</span>
+      <div class="skill-pills"><span class="skill-pill sage-color">Prompt Engineering</span><span class="skill-pill sage-color">Agentic AI</span><span class="skill-pill sage-color">RAG</span><span class="skill-pill sage-color">Agent Orchestration</span><span class="skill-pill sage-color">Embeddings</span><span class="skill-pill sage-color">Multi-Agent Architectures</span><span class="skill-pill sage-color">LLM Fine-Tuning</span><span class="skill-pill sage-color">LLMOps</span><span class="skill-pill sage-color">Function Calling</span><span class="skill-pill sage-color">Context Engineering</span></div>
+    </div>
+    <div class="knowledge-card">
+      <div class="knowledge-card-title">System Design</div>
+      <span class="knowledge-card-pct">Scales with seniority</span>
+      <div class="skill-pills"><span class="skill-pill sage-color">Distributed Systems</span><span class="skill-pill sage-color">System Design</span><span class="skill-pill sage-color">Cloud Architecture</span><span class="skill-pill sage-color">HLD</span><span class="skill-pill sage-color">LLD</span><span class="skill-pill sage-color">OOAD</span><span class="skill-pill sage-color">Data Architecture</span></div>
+    </div>
+    <div class="knowledge-card">
+      <div class="knowledge-card-title">Architecture Styles</div>
+      <span class="knowledge-card-pct">Mid-level and above</span>
+      <div class="skill-pills"><span class="skill-pill sage-color">Microservices</span><span class="skill-pill sage-color">Cloud-Native</span><span class="skill-pill sage-color">Serverless</span><span class="skill-pill sage-color">SOA</span><span class="skill-pill sage-color">API-First</span><span class="skill-pill sage-color">Clean Architecture</span></div>
+    </div>
+    <div class="knowledge-card">
+      <div class="knowledge-card-title">NLP Techniques</div>
+      <span class="knowledge-card-pct">Core to information retrieval</span>
+      <div class="skill-pills"><span class="skill-pill sage-color">NLP</span><span class="skill-pill sage-color">Vector Search</span><span class="skill-pill sage-color">Semantic Search</span><span class="skill-pill sage-color">Information Retrieval</span><span class="skill-pill sage-color">Knowledge Graphs</span><span class="skill-pill sage-color">NLU</span></div>
+    </div>
+    <div class="knowledge-card">
+      <div class="knowledge-card-title">MLOps Practices</div>
+      <span class="knowledge-card-pct">Junior-level and above</span>
+      <div class="skill-pills"><span class="skill-pill sage-color">MLOps</span><span class="skill-pill sage-color">Model Deployment</span><span class="skill-pill sage-color">Model Evaluation</span><span class="skill-pill sage-color">Model Monitoring</span><span class="skill-pill sage-color">Model Versioning</span></div>
+    </div>
+    <div class="knowledge-card">
+      <div class="knowledge-card-title">CS Fundamentals</div>
+      <span class="knowledge-card-pct">Expected at all levels</span>
+      <div class="skill-pills"><span class="skill-pill sage-color">Problem Solving</span><span class="skill-pill sage-color">Algorithms</span><span class="skill-pill sage-color">Data Structures</span><span class="skill-pill sage-color">Complexity Analysis</span></div>
+    </div>
+    <div class="knowledge-card">
+      <div class="knowledge-card-title">CI/CD &amp; DevOps Practices</div>
+      <span class="knowledge-card-pct">Increasingly expected</span>
+      <div class="skill-pills"><span class="skill-pill sage-color">CI/CD</span><span class="skill-pill sage-color">IaC</span><span class="skill-pill sage-color">GitOps</span><span class="skill-pill sage-color">Release Management</span></div>
+    </div>
+    <div class="knowledge-card">
+      <div class="knowledge-card-title">Observability</div>
+      <span class="knowledge-card-pct">Mid-level and above</span>
+      <div class="skill-pills"><span class="skill-pill sage-color">Monitoring</span><span class="skill-pill sage-color">Logging</span><span class="skill-pill sage-color">Distributed Tracing</span><span class="skill-pill sage-color">Alerting</span><span class="skill-pill sage-color">Profiling</span></div>
+    </div>
+    <div class="knowledge-card">
+      <div class="knowledge-card-title">AI Governance</div>
+      <span class="knowledge-card-pct">Growing requirement</span>
+      <div class="skill-pills"><span class="skill-pill sage-color">Responsible AI</span><span class="skill-pill sage-color">AI Governance</span><span class="skill-pill sage-color">GenAI Ethics</span></div>
+    </div>
+    <div class="knowledge-card">
+      <div class="knowledge-card-title">Data Pipeline &amp; Processing</div>
+      <span class="knowledge-card-pct">Junior-level and above</span>
+      <div class="skill-pills"><span class="skill-pill sage-color">Data Pipelines</span><span class="skill-pill sage-color">ETL</span><span class="skill-pill sage-color">Data Transformation</span><span class="skill-pill sage-color">Data Wrangling</span></div>
+    </div>
+    <div class="knowledge-card">
+      <div class="knowledge-card-title">REST API &amp; Integration</div>
+      <span class="knowledge-card-pct">Mid-level and above</span>
+      <div class="skill-pills"><span class="skill-pill sage-color">REST API Design</span><span class="skill-pill sage-color">GraphQL</span><span class="skill-pill sage-color">gRPC</span><span class="skill-pill sage-color">WebSockets</span><span class="skill-pill sage-color">Rate Limiting</span></div>
+    </div>
+    <div class="knowledge-card">
+      <div class="knowledge-card-title">Security &amp; Compliance</div>
+      <span class="knowledge-card-pct">Senior-level and above</span>
+      <div class="skill-pills"><span class="skill-pill sage-color">Data Privacy</span><span class="skill-pill sage-color">Secure Coding</span><span class="skill-pill sage-color">Threat Modeling</span><span class="skill-pill sage-color">HIPAA</span><span class="skill-pill sage-color">OWASP</span></div>
+    </div>
+    <div class="knowledge-card">
+      <div class="knowledge-card-title">DL Architectures</div>
+      <span class="knowledge-card-pct">Understanding model internals</span>
+      <div class="skill-pills"><span class="skill-pill sage-color">Transformers</span><span class="skill-pill sage-color">Neural Networks</span><span class="skill-pill sage-color">GANs</span><span class="skill-pill sage-color">Diffusion Models</span><span class="skill-pill sage-color">Attention Mechanism</span></div>
+    </div>
+    <div class="knowledge-card">
+      <div class="knowledge-card-title">SRE &amp; Resilience</div>
+      <span class="knowledge-card-pct">Staff-level emphasis</span>
+      <div class="skill-pills"><span class="skill-pill sage-color">Troubleshooting</span><span class="skill-pill sage-color">Incident Management</span><span class="skill-pill sage-color">Scalability</span><span class="skill-pill sage-color">Chaos Engineering</span><span class="skill-pill sage-color">SLOs</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="deco-line"></div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- II. COMPENSATION -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section class="section" id="salary">
+  <span class="section-label reveal">II. Compensation</span>
+  <h2 class="reveal">Salary Ranges by Seniority &amp; City</h2>
+  <p class="section-intro reveal">Estimated annual compensation in lakhs per annum. The bar shows the range, the marker indicates median. Only city-seniority combinations with sufficient data are shown.</p>
+  <div class="seniority-nav reveal" id="salaryNav">
+    <button class="seniority-btn active" data-level="entry">Entry</button>
+    <button class="seniority-btn" data-level="junior">Junior</button>
+    <button class="seniority-btn" data-level="mid">Mid</button>
+    <button class="seniority-btn" data-level="senior">Senior</button>
+    <button class="seniority-btn" data-level="staff">Staff</button>
+  </div>
+  <div id="salaryDisplay" class="salary-table-wrap reveal"></div>
+</section>
+
+<div class="deco-line"></div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- III. EMPLOYER TAXONOMY -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section class="section" id="companyClass">
+  <span class="section-label reveal">III. Employer Taxonomy</span>
+  <h2 class="reveal">Company Classes by Hiring Volume</h2>
+  <p class="section-intro reveal">Where the demand lives. Company types ranked by their share of postings at each seniority level — showing which ecosystem to target at each career stage.</p>
+  <div class="seniority-nav reveal" id="classNav">
+    <button class="seniority-btn active" data-level="entry">Entry</button>
+    <button class="seniority-btn" data-level="junior">Junior</button>
+    <button class="seniority-btn" data-level="mid">Mid</button>
+    <button class="seniority-btn" data-level="senior">Senior</button>
+    <button class="seniority-btn" data-level="staff">Staff</button>
+  </div>
+  <div id="classDisplay" class="reveal"></div>
+</section>
+
+<div class="deco-line"></div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- IV. TOP COMPANIES -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section class="section" id="companies">
+  <span class="section-label reveal">IV. Top Employers</span>
+  <h2 class="reveal">Companies Hiring by City</h2>
+  <p class="section-intro reveal">The largest sources of demand for AI &amp; LLM talent, segmented by metro. Postings aggregated by company and ranked by volume.</p>
+  <div id="companiesGrid" class="reveal"></div>
+</section>
+
+<div class="deco-line"></div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- V. INDUSTRY SPREAD -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section class="section" id="industries">
+  <span class="section-label reveal">V. Industry Distribution</span>
+  <h2 class="reveal">Sectors Demanding AI &amp; LLM Talent</h2>
+  <p class="section-intro reveal">AI &amp; LLM application development spans nearly every sector, but demand clusters heavily in e-commerce, cloud infrastructure, and enterprise services.</p>
+  <div id="industryGrid" class="industry-grid reveal"></div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="deco-line" style="margin-bottom:2rem"></div>
+  <p>Data derived from 281 postings · Last updated January 2026</p>
+  <p style="margin-top:0.5rem">ingrid.fyi — Career intelligence through rigorous classification</p>
+</footer>
+
+<script>
+// ==============================
+// DATA
+// ==============================
+
+var SALARY_DATA = {
+  entry: [{city:"Hyderabad",n:3,min:22,max:36,median:29.0,avg:29},{city:"Bangalore",n:2,min:25,max:40,median:32.0,avg:32},{city:"Delhi NCR",n:1,min:14,max:24,median:19.0,avg:19},{city:"Mumbai Region",n:1,min:22,max:36,median:29.0,avg:29}],
+  junior: [{city:"Bangalore",n:17,min:5,max:50,median:20.0,avg:24.6},{city:"Delhi NCR",n:4,min:5,max:33,median:19.0,avg:17.8},{city:"Mumbai Region",n:4,min:4,max:32,median:22.0,avg:18.2},{city:"Hyderabad",n:2,min:14,max:45,median:28.0,avg:28},{city:"Pune",n:2,min:4,max:9,median:7.0,avg:7}],
+  mid: [{city:"Bangalore",n:41,min:10,max:80,median:65.0,avg:54.5},{city:"Hyderabad",n:36,min:9,max:72,median:58.0,avg:50.2},{city:"Pune",n:25,min:9,max:72,median:29.0,avg:40.5},{city:"Delhi NCR",n:21,min:10,max:57,median:14.0,avg:20.9},{city:"Mumbai Region",n:9,min:9,max:36,median:11.0,avg:13.7},{city:"Chennai",n:4,min:26,max:68,median:55.0,avg:50.2},{city:"Kolkata",n:3,min:8,max:15,median:11.0,avg:11}],
+  senior: [{city:"Bangalore",n:17,min:20,max:85,median:68.0,avg:59.4},{city:"Delhi NCR",n:15,min:14,max:124,median:28.0,avg:51.1},{city:"Hyderabad",n:13,min:18,max:117,median:52.0,avg:69.2},{city:"Chennai",n:7,min:17,max:72,median:49.0,avg:42.6},{city:"Mumbai Region",n:6,min:14,max:76,median:27.0,avg:30.7},{city:"Kolkata",n:1,min:15,max:30,median:22.0,avg:22},{city:"Pune",n:1,min:27,max:40,median:34.0,avg:34}],
+  staff: [{city:"Bangalore",n:30,min:75,max:250,median:98.0,avg:109},{city:"Mumbai Region",n:8,min:68,max:108,median:88.0,avg:88},{city:"Chennai",n:3,min:68,max:128,median:98.0,avg:98},{city:"Hyderabad",n:3,min:45,max:225,median:176.0,avg:140},{city:"Delhi NCR",n:2,min:71,max:142,median:101.0,avg:101}]
+};
+
+var CLASS_DATA = {
+  entry: [{cls:"MAANG",pct:85.7},{cls:"UNICORN",pct:14.3}],
+  junior: [{cls:"MAANG",pct:27.6},{cls:"ESTABLISHED_SME",pct:20.7},{cls:"STARTUP_EARLY",pct:17.2},{cls:"MNC_NONTECH",pct:17.2},{cls:"GCC",pct:13.8},{cls:"SOONICORN",pct:10.3},{cls:"LALA",pct:3.4}],
+  mid: [{cls:"MAANG",pct:49.6},{cls:"MNC_NONTECH",pct:18.7},{cls:"ESTABLISHED_SME",pct:16.5},{cls:"LALA",pct:6.5},{cls:"GCC",pct:5.0},{cls:"SOONICORN",pct:2.2},{cls:"MNC_TECH",pct:2.2},{cls:"UNICORN",pct:0.7}],
+  senior: [{cls:"ESTABLISHED_SME",pct:26.7},{cls:"GCC",pct:25.0},{cls:"MNC_NONTECH",pct:16.7},{cls:"MAANG",pct:15.0},{cls:"MNC_TECH",pct:5.0},{cls:"LALA",pct:3.3},{cls:"STARTUP_EARLY",pct:3.3},{cls:"UNICORN",pct:1.7},{cls:"SOONICORN",pct:1.7},{cls:"STARTUP_FUNDED",pct:1.7},{cls:"IN_PRODUCT_L",pct:1.7}],
+  staff: [{cls:"MNC_NONTECH",pct:63.0},{cls:"GCC",pct:26.1},{cls:"MAANG",pct:8.7},{cls:"MNC_TECH",pct:2.2}]
+};
+
+var COMPANIES = {
+  "Bangalore": [{name:"Amazon",postings:32,levels:["ENTRY","JUNIOR","MID","STAFF"]},{name:"Commonwealth Bank",postings:21,levels:["SENIOR","STAFF"]},{name:"Walmart Global Tech India",postings:20,levels:["MID","SENIOR","STAFF"]},{name:"Microsoft",postings:7,levels:["ENTRY","JUNIOR","MID"]},{name:"LimeChat",postings:5,levels:["JUNIOR"]},{name:"Uplers",postings:3,levels:["JUNIOR"]},{name:"Eightfold",postings:3,levels:["JUNIOR","MID"]},{name:"Thomson Reuters",postings:3,levels:["MID","SENIOR"]},{name:"American Express",postings:2,levels:["STAFF"]},{name:"Harvey",postings:2,levels:["MID","SENIOR"]},{name:"Crossover",postings:2,levels:["MID"]},{name:"Asha Health (YC F24)",postings:2,levels:["SENIOR"]},{name:"Accenture in India",postings:2,levels:["MID"]},{name:"Coinbase",postings:1,levels:["SENIOR"]},{name:"nference",postings:1,levels:["MID"]},{name:"Pocket FM",postings:1,levels:["JUNIOR"]}],
+  "Chennai": [{name:"Walmart Global Tech India",postings:6,levels:["MID","SENIOR","STAFF"]},{name:"Amazon",postings:3,levels:["MID"]},{name:"Optum India",postings:1,levels:["SENIOR"]},{name:"Uplers",postings:1,levels:["SENIOR"]},{name:"NielsenIQ",postings:1,levels:["SENIOR"]},{name:"Agoda",postings:1,levels:["SENIOR"]},{name:"Caterpillar Inc.",postings:1,levels:["SENIOR"]}],
+  "Delhi NCR": [{name:"Crossover",postings:10,levels:["MID"]},{name:"Uplers",postings:7,levels:["SENIOR"]},{name:"S&P Global",postings:6,levels:["JUNIOR","MID","STAFF"]},{name:"NextDimension AI",postings:4,levels:["MID","SENIOR"]},{name:"Optum India",postings:4,levels:["JUNIOR","SENIOR","STAFF"]},{name:"Microsoft",postings:3,levels:["SENIOR"]},{name:"American Express",postings:2,levels:["MID","SENIOR"]},{name:"MongoDB",postings:2,levels:["ENTRY","MID"]},{name:"Eightfold",postings:1,levels:["JUNIOR"]},{name:"Scout Inc.",postings:1,levels:["JUNIOR"]},{name:"Innovaccer",postings:1,levels:["SENIOR"]},{name:"Accenture in India",postings:1,levels:["MID"]},{name:"Keysight Technologies",postings:1,levels:["MID"]}],
+  "Hyderabad": [{name:"Amazon",postings:22,levels:["ENTRY","JUNIOR","MID"]},{name:"Microsoft",postings:16,levels:["MID","SENIOR","STAFF"]},{name:"Accenture in India",postings:4,levels:["MID","SENIOR"]},{name:"Thomson Reuters",postings:3,levels:["SENIOR","STAFF"]},{name:"S&P Global",postings:3,levels:["JUNIOR","MID"]},{name:"Experian",postings:3,levels:["MID","SENIOR"]},{name:"JPMorganChase",postings:2,levels:["MID"]},{name:"Seismic",postings:2,levels:["MID","SENIOR"]},{name:"Optum India",postings:1,levels:["MID"]},{name:"Bristol Myers Squibb",postings:1,levels:["MID"]}],
+  "Kolkata": [{name:"Crossover",postings:3,levels:["MID"]},{name:"Uplers",postings:1,levels:["SENIOR"]}],
+  "Mumbai Region": [{name:"Accenture in India",postings:9,levels:["MID","STAFF"]},{name:"Lexsi Labs",postings:6,levels:["MID"]},{name:"JPMorganChase",postings:4,levels:["JUNIOR","SENIOR"]},{name:"Crossover",postings:2,levels:["MID"]},{name:"Uplers",postings:2,levels:["SENIOR"]},{name:"Agoda",postings:2,levels:["SENIOR"]},{name:"Amazon",postings:1,levels:["ENTRY"]},{name:"Verdantis",postings:1,levels:["JUNIOR"]},{name:"Arrow",postings:1,levels:["SENIOR"]}],
+  "Pune": [{name:"Amazon",postings:12,levels:["MID"]},{name:"Accenture in India",postings:8,levels:["MID"]},{name:"Crossover",postings:6,levels:["JUNIOR","MID"]},{name:"NielsenIQ",postings:1,levels:["MID"]},{name:"Energy Exemplar",postings:1,levels:["SENIOR"]}]
+};
+
+var INDUSTRIES = [
+  {name:"Ecommerce Marketplaces",pct:35.9},{name:"Cloud Infrastructure",pct:34.9},{name:"Staffing Outsourcing",pct:15.3},{name:"Hr Tech",pct:14.6},{name:"Saas",pct:14.2},{name:"Banking Traditional Finance",pct:11.0},{name:"It Consulting Services",pct:10.7},{name:"Retail",pct:9.3},{name:"Data Analytics Platforms",pct:8.9},{name:"Ai Ml Platforms",pct:6.8},{name:"Fintech",pct:6.0},{name:"Healthtech Healthcare",pct:3.9},{name:"Sales Marketing Tech",pct:3.6},{name:"Media Publishing",pct:2.1},{name:"Wealth Management Wealthtech",pct:2.1},{name:"Travel Hospitality Tech",pct:1.1},{name:"Legaltech",pct:0.7},{name:"Erp Business Process Software",pct:0.4},{name:"Logistics Supply Chain",pct:0.4},{name:"Cleantech Climate Tech",pct:0.4},{name:"Digital Agencies",pct:0.4},{name:"Pharma Life Sciences",pct:0.4},{name:"Industrial Manufacturing",pct:0.4},{name:"Hardware Semiconductors",pct:0.4},{name:"Social Media Content Platforms",pct:0.4},{name:"Gaming Entertainment",pct:0.4}
+];
+
+var CLASS_LABELS = {"MNC_TECH":"MNC Tech","MNC_NONTECH":"MNC Non-Tech","ESTABLISHED_SME":"Established SME","STARTUP_FUNDED":"Funded Startup","STARTUP_EARLY":"Early Startup","LALA":"LALA","GCC":"GCC","MAANG":"MAANG","SOONICORN":"Soonicorn","UNICORN":"Unicorn","WITCH":"WITCH","IN_PRODUCT_L":"Indian Product (L)","T1_GLOBAL":"Tier 1 Global"};
+
+// ==============================
+// RENDERERS
+// ==============================
+
+function renderSalary(level) {
+  var data = SALARY_DATA[level];
+  if (!data || data.length === 0) { document.getElementById('salaryDisplay').innerHTML = '<p style="color:var(--ink-light);font-style:italic">Insufficient data for this seniority level.</p>'; return; }
+  var globalMax = Math.max.apply(null, data.map(function(d) { return d.max; }));
+  var html = '<table class="salary-table"><thead><tr><th>City</th><th>Postings</th><th>Median</th><th>Range (LPA)</th></tr></thead><tbody>';
+  data.forEach(function(d) {
+    var barLeft = (d.min / globalMax * 100).toFixed(1);
+    var barWidth = ((d.max - d.min) / globalMax * 100).toFixed(1);
+    var medianPos = (d.median / globalMax * 100).toFixed(1);
+    html += '<tr><td class="city">' + d.city + '</td><td class="count">' + d.n + '</td><td><span class="salary-median-val">\u20B9' + d.median + 'L</span></td><td class="salary-bar-cell"><div class="salary-bar-track" style="--bar-left:' + barLeft + '%;--bar-width:' + barWidth + '%;--median-pos:' + medianPos + '%"><div class="salary-bar-fill"></div><div class="salary-bar-median"></div></div><div class="salary-range-text">\u20B9' + d.min + 'L \u2014 \u20B9' + d.max + 'L</div></td></tr>';
+  });
+  html += '</tbody></table>';
+  document.getElementById('salaryDisplay').innerHTML = html;
+}
+
+function renderCompanyClass(level) {
+  var data = CLASS_DATA[level];
+  if (!data || data.length === 0) { document.getElementById('classDisplay').innerHTML = '<p style="color:var(--ink-light);font-style:italic">Insufficient data for this seniority level.</p>'; return; }
+  var maxPct = Math.max.apply(null, data.map(function(d) { return d.pct; }));
+  var html = '<div class="card" style="padding:2.5rem">';
+  data.forEach(function(d) {
+    var width = (d.pct / maxPct * 100).toFixed(1);
+    html += '<div class="class-bar-row"><span class="class-bar-label">' + (CLASS_LABELS[d.cls] || d.cls) + '</span><div class="class-bar-track"><div class="class-bar-fill" style="width:' + width + '%"></div></div><span class="class-bar-pct">' + d.pct + '%</span></div>';
+  });
+  html += '</div>';
+  document.getElementById('classDisplay').innerHTML = html;
+}
+
+function renderCompanies() {
+  var grid = document.getElementById('companiesGrid');
+  var cities = Object.keys(COMPANIES);
+  var html = '';
+  cities.forEach(function(city) {
+    var comps = COMPANIES[city];
+    html += '<div class="city-companies-block"><div class="city-heading">' + city + '</div><div class="companies-grid">';
+    comps.forEach(function(c, i) {
+      html += '<div class="company-card"><span class="company-rank">' + (i + 1) + '</span><div class="company-info"><div class="company-name">' + c.name + '</div><div class="company-meta">' + c.postings + ' postings</div><div class="company-levels">' + c.levels.map(function(l) { return '<span class="company-level-tag ' + (l === 'JUNIOR' || l === 'ENTRY' ? 'has-junior' : '') + '">' + l + '</span>'; }).join('') + '</div></div></div>';
+    });
+    html += '</div></div>';
+  });
+  grid.innerHTML = html;
+}
+
+function renderIndustries() {
+  var grid = document.getElementById('industryGrid');
+  var maxPct = Math.max.apply(null, INDUSTRIES.map(function(d) { return d.pct; }));
+  var html = '';
+  INDUSTRIES.forEach(function(d) {
+    var width = (d.pct / maxPct * 100).toFixed(1);
+    html += '<div class="industry-item"><div class="industry-name">' + d.name + '</div><div class="industry-bar"><div class="industry-bar-fill" style="width:' + width + '%"></div></div><div class="industry-pct">' + d.pct + '% of postings</div></div>';
+  });
+  grid.innerHTML = html;
+}
+
+// ==============================
+// NAV HANDLERS
+// ==============================
+
+function setupNav(navId, callback) {
+  var nav = document.getElementById(navId);
+  nav.addEventListener('click', function(e) {
+    if (!e.target.classList.contains('seniority-btn')) return;
+    nav.querySelectorAll('.seniority-btn').forEach(function(b) { b.classList.remove('active'); });
+    e.target.classList.add('active');
+    callback(e.target.dataset.level);
+  });
+}
+
+setupNav('salaryNav', renderSalary);
+setupNav('classNav', renderCompanyClass);
+
+// ==============================
+// SCROLL REVEAL
+// ==============================
+
+var observer = new IntersectionObserver(function(entries) {
+  entries.forEach(function(entry, i) {
+    if (entry.isIntersecting) {
+      setTimeout(function() { entry.target.classList.add('visible'); }, i * 100);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(function(el) { observer.observe(el); });
+
+// ==============================
+// HEADER SHRINK
+// ==============================
+
+window.addEventListener('scroll', function() {
+  document.getElementById('siteHeader').classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// ==============================
+// SMOOTH SCROLL
+// ==============================
+
+document.querySelectorAll('[data-target]').forEach(function(el) {
+  el.addEventListener('click', function() {
+    var target = document.getElementById(el.dataset.target);
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
+// ==============================
+// INITIAL RENDER
+// ==============================
+
+renderSalary('entry');
+renderCompanyClass('entry');
+renderCompanies();
+renderIndustries();
+
+</script>
+</body>
+</html>

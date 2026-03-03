@@ -1,0 +1,16 @@
+/* === DESIGN TOKENS === */
+:root {
+  --parchment: #f8f6f0;
+  --ink: #2a2419;
+  --ink-light: #5a524a;
+  --sepia: #d4c4a8;
+  --signal: #1a6b6b;
+  --signal-light: rgba(26, 107, 107, 0.08);
+  --signal-glow: rgba(26, 107, 107, 0.25);
+  --moss: #4a6741;
+  --sage: #8a9a7e;
+  --rust: #b5654a;
+  --gold: #c9a961;
+  --charcoal: #4a4a4a;
+  --white: #fff;
+}

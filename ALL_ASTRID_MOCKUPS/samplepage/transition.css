@@ -1,0 +1,61 @@
+/* TRANSITION GUIDE SECTION STYLES */
+
+.snr-transition-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+}
+
+.snr-transition-card {
+  background: var(--snr-white);
+  border: 1px solid var(--snr-sepia);
+  border-radius: 2px;
+  padding: 2rem;
+}
+
+.snr-transition-card-label {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2.5px;
+  color: var(--snr-signal);
+  margin-bottom: 0.6rem;
+}
+
+.snr-transition-card-title {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: var(--snr-ink);
+  margin-bottom: 1rem;
+}
+
+.snr-transition-item {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--snr-sepia);
+  color: var(--snr-ink-light);
+  font-size: 0.95rem;
+}
+
+.snr-transition-item:last-child { 
+  border-bottom: none; 
+}
+
+.snr-transition-item strong {
+  color: var(--snr-ink);
+  font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 899px) {
+  .snr-transition-grid { 
+    grid-template-columns: 1fr; 
+  }
+}
+
+@media (max-width: 599px) {
+  .snr-transition-grid { 
+    grid-template-columns: 1fr; 
+  }
+}

@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frontend Development — Career Intelligence | Ingrid</title>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --parchment: #f8f6f0;
+    --ink: #2a2419;
+    --ink-light: #5a524a;
+    --sepia: #d4c4a8;
+    --signal: #1a6b6b;
+    --signal-light: rgba(26, 107, 107, 0.08);
+    --signal-glow: rgba(26, 107, 107, 0.25);
+    --moss: #4a6741;
+    --sage: #8a9a7e;
+    --rust: #b5654a;
+    --gold: #c9a961;
+    --white: #fff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Crimson Pro', serif;
+    background: var(--parchment);
+    color: var(--ink);
+    font-weight: 300;
+    line-height: 1.8;
+    font-size: 1.05rem;
+  }
+
+  /* --- HEADER --- */
+  .site-header {
+    padding: 1.5rem 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--sepia);
+    position: sticky;
+    top: 0;
+    background: var(--parchment);
+    z-index: 100;
+    transition: padding 0.3s ease, box-shadow 0.3s ease;
+  }
+  .site-header.scrolled {
+    padding: 0.8rem 3rem;
+    box-shadow: 0 2px 20px rgba(42, 36, 25, 0.08);
+  }
+  .site-title {
+    font-family: 'Crimson Pro', serif;
+    font-weight: 700;
+    font-size: 1.6rem;
+    letter-spacing: -0.5px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .site-title span { color: var(--signal); }
+  .breadcrumb {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--ink-light);
+    letter-spacing: 1px;
+  }
+  .breadcrumb a {
+    color: var(--signal);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+  .breadcrumb a:hover { color: var(--rust); }
+
+  /* --- HERO --- */
+  .hero {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 5rem 3rem 3rem;
+    text-align: center;
+  }
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--signal);
+    font-weight: 600;
+    display: block;
+    margin-bottom: 1rem;
+  }
+  .hero h1 {
+    font-family: 'Crimson Pro', serif;
+    font-weight: 700;
+    font-size: clamp(1.75rem, 5vw + 0.5rem, 3.5rem);
+    line-height: 1.15;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+  .hero-description {
+    max-width: 680px;
+    margin: 0 auto;
+    color: var(--ink-light);
+    font-size: 1.15rem;
+    line-height: 1.85;
+  }
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    margin-top: 3rem;
+    flex-wrap: wrap;
+  }
+  .hero-stat {
+    text-align: center;
+  }
+  .hero-stat-number {
+    font-family: 'Crimson Pro', serif;
+    font-weight: 700;
+    font-size: 2.5rem;
+    color: var(--signal);
+    display: block;
+    line-height: 1.1;
+  }
+  .hero-stat-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--ink-light);
+    margin-top: 0.3rem;
+    display: block;
+  }
+
+  /* --- DECORATIVE LINE --- */
+  .deco-line {
+    width: 100px;
+    height: 2px;
+    background: linear-gradient(to right, transparent, var(--signal), transparent);
+    margin: 3rem auto;
+  }
+
+  /* --- SECTIONS --- */
+  .section {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 4rem 3rem;
+  }
+  .section h2 {
+    font-family: 'Crimson Pro', serif;
+    font-weight: 700;
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    margin-bottom: 0.5rem;
+  }
+  .section-intro {
+    color: var(--ink-light);
+    max-width: 700px;
+    margin-bottom: 3rem;
+    font-size: 1.05rem;
+  }
+
+  /* --- NAV TABS (seniority selector) --- */
+  .seniority-nav {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+  }
+  .seniority-btn {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    padding: 0.6rem 1.2rem;
+    border: 1px solid var(--sepia);
+    background: var(--white);
+    color: var(--ink-light);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-weight: 500;
+  }
+  .seniority-btn:hover {
+    border-color: var(--signal);
+    color: var(--signal);
+    background: var(--signal-light);
+  }
+  .seniority-btn.active {
+    background: var(--signal);
+    color: var(--white);
+    border-color: var(--signal);
+  }
+
+  /* --- CARD --- */
+  .card {
+    background: var(--white);
+    border: 1px solid var(--sepia);
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(to right, var(--signal), var(--moss));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+  .card:hover {
+    box-shadow: 0 12px 30px rgba(42, 36, 25, 0.1);
+    border-color: var(--signal);
+  }
+  .card:hover::before { transform: scaleX(1); }
+  .card h3 {
+    font-family: 'Crimson Pro', serif;
+    font-weight: 700;
+    font-size: 1.4rem;
+    margin-bottom: 0.8rem;
+  }
+
+  /* --- SKILL TAGS --- */
+  .skill-tag {
+    display: inline-block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    padding: 0.5rem 0.9rem;
+    background: var(--signal-light);
+    border: 1px solid rgba(26, 107, 107, 0.2);
+    color: var(--signal);
+    margin: 0.25rem;
+    transition: all 0.2s ease;
+    cursor: default;
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .skill-tag:hover {
+    background: var(--signal);
+    color: var(--white);
+    transform: translateY(-2px);
+  }
+  .skill-tag:active { transform: scale(0.97); }
+  .skill-tag .pct {
+    font-weight: 600;
+    opacity: 0.7;
+    font-size: 0.65rem;
+  }
+  .skill-tag.new-skill {
+    border-color: var(--gold);
+    background: rgba(201, 169, 97, 0.1);
+    color: var(--ink);
+  }
+  .skill-tag.new-skill:hover {
+    background: var(--gold);
+    color: var(--white);
+  }
+  .new-badge {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.55rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    background: var(--gold);
+    color: var(--white);
+    padding: 0.1rem 0.4rem;
+    border-radius: 2px;
+  }
+
+  /* --- SKILL PROGRESSION GRID --- */
+  .progression-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+  }
+  .level-card { position: relative; }
+  .level-card .level-header {
+    display: flex;
+    align-items: baseline;
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid var(--sepia);
+  }
+  .level-numeral {
+    font-family: 'Crimson Pro', serif;
+    font-weight: 700;
+    font-size: 2rem;
+    color: var(--signal);
+    line-height: 1;
+  }
+  .level-name {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--ink-light);
+    font-weight: 500;
+  }
+  .level-salary {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--moss);
+    letter-spacing: 1px;
+    margin-left: auto;
+  }
+  .skills-wrap { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+
+  /* --- SALARY TABLE --- */
+  .salary-table-wrap { overflow-x: auto; }
+  .salary-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+  .salary-table thead th {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 600;
+    color: var(--signal);
+    padding: 1rem 1.2rem;
+    text-align: left;
+    border-bottom: 2px solid var(--sepia);
+    white-space: nowrap;
+  }
+  .salary-table tbody td {
+    padding: 0.9rem 1.2rem;
+    border-bottom: 1px solid rgba(212, 196, 168, 0.4);
+    vertical-align: middle;
+  }
+  .salary-table tbody tr:hover { background: var(--signal-light); }
+  .salary-table .city { font-weight: 600; }
+  .salary-table .count {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--ink-light);
+  }
+  .salary-bar-cell { position: relative; min-width: 200px; }
+  .salary-bar-track {
+    height: 8px;
+    background: rgba(212, 196, 168, 0.3);
+    position: relative;
+    margin-top: 0.3rem;
+  }
+  .salary-bar-fill {
+    height: 100%;
+    background: linear-gradient(to right, var(--signal), var(--moss));
+    position: absolute;
+    left: var(--bar-left);
+    width: var(--bar-width);
+    transition: width 0.6s ease;
+  }
+  .salary-bar-median {
+    position: absolute;
+    top: -3px;
+    width: 3px;
+    height: 14px;
+    background: var(--rust);
+    left: var(--median-pos);
+  }
+  .salary-range-text {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--ink-light);
+    margin-top: 0.3rem;
+  }
+  .salary-median-val {
+    font-family: 'Crimson Pro', serif;
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: var(--ink);
+  }
+
+  /* --- COMPANY CLASS BARS --- */
+  .company-class-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+  }
+  .class-bar-row {
+    display: grid;
+    grid-template-columns: 160px 1fr 50px;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.6rem;
+  }
+  .class-bar-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    color: var(--ink);
+    text-align: right;
+    font-weight: 500;
+  }
+  .class-bar-track {
+    height: 24px;
+    background: rgba(212, 196, 168, 0.2);
+    position: relative;
+  }
+  .class-bar-fill {
+    height: 100%;
+    background: var(--signal);
+    transition: width 0.8s ease;
+  }
+  .class-bar-pct {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--ink-light);
+    font-weight: 600;
+  }
+
+  /* --- TOP COMPANIES --- */
+  .companies-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .company-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .company-rank {
+    font-family: 'Crimson Pro', serif;
+    font-weight: 700;
+    font-size: 1.8rem;
+    color: var(--sepia);
+    min-width: 40px;
+    text-align: center;
+  }
+  .company-info { flex: 1; }
+  .company-name {
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--ink);
+  }
+  .company-meta {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--ink-light);
+    letter-spacing: 1px;
+  }
+  .company-levels {
+    display: flex;
+    gap: 0.3rem;
+    margin-top: 0.3rem;
+    flex-wrap: wrap;
+  }
+  .company-level-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.55rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 0.15rem 0.5rem;
+    border: 1px solid var(--sepia);
+    color: var(--ink-light);
+  }
+  .company-level-tag.has-junior {
+    border-color: var(--moss);
+    color: var(--moss);
+    font-weight: 600;
+  }
+
+  /* --- INDUSTRY SPREAD --- */
+  .industry-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+  .industry-item {
+    padding: 1.2rem 1.5rem;
+    background: var(--white);
+    border: 1px solid var(--sepia);
+    transition: all 0.2s ease;
+  }
+  .industry-item:hover {
+    border-color: var(--signal);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(42, 36, 25, 0.08);
+  }
+  .industry-name {
+    font-family: 'Crimson Pro', serif;
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--ink);
+    margin-bottom: 0.3rem;
+  }
+  .industry-bar {
+    height: 4px;
+    background: rgba(212, 196, 168, 0.3);
+    margin: 0.5rem 0;
+  }
+  .industry-bar-fill {
+    height: 100%;
+    background: var(--signal);
+    transition: width 0.8s ease;
+  }
+  .industry-pct {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--ink-light);
+    font-weight: 600;
+  }
+
+  /* --- SCROLL ANIMATIONS --- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* --- FOOTER --- */
+  .site-footer {
+    text-align: center;
+    padding: 4rem 3rem;
+    border-top: 1px solid var(--sepia);
+    margin-top: 4rem;
+  }
+  .site-footer p {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--ink-light);
+    letter-spacing: 1px;
+  }
+
+  /* --- CTA --- */
+  .cta-btn {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    background: var(--signal);
+    color: var(--white);
+    padding: 1rem 2rem;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .cta-btn:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px var(--signal-glow);
+  }
+
+  /* --- RESPONSIVE --- */
+  @media (max-width: 899px) {
+    .site-header { padding: 1rem 1.5rem; }
+    .site-header.scrolled { padding: 0.6rem 1.5rem; }
+    .hero { padding: 3rem 1.5rem 2rem; }
+    .section { padding: 3rem 1.5rem; }
+    .hero-stats { gap: 2rem; }
+    .class-bar-row { grid-template-columns: 120px 1fr 40px; }
+    .class-bar-label { font-size: 0.6rem; }
+  }
+  @media (max-width: 599px) {
+    .site-header { padding: 1rem; flex-direction: column; gap: 0.5rem; }
+    .hero { padding: 2rem 1rem; }
+    .section { padding: 2rem 1rem; }
+    .progression-grid { grid-template-columns: 1fr; }
+    .companies-grid { grid-template-columns: 1fr; }
+    .industry-grid { grid-template-columns: 1fr 1fr; }
+    .seniority-btn { font-size: 0.65rem; padding: 0.5rem 0.8rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    * { transition-duration: 0s !important; animation-duration: 0s !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header" id="siteHeader">
+  <a href="#" class="site-title">ingrid<span>.</span>fyi</a>
+  <nav class="breadcrumb">
+    <a href="#">Profiles</a> / Frontend Development
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <span class="section-label">Profile Intelligence</span>
+  <h1>Frontend Development</h1>
+  <p class="hero-description">
+    A data-driven field guide to the Frontend Development career path in India. Derived from the systematic classification of 522 job postings across seniority levels, cities, and company types.
+  </p>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <span class="hero-stat-number">522</span>
+      <span class="hero-stat-label">Postings Analysed</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-number">5</span>
+      <span class="hero-stat-label">Seniority Levels</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-number">7</span>
+      <span class="hero-stat-label">Cities</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-number">230+</span>
+      <span class="hero-stat-label">Companies</span>
+    </div>
+  </div>
+</section>
+
+<div class="deco-line"></div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- I. SKILL PROGRESSION -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class="section" id="skills">
+  <span class="section-label reveal">I. Skill Taxonomy</span>
+  <h2 class="reveal">Skill Progression by Seniority</h2>
+  <p class="section-intro reveal">
+    Skills required at each level, ranked by prevalence across postings. Gold-tagged skills mark what's newly demanded at that level — the incremental investment that unlocks the next rung.
+  </p>
+
+  <div class="seniority-nav reveal" id="skillNav">
+    <button class="seniority-btn active" data-level="entry">Entry</button>
+    <button class="seniority-btn" data-level="junior">Junior</button>
+    <button class="seniority-btn" data-level="mid">Mid</button>
+    <button class="seniority-btn" data-level="senior">Senior</button>
+    <button class="seniority-btn" data-level="staff">Staff</button>
+  </div>
+
+  <div id="skillDisplay" class="reveal"></div>
+</section>
+
+<div class="deco-line"></div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- II. SALARY -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class="section" id="salary">
+  <span class="section-label reveal">II. Compensation</span>
+  <h2 class="reveal">Salary Ranges by Seniority &amp; City</h2>
+  <p class="section-intro reveal">
+    Estimated annual compensation in lakhs per annum. The bar shows the range, the marker indicates median. Only city-seniority combinations with two or more postings are shown.
+  </p>
+
+  <div class="seniority-nav reveal" id="salaryNav">
+    <button class="seniority-btn active" data-level="entry">Entry</button>
+    <button class="seniority-btn" data-level="junior">Junior</button>
+    <button class="seniority-btn" data-level="mid">Mid</button>
+    <button class="seniority-btn" data-level="senior">Senior</button>
+    <button class="seniority-btn" data-level="staff">Staff</button>
+  </div>
+
+  <div id="salaryDisplay" class="salary-table-wrap reveal"></div>
+</section>
+
+<div class="deco-line"></div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- III. COMPANY CLASS -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class="section" id="companyClass">
+  <span class="section-label reveal">III. Employer Taxonomy</span>
+  <h2 class="reveal">Company Classes by Hiring Volume</h2>
+  <p class="section-intro reveal">
+    Where the demand lives. Company types ranked by their share of postings at each seniority level — showing which ecosystem to target at each career stage.
+  </p>
+
+  <div class="seniority-nav reveal" id="classNav">
+    <button class="seniority-btn active" data-level="entry">Entry</button>
+    <button class="seniority-btn" data-level="junior">Junior</button>
+    <button class="seniority-btn" data-level="mid">Mid</button>
+    <button class="seniority-btn" data-level="senior">Senior</button>
+    <button class="seniority-btn" data-level="staff">Staff</button>
+  </div>
+
+  <div id="classDisplay" class="reveal"></div>
+</section>
+
+<div class="deco-line"></div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- IV. TOP COMPANIES -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class="section" id="companies">
+  <span class="section-label reveal">IV. Notable Employers</span>
+  <h2 class="reveal">Top Companies Hiring Frontend Engineers</h2>
+  <p class="section-intro reveal">
+    Companies with the highest posting volume. Green-bordered tags highlight companies with junior-level openings — your realistic entry points.
+  </p>
+
+  <div class="companies-grid reveal" id="companiesGrid"></div>
+</section>
+
+<div class="deco-line"></div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- V. INDUSTRY SPREAD -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class="section" id="industry">
+  <span class="section-label reveal">V. Industry Distribution</span>
+  <h2 class="reveal">Where Frontend Engineers Work</h2>
+  <p class="section-intro reveal">
+    Frontend skills are broadly portable. This shows which industries hire most actively — your skills translate across all of them.
+  </p>
+
+  <div class="industry-grid reveal" id="industryGrid"></div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="deco-line" style="margin-bottom:2rem"></div>
+  <p>Data derived from 522 postings · Last updated January 2026</p>
+  <p style="margin-top:0.5rem">ingrid.fyi — Career intelligence through rigorous classification</p>
+</footer>
+
+<script>
+// ═══════════════════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════════════════
+
+const SKILL_DATA = {
+  entry: [
+    {s:"React",p:57.1},{s:"Responsive Design",p:42.9},{s:"HTML/HTML5",p:42.9},{s:"CSS/CSS3",p:42.9},
+    {s:"JavaScript",p:28.6},{s:"Node.js",p:28.6},{s:"Git",p:28.6},{s:"Component Architecture",p:28.6},
+    {s:"UI Design",p:28.6},{s:"UX Design",p:28.6},{s:"Code Reviews",p:28.6},{s:"Problem Solving",p:28.6},
+    {s:"SQL",p:28.6},{s:"Java",p:28.6}
+  ],
+  junior: [
+    {s:"React",p:78.0},{s:"JavaScript",p:73.2},{s:"HTML/HTML5",p:65.9},{s:"CSS/CSS3",p:65.9},
+    {s:"Problem Solving",p:56.1},{s:"TypeScript",p:48.8,n:true},{s:"Angular",p:36.6,n:true},
+    {s:"Git",p:31.7},{s:"Code Reviews",p:31.7},{s:"Responsive Design",p:31.7},
+    {s:"Debugging",p:31.7,n:true},{s:"Agile",p:29.3,n:true},
+    {s:"Performance Optimization",p:24.4,n:true},{s:"Accessibility",p:24.4,n:true},
+    {s:"UX Design",p:22.0},{s:"CI/CD",p:19.5,n:true},{s:"Chrome DevTools",p:17.1,n:true},
+    {s:"Node.js",p:17.1},{s:"REST",p:17.1,n:true},{s:"API Integration",p:17.1,n:true},
+    {s:"Jest",p:14.6,n:true},{s:"Micro Frontends",p:14.6,n:true},{s:"Tailwind CSS",p:12.2,n:true},
+    {s:"Webpack",p:12.2,n:true},{s:"Unit Testing",p:12.2,n:true}
+  ],
+  mid: [
+    {s:"React",p:70.6},{s:"JavaScript",p:70.3},{s:"CSS/CSS3",p:61.2},{s:"HTML/HTML5",p:57.7},
+    {s:"TypeScript",p:43.0},{s:"Git",p:43.0},{s:"Problem Solving",p:41.3},{s:"Angular",p:38.5},
+    {s:"Agile",p:34.6},{s:"Responsive Design",p:34.6},{s:"Code Reviews",p:26.9},
+    {s:"Jest",p:22.4},{s:"Performance Optimization",p:21.7},{s:"REST",p:20.6},
+    {s:"CI/CD",p:20.3},{s:"Cross-Browser Testing",p:18.9},
+    {s:"Webpack",p:17.8},{s:"Debugging",p:17.8},{s:"Vue.js",p:17.1,n:true},
+    {s:"Node.js",p:17.5},{s:"Unit Testing",p:16.1},{s:"ECMAScript",p:16.1,n:true},
+    {s:"Component Architecture",p:15.7},{s:"State Management",p:15.4,n:true},
+    {s:"Docker",p:8.4,n:true},{s:"Kubernetes",p:5.2,n:true},{s:"System Design",p:7.0,n:true},
+    {s:"GraphQL",p:10.5,n:true},{s:"Redux",p:10.8,n:true},{s:"Design Systems",p:7.7,n:true}
+  ],
+  senior: [
+    {s:"React",p:72.0},{s:"JavaScript",p:67.4},{s:"TypeScript",p:62.9},{s:"CSS/CSS3",p:53.1},
+    {s:"HTML/HTML5",p:50.9},{s:"Agile",p:40.0},{s:"Problem Solving",p:38.3},
+    {s:"CI/CD",p:35.4},{s:"Responsive Design",p:29.7},{s:"Git",p:28.6},
+    {s:"Angular",p:26.9},{s:"Jest",p:25.1},{s:"Code Reviews",p:25.1},
+    {s:"Node.js",p:23.4},{s:"Component Architecture",p:22.3},{s:"Webpack",p:22.3},
+    {s:"Next.js",p:17.1,n:true},{s:"Design Systems",p:16.0},{s:"WCAG",p:12.0,n:true},
+    {s:"Secure Coding",p:10.3,n:true},{s:"Core Web Vitals",p:9.7,n:true},
+    {s:"HLD",p:8.6,n:true},{s:"LLD",p:8.0,n:true},{s:"SOLID",p:6.9,n:true},
+    {s:"Architectural Patterns",p:6.3,n:true},{s:"A/B Testing",p:4.6,n:true},
+    {s:"Incident Management",p:4.6,n:true}
+  ],
+  staff: [
+    {s:"JavaScript",p:92.3},{s:"TypeScript",p:84.6},{s:"React",p:61.5},
+    {s:"Frontend Performance",p:53.8,n:true},{s:"HTML/HTML5",p:53.8},{s:"CSS/CSS3",p:53.8},
+    {s:"REST",p:46.2},{s:"Angular",p:38.5},{s:"Node.js",p:30.8},{s:"CI/CD",p:30.8},
+    {s:"TDD",p:30.8,n:true},{s:"Micro Frontends",p:23.1},{s:"Secure Coding",p:23.1},
+    {s:"Design Systems",p:23.1},{s:"Component Architecture",p:23.1},
+    {s:"High Availability",p:23.1,n:true},{s:"SOLID",p:23.1},
+    {s:"Fault Tolerance",p:15.4,n:true},{s:"Internationalization",p:15.4,n:true},
+    {s:"REST API Design",p:15.4,n:true}
+  ]
+};
+
+const SALARY_DATA = {
+  entry: [{city:"Bangalore",n:7,min:3,max:15,median:8,avg:8}],
+  junior: [
+    {city:"Bangalore",n:27,min:5,max:50,median:20,avg:18.4},
+    {city:"Hyderabad",n:6,min:4,max:32,median:12.5,avg:14.3},
+    {city:"Chennai",n:3,min:8,max:21,median:17,avg:15.7},
+    {city:"Delhi NCR",n:2,min:5,max:24,median:13,avg:13},
+    {city:"Pune",n:2,min:4,max:32,median:16,avg:16}
+  ],
+  mid: [
+    {city:"Bangalore",n:163,min:10,max:80,median:32,avg:29.7},
+    {city:"Hyderabad",n:42,min:9,max:72,median:29,avg:29.6},
+    {city:"Delhi NCR",n:27,min:10,max:48,median:31,avg:25.8},
+    {city:"Pune",n:27,min:9,max:54,median:29,avg:25.9},
+    {city:"Chennai",n:20,min:8,max:34,median:28,avg:26.8},
+    {city:"Mumbai Region",n:7,min:9,max:36,median:14,avg:20.4}
+  ],
+  senior: [
+    {city:"Bangalore",n:104,min:15,max:120,median:30,avg:42.2},
+    {city:"Hyderabad",n:21,min:18,max:117,median:45,avg:43},
+    {city:"Pune",n:21,min:14,max:63,median:50,avg:38.8},
+    {city:"Chennai",n:12,min:17,max:76,median:49,avg:45.5},
+    {city:"Delhi NCR",n:11,min:19,max:66,median:48,avg:44.5},
+    {city:"Mumbai Region",n:5,min:18,max:36,median:27,avg:27}
+  ],
+  staff: [
+    {city:"Bangalore",n:7,min:40,max:100,median:68,avg:65.4},
+    {city:"Hyderabad",n:4,min:36,max:90,median:56.5,avg:56.5}
+  ]
+};
+
+const CLASS_DATA = {
+  entry: [{cls:"ESTABLISHED_SME",pct:71.4},{cls:"STARTUP_FUNDED",pct:14.3},{cls:"LALA",pct:14.3}],
+  junior: [
+    {cls:"MNC_TECH",pct:41.5},{cls:"ESTABLISHED_SME",pct:14.6},{cls:"LALA",pct:12.2},
+    {cls:"STARTUP_FUNDED",pct:7.3},{cls:"GCC",pct:7.3},{cls:"MAANG",pct:4.9},
+    {cls:"SOONICORN",pct:4.9},{cls:"WITCH",pct:2.4},{cls:"STARTUP_EARLY",pct:2.4},
+    {cls:"UNICORN",pct:2.4},{cls:"MNC_NONTECH",pct:2.4}
+  ],
+  mid: [
+    {cls:"MNC_NONTECH",pct:34.3},{cls:"ESTABLISHED_SME",pct:21.7},{cls:"MNC_TECH",pct:16.1},
+    {cls:"SOONICORN",pct:8.4},{cls:"STARTUP_FUNDED",pct:5.2},{cls:"IN_PRODUCT_L",pct:3.8},
+    {cls:"GCC",pct:2.1},{cls:"UNICORN",pct:2.1},{cls:"LALA",pct:2.1},
+    {cls:"MAANG",pct:1.7},{cls:"STARTUP_EARLY",pct:1.4},{cls:"WITCH",pct:1.4}
+  ],
+  senior: [
+    {cls:"ESTABLISHED_SME",pct:34.3},{cls:"MNC_TECH",pct:18.9},{cls:"WITCH",pct:9.7},
+    {cls:"SOONICORN",pct:9.7},{cls:"MNC_NONTECH",pct:8.6},{cls:"UNICORN",pct:4.6},
+    {cls:"IN_PRODUCT_L",pct:4.6},{cls:"LALA",pct:3.4},{cls:"GCC",pct:2.3},
+    {cls:"STARTUP_FUNDED",pct:2.3}
+  ],
+  staff: [
+    {cls:"ESTABLISHED_SME",pct:38.5},{cls:"MNC_TECH",pct:30.8},
+    {cls:"UNICORN",pct:23.1},{cls:"SOONICORN",pct:7.7}
+  ]
+};
+
+const COMPANIES = [
+  {name:"Accenture India",postings:82,levels:["MID","SENIOR"]},
+  {name:"Infosys",postings:18,levels:["MID","SENIOR"]},
+  {name:"IBM",postings:13,levels:["JUNIOR","MID","SENIOR"]},
+  {name:"Agoda",postings:13,levels:["MID","SENIOR","STAFF"]},
+  {name:"Freshworks",postings:9,levels:["MID","SENIOR"]},
+  {name:"BairesDev",postings:7,levels:["MID","SENIOR"]},
+  {name:"NiCE",postings:7,levels:["MID","SENIOR"]},
+  {name:"PayPal",postings:6,levels:["JUNIOR","MID","SENIOR"]},
+  {name:"Agilent Technologies",postings:5,levels:["MID","SENIOR"]},
+  {name:"Cisco",postings:5,levels:["JUNIOR","MID","SENIOR"]},
+  {name:"NatWest Group",postings:5,levels:["MID","SENIOR"]},
+  {name:"Microsoft",postings:4,levels:["JUNIOR","MID","SENIOR"]},
+  {name:"Adobe",postings:4,levels:["JUNIOR","MID","SENIOR"]},
+  {name:"Oracle",postings:4,levels:["MID","SENIOR"]},
+  {name:"UiPath",postings:4,levels:["MID","SENIOR","STAFF"]},
+  {name:"Walmart Global Tech",postings:4,levels:["MID","SENIOR"]},
+  {name:"Teradata",postings:4,levels:["JUNIOR","MID"]},
+  {name:"JPMorganChase",postings:4,levels:["JUNIOR","MID"]},
+];
+
+const INDUSTRIES = [
+  {name:"IT Consulting & Services",pct:36.2},{name:"SaaS",pct:25.5},
+  {name:"AI & ML Platforms",pct:8.0},{name:"Fintech",pct:7.7},
+  {name:"Cloud Infrastructure",pct:7.5},{name:"Data & Analytics",pct:5.7},
+  {name:"Staffing & Outsourcing",pct:5.7},{name:"Banking & Finance",pct:5.0},
+  {name:"HR Tech",pct:5.0},{name:"Travel & Hospitality",pct:5.0},
+  {name:"Sales & Marketing Tech",pct:4.2},{name:"Hardware & Semiconductors",pct:4.0},
+  {name:"E-commerce",pct:3.6},{name:"Cybersecurity",pct:3.4},
+  {name:"Wealth Management",pct:3.3},{name:"Industrial & Manufacturing",pct:3.1},
+  {name:"Logistics & Supply Chain",pct:2.9},{name:"EdTech",pct:2.9},
+  {name:"Retail",pct:2.7},{name:"HealthTech",pct:2.5}
+];
+
+const CLASS_LABELS = {
+  "MNC_TECH": "MNC Tech",
+  "MNC_NONTECH": "MNC Non-Tech",
+  "ESTABLISHED_SME": "Established SME",
+  "STARTUP_FUNDED": "Funded Startup",
+  "STARTUP_EARLY": "Early Startup",
+  "LALA": "LALA",
+  "GCC": "GCC",
+  "MAANG": "MAANG",
+  "SOONICORN": "Soonicorn",
+  "UNICORN": "Unicorn",
+  "WITCH": "WITCH",
+  "IN_PRODUCT_L": "Indian Product (L)",
+  "T1_GLOBAL": "Tier 1 Global"
+};
+
+// ═══════════════════════════════════════════════════════
+// RENDERERS
+// ═══════════════════════════════════════════════════════
+
+function renderSkills(level) {
+  const data = SKILL_DATA[level];
+  if (!data) return;
+  const container = document.getElementById('skillDisplay');
+  const threshold = level === 'entry' ? 14 : 10;
+
+  const top = data.filter(d => d.p >= threshold);
+  const rest = data.filter(d => d.p < threshold);
+
+  let html = '<div class="card"><h3>Core & Emerging Skills</h3>';
+  html += '<div style="margin-bottom:0.5rem"><span class="section-label" style="font-size:0.6rem">Skills appearing in ≥' + threshold + '% of postings</span></div>';
+  html += '<div class="skills-wrap">';
+  top.forEach(d => {
+    const cls = d.n ? 'skill-tag new-skill' : 'skill-tag';
+    html += `<span class="${cls}">${d.n ? '<span class="new-badge">new</span>' : ''}${d.s} <span class="pct">${d.p}%</span></span>`;
+  });
+  html += '</div>';
+  if (rest.length > 0) {
+    html += '<div style="margin-top:1.5rem"><span class="section-label" style="font-size:0.6rem">Also appearing</span></div>';
+    html += '<div class="skills-wrap">';
+    rest.forEach(d => {
+      const cls = d.n ? 'skill-tag new-skill' : 'skill-tag';
+      html += `<span class="${cls}" style="font-size:0.65rem;padding:0.35rem 0.7rem;min-height:32px">${d.n ? '<span class="new-badge">new</span>' : ''}${d.s} <span class="pct">${d.p}%</span></span>`;
+    });
+    html += '</div>';
+  }
+  html += '</div>';
+  container.innerHTML = html;
+}
+
+function renderSalary(level) {
+  const data = SALARY_DATA[level];
+  if (!data || data.length === 0) {
+    document.getElementById('salaryDisplay').innerHTML = '<p style="color:var(--ink-light);font-style:italic">Insufficient data for this seniority level.</p>';
+    return;
+  }
+  const globalMax = Math.max(...data.map(d => d.max));
+
+  let html = '<table class="salary-table"><thead><tr>';
+  html += '<th>City</th><th>Postings</th><th>Median</th><th>Range (LPA)</th>';
+  html += '</tr></thead><tbody>';
+
+  data.forEach(d => {
+    const barLeft = (d.min / globalMax * 100).toFixed(1);
+    const barWidth = ((d.max - d.min) / globalMax * 100).toFixed(1);
+    const medianPos = (d.median / globalMax * 100).toFixed(1);
+    html += `<tr>
+      <td class="city">${d.city}</td>
+      <td class="count">${d.n}</td>
+      <td><span class="salary-median-val">₹${d.median}L</span></td>
+      <td class="salary-bar-cell">
+        <div class="salary-bar-track" style="--bar-left:${barLeft}%;--bar-width:${barWidth}%;--median-pos:${medianPos}%">
+          <div class="salary-bar-fill"></div>
+          <div class="salary-bar-median"></div>
+        </div>
+        <div class="salary-range-text">₹${d.min}L — ₹${d.max}L</div>
+      </td>
+    </tr>`;
+  });
+
+  html += '</tbody></table>';
+  document.getElementById('salaryDisplay').innerHTML = html;
+}
+
+function renderCompanyClass(level) {
+  const data = CLASS_DATA[level];
+  if (!data) return;
+  const maxPct = Math.max(...data.map(d => d.pct));
+
+  let html = '<div class="card" style="padding:2.5rem">';
+  data.forEach(d => {
+    const width = (d.pct / maxPct * 100).toFixed(1);
+    html += `<div class="class-bar-row">
+      <span class="class-bar-label">${CLASS_LABELS[d.cls] || d.cls}</span>
+      <div class="class-bar-track"><div class="class-bar-fill" style="width:${width}%"></div></div>
+      <span class="class-bar-pct">${d.pct}%</span>
+    </div>`;
+  });
+  html += '</div>';
+  document.getElementById('classDisplay').innerHTML = html;
+}
+
+function renderCompanies() {
+  const grid = document.getElementById('companiesGrid');
+  let html = '';
+  COMPANIES.forEach((c, i) => {
+    const hasJunior = c.levels.includes('JUNIOR');
+    html += `<div class="company-card">
+      <span class="company-rank">${i + 1}</span>
+      <div class="company-info">
+        <div class="company-name">${c.name}</div>
+        <div class="company-meta">${c.postings} postings</div>
+        <div class="company-levels">
+          ${c.levels.map(l => `<span class="company-level-tag ${l === 'JUNIOR' ? 'has-junior' : ''}">${l}</span>`).join('')}
+        </div>
+      </div>
+    </div>`;
+  });
+  grid.innerHTML = html;
+}
+
+function renderIndustries() {
+  const grid = document.getElementById('industryGrid');
+  const maxPct = Math.max(...INDUSTRIES.map(d => d.pct));
+  let html = '';
+  INDUSTRIES.forEach(d => {
+    const width = (d.pct / maxPct * 100).toFixed(1);
+    html += `<div class="industry-item">
+      <div class="industry-name">${d.name}</div>
+      <div class="industry-bar"><div class="industry-bar-fill" style="width:${width}%"></div></div>
+      <div class="industry-pct">${d.pct}% of postings</div>
+    </div>`;
+  });
+  grid.innerHTML = html;
+}
+
+// ═══════════════════════════════════════════════════════
+// NAV HANDLERS
+// ═══════════════════════════════════════════════════════
+
+function setupNav(navId, callback) {
+  const nav = document.getElementById(navId);
+  nav.addEventListener('click', e => {
+    if (!e.target.classList.contains('seniority-btn')) return;
+    nav.querySelectorAll('.seniority-btn').forEach(b => b.classList.remove('active'));
+    e.target.classList.add('active');
+    callback(e.target.dataset.level);
+  });
+}
+
+setupNav('skillNav', renderSkills);
+setupNav('salaryNav', renderSalary);
+setupNav('classNav', renderCompanyClass);
+
+// ═══════════════════════════════════════════════════════
+// SCROLL REVEAL
+// ═══════════════════════════════════════════════════════
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 100);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ═══════════════════════════════════════════════════════
+// HEADER SHRINK
+// ═══════════════════════════════════════════════════════
+
+window.addEventListener('scroll', () => {
+  document.getElementById('siteHeader').classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// ═══════════════════════════════════════════════════════
+// INITIAL RENDER
+// ═══════════════════════════════════════════════════════
+
+renderSkills('entry');
+renderSalary('entry');
+renderCompanyClass('entry');
+renderCompanies();
+renderIndustries();
+
+</script>
+</body>
+</html>

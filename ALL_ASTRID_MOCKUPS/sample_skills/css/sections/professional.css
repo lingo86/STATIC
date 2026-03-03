@@ -1,0 +1,80 @@
+/* === SECTION: PROFESSIONAL KNOWLEDGE === */
+.prof-section {
+  max-width: 1400px; margin: 0 auto;
+  padding: 3rem 3rem 4rem;
+}
+.prof-section h2 {
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  font-weight: 700; margin-bottom: 0.5rem;
+}
+.prof-section-desc {
+  color: var(--ink-light); font-weight: 300;
+  max-width: 800px; margin-bottom: 2rem;
+  font-size: 1rem;
+}
+.prof-list {
+  display: flex; flex-direction: column; gap: 0;
+  max-width: 920px;
+}
+.prof-row {
+  display: flex; align-items: center; gap: 0.75rem;
+  padding: 0.45rem 0.5rem;
+  cursor: pointer;
+  border-radius: 3px;
+  transition: background 0.15s ease;
+}
+.prof-row:hover { background: var(--signal-light); }
+.prof-row.active { background: var(--signal-light); }
+.prof-row-name {
+  flex: 0 0 180px;
+  font-size: 0.9rem; font-weight: 400;
+  text-align: right;
+  transition: color 0.2s ease;
+}
+.prof-row.active .prof-row-name { color: var(--signal); font-weight: 600; }
+.prof-row-track {
+  flex: 1; height: 20px;
+  background: rgba(26, 107, 107, 0.04);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.prof-row-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.5s ease;
+}
+.prof-row-pct {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.65rem; font-weight: 500;
+  color: var(--ink-light);
+  flex: 0 0 42px;
+}
+/* Accordion detail */
+.prof-row-detail {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.2s ease-out, padding 0.2s ease-out;
+  padding: 0 0.5rem;
+}
+.prof-row-detail.expanded {
+  max-height: 200px;
+  padding: 0.6rem 0.5rem 0.75rem;
+}
+.prof-detail-tags {
+  display: flex; flex-wrap: wrap; gap: 0.4rem;
+  margin-left: 190px;
+}
+
+/* --- Responsive --- */
+@media (max-width: 899px) {
+  .prof-section { padding: 2rem 1.5rem 3rem; }
+  .prof-row-name { flex: 0 0 130px; font-size: 0.82rem; }
+  .prof-detail-tags { margin-left: 140px; }
+}
+@media (max-width: 599px) {
+  .prof-section { padding: 1.5rem 1rem 2.5rem; }
+  .prof-row { flex-wrap: wrap; }
+  .prof-row-name { flex: none; width: 100%; text-align: left; margin-bottom: 0.2rem; }
+  .prof-row-track { width: 100%; }
+  .prof-detail-tags { margin-left: 0; }
+}

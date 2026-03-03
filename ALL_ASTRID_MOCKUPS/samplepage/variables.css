@@ -1,0 +1,28 @@
+/* CSS VARIABLES — Color Palette, Typography, Spacing */
+
+:root {
+  /* Colors */
+  --snr-parchment: #f8f6f0;
+  --snr-ink: #2a2419;
+  --snr-ink-light: #5a524a;
+  --snr-sepia: #d4c4a8;
+  --snr-signal: #1a6b6b;
+  --snr-signal-light: rgba(26, 107, 107, 0.08);
+  --snr-signal-glow: rgba(26, 107, 107, 0.25);
+  --snr-moss: #4a6741;
+  --snr-sage: #8a9a7e;
+  --snr-rust: #b5654a;
+  --snr-gold: #c9a961;
+  --snr-white: #fff;
+
+  /* Typography */
+  --font-serif: 'Crimson Pro', serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  /* Spacing */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 2rem;
+  --spacing-lg: 3rem;
+  --spacing-xl: 4rem;
+}

@@ -1,0 +1,157 @@
+/* EMPLOYER LANDSCAPE SECTION STYLES */
+
+.snr-employer-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.snr-employer-card {
+  background: var(--snr-white);
+  border: 1px solid var(--snr-sepia);
+  border-radius: 2px;
+  padding: 2rem 2.5rem;
+  position: relative;
+  overflow: hidden;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.snr-employer-card:hover {
+  box-shadow: 0 12px 30px rgba(42, 36, 25, 0.08);
+  border-color: var(--snr-signal);
+}
+
+.snr-employer-card::before {
+  content: '';
+  position: absolute;
+  top: 0; 
+  left: 0; 
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--snr-signal), var(--snr-moss));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.snr-employer-card:hover::before { 
+  transform: scaleX(1); 
+}
+
+.snr-employer-card-header {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: 0.3rem;
+}
+
+.snr-employer-card-name {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: var(--snr-ink);
+}
+
+.snr-employer-card-share {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--snr-signal);
+}
+
+.snr-employer-card-examples {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--snr-ink-light);
+  font-weight: 300;
+  margin-bottom: 0.8rem;
+}
+
+.snr-employer-card-signal {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  margin-bottom: 1rem;
+}
+
+.snr-signal-up { 
+  color: var(--snr-moss); 
+}
+
+.snr-signal-down { 
+  color: var(--snr-rust); 
+}
+
+.snr-signal-neutral { 
+  color: var(--snr-ink-light); 
+}
+
+.snr-employer-card-roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.snr-role-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--snr-signal-light);
+  border: 1px solid rgba(26, 107, 107, 0.2);
+  color: var(--snr-signal);
+  padding: 0.4rem 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 400;
+  border-radius: 2px;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  cursor: default;
+}
+
+.snr-role-tag:hover {
+  background: var(--snr-signal);
+  color: var(--snr-white);
+  transform: translateY(-2px);
+}
+
+.snr-role-tag-pct { 
+  font-weight: 600; 
+}
+
+.snr-employer-card-insight {
+  color: var(--snr-ink-light);
+  font-size: 1rem;
+  border-top: 1px solid var(--snr-sepia);
+  padding-top: 1rem;
+}
+
+.snr-employer-card-insight strong {
+  color: var(--snr-ink);
+  font-weight: 600;
+}
+
+.snr-employer-card-dual-header {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--snr-ink-light);
+  font-weight: 400;
+  margin-bottom: 0.5rem;
+}
+
+/* Responsive */
+@media (max-width: 899px) {
+  .snr-employer-card { 
+    padding: 1.5rem 1.8rem; 
+  }
+}
+
+@media (max-width: 599px) {
+  .snr-employer-card { 
+    padding: 1.2rem 1.4rem; 
+  }
+  .snr-employer-card-name { 
+    font-size: 1.2rem; 
+  }
+}

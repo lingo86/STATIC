@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI & LLM Applications — Career Intelligence | Ingrid</title>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/sections/header.css">
+  <link rel="stylesheet" href="css/sections/profile-intro.css">
+  <link rel="stylesheet" href="css/sections/panels.css">
+  <link rel="stylesheet" href="css/sections/professional.css">
+  <link rel="stylesheet" href="css/sections/footer.css">
+</head>
+<body>
+
+  <!-- ============================================================ -->
+  <!-- HEADER                                                        -->
+  <!-- ============================================================ -->
+  <header class="site-header" id="siteHeader">
+    <span class="site-title">ingrid<span class="dot">.</span>fyi</span>
+    <span class="breadcrumb">Profiles / AI &amp; LLM Applications</span>
+  </header>
+
+  <!-- ============================================================ -->
+  <!-- PROFILE INTRO                                                 -->
+  <!-- ============================================================ -->
+  <section class="profile-intro reveal">
+    <div class="section-label">Primary Profile</div>
+    <h1>AI &amp; LLM Applications</h1>
+    <p>AI and LLM application developers build intelligent systems powered by large language models and machine learning. You integrate cutting-edge AI capabilities into production applications, design retrieval-augmented generation pipelines, build autonomous agents, and deploy models at scale.</p>
+    <p>Success requires combining AI expertise with software engineering discipline — building systems that are not just intelligent, but reliable, scalable, and maintainable in production. Python dominates at 72%, cloud platforms appear in 56% of postings, and Docker (44%) and Kubernetes (39%) containerize AI workloads across the board.</p>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- TWO-PANEL SECTION (Scrollable Left + Sticky Right)            -->
+  <!-- ============================================================ -->
+  <section class="panel-section">
+    <div class="panel-grid">
+
+      <!-- SCROLLABLE CONTENT ON CANVAS (column 1 via CSS order) -->
+      <div class="scroll-panel" id="rightPanel"></div>
+
+      <!-- STICKY PANEL (column 2 via CSS order) -->
+      <div class="sticky-panel" id="leftPanel">
+        <div class="left-card">
+          <div class="left-card-label">Secondary Profiles</div>
+          <div class="left-card-desc">The AI/LLM market splits into four specialization tracks. These sum to 100% — every posting maps to exactly one track.</div>
+          <div class="sec-pills" id="secPills"></div>
+        </div>
+        <div class="left-card">
+          <div class="left-card-label">Auxiliary Roles</div>
+          <div class="left-card-desc">Related capability areas that overlap with AI roles. Percentages don't sum to 100% — postings often mention multiple.</div>
+          <div class="aux-list" id="auxList"></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- PROFESSIONAL KNOWLEDGE                                        -->
+  <!-- ============================================================ -->
+  <section class="prof-section reveal">
+    <div class="section-label">Practices &amp; Principles</div>
+    <h2>Professional Knowledge</h2>
+    <p class="prof-section-desc">The conceptual foundations and methodological practices that distinguish senior practitioners from tool operators.</p>
+    <div class="prof-list" id="profList"></div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- FOOTER                                                        -->
+  <!-- ============================================================ -->
+  <footer class="site-footer">
+    <div class="deco-line" style="margin-bottom:2rem"></div>
+    <p>Data derived from 224 postings · Last updated February 2026</p>
+    <p style="margin-top:0.5rem">ingrid.fyi — Career intelligence through rigorous classification</p>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
